@@ -6,9 +6,10 @@ Snapshot: 2026-12-26
 
 - Host preflight utility: IMPLEMENTED; read-only inventory of Python, CPU, RAM, workspace storage, NVIDIA GPU and PyTorch/CUDA visibility.
 - Optional candidate-neutral audio/data utilities: DOCUMENTED in prototype/python/requirements-training-tools.txt; not installed into the base package.
-- PyTorch/CUDA training runtime: BLOCKED pending model/runtime selection and host-specific compatibility check.
-- Training loop, optimizer, checkpointing, dataset loader and model-specific configuration: NOT IMPLEMENTED; do not add until a candidate and training objective are approved.
-- Actual GPU availability on the owner's computer: NOT VERIFIED by this repository change.
+- Hindi-female VITS-from-scratch recipe: IMPLEMENTED as `prototype/python/scripts/train_hindi_female_vits.py` using the pinned Coqui TTS 0.22.0 toolkit; no training run has started.
+- VITS training runtime: NOT INSTALLED in the owner's `.venv-training`; the current Python 3.12.10 environment is for contracts and preparation tools, not this pinned trainer.
+- NVIDIA/CUDA: BLOCKED on the latest owner-PC probe (`nvidia-smi` absent; PyTorch absent; CUDA unavailable).
+- CPU-only training: the trainer exposes an explicit `--allow-cpu` option, but CPU training speed has not been benchmarked and data/rights/run gates remain open.
 - No dataset, private recording, transcript, checkpoint or model weight is included.
 
 This is infrastructure preparation only. A green host preflight does not mean CHITRA has a selected model or is ready to train.
@@ -27,7 +28,7 @@ Do not treat 24 GiB VRAM or 100 GiB disk as a pass/fail guarantee. Before acquis
 
 ## Python environment
 
-The existing CHITRA contracts and tests support Python 3.10+. The new training environment must be isolated from the default dependency-free prototype environment. Python 3.11 or 3.12 is a practical starting point to evaluate, but the final interpreter must satisfy the approved model and PyTorch wheel compatibility.
+The existing CHITRA contracts and tests support Python 3.10+. The new training environment must be isolated from the default dependency-free prototype environment. Use Python 3.10 or 3.11 for the current VITS recipe because it pins `TTS==0.22.0` (the upstream package declares Python >=3.9 and <3.12). Keep the Python 3.12 `.venv-training` environment for contract tests and candidate-neutral preparation utilities. Do not upgrade or replace that environment to install VITS dependencies.
 
 Windows PowerShell example:
 
@@ -64,7 +65,7 @@ If this explicit PyPI query lists compatible versions, an approved optional audi
 
 ## PyTorch and CUDA installation
 
-Do not guess a CUDA wheel from the GPU name alone. First record the GPU and driver with nvidia-smi, then select the operating system, package manager, Python and compute platform in the official PyTorch installer. Install torch and the matching torchaudio build only when the approved candidate actually needs them.
+Do not guess a CUDA wheel from the GPU name alone. First record the GPU and driver with nvidia-smi, then select the operating system, package manager, Python and compute platform in the official PyTorch installer. On the latest owner-PC probe, no NVIDIA GPU/driver was reported and PyTorch is absent, so a CUDA build is not appropriate. A CPU PyTorch/TorchAudio build can be evaluated in the separate Python 3.10/3.11 VITS environment, but it will not satisfy CUDA readiness and has not been performance-tested.
 
 - Official selector: https://pytorch.org/get-started/locally/
 - Previous/version-specific wheel commands: https://pytorch.org/get-started/previous-versions/
@@ -114,11 +115,18 @@ No Transformers, model hub downloader, hosted inference SDK, remote dataset serv
 - [x] Read-only host preflight and parser unit tests added.
 - [x] Minimal training-tools profile separated from optional audio-analysis and monitoring packages.
 - [ ] Run preflight on the owner's actual training computer and attach the resulting non-sensitive hardware summary.
-- [ ] Select and approve one model/runtime candidate; no candidate is selected at this snapshot.
-- [ ] Confirm speaker/data permissions and prepare a separately permission-cleared, transcript-verified dataset.
-- [ ] Install a compatible PyTorch/CUDA environment in the isolated venv and record exact versions.
-- [ ] Confirm torch.cuda.is_available() and GPU VRAM on the target machine.
-- [ ] Freeze the candidate-specific dependency lock and reproducibility config.
-- [ ] Only then implement and run the approved training/evaluation pipeline.
+- [x] Select the Hindi-female VITS-from-random-initialization training recipe (DEC-019); this does not select an inference backend or approve a training run.
+- [ ] Accept the gated Rasa dataset terms, authenticate locally and complete a full pinned import.
+- [ ] Confirm training-specific source-speaker rights, exact dataset provenance and human-reviewed data acceptance.
+- [ ] Use Python 3.10/3.11 and install a matched PyTorch/TorchAudio CPU or CUDA build in a new isolated `.venv-vits`.
+- [ ] Benchmark a short CPU smoke run if CPU-only is being considered; do not infer practical training feasibility from PyTorch import success.
+- [ ] If using CUDA, confirm `torch.cuda.is_available()` and GPU VRAM on the actual target workstation.
+- [ ] Freeze candidate-specific dependency versions and reproducibility config.
+- [ ] Obtain explicit run approval and only then execute the complete training pipeline.
 
 A host probe cannot verify the remaining owner, model, data or runtime gates.
+
+
+## Owner-PC probe (2026-12-26)
+
+The owner's local preflight reported Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM (15.79 GiB available), 169.99 GiB free workspace storage, no `nvidia-smi`, and no PyTorch in `.venv-training`. Python contract readiness is PASS; PyTorch runtime and CUDA training are BLOCKED. These figures are a host inventory only and do not establish dataset, rights, model, training, or release readiness.
