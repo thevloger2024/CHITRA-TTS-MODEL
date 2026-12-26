@@ -1,21 +1,8 @@
 # Authoritative status — 2026-12-26
 
-**Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74; documentation snapshot). **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72). Main CI [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) passed **216 dependency-free tests on each of Python 3.10 and 3.12**. PR #72 (CHI-081) fixes the negative marker for INR decimals beyond paise; regression tests cover `₹-1.234` and `₹-0.005`. PR #63 (CHI-080) adds rupees/paise, leading-zero identifier and padded date/time normalization. CHI-079's Coqui 0.22.0 tokenizer preflight is tested with a fake tokenizer; real gated Coqui/corpus validation has not run. No Rasa import, VITS training, checkpoint or genuine speech output exists.
-**Main baseline audited for this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75). **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72). Main CI [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) passed **216 dependency-free tests on each of Python 3.10 and 3.12**. PR #72 / CHI-081 fixes the negative marker for INR decimals beyond paise; regression cases cover `₹-1.234` and `₹-0.005`. PR #63 / CHI-080 adds rupees/paise, leading-zero identifier and padded date/time normalization. CHI-079's Coqui 0.22.0 tokenizer preflight is tested with a fake tokenizer; real gated Coqui/corpus validation has not run. No Rasa import, VITS training, checkpoint or genuine speech output exists.
+**Main at this task branch base:** `465cf6bd09f07970f2609044de61a9c4a5b5ef57`; it includes PR #77 merge `b49141f38affafb10651197fc5977f928a6d3b4a`. The latest source CI baseline, run #170, passed editable installation, compile and 224 dependency-free tests on Python 3.10 and Python 3.12. The current R5 preflight follow-up changes aggregate-only privacy behavior and stricter fail-closed gates; its CI is pending.
 
-### Historical verification notes
-
-- Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and 191 on Python 3.12. These are source/contract tests; no neural model weights are loaded in CI.
-- Hindi-only Devanagari frontend, spoken-Hindi training normalizer, Rasa integrity importer, duplicate source/sample/audio guards, single-pass PreparedHindiRequest inference orchestration, local I/O, VITS baseline training script and local Coqui VITS adapter/model-pack/CLI source exist.
-- The Coqui adapter is software only. There is no trained ASSET-007 checkpoint/model pack loaded and no genuine CHITRA Hindi WAV has been produced. The adapter rejects unsupported pitch, emotion, breathing and streaming.
-- DEC-019's gated Rasa Hindi-female-neutral baseline has not been imported or trained; it is not ASSET-007.
-- ASSET-007 R5 pilot: one session, 34.29 seconds of VAD speech; four phrase reviews are recorded, 101 word times are estimates/not-for-training, and permission is user-attested only.
-- Owner PC: Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free storage, no NVIDIA GPU/nvidia-smi and no PyTorch/CUDA in tools venv. Coqui 0.22 requires separate Python 3.10/3.11; native Windows install not verified.
-- EthioDeploy is status/health only. It has no text/audio/model/synthesis route and always reports synthesis unavailable; owner authorization and live project creation remain pending.
-- Android app/APK/POCO M6 5G inference remain not implemented.
-- MARK 38 VAANI S2S and MARK 39 CHITRA TTS remain strictly separate.
-
----
+CHI-082 is the current repository-side task. The actual private R5 ZIP's initial independent audit found valid ZIP CRC and 23/23 checksum entries but an invalid manifest inventory (28 declared, 22 data files, 15 missing, 9 unlisted, one size/hash mismatch). There are four valid-format VAD WAVs, 101 estimated word-time rows with zero verified boundaries, four transcript disagreement rows, 13 Latin tokens, one source recording/34.29 seconds and user-attested-only permission. The dataset remains quarantined; no training/checkpoint or real speech exists.
 
 # MARK 39 — CHITRA TTS MODEL Master Plan
 
