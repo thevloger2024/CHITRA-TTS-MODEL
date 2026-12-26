@@ -86,3 +86,7 @@ After an approved ASSET-007 model pack is installed locally, the CLI can create 
 - Android follows desktop model/training and inference acceptance; no app is claimed today.
 
 MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recordings, transcripts, model weights, dependencies, runtime services, private assets and logs must remain separate.
+
+## Conversation history and project archive
+
+The dated CHITRA conversation/evidence archive is indexed in [docs/CHAT_HISTORY](docs/CHAT_HISTORY/INDEX.md). It consolidates the available 2026-12-26 chat summaries, terminal-log evidence, research pointers, decisions, source-code map and next steps. It is not a full account-wide chat export; unavailable timestamps are marked as such. Private voice recordings, exact private transcripts, credentials, embeddings and model weights are excluded.
