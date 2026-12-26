@@ -194,3 +194,11 @@ Primary first device: POCO M6 5G. Record actual Android version, available RAM/s
 ## Language frontend foundation (2026-12-26)
 
 A reusable, dependency-free language frontend now sits before the provider boundary as an optional preparation component. It returns normalized text and IPA metadata separately. It must not rewrite the TTS request automatically or pass IPA to a future model unless that model explicitly documents and passes tests for phoneme input. The current frontend implements basic Hindi/English normalization, script-based mixed-token routing and partial G2P; see LANGUAGE_FRONTEND.md for exact support and limitations. No TTS backend is currently approved, so synthesis remains unavailable.
+
+## Hindi-only input integration update — 2026-12-26
+
+The active CHITRA text boundary accepts only Devanagari Hindi (hi-IN). The previous English, Hinglish, Romanized-Hindi and automatic language-routing paths are retired from the active request contract. Numeric digits and a limited symbol set are expanded into Hindi words. The existing optional language frontend is now strict Hindi-only.
+
+Every VoiceKit.synthesize(VoiceRequest) call runs HindiOnlyFrontend first. VoiceKit then passes a PreparedHindiRequest containing normalized Devanagari text, word-level Hindi phoneme strings, rate, pitch, locale and output format to the provider contract. The phoneme sequence is now part of the model boundary, but its accuracy remains partial and needs a larger reviewed lexicon and medial-schwa work.
+
+The owner-approved future model path is a CHITRA-owned monolingual Hindi phone encoder, duration/prosody module, acoustic decoder and Hindi vocoder. This remains a design direction only: no neural model, vocoder, checkpoint, training loop or synthesis backend has been implemented. Training remains blocked by insufficient verified data and speaker-rights prerequisites. See docs/HINDI_ONLY_TTS_BLUEPRINT.md.

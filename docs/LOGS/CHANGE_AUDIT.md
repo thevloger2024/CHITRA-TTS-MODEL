@@ -215,3 +215,11 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - IPA is diagnostic metadata only and is not passed to any model.
 - No hosted API, runtime network call, third-party package, model weight, private recording or transcript was added.
 - This is PARTIAL IMPLEMENTATION pending CI and language-quality review, not VERIFIED multilingual speech synthesis.
+
+## 2026-12-26 — Hindi-only CHITRA pipeline
+- Target: thevloger2024/CHITRA-TTS-MODEL, branch feat/hindi-only-tts-pipeline-20261226.
+- Added strict Hindi script/language validation, Hindi-only text normalization, G2P/akshara metadata and a prepared model request contract.
+- Connected the processing path to VoiceKit; no backend is installed, so no real synthesis is claimed.
+- Added an in-house Hindi-only acoustic-model/vocoder blueprint under owner direction. No third-party model code/checkpoint/weights, multilingual runtime or external API was added.
+- Private audio/transcripts/embeddings/weights remain outside Git. MARK 38 VAANI and MARK 37 JARVIS were not modified.
+- Unit tests and GitHub Actions are pending verification for this branch head. Pronunciation quality remains PARTIAL; no acoustic model, vocoder, training or inference exists.

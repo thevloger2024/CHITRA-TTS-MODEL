@@ -85,3 +85,9 @@ State: IMPLEMENTED in source; automated CI verification pending. This is a parti
 ## M5 frontend CI verification — 2026-12-26
 
 The first language frontend source batch passed GitHub Actions run #28: compile checks plus 54 unit tests on each of Python 3.10 and 3.12. This confirms the current dependency-free frontend and existing contract tests. M5 remains PARTIAL: full Hindi G2P, reviewed English pronunciation coverage, Romanized Hindi, additional locale packs and native-speaker evaluation are not complete. The repository still has no approved TTS backend, so no speech inference is claimed.
+
+## Owner-approved Hindi-only product scope — 2026-12-26
+
+CHITRA is now strictly monolingual Hindi (hi-IN). English, Hinglish, Romanized Hindi, multilingual routing and other language packs are out of product scope. The owner has approved designing and implementing CHITRA-owned Hindi-only frontend and model components without importing a third-party model checkpoint. Indic NLP is reference material for language-processing functionality, not a speech model. IndicF5 remains retired. See docs/HINDI_ONLY_TTS_BLUEPRINT.md.
+
+The Hindi normalizer, G2P metadata and PreparedHindiRequest are now connected to VoiceKit. The frontend is partial and the repository still has no acoustic model, vocoder or real inference backend. The current private ASSET-007 intake is not sufficient for training; human transcript verification, more permission-cleared sessions, session-aware splits and training-specific speaker-rights review remain blocking gates.

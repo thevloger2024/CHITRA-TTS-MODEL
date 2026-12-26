@@ -180,3 +180,9 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compileall PASS; unittest PASS, 54 tests.
 - Both jobs and the complete workflow concluded SUCCESS. The 14 new language frontend tests passed on both versions.
 - This verifies Python source/contracts and deterministic frontend unit cases only. It does not establish native-speaker pronunciation quality, complete multilingual coverage, model compatibility, TTS inference, speaker similarity or Android support.
+
+## 2026-12-26 — Hindi-only pipeline source tests (pending CI)
+- Added tests for strict rejection of English/Hinglish/other scripts, Hindi number/date/time/currency/unit normalization, Hindi G2P/akshara mapping and VoiceKit integration.
+- The fake backend test double checks that the prepared backend request carries normalized Devanagari Hindi and a non-empty Hindi phone sequence.
+- Local execution and GitHub Actions for this new head: PENDING. Do not mark TESTED until both Python 3.10 and 3.12 jobs pass.
+- No neural model, vocoder, real inference, training, speaker similarity or Android build was run.

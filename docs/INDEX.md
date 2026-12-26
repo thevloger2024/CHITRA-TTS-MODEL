@@ -56,3 +56,7 @@
 - LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
 - ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
 - ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests
+
+## Hindi-only TTS system
+- HINDI_ONLY_TTS_BLUEPRINT.md — the in-house Hindi-only TTS architecture, component status, dataset and training gates.
+- LANGUAGE_FRONTEND.md — strict Hindi-only text normalization, G2P and VoiceKit input contract.

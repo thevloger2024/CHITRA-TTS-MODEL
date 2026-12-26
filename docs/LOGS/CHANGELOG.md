@@ -94,3 +94,10 @@
 - Added unit tests and a language frontend guide.
 - No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
 - Implementation is partial; CI and native-language quality review are required before stronger support claims.
+
+## 2026-12-26 — Strict Hindi-only frontend and model input boundary
+- Narrowed the active CHITRA input contract to Devanagari Hindi (hi-IN); English, Hinglish, Romanized Hindi and other locales/scripts are rejected.
+- Added Hindi-only number/date/time/INR/unit/symbol normalization and strengthened Devanagari phoneme handling for nukta, aspiration, conjunct aksharas and nasalization; medial schwa and broad lexicon coverage remain partial.
+- Connected the Hindi-only frontend to VoiceKit. The model boundary now receives PreparedHindiRequest containing normalized Hindi text and word-level Hindi phoneme strings.
+- Added an in-house Hindi-only acoustic-model/vocoder blueprint for the owner-approved direction. No third-party model/checkpoint or runtime dependency was added; no model training or real inference was performed.
+- Preserved strict MARK 38/39 separation and all existing offline, privacy, ASSET-007 and IndicF5-retirement rules.
