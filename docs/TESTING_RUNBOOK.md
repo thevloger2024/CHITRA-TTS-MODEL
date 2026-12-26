@@ -28,7 +28,7 @@ py -3.10 --version
 git --version
 ~~~
 
-The first command must report Python 3.10.x; the second must print a Git version. If Python 3.10 is missing, install Python 3.10 x64 alongside existing versions—do not remove or replace Python 3.12/3.13. If Git is missing, install Git for Windows. Do not disable device security controls to install or run either tool.
+The first command must report Python 3.10.x; the second must print a Git version. The project setup also checks that Python is 64-bit, FFmpeg and FFprobe are in PATH, and at least 8 GiB is free on the project drive. If Python 3.10 is missing, install Python 3.10 x64 alongside existing versions—do not remove or replace Python 3.12/3.13. If Git or FFmpeg is missing, install the required tool normally. Do not disable device security controls to install or run anything.
 
 Open PowerShell in the extracted project root and run:
 
@@ -38,7 +38,7 @@ Open PowerShell in the extracted project root and run:
 
 This creates an isolated Python 3.10 environment and downloads the pinned IndicF5 model files. It does not uninstall or replace another Python installation. A working internet connection is needed for one-time package/model acquisition.
 
-The primary `model.safetensors` file is about 1.31 GiB; ensure adequate free disk space before setup.
+The primary `model.safetensors` file is about 1.31 GiB. After download, CHITRA checks the exact expected file size, writes a local ignored SHA-256 manifest for the model config/code/weights, and verifies the recorded hashes before model loading. These hashes protect the local copy against later changes; they are not a publisher-signed upstream attestation.
 
 ### If model access is denied
 
