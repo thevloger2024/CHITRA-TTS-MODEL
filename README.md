@@ -34,6 +34,7 @@ An independent, local-first **Hindi-only** text-to-speech research and model-eng
 - [Agent instructions](AGENTS.md)
 - [Project plan](docs/MASTER_PLAN.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Natural voice features and prosody](docs/NATURAL_VOICE_FEATURES.md)
 - [Requirements](docs/REQUIREMENTS.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Documentation index](docs/INDEX.md)

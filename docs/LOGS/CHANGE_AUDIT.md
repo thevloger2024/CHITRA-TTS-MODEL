@@ -251,6 +251,19 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Preserved the local-only dataset boundary; no private audio, transcript, reference candidate, weights or generated speech was added to the repository.
 - CI source evidence is from the tested feature commits noted in TESTING_HISTORY; current combined main commit will receive its own CI run.
 
+## 2026-12-26 — Natural voice / prosody metadata foundation
+
+### Added
+- Dependency-free ProsodySettings with validated loudness, emotion, pause scale, optional breathing markers and per-segment emotion labels.
+- Backward-compatible VoiceRequest.prosody with a neutral default; existing rate/pitch fields remain unchanged.
+- plan_prosody() and VoiceKit.plan_prosody() for text-preserving segment, intonation and pause metadata.
+- Optional breath-placement markers disabled by default; no breath audio is generated.
+- Twelve focused unit tests and owner-facing natural-voice documentation. Requirements assigned unique IDs CHI-057 through CHI-061.
+
+### Boundaries
+- No synthesis backend, model candidate, hosted API, system-TTS fallback or alternative voice was added.
+- Audible controls, human-like quality and breath sounds are not verified and remain blocked.
+- The planner returns metadata only; no generated WAV or private voice data is introduced.
 
 ## 2026-12-26 — Hindi-female VITS training preparation
 

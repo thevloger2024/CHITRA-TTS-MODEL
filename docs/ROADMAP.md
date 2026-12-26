@@ -8,7 +8,7 @@
 | M3 | Import gated Hindi-female Rasa audio and train VITS from scratch | Full licensed import, separate train/val/test, reproducible checkpoint | BLOCKED until owner accepts HF conditions and authenticates; trainer prepared |
 | M4 | ASSET-007 identity and Hindi speech-quality review | Frozen corpus, blind listening and separate speaker-similarity review | BLOCKED; no real synthesis samples |
 | M5 | Hindi normalization/G2P plus partial Romanized-Hindi and starter Indic packs | Unit tests plus language-specific native-speaker review and held-out acceptance | PARTIAL IMPLEMENTATION; code tests pass, human quality review pending |
-| M6 | Long-form robustness, cancellation and audio diagnostics | Reliability and quality error budget passes | PLANNED; generic WAV diagnostics implemented |
+| M6 | Long-form robustness, cancellation, audio diagnostics and prosody | Metadata planner tests pass; after backend approval, real audio quality/error budget passes | PARTIAL IMPLEMENTATION; deterministic pause/emotion/intonation planning added; audible quality remains BLOCKED |
 | M7 | Native Kotlin/Compose Android app and on-device local model runtime | Approved complete graph synthesizes with ASSET-007 in airplane mode on POCO M6 5G | BLOCKED pending M2–M4; Android source absent |
 | M8 | Adapt the Hindi-female baseline to ASSET-007 | More same-speaker clean audio, verified transcripts, rights and held-out identity review | BLOCKED; current 36.6-second reference is insufficient |
 | M9 | Model packaging, Hugging Face publication and downstream integration | Licence/security/provenance/release approval | PLANNED |
@@ -48,6 +48,9 @@ The owner approved an in-house Hindi-only model design. This does not mean the a
 - Language frontend v2: IMPLEMENTED and tested in the Python 3.10/3.12 CI matrix on the feature revision; pronunciation coverage remains partial and native-speaker evaluation is pending.
 - Training host preflight: IMPLEMENTED and tested in the Python 3.10/3.12 CI matrix; actual owner-computer inventory, model/runtime approval and training remain BLOCKED.
 
+## 2026-12-26 — Natural voice prosody foundation
+
+M6 now includes a dependency-free prosody settings contract and deterministic sentence-level metadata planner. Focused tests cover pauses, intonation, emotion overrides, loudness/rate/pitch metadata, Windows CRLF handling and optional breath markers. Actual audio modulation, breath sounds, model support and human-like quality remain blocked until an approved local backend is selected and evaluated.
 
 ## 2026-12-26 — M5 scope correction: Hindi-only
 

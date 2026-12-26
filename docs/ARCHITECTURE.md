@@ -16,6 +16,9 @@ Unicode / text normalization
 Language and pronunciation frontend
    |
    v
+Prosody planner (pause, emotion and intonation metadata)
+   |
+   v
 TTS provider contract / VoiceKit
    |
    +------ verified local ASSET-007 reference + exact transcript
@@ -33,12 +36,16 @@ PCM/WAV validation and diagnostics
 Local playback or downstream application audio layer
 ~~~
 
-The diagram describes a future target, not a working synthesis path. Only contracts and reusable utilities are currently implemented.
+The diagram describes a future target, not a working synthesis path. Contracts, reusable utilities and metadata-only prosody planning are implemented; no acoustic synthesis path is active.
 
 ## Layers
 
 ### Text frontend
 Future work includes Unicode normalization, punctuation, sentence boundaries, numbers, dates, time, currency, abbreviations, Hindi G2P, pronunciation overrides and code-switch routing. Do not claim a feature merely because a future model tokenizer accepts characters.
+
+### Prosody contract and planner
+
+The backend-independent prosody layer carries validated loudness, emotion, pause-scale and optional sentence-emotion settings in `VoiceRequest`. It preserves the existing rate/pitch request fields. `VoiceKit.plan_prosody()` returns a deterministic text-segment plan with punctuation-based intonation hints, pause events and optional breath-placement markers. It does not generate audio or breathing sounds. A future approved backend must explicitly implement the controls it supports and must not silently ignore unsupported settings. Audible prosody, naturalness and emotional accuracy remain BLOCKED until real offline inference and human listening review.
 
 ### Voice asset boundary
 Use a stable voice reference ID. Keep the original immutable; use verified working copies. Store only approved metadata and checksums publicly. Private audio and exact transcript stay in owner-controlled local storage. Speaker rights are independent of model and dataset licences. ASSET-007 is the sole target; no alternate speaker is permitted.

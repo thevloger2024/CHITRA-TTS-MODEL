@@ -124,6 +124,13 @@
 - No TTS model/backend, weights, provider, model download, real synthesis, speaker embedding or training loop was added.
 - Language packs remain partial; native-speaker reviews and held-out acceptance data are pending.
 
+## 2026-12-26 — Natural voice / prosody foundation
+
+- Added dependency-free ProsodySettings, pause/intonation planning, emotion metadata and optional breath-placement markers; preserved existing rate/pitch fields in VoiceRequest.
+- Added VoiceKit.plan_prosody() for metadata planning without requiring or activating a synthesis backend.
+- Added 12 focused tests and owner-facing natural-voice documentation.
+- No model, backend, runtime dependency, hosted API, voice sample, breathing audio or private voice data was added.
+- Actual acoustic naturalness, audible control effects and real breath generation remain BLOCKED pending a separately approved local backend and human listening review.
 
 ## 2026-12-26 — Hindi-female VITS training path
 

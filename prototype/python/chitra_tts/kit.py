@@ -61,6 +61,9 @@ class VoiceKit:
         """Plan Hindi pause/intonation/emotion metadata; does not synthesize audio."""
         prepared = self._validate(request)
         return plan_prosody(prepared, rate=request.rate, pitch=request.pitch,
+        """Validate and plan prosody metadata; this method does not generate audio."""
+        self._validate(request)
+        return plan_prosody(request.text, rate=request.rate, pitch=request.pitch,
                              settings=request.prosody)
 
     def synthesize(self, request: VoiceRequest) -> VoiceAudio:
