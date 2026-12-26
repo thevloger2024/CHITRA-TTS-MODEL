@@ -473,3 +473,18 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - No source or test files changed in PR #67; the repository workflow does not trigger on docs-only changes because its path filters cover `prototype/python/**` and the workflow file.
 - Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
 - PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.
+
+
+## 2026-12-26 — PR #63 main source CI evidence
+
+- Tested source commit: `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merge).
+- GitHub Actions run #160: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567.
+- Python 3.10: editable install PASS, compile PASS, 214/214 dependency-free tests PASS.
+- Python 3.12: editable install PASS, compile PASS, 214/214 dependency-free tests PASS.
+- Regression coverage includes INR/paise, leading-zero identifiers, high-precision decimal preservation and zero-padded date/time normalization.
+- No gated corpus import, actual Coqui model load, VITS training, checkpoint, genuine WAV, speaker match or Android inference was tested.
+
+## 2026-12-26 — Documentation verification after PR #67
+
+- Base main `4301d925fd60c7fb445335b0db776347fbc46f78` already contained PR #67's docs-only CHI-079 requirement/tree update.
+- This docs-only update records run #160 as the current source CI; it does not claim a separate Python test run for documentation files.
