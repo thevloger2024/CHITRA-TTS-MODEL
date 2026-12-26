@@ -530,3 +530,14 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Scope: current training-state reconciliation, roadmap/master-plan notes, audit/changelog records and documentation CI path coverage.
 - No private dataset/audio/transcript, HF token, checkpoint, weights or generated WAV is included.
 - MARK 38 VAANI and MARK 37 JARVIS were not modified.
+
+## 2026-12-27 — CHI-086 coordination branch and issue #92
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base: `main` at `68bdb1ebc2dd34b3a1ee25f4e2f26f96424e4e30`.
+- Branch: `coordination/three-contributor-control-20261227` (created from `main`).
+- Shared coordination thread: https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92.
+- Scope: new contributor coordination docs plus index, roadmap, master plan, status, ownership, project tree and append-only log references.
+- The existing `fix/chi085-cpu-smoke-only-guard-20261227` branch was not edited; it matched the inspected main SHA at review.
+- No main-branch direct write, force-push, reset, branch rewrite or merge of another contributor branch was used. PR review/merge and CI remain pending.
+- No private data, HF token, model weights/checkpoints, generated audio or other MARK repository changes are included.
