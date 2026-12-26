@@ -13,7 +13,6 @@ from types import SimpleNamespace
 
 from chitra_tts import InferenceEngine, InferenceRequest, ProsodySettings, VoiceUnavailableError
 from chitra_tts.backends.coqui_vits import CoquiVitsBackend, MODEL_ID, _safe_relative_path
-from chitra_tts.backends.coqui_vits import CoquiVitsBackend, MODEL_ID
 
 
 class FakeSynthesizer:
@@ -143,6 +142,15 @@ class CoquiVitsBackendTests(unittest.TestCase):
         with self.assertRaisesRegex(VoiceUnavailableError, "checksum verification"):
             backend.load()
         self.assertFalse(self.factory_calls)
+
+    def test_manifest_revision_must_match_model_metadata(self):
+        manifest_path = self.root / "model-manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["revision"] = "different-revision"
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        backend = CoquiVitsBackend(self.root, synthesizer_factory=lambda **kw: FakeSynthesizer())
+        with self.assertRaisesRegex(VoiceUnavailableError, "identity/revision"):
+            backend.load()
 
     def test_mismatched_voice_identity_is_blocked(self):
         metadata_path = self.root / "model-metadata.json"

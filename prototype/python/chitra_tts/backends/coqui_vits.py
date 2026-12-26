@@ -121,6 +121,8 @@ class CoquiVitsBackend:
                 manifest = verify_artifact_manifest(self.model_dir, MANIFEST_FILE)
             except (ArtifactManifestError, OSError) as exc:
                 raise VoiceUnavailableError(f"Local VITS files failed checksum verification: {exc}") from exc
+            if manifest.model_id != metadata["model_id"] or manifest.revision != metadata["revision"]:
+                raise VoiceUnavailableError("Model manifest identity/revision does not match model metadata.")
 
             required = {
                 MODEL_METADATA_FILE, PERMISSION_FILE,
