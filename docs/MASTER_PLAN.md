@@ -226,3 +226,7 @@ Main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` adds local VITS pack/mani
 Main CI run #119 passed 168 dependency-free tests on Python 3.10 and 168 on Python 3.12. These tests verify source contracts, fake-synthesizer behavior, model-pack/path/hash gates and synthetic fixture handling. They do not install Coqui/PyTorch, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
 
 The project is complete only when real Hindi audio is generated offline from a permitted target checkpoint, passes held-out and human review, and clears speaker/data/privacy/release checks.
+
+## 2026-12-26 — Conversation and evidence archive
+
+Added `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md` as an evidence-labelled index of available CHITRA TTS conversation summaries, dated source metadata, user-provided setup/test transcripts, existing research/decision references, source-code map and next-step plan. This is documentation only: no model, training recipe, runtime, candidate or product requirement is changed. Missing timestamps remain explicitly unavailable; MARK 38 VAANI remains outside this repository.
