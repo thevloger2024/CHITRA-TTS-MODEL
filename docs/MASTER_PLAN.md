@@ -21,7 +21,7 @@
 
 ### Active privacy task — CHI-091
 
-C2 owns PR #104 to stop rejected private transcript fragments from being serialized or printed via Rasa import exception messages. Exact paths are `prototype/python/scripts/import_rasa_hindi_female.py`, new `rasa_import_safety.py`, and `test_rasa_import_safety.py`. This task is synthetic-test-only and no private Rasa corpus/token is used. Keep its code paths separate from CHI-092 documentation work.
+C2 owns PR #104 to stop rejected private transcript fragments from being serialized or printed via Rasa import exception messages. Exact paths are `prototype/python/scripts/import_rasa_hindi_female.py`, new `rasa_import_safety.py`, and `test_rasa_import_safety.py`. The implementation now records only fixed error categories. PR run #224 passed package install, compile and both focused privacy tests on Python 3.10 and 3.12; the full suite failed only eight CHI-090 summary-count cases still present on main. After PR #103 is merged, C2 must replay on a fresh main branch and run the full suite again. This task is synthetic-test-only and no private Rasa corpus/token is used. Keep its code paths separate from CHI-092 documentation work.
 
 ### Coordination source of truth
 
