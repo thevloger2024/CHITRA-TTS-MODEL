@@ -83,6 +83,9 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - `prototype/python/evaluation/hindi_baseline_corpus.json` and its README (12 text-only Hindi cases; no private audio).
 - `prototype/python/chitra_tts/audio_diagnostics.py` for local 24 kHz mono PCM_16 metadata and signal-level checks.
 - `prototype/python/tests/test_audio_diagnostics.py` with six synthetic-signal tests.
+- `prototype/python/chitra_tts/evaluation.py` as a local-only runner for the frozen Hindi corpus.
+- `prototype/python/tests/test_hindi_evaluation.py` with five fake-backend/temporary-file tests.
+- GUI action `Run 12-case Hindi evaluation`; all generated WAVs and reports remain under the ignored local output folder.
 - GUI action `Analyze generated WAV`, with explicit messaging that technical diagnostics do not score pronunciation, naturalness or speaker similarity.
 - Updated model/dependency registries, roadmap, requirements, README, index, tree, decision log and Python guide.
 
