@@ -213,3 +213,12 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Added fail-closed checks for ASSET-007 identity, Hindi character-input config, local permission declaration, model file hashes and offline-only inference.
 - Added fake-synthesizer tests for local WAV packaging, checksum/permission rejection and supported control boundaries.
 - No ASSET-007 checkpoint, private recordings, permission evidence or generated speech is included. Real model inference remains blocked.
+
+
+## 2026-12-26 — EthioDeploy status-only service
+
+- Added a root Python entrypoint and a standard-library HTTP service exposing only `/healthz` and `/v1/status`.
+- The service reports synthesis unavailable, rejects write methods, does not accept or log user text/audio, and adds no model/runtime dependency or database.
+- Added seven local HTTP/security tests and an owner-run deployment guide.
+- Recorded DEC-021: EthioDeploy is status-only; all speech generation remains local/offline.
+- No private voice assets, transcripts, model weights, credentials or generated audio were added. No EthioDeploy account was connected and no hosted deployment is claimed.
