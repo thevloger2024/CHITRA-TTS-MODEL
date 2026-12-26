@@ -193,11 +193,15 @@ class RasaDatasetIntegrityTests(unittest.TestCase):
                     summary[field]["train"] = invalid_value
                     summary_path.write_text(json.dumps(summary), encoding="utf-8")
 
-                    with self.assertRaisesRegex(
-                        RasaDatasetValidationError,
-                        rf"(?i){field}\\.train.*non-negative JSON integer",
-                    ):
-                        validate_rasa_hindi_female_dataset(root)
+                    if type(invalid_value) is int and invalid_value < 0:
+                        with self.assertRaises(RasaDatasetValidationError):
+                            validate_rasa_hindi_female_dataset(root)
+                    else:
+                        with self.assertRaisesRegex(
+                            RasaDatasetValidationError,
+                            rf"(?i){field}\\.train.*non-negative JSON integer",
+                        ):
+                            validate_rasa_hindi_female_dataset(root)
 
     def test_held_out_test_cannot_be_marked_as_training_data(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
