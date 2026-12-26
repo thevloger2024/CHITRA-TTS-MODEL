@@ -24,3 +24,4 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-018 | Update plan, registries, tree, changelog, audit and test history with changes | IMPLEMENTED as governance | Same-change-set review |
 | CHI-019 | Provide a minimal Windows GUI for an owner-led local Hindi TTS listening test using ASSET-007 | IMPLEMENTED | GUI compiles; unit tests pass; actual inference and owner voice-match review remain pending |
 | CHI-020 | Prepare a short local speaker-reference clip without timbre-altering filters and require its exact transcript | IMPLEMENTED | Six helper tests pass; real sample conversion verified at 24 kHz mono PCM; transcript correctness is owner-checked |
+| CHI-021 | Provide root-level Windows setup/start entrypoints and allow the GUI to open before model/reference preparation | IMPLEMENTED | PowerShell entrypoints and static contract tests; Windows execution remains unverified until owner-PC launch |

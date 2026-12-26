@@ -56,3 +56,27 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51909845707
 - Tester model-size display correction commit: b5d3884be9db1caceda0f15dc96e3ce14c1ba63d.
 - Python 3.10 and 3.12 both completed successfully; 30 tests PASS in each job.
+
+
+## 2026-12-26 — Windows tester startup reliability change
+- Added three static contract tests for root setup/start path resolution, Windows PowerShell 5.1 compatibility, no execution-policy bypass/admin elevation, and GUI launch without a pre-existing model/reference WAV.
+- First run: Python 3.12 found a test-only assertion mismatch; 32 other tests passed. The path assertion was corrected to match nested PowerShell Join-Path expressions.
+- Final latest-head run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51912577621.
+- Python 3.10: compile PASS; unittest PASS (33 tests).
+- Python 3.12: compile PASS; unittest PASS (33 tests).
+- The repeated run 51912569533 also passed both interpreter jobs on the then-current code head.
+- Actual Windows execution, App Control compatibility, first IndicF5 inference, offline network trace and ASSET-007 voice-match listening remain NOT TESTED.
+
+
+## 2026-12-26 — First PR #2 CI assertion correction
+- Workflow run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51912436455.
+- Python 3.12: compile PASS; 32 tests PASS, one new static path assertion FAILED because the test expected a combined path literal while the PowerShell script intentionally composes it with nested Join-Path calls.
+- Corrected the static test to assert the actual two-step path construction; implementation behavior was not changed by this correction.
+- Python 3.10 run was still in progress when this correction was recorded; the rerun must pass both interpreter jobs before merge.
+
+
+## 2026-12-26 — Follow-up static assertion fix
+- Re-inspection showed the first attempt to rewrite the new test assertion had not replaced the stale expectation; the existing test file still expected a combined path literal.
+- Rewrote the test file to assert the actual nested Join-Path expressions used by both root entrypoints.
+- This is a test-only correction; no implementation paths or runtime behavior changed.
+- Latest-head CI is required before this PR can be merged.
