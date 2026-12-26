@@ -70,3 +70,8 @@ The local Coqui TTS 0.22.0 VITS adapter and offline Hindi WAV CLI are now merged
 This completes the backend software layer only. The active synthesis runtime remains **NONE** because no trained ASSET-007 checkpoint, completed local permission-evidence pack or installed compatible Coqui/PyTorch runtime was supplied. The Rasa female-neutral baseline remains a different speaker and may not be represented as ASSET-007. The private pilot is still four VAD segments / 34.29 seconds from one session with unverified word-level alignment; it is not suitable for target-voice training. No real CHITRA WAV or speaker-similarity result is claimed.
 
 GitHub Actions run #115 passed Python 3.10 and 3.12 compile plus 162/162 dependency-free contract tests. Backend adapter tests use an injected fake synthesizer; they do not load the real Coqui runtime or neural checkpoint. The next blocked gates are verified ASSET-007 audio/transcripts/rights, training, checkpoint creation, real local WAV generation and human listening review.
+
+
+### Latest verification update
+
+After local VITS model-pack/manifest hardening on main commit `43355f65ac7599f9344353ea2009ab2893e6c93c`, GitHub Actions run #119 passed compile and all 168 dependency-free contract tests on Python 3.10 and 3.12. The result is source/contract verification only. It does not change the active synthesis runtime state: no trained ASSET-007 checkpoint or real CHITRA speech output exists.

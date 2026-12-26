@@ -406,3 +406,8 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - Final main GitHub Actions run #115 passed Python 3.10 and Python 3.12 compilation and 162/162 dependency-free tests.
 - Backend tests use fake synthesis and temporary test packs. The real Coqui runtime and a trained ASSET-007 checkpoint were not present or loaded; no actual CHITRA speech sample or model-quality result is claimed.
 - The active model/runtime remains NONE pending the complete ASSET-007 data, rights, checkpoint and local runtime gates.
+
+
+## 2026-12-26 — Latest model-pack hardening verification
+
+The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extra validation of local VITS pack creation and manifest model identity. GitHub Actions run #119 passed compile plus 168/168 contract tests on Python 3.10 and 3.12. This remains fake-provider/source verification only; no real ASSET-007 checkpoint was loaded or voice audio generated.

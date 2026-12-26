@@ -189,3 +189,8 @@ The authoritative milestone snapshot is [ROADMAP.md](ROADMAP.md); current host f
 PR #25 merged the local Coqui TTS 0.22.0 VITS adapter and offline Hindi WAV CLI. The implementation is software infrastructure only: it loads a locally supplied ASSET-007 checkpoint after the Hindi-only model config, permission declaration and model artifact SHA-256 manifest pass. No cloud API, model downloader or speaker fallback exists.
 
 The active synthesis runtime remains NONE. No ASSET-007 checkpoint or complete permission-evidence pack is available in this repository session, and the private pilot still contains 34.29 seconds from one session with word-level alignment not yet verified. The Rasa Hindi-female-neutral baseline is a separate speaker, not the target voice. No actual neural inference or generated sample has been tested.
+
+
+## Latest CI and runtime state — 2026-12-26
+
+Main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` adds local VITS pack/manifest hardening. Actions run #119 passed compile and 168/168 dependency-free contract tests on Python 3.10 and 3.12. The local Coqui VITS adapter/CLI remain software-only until an approved ASSET-007 pack and compatible local runtime are supplied. No trained target checkpoint or genuine generated WAV is available; the active synthesis runtime remains NONE.

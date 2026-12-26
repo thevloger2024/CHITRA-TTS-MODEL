@@ -362,3 +362,12 @@ The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed an
 - The local backend tests use an injected fake synthesizer and test-only bytes. They verify provider contracts and WAV assembly; they do not import Coqui, load real ASSET-007 weights, or validate naturalness/speaker similarity.
 - Correction to the earlier run #88 note: the backend test file contained **10** tests at that revision, not 9. The full run #88 was still correctly recorded as 147/149 due to two Rasa validator wording assertions; later syntax/assertion fixes were covered by runs #114/#115.
 - Real local model load, offline cold-start, CPU/GPU performance, genuine ASSET-007 waveform, pronunciation, naturalness, speaker similarity and Android deployment remain unverified/blocked pending the owner-approved model pack and compatible runtime.
+
+
+## Latest hardened-main CI — run #119 — 2026-12-26
+
+- Tested main commit: `43355f65ac7599f9344353ea2009ab2893e6c93c` (local VITS model-pack identity/manifest hardening).
+- GitHub Actions run #119: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51971420912.
+- Python 3.10: compile package/tests/scripts PASS; dependency-free contract tests PASS, 168/168.
+- Python 3.12: compile package/tests/scripts PASS; dependency-free contract tests PASS, 168/168.
+- This confirms current source, model-pack validation and test contracts compile and pass. The fake synthesizer fixtures do not load Coqui runtime or ASSET-007 checkpoint and do not demonstrate genuine neural speech generation, pronunciation, naturalness or speaker similarity.
