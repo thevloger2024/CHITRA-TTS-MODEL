@@ -26,7 +26,7 @@ C2 owns PR #104 to stop rejected private transcript fragments from being seriali
 ### Coordination source of truth
 
 - Current exclusive task paths and contributor state: [WORKSTREAM_BOARD.md](COORDINATION/WORKSTREAM_BOARD.md) and [DEVELOPMENT_TASK_OWNERSHIP.md](REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md).
-- CHI-092 reconciles the post-merge coordination and append-only history after PRs #100 and #99. CHI-090's production fix remains separately owned by C2 in PR #103; CHI-091's importer redaction task is separately owned by C2 in PR #104 and remains in progress.
+- CHI-092 reconciles the post-merge coordination and append-only history after PRs #100 and #99 in [draft PR #105](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/105). CHI-090's production fix remains separately owned by C2 in PR #103; CHI-091's importer redaction task is separately owned by C2 in PR #104 and its focused tests pass, while the full suite awaits CHI-090 integration.
 
 ---
 
