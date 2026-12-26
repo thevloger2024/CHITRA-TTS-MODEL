@@ -41,3 +41,6 @@
 - Added a GUI action to run all 12 Hindi evaluation cases locally; generated WAVs/reports remain in the ignored output folder.
 - Added the full Windows owner testing runbook and blank human listening scorecard. CI run 51915406620 passed compile and all 44 tests on both Python 3.10 and 3.12.
 - No model weights, private audio, transcript, embeddings, generated WAV or credentials were added.
+
+
+- PR #4 merged to main at f677965506e1434fd7b5c45ab52b17c6e18278b9; post-merge main CI run 51915616345 passed compile and 44 tests on both Python 3.10 and 3.12.
