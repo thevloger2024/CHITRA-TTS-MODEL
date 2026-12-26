@@ -24,8 +24,6 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Private-text protection:** the baseline evaluator suppresses Coqui stdout/stderr because TTS 0.22.0 prints its sentence list. The regression test verifies that private text and diagnostics are not written to terminal/CI logs.
 
-**CPU safety:** when CUDA is unavailable, the VITS trainer rejects full/default CPU training and permits only an explicit one-epoch, batch-size-one pipeline smoke test.
-
 See [CHI-083 implementation details](docs/CHI-083-IMPLEMENTATION.md).
 
 ## Start here
@@ -57,3 +55,18 @@ Passing dependency-free CI does not mean a model has been trained or speech has 
 - MARK 38 VAANI S2S and MARK 39 CHITRA TTS are independent projects.
 - Android is planned as native Kotlin + Jetpack Compose with the required Liquid Glass-only UI; no APK/device inference is verified.
 - EthioDeploy is status/health only and is not a TTS runtime.
+
+## Repository execution audit — 2026-12-27
+
+- Main head before this audit: `68bdb1ebc2dd34b3a1ee25f4e2f26f96424e4e30`. The audit update is a normal fast-forward to `main`; no pull, reset or force-push is used.
+- Latest available main CI evidence: [run #181](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51985000446), testing source commit `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`: editable install and compile passed; 255/255 dependency-free tests passed on Python 3.10 and 3.12. Commits after that tested source through `68bdb1ebc2dd34b3a1ee25f4e2f26f96424e4e30` are documentation-only.
+- The public repository tree contains no model weights, checkpoint, generated WAV or other model binary.
+- **Actual model state remains NOT TRAINED:** no Rasa corpus import, no VITS checkpoint, no loaded Coqui runtime and no genuine CHITRA-generated audio.
+- Rasa requires owner-side acceptance of the gated Hugging Face conditions and a private local `HF_TOKEN`; the token must never be sent in chat or committed.
+- Training requires an isolated Python 3.10/3.11 environment, compatible PyTorch/TorchAudio and a tested compute path. The last recorded owner-PC preflight (2026-12-26) found no NVIDIA/CUDA and no PyTorch in the contract environment.
+- ASSET-007 remains a separate target-speaker path and is not trainable from the existing one-session, 34.29-second pilot with estimated word boundaries and unresolved inventory/transcript/rights gates.
+- Passing contract CI is not evidence of model training, checkpoint creation, real inference, speaker similarity or production readiness.
+
+## CHI-085 — CPU training safety
+
+When CUDA is unavailable, the VITS trainer rejects full/default CPU training and accepts only an explicit `--allow-cpu --epochs 1 --batch-size 1` pipeline smoke test. This does not create a useful trained voice or remove the dataset/runtime/compute gates.

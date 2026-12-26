@@ -784,6 +784,25 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No private recordings, exact transcripts, HF token, permission evidence, model weights/checkpoint or generated speech entered Git.
 - Only MARK 39 CHITRA was changed; MARK 37 JARVIS and MARK 38 VAANI were not modified.
 
+
+## 2026-12-27 — repository and training-state reconciliation
+
+### Reviewed
+- Current main branch head and public repository tree.
+- Latest Actions main run #181 and its Python 3.10/3.12 jobs.
+- Rasa importer, dataset validator, VITS-from-scratch trainer, resume guard, runbook and model registry.
+
+### Findings
+- Source CI evidence remains 255/255 dependency-free tests on each supported CI interpreter, plus editable install and compile.
+- These tests do not install the Coqui training runtime, import the gated Rasa corpus, train VITS, save a real checkpoint or generate speech.
+- No model binary/checkpoint/audio artifact exists in the public Git tree.
+- Rasa dataset access/import and local training runtime/compute remain owner-side prerequisites. ASSET-007 remains independently blocked by insufficient session-separated, verified and rights-cleared data.
+
+### Change
+- Updated current-state documentation and broadened workflow path filters to run the contract matrix when project documentation changes.
+- No private media, transcript, token, model weight, checkpoint or voice embedding was committed.
+- No other MARK project was touched.
+
 ## 2026-12-27 — CHI-085 CPU-only VITS guard
 
 ### Before
@@ -799,3 +818,4 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Source and tests are committed to the CHI-085 branch; pull-request CI is pending.
 - No Rasa data import, model training, checkpoint creation, real Coqui inference or WAV generation was performed.
 - Only MARK 39 CHITRA is changed. MARK 37 JARVIS and MARK 38 VAANI remain untouched.
+

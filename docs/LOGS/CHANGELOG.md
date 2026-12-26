@@ -414,10 +414,19 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - A documentation-only cleanup branch consolidates README/current status/roadmap, one canonical row per CHI-001–CHI-084, the ownership register and the tracked-file tree. Dated history stays append-only.
 - No Rasa data import, model training, checkpoint creation, real Coqui inference or genuine speech WAV was performed.
 
+
+## 2026-12-27 — direct main audit and CI trigger coverage
+
+- Audited the current CHITRA main tree, latest recorded Actions run, Rasa importer, VITS trainer, resume guards, runbook and model registry.
+- Recorded the distinction between passing software tests and unperformed acoustic model training.
+- Expanded Python CI path filters so README, governance and documentation changes on main also run the Python 3.10/3.12 contract matrix.
+- No model, dataset, private voice asset, credential, checkpoint or generated audio was added. No MARK 38 VAANI files were accessed or changed.
+
 ## 2026-12-27 — CHI-085 CPU-only training safety
 
 - Added a reusable training-device policy guard.
 - The VITS trainer now rejects CPU-only training unless the owner explicitly opts in with `--allow-cpu` and selects exactly one epoch with batch size one.
 - Added regression tests for CUDA full-training allowance, CPU opt-in, rejection of default/oversized CPU runs and acceptance of the single smoke configuration.
-- Updated the training runbook, canonical requirements and current status/roadmap.
+- Updated the training runbook, README, current status/roadmap and canonical requirements.
 - This is a safety and orchestration change only. It does not import Rasa, train a model, create a checkpoint or generate audio. PR CI is pending.
+

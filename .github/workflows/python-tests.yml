@@ -6,6 +6,11 @@ on:
     paths:
       - "prototype/python/**"
       - ".github/workflows/python-tests.yml"
+      - "docs/**"
+      - "README.md"
+      - "AGENTS.md"
+      - "PROJECT_RULES.md"
+      - "MARK_PROJECT_REGISTRY.md"
   pull_request:
     paths:
       - "prototype/python/**"

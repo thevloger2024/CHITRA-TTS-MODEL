@@ -354,3 +354,8 @@ Implemented a local-only ZIP preflight and synthetic fixture tests. It separates
 ## R5 archive preflight merge and verification — 2026-12-26
 
 PR #77 merged to main as b49141f38affafb10651197fc5977f928a6d3b4a. Post-merge CI run #170 passed package metadata installation, compile and 224/224 tests on Python 3.10 and Python 3.12. The code proves only source/contract behavior on synthetic ZIP fixtures. Actual private R5 remains quarantined with a checksum-valid ZIP but inconsistent package inventory, estimated word timestamps, unresolved transcript rows, Devanagari-only training conflict, user-attested-only rights and insufficient session count. No target-speaker model training or real TTS generation is authorized or claimed.
+
+
+## 2026-12-27 execution reconciliation
+
+The repository implementation is ready for the next owner-gated execution stage, but the acoustic model is not trained. Sequence: (1) owner accepts Rasa dataset access and keeps the read token local; (2) install-test isolated Python 3.10/3.11 Coqui with matching PyTorch/TorchAudio; (3) import the full pinned Rasa subset privately and pass dataset/tokenizer validation; (4) run a real short Coqui stop/resume smoke test; (5) train/evaluate the separate Rasa baseline; (6) only after independent data/rights remediation, pursue ASSET-007 adaptation; (7) validate real offline WAV inference and human listening before Android work. No token, private recording, transcript, checkpoint or model weight may be pushed to Git.
