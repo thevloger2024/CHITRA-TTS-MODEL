@@ -623,3 +623,32 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No voice recordings, transcripts, weights, credentials or generated speech entered Git.
 - Only MARK 39 CHITRA was changed; MARK 38 VAANI was not modified.
 
+## 2026-12-26 — PR #63 numeric, INR and date/time normalization
+
+### Change
+- Leading-zero identifiers now retain every digit instead of collapsing to a quantity.
+- INR decimals up to two places are expanded as rupees and paise; greater precision remains explicitly spoken without rounding.
+- Zero-padded date/time components are normalized to natural Hindi number words.
+
+### Verification
+- PR #63 merged as `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Main CI run #160: Python 3.10 and 3.12 both passed editable installation, compile and 214/214 dependency-free tests.
+
+### Evidence boundary
+- This is text normalization, not an acoustic model change. No training, real model load, genuine speech WAV or native-speaker acoustic evaluation was performed.
+- No private audio, transcript, credentials, checkpoint or model weights were added.
+## 2026-12-26 — PR #67 documentation reconciliation
+
+### Changes
+
+- `docs/REQUIREMENTS.md`: added the canonical CHI-079 row and recorded the verified CI evidence boundary.
+- `docs/PROJECT_STATUS_2026-12-26.md`: synchronized the latest source snapshot and main CI run #160.
+- `docs/INDEX.md`: linked the tokenizer preflight module and its regression test file.
+- `docs/TREES/PROJECT_TREE.md`: regenerated the file list from the actual 130-blob main tree.
+
+### Verification
+
+- PR #67 was based on main `3faa75155e56763763ddb2fc9373e45d8de9fcdf`, contained one commit and four documentation paths, and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
+- Read-back checks confirmed the CHI-079 requirement row, tokenizer links and 130-file tree.
+- No source-code, private voice-data, dataset, checkpoint, model-weight or credential path was changed.
+- The PR was documentation-only. The Python workflow is path-filtered to `prototype/python/**` and its workflow file, so no new CI run was triggered for PR #67.
