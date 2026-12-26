@@ -3,7 +3,7 @@
 Independent, local-first **Hindi-only Text-to-Speech** project. The active product contract accepts Devanagari Hindi (`hi-IN`) only; English, Hinglish and Romanized Hindi are outside scope.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
-**Main commit:** `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`  
+**Source commit tested by latest main CI:** `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`  
 **Latest main CI:** [run #181](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51985000446) — package install and compile passed; 255/255 tests passed on Python 3.10 and 3.12.
 
 ## Current status

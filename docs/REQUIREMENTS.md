@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Main commit:** `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`  
+**Source commit tested by latest main CI:** `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`  
 **Latest main CI:** [run #181](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51985000446) — editable install and compile passed; 255/255 dependency-free tests on Python 3.10 and 3.12.
 
 ## Status definitions

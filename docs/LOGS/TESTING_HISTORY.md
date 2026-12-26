@@ -557,3 +557,11 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.12: editable package install PASS, compile PASS, 224/224 dependency-free tests PASS.
 - The eight R5 preflight tests use generated synthetic ZIP fixtures. They do not include or open the private R5 archive; the actual archive audit is a separate local Library inspection.
 - No Coqui runtime, trained checkpoint, VITS training or speech generation was performed.
+
+## 2026-12-26 — CHI-084 post-merge main verification
+
+- PR #87 added Coqui Synthesizer stdout/stderr suppression in the local Rasa baseline evaluator.
+- PR #89 fixed the two newline-formatting errors in the R5 synthetic ZIP checksum fixtures and moved the output-redaction test into the unittest class.
+- GitHub Actions main run #181: Python 3.10 — editable install PASS, compile PASS, 255/255 tests PASS; Python 3.12 — editable install PASS, compile PASS, 255/255 tests PASS.
+- Regression coverage includes R5 manifest/transcript/alignment fixture checks and baseline evaluator private-text output suppression.
+- These tests do not import the private R5 archive/Rasa dataset, load real Coqui weights, train VITS or generate genuine CHITRA speech.

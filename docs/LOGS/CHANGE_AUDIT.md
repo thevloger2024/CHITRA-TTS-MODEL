@@ -759,3 +759,27 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Main Actions run #170 passed Python 3.10 and 3.12 editable package installation, source/test/script compilation and 224/224 tests on each interpreter.
 - The actual Library R5 ZIP is checksum-valid but the internal inventory fails. Transcript, word alignment, rights and session-split gates remain blocked. No private file or transcript content was committed.
 - The merge changes repository code/docs/tests only; it does not train the model, load Coqui or produce a speech sample.
+
+## 2026-12-26 — CHI-084 R5 fixture and baseline log privacy corrections
+
+### Before
+- Two R5 archive tests wrote literal backslash-n text into `SHA256SUMS_R5.txt`, causing the validator to see a malformed checksum line rather than the intended modified test archive.
+- The Coqui stdout-redaction regression was defined below `unittest.main()` at module scope, so test discovery did not execute it.
+- The baseline Synthesizer call could print the sentence list supplied to `tts()`, exposing private evaluation text in logs.
+
+### Changed
+- Corrected the two synthetic checksum fixture writers to use actual newline separators.
+- Moved the Coqui output-redaction regression into `RasaBaselineSynthesisTests` before the module main guard.
+- Captured stdout/stderr from the Synthesizer call.
+- Consolidated the README/current status/roadmap, unique CHI requirement table, ownership register and tracked project tree without deleting dated event history.
+
+### Verification
+- PR #87 introduced the stdout/stderr capture. Main run #178 showed the test-discovery/fixture problems.
+- PR #89 fixed the test issues and merged at `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`.
+- Main run #181: editable install PASS, compile PASS, Python 3.10 255/255 PASS, Python 3.12 255/255 PASS.
+- Tests use synthetic ZIP/checkpoint files and fake synthesizers only. No real Coqui runtime, Rasa corpus import, training, checkpoint or genuine speech generation was tested.
+
+### Safety and isolation
+- Private evaluation text is suppressed from third-party Synthesizer stdout/stderr.
+- No private recordings, exact transcripts, HF token, permission evidence, model weights/checkpoint or generated speech entered Git.
+- Only MARK 39 CHITRA was changed; MARK 37 JARVIS and MARK 38 VAANI were not modified.

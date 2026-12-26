@@ -513,3 +513,10 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Post-merge Actions run #170: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699 — Python 3.10 and 3.12 both passed editable install, compile and 224/224 tests.
 - Added three generic R5 preflight files and updated the relevant documentation/audit records. No private voice archive, exact transcript, permission evidence, model checkpoint or generated WAV was committed.
 - Only MARK 39 CHITRA was changed. MARK 38 VAANI and MARK 37 JARVIS were not accessed or modified.
+
+## 2026-12-26 — PR #89 merge and canonical documentation cleanup
+
+- PR #89 fixed R5 test fixture newlines and test discovery; merged to main at `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`.
+- Main run #181 passed 255/255 tests on Python 3.10 and 255/255 on Python 3.12, with editable install and compile passing.
+- Documentation branch `docs/chitra-single-current-state-and-requirements-20261226` consolidates the current README, project status, roadmap and unique CHI-001–CHI-084 requirements table, removes duplicate task ownership rows, and regenerates the 136-file tracked tree.
+- Historical dated records remain in append-only logs; no private media, transcript, HF credential, weights, checkpoint or generated speech was added.

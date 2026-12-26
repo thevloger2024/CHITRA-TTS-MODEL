@@ -230,3 +230,13 @@ The contract tests validate fingerprint stability/change detection, checkpoint p
 ## Coqui maintenance note
 
 The original `TTS==0.22.0` package is a legacy, pinned recipe; the upstream PyPI release history stops at 0.22.0 (December 2023). The actively maintained `coqui-tts` fork is a distinct distribution with changed packaging/runtime compatibility. Do not replace the pin in place: evaluate it in a separate virtual environment, check tokenizer/VITS/Trainer resume/Synthesizer API compatibility, and require a real local WAV plus both CI versions before migrating. References: [original TTS 0.22.0](https://pypi.org/project/TTS/0.22.0/), [coqui-tts fork](https://pypi.org/project/coqui-tts/), [fork FAQ](https://coqui-tts.readthedocs.io/en/latest/faq.html).
+
+## Current authoritative snapshot — post PR #89 (2026-12-26)
+
+- **Source commit validated:** `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`.
+- **Main CI run #181:** editable package install and compile passed; 255/255 dependency-free tests passed on Python 3.10 and Python 3.12.
+- **CHI-083:** dataset-fingerprint-bound VITS resume is implemented at the guard/API level; a separate local Rasa baseline evaluator exists. Real Coqui resume/optimizer restoration, Rasa import/training and genuine baseline WAV generation have not been performed.
+- **CHI-084:** baseline evaluator captures Coqui stdout/stderr to avoid logging private evaluation sentences. R5 synthetic checksum fixtures now use newline-delimited entries; the stdout-redaction test is discovered by unittest.
+- **Actual model state:** no training, checkpoint, loaded runtime or genuine CHITRA WAV. Rasa access remains gated and owner-initiated. ASSET-007 R5 remains blocked by manifest inventory, transcript/alignment, rights and session-split issues.
+
+Historical snapshots and previous owner-PC checks below are retained for traceability; use this block for the current implementation truth.

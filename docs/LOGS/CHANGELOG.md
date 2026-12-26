@@ -404,3 +404,12 @@ Added a local-only preflight that distinguishes archive CRC/SHA checks from mani
 ## 2026-12-26 — R5 preflight merged and main CI passed
 
 Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator and synthetic ZIP fixtures. Post-merge Actions run #170 passed editable installation, compile and 224 tests on Python 3.10 and Python 3.12. The real private archive still fails the package-inventory and training-readiness gates; no training or speech generation was performed.
+
+## 2026-12-26 — CHI-084 R5 test fixtures, Coqui output privacy and documentation consolidation
+
+- PR #87 added stdout/stderr suppression around the pinned Coqui Synthesizer call in the Rasa baseline evaluator.
+- Post-merge main CI run #178 failed because two R5 synthetic archive tests wrote literal backslash-n characters instead of newline-delimited checksum entries; the Coqui output-redaction test was also located after `unittest.main()` and therefore not discovered.
+- PR #89 fixed both fixture checksum writers to emit actual newline characters and moved the redaction regression into the test class before the main guard.
+- PR #89 merged at `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`. Post-merge main CI run #181 passed 255/255 tests on Python 3.10 and 255/255 on Python 3.12; package installation and compile passed.
+- A documentation-only cleanup branch consolidates README/current status/roadmap, one canonical row per CHI-001–CHI-084, the ownership register and the tracked-file tree. Dated history stays append-only.
+- No Rasa data import, model training, checkpoint creation, real Coqui inference or genuine speech WAV was performed.
