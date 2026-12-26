@@ -90,8 +90,10 @@ def load_segments_manifest(path: str | Path) -> tuple[Path, list[dict[str, Any]]
     return root, validated
 
 
-def load_verified_transcripts(path: str | Path | None, segment_numbers: set[int]) -> dict[int, str]:
-    """Load only human-marked verified transcripts; never invent or infer text."""
+def load_transcript_annotations(
+    path: str | Path | None, segment_numbers: set[int]
+) -> dict[int, dict[str, Any]]:
+    """Load transcript text and preserve its verification state without promoting drafts."""
     if path is None:
         return {}
     transcript_path = Path(path).expanduser().resolve()
@@ -100,7 +102,7 @@ def load_verified_transcripts(path: str | Path | None, segment_numbers: set[int]
     raw = _read_json(transcript_path)
     if not isinstance(raw, list):
         raise PrivateDatasetError("Transcript file JSON array होनी चाहिए।")
-    verified: dict[int, str] = {}
+    annotations: dict[int, dict[str, Any]] = {}
     for item in raw:
         if not isinstance(item, dict):
             raise PrivateDatasetError("हर transcript entry JSON object होनी चाहिए।")
@@ -110,14 +112,31 @@ def load_verified_transcripts(path: str | Path | None, segment_numbers: set[int]
             raise PrivateDatasetError("Transcript entry में numeric segment जरूरी है।") from exc
         if number not in segment_numbers:
             raise PrivateDatasetError(f"Transcript में अनजान segment number है: {number}")
-        if number in verified:
+        if number in annotations:
             raise PrivateDatasetError(f"Segment {number} के duplicate transcript entries हैं।")
         text = item.get("text")
-        if item.get("verified") is True:
-            if not isinstance(text, str) or not text.strip():
-                raise PrivateDatasetError(f"Verified segment {number} का text खाली नहीं हो सकता।")
-            verified[number] = text.strip()
-    return verified
+        verified = item.get("verified") is True
+        if text is not None and (not isinstance(text, str) or not text.strip()):
+            raise PrivateDatasetError(f"Segment {number} का draft text खाली या गलत प्रकार का है।")
+        if verified and not isinstance(text, str):
+            raise PrivateDatasetError(f"Verified segment {number} का text खाली नहीं हो सकता।")
+        if isinstance(text, str) and text.strip():
+            annotations[number] = {
+                "text": text.strip(),
+                "verified": verified,
+                "source": str(item.get("transcript_source", "owner_supplied")),
+            }
+    return annotations
+
+
+def load_verified_transcripts(path: str | Path | None, segment_numbers: set[int]) -> dict[int, str]:
+    """Return only human-marked verified text; drafts are intentionally excluded."""
+    annotations = load_transcript_annotations(path, segment_numbers)
+    return {
+        number: item["text"]
+        for number, item in annotations.items()
+        if item["verified"] is True
+    }
 
 
 def _inspect_wav(path: Path) -> dict[str, Any]:
@@ -158,7 +177,8 @@ def prepare_private_dataset(
     if not speaker_id or not speaker_id[0].isalnum() or any(not (ch.isalnum() or ch in "_-") for ch in speaker_id):
         raise PrivateDatasetError("speaker_id केवल अक्षर, अंक, underscore और hyphen से बनना चाहिए।")
     root, segments = load_segments_manifest(segments_manifest)
-    transcripts = load_verified_transcripts(transcripts_path, {item["segment"] for item in segments})
+    annotations = load_transcript_annotations(transcripts_path, {item["segment"] for item in segments})
+    transcripts = {number: item["text"] for number, item in annotations.items() if item["verified"]}
     ffmpeg_path = shutil.which(ffmpeg)
     if not ffmpeg_path:
         raise PrivateDatasetError(f"FFmpeg नहीं मिला: {ffmpeg}")
@@ -189,14 +209,23 @@ def prepare_private_dataset(
                 detail = getattr(exc, "stderr", "") or str(exc)
                 raise PrivateDatasetError(f"FFmpeg segment {number} convert नहीं कर सका: {detail[-1000:]}") from exc
             audio_info = _inspect_wav(output_audio)
+            annotation = annotations.get(number)
             text = transcripts.get(number)
+            draft = annotation["text"] if annotation and not annotation["verified"] else None
             records.append({
                 "utterance_id": utterance_id,
                 "speaker_id": speaker_id,
                 "audio_filepath": relative_output.as_posix(),
                 "text": text,
-                "transcript_status": "verified" if text else "pending_human_transcription",
-                "language": "und",
+                "transcript_draft": draft,
+                "transcript_status": (
+                    "verified" if text else
+                    "owner_supplied_draft_pending_audio_verification" if draft else
+                    "pending_human_transcription"
+                ),
+                "transcript_source": annotation["source"] if annotation else None,
+                "language": "hi" if annotation else "und",
+                "code_switching_languages": ["en"] if annotation else [],
                 "source_start_seconds": item["start_seconds"],
                 "source_end_seconds": item["end_seconds"],
                 "duration_seconds": audio_info["duration_seconds"],
@@ -207,7 +236,13 @@ def prepare_private_dataset(
                 "split": "unassigned",
                 "source_segmentation": "voice_activity_detection_not_sentence_alignment",
             })
-            template.append({"segment": number, "utterance_id": utterance_id, "text": "", "verified": False})
+            template.append({
+                "segment": number,
+                "utterance_id": utterance_id,
+                "text": annotation["text"] if annotation else "",
+                "verified": bool(annotation and annotation["verified"]),
+                "transcript_source": annotation["source"] if annotation else None,
+            })
 
         master_digest = None
         if master_wav is not None:
@@ -228,6 +263,7 @@ def prepare_private_dataset(
             json.dumps(template, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         transcript_complete = len(transcripts) == len(segments)
+        transcript_draft_count = sum(1 for item in annotations.values() if not item["verified"])
         metadata = {
             "dataset_id": target.name,
             "dataset_version": "0.1.0",
@@ -237,6 +273,8 @@ def prepare_private_dataset(
             "total_utterance_seconds": round(sum(r["duration_seconds"] for r in records), 3),
             "audio_format": "WAV / PCM signed 16-bit / mono / 24000 Hz",
             "transcript_complete": transcript_complete,
+            "transcript_draft_count": transcript_draft_count,
+            "transcript_verified_count": len(transcripts),
             "split_status": "unassigned; one recording session is insufficient for leakage-safe train/validation/test splits",
             "training_ready": False,
             "training_authorized": False,
