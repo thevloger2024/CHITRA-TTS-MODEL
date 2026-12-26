@@ -11,9 +11,8 @@ from array import array
 from pathlib import Path
 from types import SimpleNamespace
 
-from chitra_tts import InferenceEngine, InferenceRequest, ProsodySettings, VoiceUnavailableError
+from chitra_tts import InferenceEngine, InferenceMode, InferenceRequest, ProsodySettings, VoiceUnavailableError
 from chitra_tts.backends.coqui_vits import CoquiVitsBackend, MODEL_ID, _safe_relative_path
-from chitra_tts.backends.coqui_vits import CoquiVitsBackend, MODEL_ID
 
 
 class FakeSynthesizer:
@@ -119,6 +118,16 @@ class CoquiVitsBackendTests(unittest.TestCase):
         self.assertTrue(any(abs(call[2] - 0.8) < 1e-6 for call in self.synth.calls))
         self.assertAlmostEqual(self.synth.tts_model.length_scale, 1.0)
 
+    def test_coqui_adapter_does_not_advertise_or_fake_streaming(self):
+        engine = InferenceEngine(self.backend)
+        engine.load()
+        self.assertFalse(engine.status().supports_streaming)
+        self.assertFalse(engine.status().supports_async_streaming)
+        request = InferenceRequest("नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM)
+        with self.assertRaisesRegex(VoiceUnavailableError, "No synchronous streaming method"):
+            list(engine.stream(request))
+        self.assertEqual(self.synth.calls, [])
+
     def test_pitch_emotion_and_breathing_fail_explicitly(self):
         self.backend.load()
         from chitra_tts import VoiceKit, VoiceRequest
@@ -143,6 +152,15 @@ class CoquiVitsBackendTests(unittest.TestCase):
         with self.assertRaisesRegex(VoiceUnavailableError, "checksum verification"):
             backend.load()
         self.assertFalse(self.factory_calls)
+
+    def test_manifest_revision_must_match_model_metadata(self):
+        manifest_path = self.root / "model-manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["revision"] = "different-revision"
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        backend = CoquiVitsBackend(self.root, synthesizer_factory=lambda **kw: FakeSynthesizer())
+        with self.assertRaisesRegex(VoiceUnavailableError, "identity/revision"):
+            backend.load()
 
     def test_mismatched_voice_identity_is_blocked(self):
         metadata_path = self.root / "model-metadata.json"
