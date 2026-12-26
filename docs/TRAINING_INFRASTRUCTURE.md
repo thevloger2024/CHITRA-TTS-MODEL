@@ -41,7 +41,7 @@ Python contract readiness is PASS. PyTorch runtime and CUDA training are BLOCKED
 - Rasa dataset validator: IMPLEMENTED; validates pinned provenance/scope, safe paths, audio format, SHA-256, transcripts, metadata, and split consistency before the trainer imports heavy model packages.
 - Training runtime in the owner's current venv: NOT INSTALLED.
 - Training execution: NOT RUN; no checkpoint exists.
-- Concrete inference backend: NOT IMPLEMENTED; no generated Hindi WAV exists.
+- Local inference adapter: IMPLEMENTED in software for an explicitly approved ASSET-007 model pack; no permitted checkpoint is currently available or loaded, and no genuine CHITRA WAV has been generated.
 
 A working host-preflight utility and passing code tests do not mean the dataset is ready, a model is trained, or speech generation is available.
 
@@ -214,3 +214,19 @@ Coqui TTS 0.22.0 requires Python 3.10/3.11. A separate .venv-vits is not install
 Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and 191 on Python 3.12. This does not install Coqui/PyTorch model runtime, import gated data, train a checkpoint or generate speech.
  
 The Rasa baseline has not been imported or trained. ASSET-007's R5 pilot is one session/34.29 seconds; its 101 word times are estimates/not-for-training and permission is user-attested only.
+
+## Resumable training and run identity — CHI-083
+
+The VITS entrypoint now supports `--continue-path` for an interrupted CHITRA run. Every new run records a private `chitra_training_state.json` containing the pinned Rasa dataset revision/licence, a SHA-256 fingerprint over the import summary, manifest and all three split metadata files, the training settings, and the explicit identity label "Rasa baseline; not ASSET-007".
+
+Resume is fail-closed: the run folder must contain its Coqui `config.json`, CHITRA state manifest and at least one checkpoint; the dataset fingerprint and saved configuration/settings must match; a finalized run with `training_result.json` cannot be reopened in place. Audio hashes are independently re-verified by the Rasa dataset validator before the fingerprint check. Use the exact Coqui Trainer output folder containing `config.json`, not the parent output directory.
+
+The contract tests validate fingerprint stability/change detection, checkpoint presence, finalized-run rejection and setting mismatch. They do not execute the real Coqui resume or optimizer restore; that remains blocked until the owner has accepted/imported the gated corpus and installed the pinned runtime locally.
+
+## Rasa baseline WAV evaluation — separate from ASSET-007
+
+`prototype/python/scripts/synthesize_rasa_baseline.py` provides a local-only way to listen to a completed Rasa baseline run. It verifies the Rasa dataset/revision/licence, the CHITRA run manifest and a local VITS checkpoint, then emits a new mono PCM-16 WAV. It rejects non-Hindi text, unsafe checkpoint paths and an existing output path. It is not connected to VoiceKit, the ASSET-007 production adapter or JARVIS, and its output must be labelled "Rasa baseline (not ASSET-007)".
+
+## Coqui maintenance note
+
+The original `TTS==0.22.0` package is a legacy, pinned recipe; the upstream PyPI release history stops at 0.22.0 (December 2023). The actively maintained `coqui-tts` fork is a distinct distribution with changed packaging/runtime compatibility. Do not replace the pin in place: evaluate it in a separate virtual environment, check tokenizer/VITS/Trainer resume/Synthesizer API compatibility, and require a real local WAV plus both CI versions before migrating. References: [original TTS 0.22.0](https://pypi.org/project/TTS/0.22.0/), [coqui-tts fork](https://pypi.org/project/coqui-tts/), [fork FAQ](https://coqui-tts.readthedocs.io/en/latest/faq.html).
