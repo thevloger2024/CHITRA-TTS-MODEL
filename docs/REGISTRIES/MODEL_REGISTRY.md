@@ -81,6 +81,21 @@ Model code, weights, training dataset and target-speaker recording each have sep
 
 | Component | State | Boundary |
 |---|---|---|
+| Coqui VITS local adapter | Implemented in prototype/python/chitra_tts/backends/coqui_vits.py | Lazy-loads Coqui TTS 0.22.0 using local files only; supports the ASSET-007 pack contract |
+| ASSET-007 VITS checkpoint | Not present / blocked | Must be trained or adapted from permitted same-speaker material and kept outside public Git |
+| Rasa Hindi-female-neutral VITS | Separate baseline only | Different speaker; not accepted or substituted as ASSET-007 |
+| Local model metadata + SHA-256 manifest | Implemented | Verifies checkpoint, config, metadata and permission declaration before loading |
+| Real voice generation | Blocked | Requires a valid local ASSET-007 checkpoint, verified permission evidence and installed compatible runtime |
+
+## Hindi-only VITS training text preprocessing — 2026-12-26
+
+| Component | State | Boundary |
+|---|---|---|
+| Hindi training text normalizer | Implemented in `prototype/python/chitra_tts/training_text.py` | Normalizes numeric notation into spoken Hindi and rejects Latin/other scripts |
+| VITS character inventory | Devanagari-only | Hindi graphemes and approved punctuation; no Latin letters or ASCII digits |
+| Rasa importer integration | Implemented; tests pending CI | Normalizes transcripts before metadata/manifest write; gated audio import remains unrun |
+
+This is preprocessing code only. It does not change DEC-019 data-access, provenance, rights, experiment-approval or compute gates. No trained checkpoint or synthesis-ready model exists.
 | Spoken-Hindi transcript gate | Implemented in `chitra_tts/rasa_dataset.py` | Re-applies importer normalizer; raw numerals and non-idempotent text are rejected before training |
 | Duplicate source-audio protection | Implemented in private Rasa importer | Tracks source split/filename and sample ID; prevents duplicate source samples and WAV overwrite |
 
