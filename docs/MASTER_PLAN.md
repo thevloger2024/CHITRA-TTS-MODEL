@@ -32,7 +32,7 @@ Out of scope: hosted TTS, cloud inference, online speech-generation services, si
 - Supported adapter controls are limited to rate scaling, planned pauses and loudness gain. Pitch shift, non-neutral emotion, breath synthesis and streaming are rejected/unsupported.
 - Android: no native app, APK or offline-device test. Work begins after desktop model and real-inference acceptance.
 
-GitHub Actions run #160: Python 3.10 — 214/214 PASS; Python 3.12 — 214/214 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
+GitHub Actions run #163: Python 3.10 — 216/216 PASS; Python 3.12 — 216/216 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 Historical milestone notes below are retained for audit. Where an older appended note says that no adapter/provider source exists, use this current snapshot and the Model Registry as the current state.
 
