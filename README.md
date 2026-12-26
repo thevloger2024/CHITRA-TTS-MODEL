@@ -9,7 +9,7 @@ An independent, local-first **Hindi-only** text-to-speech research and model-eng
 ## Current truthful status
 
 - The active synthesis runtime is **NONE**. There is no trained checkpoint and no genuine CHITRA speech WAV has been generated.
-- DEC-019 selects a local VITS-from-random-initialization training recipe for a Hindi-female-neutral baseline. This is a training recipe, not a trained model or deployable inference backend.
+- DEC-019 selects a local VITS-from-random-initialization training recipe for a Hindi-female-neutral baseline. This is a training recipe, not a trained model; a local Coqui VITS adapter now exists as software infrastructure, but the active synthesis runtime remains NONE until a permitted ASSET-007 model pack is supplied.
 - The gated AI4Bharat Rasa Hindi female-neutral audio has not been imported. The owner must accept the access conditions in their own Hugging Face account and authenticate locally before import.
 - A new fail-closed Rasa integrity validator now checks the pinned dataset revision/licence/filter summary, split metadata, Devanagari transcripts, safe WAV paths, mono PCM-16 format and audio SHA-256 before trainer initialization. CI uses temporary test WAV fixtures; no Rasa data was imported by those tests.
 - The private R5 ASSET-007 package passed ZIP integrity and all 23 listed file checksums. Four VAD phrases have phrase-level review recorded; 101 word timestamps are estimates, not forced alignment. Its 34.29-second one-session pilot is not training-ready.
@@ -84,6 +84,3 @@ After an approved ASSET-007 model pack is installed locally, the CLI can create 
 - Local/offline model and audio path; no hosted speech runtime, Gemini runtime dependency, telemetry or online fallback.
 - Android follows desktop model/training and inference acceptance; no app is claimed today.
 
-## Local ASSET-007 VITS backend (software only)
-
-A local Coqui TTS 0.22.0 VITS adapter is available behind CHITRA's inference engine. It accepts only a checksum-verified, Devanagari Hindi hi-IN model pack explicitly attested for ASSET-007. It never downloads a model or calls hosted inference. The adapter is not a trained checkpoint: real speech generation remains blocked until the owner provides the permitted ASSET-007 model and a compatible local runtime. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).

@@ -1,7 +1,7 @@
 # Model Registry
 
 ## Current synthesis runtime
-**None.** No trained checkpoint or synthesis backend is active. DEC-019 approves a first training recipe only: Hindi-female neutral VITS from random initialization. Dataset access and training have not yet completed; this is not a runtime model.
+**No active model runtime.** A local Coqui VITS adapter now exists as software infrastructure, but no trained checkpoint is available. DEC-019 approves a first training recipe only: Hindi-female neutral VITS from random initialization. Dataset access and training have not yet completed; this is not a runtime model.
 
 | Model / runtime | Historical purpose | Current state |
 |---|---|---|
@@ -29,7 +29,7 @@ The private voice dataset utility is model-independent and does not select, down
 No training job has run. The synthesis runtime remains **None**. DEC-019 selects a local VITS-from-random-initialization recipe for a Hindi-female neutral baseline only; the gated Rasa audio has not been imported and no checkpoint exists. The 34.29-second ASSET-007 pilot with unverified labels is not a sufficient scratch-training corpus. Do not infer readiness from scripts or metadata alone.
 ## In-house Hindi model direction — 2026-12-26
 
-The owner has approved **designing a CHITRA-owned Hindi-only acoustic model and vocoder**. This is approval for the in-house engineering direction, not for a third-party model candidate. A VITS-from-scratch training recipe and data importer have since been added for a separate Rasa female-neutral baseline. There is still no trained checkpoint, deployable runtime adapter or generated sample. The proposed stages are a Hindi phone encoder, duration/prosody module, acoustic decoder and waveform vocoder; see docs/HINDI_ONLY_TTS_BLUEPRINT.md.
+The owner has approved **designing a CHITRA-owned Hindi-only acoustic model and vocoder**. This is approval for the in-house engineering direction, not for a third-party model candidate. A VITS-from-scratch training recipe and data importer have since been added for a separate Rasa female-neutral baseline. There is still no trained checkpoint, loaded runtime or generated sample; the local adapter source exists but is not active until an ASSET-007 pack passes local permission and manifest checks. The proposed stages are a Hindi phone encoder, duration/prosody module, acoustic decoder and waveform vocoder; see docs/HINDI_ONLY_TTS_BLUEPRINT.md.
 
 The actual architecture and training run remain blocked until the Hindi phone inventory/G2P is reviewed, the private corpus is sufficiently large and accurately transcribed, a session-aware held-out split exists, and ASSET-007 training-use permission/provenance is rechecked. IndicF5 stays RETIRED; no Indic-TTS, Indic-Speak, Piper, Android system TTS or multilingual fallback is integrated.
 
@@ -46,7 +46,7 @@ The actual architecture and training run remain blocked until the Hindi phone in
 The Rasa speaker is not ASSET-007. Never conflate the baseline voice with the target identity.
 ## Inference façade note — 2026-12-26
 
-The new `InferenceEngine` is model-neutral orchestration code only. It is **not** a selected model, checkpoint, runtime or synthesis backend and does not change the active model selection above (None). An injected provider must pass the separate owner approval, licence/provenance, ASSET-007 rights, full local artifact verification and offline-runtime gates before it can be used. Test doubles are confined to unit tests.
+The new `InferenceEngine` is model-neutral orchestration code only; it is not a model, checkpoint or runtime. The local Coqui VITS adapter is approved software infrastructure under DEC-020, but cannot become an active runtime until an ASSET-007 checkpoint passes owner-permission, provenance, full local artifact verification and offline-runtime gates. Test doubles are confined to unit tests.
 
 ## External research candidate — DEC-018 (2026-12-26)
 

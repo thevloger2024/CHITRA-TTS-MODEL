@@ -352,3 +352,13 @@ The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed an
 - Updated the assertion to use a case-insensitive regex. This changes no validator behavior or safety gate.
 - The same run still showed the fake-backend `TemporaryDirectory` ResourceWarnings. Deterministic close/GC cleanup is included in this PR branch.
 - Re-run CI on this branch is pending; do not mark either correction TESTED until both Python matrix jobs pass.
+
+
+## Final local backend and Rasa integrity CI — 2026-12-26
+
+- PR #34 repaired the malformed nested `assertRaisesRegex` context managers in the Rasa held-out dataset validation test.
+- GitHub Actions run #114 (PR verification): https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51970698269 — Python 3.10 and 3.12 both passed compileall and the full dependency-free contract test suite.
+- GitHub Actions run #115 (main verification): https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51970767296 — Python 3.10 and 3.12 both passed compileall including the standalone scripts directory and **162/162 tests**.
+- The local backend tests use an injected fake synthesizer and test-only bytes. They verify provider contracts and WAV assembly; they do not import Coqui, load real ASSET-007 weights, or validate naturalness/speaker similarity.
+- Correction to the earlier run #88 note: the backend test file contained **10** tests at that revision, not 9. The full run #88 was still correctly recorded as 147/149 due to two Rasa validator wording assertions; later syntax/assertion fixes were covered by runs #114/#115.
+- Real local model load, offline cold-start, CPU/GPU performance, genuine ASSET-007 waveform, pronunciation, naturalness, speaker similarity and Android deployment remain unverified/blocked pending the owner-approved model pack and compatible runtime.

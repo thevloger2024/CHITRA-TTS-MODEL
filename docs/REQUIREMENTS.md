@@ -59,7 +59,7 @@ A local CLI must accept Hindi Devanagari text or a UTF-8 text file, load only th
 | CHI-006 | IndicF5 active integration | RETIRED | Backend, downloader, integrity checker and GUI removed. |
 | CHI-007 | Preserve upstream research and audit trail | IMPLEMENTED | JARVIS TTS research/provenance and append-only logs retained. |
 | CHI-008 | Dependency-free Python compile/unit test baseline | TESTED | Current main tests will be reconciled to run #91; PR run #90 passed 139 tests on 3.10 and 3.12. |
-| CHI-009 | Real Hindi WAV from an approved local model | BLOCKED | No active backend/checkpoint or genuine output. |
+| CHI-009 | Real Hindi WAV from an approved local model | BLOCKED | Local backend adapter source exists; no trained ASSET-007 checkpoint or genuine output. |
 | CHI-010 | Separate intelligibility, pronunciation, naturalness and speaker similarity measures | PLANNED | Needs generated samples and human listening. |
 | CHI-011 | Hindi Unicode, punctuation and numeric/date/time/currency normalization | TESTED | Hindi-only source tests pass; documented formats only. |
 | CHI-012 | Long-form, chunk-seam, cancellation and soak tests | BLOCKED | Contracts exist; real audio runtime absent. |
@@ -74,15 +74,15 @@ A local CLI must accept Hindi Devanagari text or a UTF-8 text file, load only th
 | CHI-021 | Frozen Hindi text evaluation corpus | IMPLEMENTED | 12 text-only prompts; not audio or generated speech. |
 | CHI-022 | Real inference candidate/runtime selection | BLOCKED | VITS training recipe is not a deployable inference runtime; Maya remains research-only. |
 | CHI-023 | Generic evaluation runner | TESTED (fake backend) | Uses test doubles and temporary audio only. |
-| CHI-024 | Owner runbook/listening scorecard | IMPLEMENTED | Explains no-backend state. |
+| CHI-024 | Owner runbook/listening scorecard | IMPLEMENTED | Explains the no-checkpoint/no-active-runtime state. |
 | CHI-025 | ASSET-007 source/crop/transcript fingerprint binding | IMPLEMENTED as utility | Fingerprint exists; content verification still pending. |
 | CHI-026 | Hindi-only Devanagari scope | IMPLEMENTED / TESTED | English, Hinglish, Romanized Hindi and other languages deferred. |
 | CHI-027 | Hindi G2P and reviewed pronunciation lexicon | PARTIAL / TESTED | Conservative rules/lexicon; schwa, broad coverage and native-speaker review remain. |
-| CHI-028 | VoiceKit Hindi frontend and fail-closed request | TESTED (fake backend) | PreparedHindiRequest contract; real model adapter absent. |
+| CHI-028 | VoiceKit Hindi frontend and fail-closed request | TESTED (fake backend) | PreparedHindiRequest contract; adapter source exists, but no approved target checkpoint or real inference. |
 | CHI-029 | Dependency-free/offline text frontend; IPA separate from model selection | TESTED | Python standard library; no external API. |
 | CHI-030 | Natural rate/pitch/loudness/emotion controls | TESTED as metadata | No audible controls verified. |
 | CHI-031 | Pause, intonation and breath markers | TESTED as metadata | Breath markers optional; no breath audio or waveform modulation. |
-| CHI-032 | Audible naturalness / target-speaker review | BLOCKED | No real synthesis backend or output. |
+| CHI-032 | Audible naturalness / target-speaker review | BLOCKED | Backend adapter code exists; no trained target checkpoint or genuine output. |
 | CHI-033 | Inference request and lifecycle contract | TESTED | Unit tests/fake provider. |
 | CHI-034 | WAV structural validation | TESTED as contract | No model-generated WAV. |
 | CHI-035 | PCM streaming/chunk/cancellation contract | TESTED as contract | No real streaming runtime. |
@@ -133,3 +133,13 @@ Earlier development batches reused some CHI numbers across sections and recorded
 ## Project boundary
 
 MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Code, datasets, recordings, transcripts, weights, dependencies, runtime services, private assets and development logs must remain separate.
+
+
+## Local backend requirements — 2026-12-26
+
+| ID | Requirement | Current status | Evidence / blocker |
+|---|---|---|---|
+| CHI-067 | Local Hindi VITS backend adapter for ASSET-007 | IMPLEMENTED; CI tested | Coqui TTS 0.22.0 adapter behind InferenceEngine; local files only. |
+| CHI-068 | Verify ASSET-007 permission and local model-file checksums before loading | IMPLEMENTED; contract tested | Permission declaration and SHA-256 manifest checks; user attestation still needs independent rights/provenance review. |
+| CHI-069 | Offline Hindi text/text-file to WAV CLI with no-overwrite output | IMPLEMENTED; CI tested | CLI uses local adapter and exclusive output creation; actual run awaits a real model pack. |
+| CHI-070 | Generate genuine ASSET-007 Hindi speech and validate quality | BLOCKED | No trained target checkpoint or installed local inference runtime; current 34.29-second one-session pilot is insufficient and word alignment remains unverified. |

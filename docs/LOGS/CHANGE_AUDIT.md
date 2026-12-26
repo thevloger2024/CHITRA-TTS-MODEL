@@ -396,3 +396,13 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - No model download, network inference, fallback voice or Rasa/ASSET-007 identity substitution is implemented.
 - Tests use a fake synthesizer and generated test-only checkpoint bytes. The Coqui runtime, a trained model, audio naturalness and speaker similarity have not been verified.
 - Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.
+
+
+## 2026-12-26 — Backend integration and CI completion
+
+- PR #25 merged the local Coqui TTS 0.22.0 VITS adapter, local model-pack manifest creator, ASSET-007 permission template and Hindi WAV CLI.
+- PR #33 repaired duplicate VITS path/config/permission validation lines, removed duplicate imports, and extended compileall to include standalone scripts.
+- PR #34 restored a valid single assertion context in the Rasa held-out dataset validation test.
+- Final main GitHub Actions run #115 passed Python 3.10 and Python 3.12 compilation and 162/162 dependency-free tests.
+- Backend tests use fake synthesis and temporary test packs. The real Coqui runtime and a trained ASSET-007 checkpoint were not present or loaded; no actual CHITRA speech sample or model-quality result is claimed.
+- The active model/runtime remains NONE pending the complete ASSET-007 data, rights, checkpoint and local runtime gates.
