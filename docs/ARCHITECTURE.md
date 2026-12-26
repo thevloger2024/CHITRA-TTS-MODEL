@@ -204,3 +204,8 @@ The optional language frontend now includes:
 - Locale guard: Marathi/Bengali/Tamil do not inherit Hindi/English number expansion.
 
 These are partial frontend packs only. They do not provide complete multilingual G2P or audio synthesis. IPA remains separate from the provider contract. See docs/LANGUAGE_FRONTEND.md.
+
+
+## Active language boundary — Hindi only (2026-12-26)
+
+The active language frontend exposes only Hindi (India, hi-IN) and expects Devanagari input. The registry contains one pack. Latin-script words encountered inside Devanagari Hindi text are returned as unsupported tokens; the frontend does not guess their English or Romanized-Hindi pronunciation. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred and are not runtime-supported. The previous starter dictionary/transliteration had incomplete coverage, so this scope correction prioritizes Hindi quality. Normalized text and IPA remain separate diagnostic outputs, and no speech synthesis is possible until a separate approved local backend exists. See LANGUAGE_FRONTEND.md and DEC-015.
