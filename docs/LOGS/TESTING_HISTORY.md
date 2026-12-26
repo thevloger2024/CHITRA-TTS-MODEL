@@ -490,6 +490,15 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
 - PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.
 
+
+## 2026-12-26 — PR #72 / CHI-081 main CI verification
+
+- Tested PR source head: `ca053d68c04f5350e50682a48bc580c22329679c`; main merge/source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions main run #163: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755.
+- Python 3.10: **216/216 tests PASS**; job log reports `OK`.
+- Python 3.12: **216/216 tests PASS**; job log reports `OK`.
+- Regression coverage includes negative INR extended precision `₹-1.234` and `₹-0.005`, single negative marker, and preservation of all fractional digits.
+- This is text/software contract verification only; it does not exercise gated Rasa data, the real Coqui tokenizer/model, VITS training, a target checkpoint, genuine speech audio or speaker identity.
 ## 2026-12-26 — CHI-081 negative INR precision regression
 
 - Added regression coverage for `₹-1.234` and `₹-0.005`; tests verify all fractional digits remain present and exactly one `ऋण` marker is emitted.

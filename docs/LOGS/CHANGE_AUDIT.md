@@ -653,6 +653,23 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No source-code, private voice-data, dataset, checkpoint, model-weight or credential path was changed.
 - The PR was documentation-only. The Python workflow is path-filtered to `prototype/python/**` and its workflow file, so no new CI run was triggered for PR #67.
 
+
+## 2026-12-26 — PR #72 / CHI-081 negative INR precision correction
+
+### Before
+- The generic number formatter already emitted `ऋण` for a negative number, then the currency formatter prefixed a second negative marker for INR values with more than two fractional digits.
+
+### Changed
+- The currency formatter passes the unsigned numeric portion to the generic formatter and applies the negative marker once at the INR boundary.
+- Regression tests cover `₹-1.234` and `₹-0.005`, retaining every fractional digit and asserting exactly one `ऋण` marker.
+
+### Verification
+- PR #72 merged at main source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR head `ca053d68c04f5350e50682a48bc580c22329679c`).
+- GitHub Actions run #163: 216/216 tests PASS on Python 3.10 and 216/216 PASS on Python 3.12; both jobs completed successfully and report `OK`.
+
+### Evidence boundary and isolation
+- Hindi text normalization only; no model load, training, checkpoint, genuine speech WAV or acoustic-quality result was produced.
+- No private audio, transcript, credentials, embedding, model weights or generated speech entered Git. MARK 38 VAANI was not modified.
 ## 2026-12-26 — CHI-081 negative INR precision correction
 
 ### Finding

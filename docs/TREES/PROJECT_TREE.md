@@ -1,6 +1,7 @@
 # CHITRA Repository Tree — Current Main
 
 Snapshot: 2026-12-26
+Main commit at tree capture: 93a886b750fd1a38ee825a5b397be1ade4563f58
 Main commit at tree capture: 172fe13ea4c3af66037801ce1a0066ba18de3691
 Tracked file blobs: 130. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
 
@@ -147,6 +148,7 @@ prototype/python/training/requirements-training.txt
 - Inference reuses one PreparedHindiRequest across complete and provider-streaming interfaces; Coqui itself does not stream.
 - EthioDeploy service is health/status only; speech synthesis is unavailable.
 - Latest main source CI at tree capture: run #163 passed 216 tests on Python 3.10 and Python 3.12 (source commit `66f3126f98bfef346f8310c0d40fbbf12894285f`).
+- Hindi INR normalization preserves the negative sign exactly once for extended precision (CHI-081). No new tracked asset was added.
 - No trained ASSET-007 checkpoint or genuine CHITRA-generated WAV exists. The Rasa baseline has not been imported/trained and is not ASSET-007.
 - MARK 38 VAANI S2S is a separate repository and must not be merged into CHITRA.
 

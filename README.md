@@ -3,6 +3,13 @@
 Independent, local-first **Hindi-only Text-to-Speech** project. The active product contract accepts Devanagari Hindi (`hi-IN`) only. English, Hinglish, Romanized Hindi and other languages are deferred.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
+**Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 docs sync).  
+**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**. Both jobs completed successfully.  
+**Latest merged Hindi text fixes:** PR #63 (rupees/paise, leading-zero IDs, padded dates/times) and PR #72 (single negative marker for high-precision negative INR decimals).
+**Snapshot:** 2026-12-26  
+**Latest main commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (documentation snapshot after PR #74).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.
 **Snapshot:** 2026-12-26  
 **Main baseline audited for this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75).  
 **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  

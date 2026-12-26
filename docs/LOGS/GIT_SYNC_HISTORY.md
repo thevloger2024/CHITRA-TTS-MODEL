@@ -448,6 +448,14 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Read-after-merge verified main points to the merge commit and the tracked tree contains 130 files, including the tokenizer module and tests.
 - No force-push or direct write to main was used.
 
+
+## 2026-12-26 — PR #72 and CHI-081 source merge
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39) only.
+- PR #72 merged negative high-precision INR sign handling: source head `ca053d68c04f5350e50682a48bc580c22329679c`, main merge commit `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- Main CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
+- This documentation follow-up starts from main docs merge `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74) and records source/main refs separately.
+- No private data/model assets were added. MARK 38 VAANI S2S was not accessed or modified.
 ## 2026-12-26 — CHI-081 documentation branch and PR #75
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA) only.

@@ -4,6 +4,24 @@
 **Audit date:** 2026-12-26  
 
 
+## Latest authoritative snapshot — after PR #72 and PR #74 (2026-12-26)
+
+- **Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 merged; 130 tracked files remain).
+- **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 negative-INR sign correction merged).
+- **Latest source CI:** [GitHub Actions run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on `66f3126f98bfef346f8310c0d40fbbf12894285f`: Python 3.10 — **216/216 tests PASS**; Python 3.12 — **216/216 tests PASS**. Both matrix jobs completed successfully; their logs end with `OK`.
+- **PR #72 / CHI-081:** negative INR values with more than two fractional digits now apply exactly one negative marker while retaining all decimal digits. Regression tests cover `₹-1.234` and `₹-0.005`.
+- **PR #63 / CHI-080:** INR values up to two decimal places use rupees/paise; greater precision is preserved without rounding; standalone leading-zero identifiers retain every digit; padded dates/times are normalized to natural Hindi.
+- **CHI-079:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank token and token-ID bounds, suppresses third-party transcript output, and validates train/validation/test metadata plus fixed smoke prompts before VITS construction. CI coverage uses a Coqui-compatible fake tokenizer.
+- **Inference boundary:** VoiceKit performs canonical Hindi normalization/G2P once. The Coqui VITS adapter supports complete WAV only; it does not implement streaming.
+- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa has not been imported; training has not run; no trained checkpoint, loaded model or genuine CHITRA-generated speech WAV exists.
+- **Last recorded owner-PC inventory:** Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA reported in the recorded environment. A separate compatible Python 3.10/3.11 Coqui environment remains unverified.
+- **Next external gates:** owner accepts gated Rasa terms and authenticates privately; completes data/rights/transcript review; validates real Coqui in a separate compatible environment. Validation is not authorization to train.
+- **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
+
+### Historical CI snapshots
+- Run #160 on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`: 214/214 on Python 3.10 and 3.12.
+- Run #158: 210/210 on Python 3.10 and 3.12.
+- Runs #147, #123 and #119 are older historical milestones.
 ## Latest verified source/runtime snapshot — post PR #72 (docs reconciled in PR #76, 2026-12-26)
 
 - **Main baseline at start of this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75; 130 tracked files).
@@ -28,6 +46,8 @@
 | Area | State | Evidence boundary |
 |---|---|---|
 | Coqui tokenizer preflight | IMPLEMENTED / TESTED (fake-tokenizer contract) | CHI-079; exact Hindi vocabulary/OOV, blank token/ID, token bounds and train/validation/test text plus fixed prompts are checked before VITS construction. Real Coqui/corpus execution remains pending. |
+
+|---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
 | Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #163 passed 216 tests on Python 3.10 and Python 3.12 |
 | Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |

@@ -3,6 +3,12 @@
 **Snapshot:** 2026-12-26  
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
+**Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 docs-only sync).  
+**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
+**Latest Hindi text fixes:** PR #63 (INR/paise, identifiers, dates/times) and PR #72 (one negative marker for high-precision negative INR). These are text-only improvements, not acoustic-model milestones.
+
+Earlier CI runs #119, #123, #147, #158 and #160 are historical.
 **Main baseline audited:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75).  
 **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72).  
 **Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
@@ -111,6 +117,13 @@ Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalizati
 
 The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.
 
+
+## CHI-081 — Negative INR precision correctness
+
+- [x] Apply exactly one negative marker to INR values with more than two fractional digits.
+- [x] Preserve every fractional digit; regression cases: `₹-1.234` and `₹-0.005`.
+- [x] PR #72 merged; main CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
+- Scope: deterministic Hindi text normalization only; no acoustic-model change.
 ## CHI-081 — Negative INR precision correction (2026-12-26)
 
 - [x] Preserve the negative marker exactly once for INR values with more than two fractional digits.

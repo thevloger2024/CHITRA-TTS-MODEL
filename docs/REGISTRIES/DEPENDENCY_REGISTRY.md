@@ -126,6 +126,10 @@ The Coqui VITS adapter is source software for a future ASSET-007 checkpoint; no 
 
 The Hindi frontend adds no runtime dependency for INR rupees/paise, precision-preserving decimal digits, standalone leading-zero identifiers and zero-padded date/time normalization. The behavior is covered by the dependency-free regression suite; native-speaker linguistic review remains a quality gate.
 
+
+## CHI-081 Hindi INR sign correction — 2026-12-26
+
+The fix reuses the existing Python standard library normalization path. No new package, runtime, downloader, network client, hosted inference dependency or model component was added.
 ## CHI-081 dependency review — 2026-12-26
 
 The INR correction uses existing Python code only. No package, runtime, model downloader, network client or hosted inference dependency was added. Base-package and offline boundaries remain unchanged.

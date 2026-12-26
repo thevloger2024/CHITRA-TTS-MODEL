@@ -2,6 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
+**Latest main documentation commit at this snapshot:** 93a886b750fd1a38ee825a5b397be1ade4563f58 (PR #74)
 **Latest main documentation commit at this snapshot:** 172fe13ea4c3af66037801ce1a0066ba18de3691 (PR #75)
 
 ## Status definitions
@@ -239,6 +240,11 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 | CHI-078 | Keep canonical status, requirements and latest CI evidence synchronized | IMPLEMENTED as this update |
 | CHI-079 | Validate the pinned Coqui TTS 0.22.0 Hindi grapheme tokenizer for OOV symbols, exact vocabulary, blank configuration and token IDs across train/validation/held-out test text and fixed smoke prompts before VITS construction | TESTED (dependency-free Coqui-compatible fake-tokenizer CI); real Coqui/corpus execution BLOCKED | PR #62 merged as `e0e7e0a`; PR run #157 and post-merge run #158 each passed 210 tests on Python 3.10 and 3.12. Transcript output is suppressed/redacted; no dataset import/training/checkpoint/speech was performed. |
 | CHI-080 | Normalize INR currency and standalone numeric identifiers for natural Hindi speech: rupees/paise for up to two decimals, preserve extra precision, retain leading zeroes, and normalize padded date/time digits | IMPLEMENTED / TESTED by Hindi normalization regression suite; native-speaker review pending | PR #63 merged as `3faa751`; CI #159 and #160 passed the 214-test Python 3.10/3.12 matrix. Text normalization only; no acoustic-quality claim. |
+| CHI-081 | Normalize negative INR values with more than two fractional digits using exactly one negative marker while preserving every fractional digit | IMPLEMENTED / TESTED; native-speaker review remains separate | PR #72 merged as `66f3126`; main CI run #163 passed 216 tests on Python 3.10 and 3.12. Regression cases: `₹-1.234`, `₹-0.005`. Text normalization only; no acoustic-model claim. |
+
+## Current engineering truth
+
+- Latest main documentation snapshot: `93a886b750fd1a38ee825a5b397be1ade4563f58`; latest source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`. GitHub Actions main run #163 (`51979725755`) passed 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
 | CHI-081 | Normalize negative INR values with more than two fractional digits using exactly one negative marker while preserving every fractional digit | IMPLEMENTED / TESTED (CI run #161: 216/216 on Python 3.10 and 3.12) | Fix merged via PR #72 at `66f3126`; regression cases cover `₹-1.234` and `₹-0.005` and verify a single negative marker. Text normalization only; no acoustic/model quality claim. |
 
 ## Current engineering truth
