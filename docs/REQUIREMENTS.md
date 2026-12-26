@@ -256,3 +256,7 @@ The local permission JSON is an owner-attestation and private-evidence-hash decl
 ## Project separation
 
 MARK 38 is VAANI S2S; MARK 39 is CHITRA TTS. Never share code, datasets, recordings, transcripts, embeddings, checkpoints, dependencies, runtimes or development logs between them.
+
+## Documentation evidence archive — 2026-12-26
+
+The available CHITRA TTS conversation summaries and user-provided terminal evidence are indexed in `docs/CHAT_HISTORY/`. This archive is a traceability aid, not a new functional requirement and not a full account-wide chat export. It does not change the Hindi-only, local/offline, speaker-rights, privacy or model-acceptance requirements. Dates/times are included only when supported by conversation or file metadata; otherwise marked unavailable.

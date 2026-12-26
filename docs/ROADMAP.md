@@ -3,11 +3,13 @@
 **Snapshot:** 2026-12-26  
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
+**Latest source CI:** run #119 — 168/168 tests on Python 3.10 and 168/168 on Python 3.12.
 **Latest source CI:** run #123 — 175/175 tests on Python 3.10 and 175/175 on Python 3.12.
 
 | Milestone | Scope | Current state | Remaining acceptance gate |
 |---|---|---|---|
 | M0 | Repository governance, privacy, provenance, logs and CI | IMPLEMENTED / TESTED | Maintain MARK 38/39 separation and keep private assets out of Git. |
+| M1 | Hindi frontend, G2P, VoiceKit, inference contracts, WAV and dataset helpers | TESTED / PARTIAL | Native-speaker G2P review, more held-out language cases and real-audio tests. |
 | M1 | Hindi frontend, spoken-Hindi training text, Devanagari inventory, G2P, VoiceKit, inference contracts, WAV and dataset helpers | TESTED / PARTIAL | Training text normalization is tested; native-speaker G2P review, more held-out cases and real-audio tests remain. |
 | M1.5 | Private ASSET-007 reference intake | PARTIAL | Four phrase reviews recorded; 101 estimated word times remain not-for-training; multi-session data and rights review required. |
 | M2 | First Hindi-female-neutral Rasa baseline recipe | RECIPE SELECTED; NOT RUN | Accept gated access, authenticate locally, import complete Rasa corpus and verify splits/rights. |
@@ -40,6 +42,8 @@ The Coqui VITS adapter uses rate scaling, prosody-planned pauses and loudness ga
 ## Android and project separation
 
 Android direction is native Kotlin + Jetpack Compose with Liquid Glass only. Do not add fake Generate output or system-TTS/cloud fallback. MARK 38 VAANI S2S and MARK 39 CHITRA TTS remain entirely independent.
+
+## EthioDeploy status-only service — DEC-021
 
 
 ## Latest source verification
@@ -98,3 +102,7 @@ For step-by-step training prerequisites, see [TRAINING_INFRASTRUCTURE.md](TRAINI
 - Hosted deployment: BLOCKED pending PR review/merge and owner sign-in, GitHub App authorization and project creation in EthioDeploy.
 - Explicit boundary: status/health only; no cloud TTS, model load, text/audio upload or user-content storage. The EthioDeploy Free container is not a VITS training or inference host.
 Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalization to the private Rasa importer and a Devanagari-only VITS training alphabet. GitHub Actions run #123 passed compile and 175 tests on each of Python 3.10 and 3.12. Training remains blocked pending gated Rasa access, a compatible private environment and explicit authorization.
+
+## 2026-12-26 — Conversation/evidence traceability
+
+The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.

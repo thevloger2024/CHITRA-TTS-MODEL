@@ -225,3 +225,10 @@ prototype/python/training/requirements-training.txt
 - Gated Rasa baseline has not been imported/trained; Rasa is not ASSET-007.
 - Private R5 ASSET-007 media remains outside Git; phrase review is recorded but word timing estimates are not training labels.
 - MARK 38 VAANI S2S is a separate project. Never copy its code, data or runtime into CHITRA.
+
+## Conversation archive addition — 2026-12-26
+```text
+docs/CHAT_HISTORY/INDEX.md
+docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md
+```
+These files contain dated, evidence-labelled conversation summaries and terminal-log provenance only. They contain no private audio, exact private transcripts, credentials, embeddings, model weights or MARK 38 VAANI project material.

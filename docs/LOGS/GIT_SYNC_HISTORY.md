@@ -331,6 +331,16 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - No dataset import, checkpoint training, generated audio, local token, or private speaker material was used. MARK 38 VAANI was not touched.
 - PR CI was queued at this log entry; do not mark the change tested until the Python 3.10 and 3.12 jobs finish.
 
+## 2026-12-26 — EthioDeploy status-only deployment branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 only).
+- Base: latest main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` (verified by branch comparison).
+- Branch: `deploy/ethiodeploy-status-only-current-20261226`.
+- Added a root Python entrypoint, a standard-library health/status-only service, deploy guide, status-only decision DEC-021, requirement CHI-067, tests and synchronized project records.
+- Service endpoints: GET/HEAD `/healthz` and `/v1/status` only. No synthesis, text/audio upload, transcript storage, model download or cloud inference route exists.
+- Local verification: Python 3.13.5 compileall PASS; 7/7 status-service HTTP/security tests PASS in an isolated temporary workspace.
+- No weights, private recordings, transcripts, voice embeddings, generated audio, credentials or external TTS code were added. No VAANI/MARK 38 files were accessed.
+- EthioDeploy sign-in/GitHub App authorization/project creation are owner actions. No hosted deployment or live URL is claimed.
 
 ## 2026-12-26 — Spoken-Hindi training text normalization and CI
 
@@ -364,3 +374,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Post-merge CI run #51973097624: Python 3.10 and 3.12 compile and dependency-free test suites PASS.
 - Superseded PR #48 was closed after the clean latest-main PR #52 merged.
 - No gated audio import, private media, token, model weights, checkpoint or generated speech. MARK 38 VAANI was not touched.
+
+## 2026-12-26 — CHITRA TTS conversation archive PR
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Documentation branch: `docs/tts-chat-archive-main-sync-20261226`, based on `main` at `7905598bea4d3407b93bfd107936841af1842511` when PR #60 was opened.
+- PR #60: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/60 — dated conversation/evidence archive plus navigation and log updates; documentation only.
+- PR head at creation: `eaf29c7feb00a07c62668fe14b2625619518525e`.
+- The PR is open and has not been merged. Review the current comparison with `main` before merging.
+- No source code, private voice media/transcripts, credentials, embeddings, model weights or MARK 38 VAANI material were added.

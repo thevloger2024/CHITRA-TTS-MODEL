@@ -1,8 +1,3 @@
-"""Strict Hindi-only Unicode normalization and spoken-form expansion.
-
-The public CHITRA text path accepts Devanagari Hindi, numeric digits and a small
-set of punctuation/symbols. Latin-script words and other languages are rejected.
-"""
 """Strict Hindi-only Unicode normalization and spoken-form expansion."""
 from __future__ import annotations
 
@@ -12,24 +7,6 @@ from dataclasses import dataclass
 from datetime import date
 
 SUPPORTED_LANGUAGES = frozenset({"hi-IN"})
-_DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
-_ALLOWED_SYMBOLS = set(",.;:!?।॥-—–()[]{}'’\"/%₹+*=@#_°")
-_HI = (
-    "शून्य|एक|दो|तीन|चार|पाँच|छह|सात|आठ|नौ|दस|ग्यारह|बारह|तेरह|चौदह|"
-    "पंद्रह|सोलह|सत्रह|अठारह|उन्नीस|बीस|इक्कीस|बाईस|तेईस|चौबीस|पच्चीस|"
-    "छब्बीस|सत्ताईस|अट्ठाईस|उनतीस|तीस|इकतीस|बत्तीस|तैंतीस|चौंतीस|पैंतीस|"
-    "छत्तीस|सैंतीस|अड़तीस|उनतालीस|चालीस|इकतालीस|बयालीस|तैंतालीस|चवालीस|"
-    "पैंतालीस|छियालीस|सैंतालीस|अड़तालीस|उनचास|पचास|इक्यावन|बावन|तिरपन|"
-    "चौवन|पचपन|छप्पन|सत्तावन|अट्ठावन|उनसठ|साठ|इकसठ|बासठ|तिरसठ|चौंसठ|"
-    "पैंसठ|छियासठ|सड़सठ|अड़सठ|उनहत्तर|सत्तर|इकहत्तर|बहत्तर|तिहत्तर|"
-    "चौहत्तर|पचहत्तर|छिहत्तर|सतहत्तर|अठहत्तर|उन्नासी|अस्सी|इक्यासी|"
-    "बयासी|तिरासी|चौरासी|पचासी|छियासी|सत्तासी|अट्ठासी|नवासी|नब्बे|"
-    "इक्यानवे|बानवे|तिरानवे|चौरानवे|पंचानवे|छियानवे|सत्तानवे|अट्ठानवे|निन्यानवे"
-).split("|")
-_MONTH_HI = ("", "जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई",
-             "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर")
-_TIME = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d)(?:\s*(पूर्वाह्न|अपराह्न))?(?!\d)")
-_ISO_DATE = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
 
 HI_NUMBERS = (
     "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
@@ -105,9 +82,6 @@ def detect_language(text: str) -> str:
 
 def _under_1000(number: int) -> str:
     if number < 100:
-        return _HI[number]
-    hundreds, rest = divmod(number, 100)
-    return _HI[hundreds] + " सौ" + ((" " + _HI[rest]) if rest else "")
         return HI_NUMBERS[number]
     hundreds, remainder = divmod(number, 100)
     result = HI_NUMBERS[hundreds] + " सौ"
@@ -137,20 +111,12 @@ def _number_words(raw: str) -> str:
     negative = raw.startswith("-")
     value = (raw[1:] if negative else raw).replace(",", "")
     whole, dot, fraction = value.partition(".")
-    try:
-        number = int(whole or "0")
-    except ValueError:
-        return raw
     number = int(whole or "0")
     if number <= 999_999_999:
         phrase = _integer_words(number)
     else:
         phrase = " ".join(HI_NUMBERS[int(digit)] for digit in str(number))
     if dot:
-        phrase += " दशमलव " + " ".join(_HI[int(digit)] for digit in fraction)
-    if negative:
-        phrase = "ऋण " + phrase
-    return phrase
         phrase += " दशमलव " + " ".join(HI_NUMBERS[int(digit)] for digit in fraction)
     return ("ऋण " if negative else "") + phrase
 
@@ -175,7 +141,6 @@ def _expand_units(text: str) -> str:
 
 
 class TextNormalizer:
-    """Hindi-only normalizer. No English, Hinglish or language auto-routing."""
     """Normalize Hindi numbers, dates, time, currency, symbols and punctuation."""
 
     def normalize(self, text: str, language: str = "hi-IN") -> NormalizedText:
@@ -185,10 +150,6 @@ class TextNormalizer:
             raise HindiTextError("CHITRA केवल हिन्दी (hi-IN) locale स्वीकार करता है।")
         if not text.strip():
             raise HindiTextError("हिन्दी पाठ खाली नहीं हो सकता।")
-        if len(text) > 12_000:
-            raise HindiTextError("पाठ 12,000 अक्षरों की सीमा से बड़ा है।")
-        if language != "hi-IN":
-            raise HindiTextError("CHITRA केवल hi-IN हिन्दी इनपुट स्वीकार करता है।")
 
         original = text
         text = unicodedata.normalize("NFC", text).translate(
@@ -204,13 +165,6 @@ class TextNormalizer:
                 date(year, month, day)
                 return f"{_number_words(day_s)} {MONTHS_HI[month]} {_number_words(year_s)}"
             except ValueError:
-                warnings.append("अमान्य ISO तारीख को दिन, माह और वर्ष के रूप में पढ़ा गया।")
-                return (
-                    "तारीख " + _hi_integer(day)
-                    + " माह " + _hi_integer(month)
-                    + " वर्ष " + _hi_integer(year)
-                )
-            return f"{_hi_integer(day)} {_MONTH_HI[month]} {_hi_integer(year)}"
                 warnings.append(f"अमान्य ISO तारीख {match.group(0)!r} को अंकों के हिन्दी उच्चारण में बदला गया।")
                 return " ".join(_number_words(part) for part in (year_s, month_s, day_s))
 
@@ -226,33 +180,6 @@ class TextNormalizer:
 
         text = _TIME.sub(expand_time, text)
 
-        def time_replacement(match: re.Match[str]) -> str:
-            hour, minute = int(match.group(1)), int(match.group(2))
-            suffix = match.group(3)
-            if hour > 23:
-                warnings.append("अमान्य समय को बिना बदले रखा गया।")
-                return match.group(0)
-            spoken_hour = _hi_integer(12 if hour in (0, 12) else hour % 12)
-            if hour == 0:
-                spoken_hour = "रात बारह"
-            elif hour == 12:
-                spoken_hour = "दोपहर बारह"
-            phrase = spoken_hour + " बजकर " + _hi_integer(minute) + " मिनट"
-            if suffix:
-                phrase += " " + suffix
-            return phrase
-
-        text = _TIME.sub(time_replacement, text)
-
-        def currency_replacement(match: re.Match[str]) -> str:
-            amount = _number_words(match.group(1))
-            raw_amount = match.group(1).replace(",", "")
-            unit = "रुपया" if raw_amount in ("1", "1.0") else "रुपये"
-            return amount + " " + unit
-
-        text = _CURRENCY.sub(currency_replacement, text)
-
-        def number_replacement(match: re.Match[str]) -> str:
         def expand_currency(match: re.Match[str]) -> str:
             amount = match.group(1)
             unit = "रुपया" if amount.replace(",", "") in ("1", "1.0") else "रुपये"
@@ -279,7 +206,6 @@ class TextNormalizer:
         }
         for symbol, spoken in symbol_words.items():
             text = text.replace(symbol, spoken)
-        text = _expand_devanagari_units(text)
 
         text = _expand_units(text)
         text = re.sub(r"\s+", " ", text).strip()
