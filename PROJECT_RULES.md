@@ -1,6 +1,6 @@
 # CHITRA Project Rules
 
-1. Project identity is MARK 38 — CHITRA TTS MODEL. Keep it an independent repository.
+1. Project identity is MARK 39 — CHITRA TTS MODEL. Keep it an independent repository.
 2. The project is Hindi-first and local-first. Network access may be used only for reviewed one-time source/model artifact acquisition; synthesis itself must be verified with network access disabled.
 3. No hosted TTS provider, cloud inference, online speech-generation service, silent system-TTS fallback, telemetry or hidden inference request.
 4. IndicF5 is the first proof-of-concept candidate only. It is not a final architecture decision or a CHITRA-trained model.

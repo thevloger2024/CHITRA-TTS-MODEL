@@ -1,4 +1,4 @@
-# MARK 38 — CHITRA TTS MODEL
+# MARK 39 — CHITRA TTS MODEL
 
 An independent, local-first text-to-speech research and engineering project. CHITRA is being developed in small, reviewable milestones; the first target is natural Hindi synthesis with a verifiable speaker-reference path and a later offline Android feasibility evaluation.
 
