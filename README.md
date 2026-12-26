@@ -1,13 +1,23 @@
 # MARK 39 — CHITRA TTS MODEL
 
-Independent, local-first **Hindi-only Text-to-Speech** project. The active product contract accepts Devanagari Hindi (`hi-IN`) only. English, Hinglish, Romanized Hindi and other languages are deferred.
+Independent, local-first **Hindi-only Text-to-Speech** project. The product contract accepts Devanagari Hindi (`hi-IN`) only. English, Hinglish, Romanized Hindi and other languages are deferred.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
-**Snapshot:** 2026-12-26. Main at branch start: `465cf6bd09f07970f2609044de61a9c4a5b5ef57` (current feature PR base).  
-**Latest source CI before this preflight hardening:** [run #170](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699), testing PR #77 merge commit `b49141f38affafb10651197fc5977f928a6d3b4a`: Python 3.10 and 3.12 each passed 224 tests, plus editable install and compile. This follow-up changes only the R5 archive validator/tests and local data-preparation documentation; its own CI is required before merge.  
-**Latest merged Hindi text fixes:** PR #63 (rupees/paise, leading-zero identifiers, padded dates/times) and PR #72 (single negative marker for high-precision negative INR decimals).
+**Main at this task branch base:** `465cf6bd09f07970f2609044de61a9c4a5b5ef57`.  
+**Latest merged source baseline:** PR #77 merge `b49141f38affafb10651197fc5977f928a6d3b4a`; GitHub Actions run [#170](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699) passed editable package install, compile and 224 dependency-free tests on Python 3.10 and 3.12. This follow-up adds fail-closed R5 archive checks and synthetic tests; its CI is pending.
 
-**Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
+## Current model status
+
+- Hindi-only text normalization, diagnostic G2P, VoiceKit request preparation, inference orchestration, WAV validation, prosody metadata, private-data helpers, Rasa integrity validation, VITS training recipe and local Coqui VITS adapter/CLI software exist in source.
+- INR normalization covers rupees/paise, preserves high decimal precision, retains leading zeroes in numeric identifiers and emits exactly one negative marker for negative high-precision INR.
+- CHI-079 Coqui 0.22.0 tokenizer preflight checks OOV, exact Hindi vocabulary, special/blank symbols and token-ID bounds before VITS construction. Its CI uses a fake tokenizer; real Coqui/corpus validation remains an owner-environment task.
+- **No loaded synthesis runtime, trained checkpoint or genuine CHITRA Hindi WAV exists.** Coqui VITS adapter is complete-WAV only; streaming, pitch changes, non-neutral emotion and breath synthesis are unsupported.
+- Rasa baseline import is gated by the owner's Hugging Face terms acceptance and local authentication; no Rasa audio has been imported and VITS training has not run. The Rasa speaker is not ASSET-007.
+- ASSET-007 R5 has one source recording and 34.29 seconds of VAD speech. Four phrase reviews exist; 101 word timestamps are estimates with zero verified boundaries, four transcript disagreement rows remain, and 13 Latin tokens conflict with the Hindi-only trainer. Permission is user-attested only, without signed consent or independent identity/rights verification.
+- The Library ZIP's initial audit found CRC PASS and 23/23 SHA entries PASS, but its dataset manifest inventory fails: 28 declared paths, 22 data files, 15 missing, 9 unlisted, one size/hash mismatch. Four VAD WAVs pass technical format checks. Train/validation/test remain quarantined.
+- The R5 preflight tool inspects ZIPs in place, does not extract/upload, and reports aggregate counts/blocker IDs only. Every report sets `training_authorized=false` and `rights_human_review_required=true`; a mechanical pass is not authority to train.
+- The last owner-PC report showed Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, no NVIDIA GPU/`nvidia-smi`, and no PyTorch/CUDA in the tools environment. Coqui 0.22.0 needs a separate Python 3.10/3.11 environment; native Windows install and CPU training are unverified.
+- Android remains planned: no Kotlin app, APK, emulator or POCO M6 5G inference evidence exists. Private recordings, transcripts, embeddings, credentials, checkpoints and generated voice samples stay outside public Git.
 
 ## Current truthful status
 
