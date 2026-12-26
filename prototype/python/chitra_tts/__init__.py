@@ -31,6 +31,7 @@ from .inference import (
     LocalInferenceProvider,
     LocalRuntimeInfo,
     ManagedLocalInferenceProvider,
+    PreparedHindiText,
     StreamingLocalInferenceProvider,
     VoiceAudioChunk,
 )
@@ -62,6 +63,7 @@ __all__ = [
     "LocalInferenceProvider",
     "LocalRuntimeInfo",
     "ManagedLocalInferenceProvider",
+    "PreparedHindiText",
     "StreamingLocalInferenceProvider",
     "VoiceAudioChunk",
 ]
