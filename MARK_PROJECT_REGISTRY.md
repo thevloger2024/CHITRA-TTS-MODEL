@@ -10,7 +10,7 @@
 - Primary scope: Hindi-first local/offline TTS; later measured multilingual and Android feasibility
 - Upstream research source: MARK 37 — JARVIS, thevloger2024/JARVIS, docs/TTS_RESEARCH_2026
 - Imported prototype source: JARVIS Voice Kit IndicF5 local desktop path, merged in JARVIS PR #32
-- Current state: research captured; Python contract/IndicF5 adapter prototype source present; automated contract tests planned; no CHITRA-trained model, fine-tuned checkpoint, verified ASSET-007 output or Android runtime is claimed
+- Current state: research captured; Python contract/IndicF5 adapter prototype source present; automated contract tests added; CI workflow is in the repository and its run status is pending; no CHITRA-trained model, fine-tuned checkpoint, verified ASSET-007 output or Android runtime is claimed
 - Isolation: only TTS-specific research, contracts and prototype code are carried over; no unrelated JARVIS application, Android, memory, agent or workflow code is included
 - Deployment: no application deployment target; Hugging Face publication is gated on tests and owner approval
 
