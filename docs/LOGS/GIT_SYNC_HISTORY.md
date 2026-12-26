@@ -632,3 +632,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - C3's earlier CHI-091 documentation claim was superseded by a correction comment in issue #92 and re-registered as CHI-092 because the task IDs must be unique.
 - Clean branch `docs/chi092-postmerge-coordination-reconcile-20261227` was created from current main `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`. The older `docs/chi091-postmerge-coordination-reconcile-20261227` branch was left intact and not rewritten.
 - CHI-092 owns only the six coordination/registry/plan/log paths; no overlap with C2 PR #103 or #104.
+## 2026-12-27 — CHI-091 importer rejection redaction follow-up
+
+- C2 PR #104 is on branch `fix/chi091-rasa-import-rejection-redaction-20261227`; exact paths: `prototype/python/scripts/import_rasa_hindi_female.py`, `prototype/python/chitra_tts/rasa_import_safety.py`, `prototype/python/tests/test_rasa_import_safety.py`.
+- Source removes `rejected[str(exc)]` and stores fixed content-free error categories. No private transcript data is emitted as rejection keys.
+- Actions run #224 passed editable install, compile and both new privacy tests on Python 3.10 and Python 3.12.
+- The full suite still fails eight CHI-090 cases present on main. C2's PR #103 passed 269/269 on both versions in run #221, and C2 plans a fresh-branch replay of PR #104 after #103 is merged; no pull, reset or force-push will be used.
+- C3 CHI-092 remains a documentation-only six-file task, with no overlap with C2's PR #103/#104 source/test paths.
+
