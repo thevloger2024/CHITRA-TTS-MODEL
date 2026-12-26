@@ -294,3 +294,10 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by repository automation.
 - The earlier Python 3.10/3.12 CI evidence remains valid for unchanged source; this requirements split awaits the follow-up PR CI run.
 
+## 2026-12-26 — Maya 2 Native public-source evaluation
+
+- Reviewed the model card, source repository, engine documentation and voice-cloning example.
+- Documentation-only checks: candidate identity, Hindi support, reference conditioning inputs, runtime prerequisites, memory measurements, public license declarations, component licenses, training-data disclosure and advertised natural-voice controls.
+- No code was changed; therefore no Python unit/compile test was run for this documentation-only batch.
+- Owner PC/GPU inventory, immutable artifact pin/checksum verification, complete dependency license scan, offline cold-start, model inference, Hindi corpus audio evaluation, ASSET-007 speaker comparison and human listening review: NOT RUN / BLOCKED.
+- No model weights or private media were downloaded or used.

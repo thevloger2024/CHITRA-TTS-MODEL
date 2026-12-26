@@ -165,3 +165,10 @@
 - Added a PyPI index diagnostic and cautions against disabling TLS verification or sharing package-index credentials.
 - This is a dependency-profile/documentation correction; no PyTorch, CUDA, model, dataset or training loop was added.
 
+## 2026-12-26 — Maya 2 Native research-only candidate screen
+
+- Recorded DEC-018: owner approval is limited to a public-source/documentation evaluation of Maya 2 Native.
+- Added a Hindi/reference-conditioning, runtime/hardware, license/data-provenance and Natural Voice feature-gap assessment.
+- Kept the in-house Hindi-only VITS direction and Hindi-only product contract unchanged; the active synthesis runtime remains None.
+- No model weights/source/dependencies, private voice data, generated audio, provider adapter or hosted API were added.
+- Hardware, ASSET-007 permission/reference, immutable checkpoint hash, full license review and actual offline inference remain blocked pending separate adoption approval.

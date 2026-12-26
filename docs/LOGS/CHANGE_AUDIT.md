@@ -319,3 +319,17 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 
 The owner's Windows Python 3.12 setup reported that its configured package source exposed no SciPy candidate. Official PyPI metadata confirms a Windows x86-64 CPython 3.12 wheel exists for SciPy 1.11.2; Python 3.12 incompatibility is therefore not established. The minimal tools profile is separated from optional SciPy/librosa audio analysis and TensorBoard monitoring. No package-source credentials were requested or exposed.
 
+## 2026-12-26 — Maya 2 Native research-only evaluation audit
+
+### Added
+- Public-source assessment of Maya 2 Native's Hindi support, reference-audio/exact-transcript conditioning, source revision, runtime requirements, memory, license components and training-data disclosure limits.
+- Natural Voice capability mapping showing that several requested effects are absent or only best-effort in the documented interface.
+- DEC-018 and registry/roadmap/requirement updates to preserve the research-only approval boundary.
+
+### Not changed
+- No active model selection, in-house VITS training path, Hindi-only product scope, ASSET-007 identity or fallback policy.
+- No source code, package dependencies, checkpoint, weights, downloader, backend adapter, API client or private asset.
+- No MARK 38 VAANI or MARK 37 JARVIS repository/file was accessed or modified.
+
+### Verification boundary
+- This was a public documentation/source review only. No model download, hardware probe, code tests, inference, offline network-denial test, ASSET-007 conditioning or listening review was performed.
