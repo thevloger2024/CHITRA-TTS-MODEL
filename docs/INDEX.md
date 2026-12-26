@@ -83,6 +83,7 @@
 - ../prototype/python/training/README.md — local data import and scratch training instructions
 - ../prototype/python/scripts/import_rasa_hindi_female.py — authenticated female/neutral/Hindi corpus importer
 - ../prototype/python/scripts/train_hindi_female_vits.py — local VITS training from random initialization
+- CHI-083 — [resumable training, Hindi text fixes and Rasa baseline evaluator](CHI-083-IMPLEMENTATION.md)
 - ../prototype/python/chitra_tts/tokenizer_validation.py — fail-closed Coqui 0.22.0 Hindi grapheme/OOV tokenizer preflight; transcript-safe diagnostics
 - ../prototype/python/tests/test_tokenizer_validation.py — Coqui-compatible regression tests; does not replace real local Coqui/corpus execution
 - ../prototype/python/scripts/generate_hindi_female_recording_script.py — vowel/consonant/matra/nukta/conjunct/barakhadi prompts
