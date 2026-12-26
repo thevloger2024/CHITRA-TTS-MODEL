@@ -135,6 +135,36 @@ class RasaDatasetIntegrityTests(unittest.TestCase):
             with self.assertRaisesRegex(RasaDatasetValidationError, "Latin/English"):
                 validate_rasa_hindi_female_dataset(root)
 
+    def test_numeric_transcripts_must_be_normalized_to_spoken_hindi(self) -> None:
+        for text in ("मेरे पास २५ किताबें हैं।", "मेरे पास 25 किताबें हैं।"):
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                rows = self.create_dataset(root)
+                rows[0]["text"] = text
+                (root / "manifest.jsonl").write_text(
+                    "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+                    encoding="utf-8",
+                )
+                (root / "metadata_train.csv").write_text(
+                    f'{rows[0]["id"]}|{text}|{text}\n', encoding="utf-8"
+                )
+                with self.assertRaisesRegex(
+                    RasaDatasetValidationError, "(?i)spoken Hindi|unsupported Hindi graphemes"
+                ):
+                    validate_rasa_hindi_female_dataset(root)
+
+    def test_duplicate_source_audio_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            rows = self.create_dataset(root)
+            rows[1]["source_filename"] = rows[0]["source_filename"]
+            (root / "manifest.jsonl").write_text(
+                "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RasaDatasetValidationError, "source audio duplicate"):
+                validate_rasa_hindi_female_dataset(root)
+
     def test_held_out_test_cannot_be_marked_as_training_data(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
