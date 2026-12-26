@@ -181,6 +181,24 @@ class RasaDatasetIntegrityTests(unittest.TestCase):
             with self.assertRaisesRegex(RasaDatasetValidationError, "source audio duplicate"):
                 validate_rasa_hindi_female_dataset(root)
 
+    def test_summary_counts_require_exact_non_negative_json_integers(self) -> None:
+        invalid_values = (True, 1.0, 1.5, "1", -1)
+        for field in ("counts", "metadata_rows"):
+            for invalid_value in invalid_values:
+                with self.subTest(field=field, value=invalid_value), tempfile.TemporaryDirectory() as folder:
+                    root = Path(folder)
+                    self.create_dataset(root)
+                    summary_path = root / "import_summary.json"
+                    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+                    summary[field]["train"] = invalid_value
+                    summary_path.write_text(json.dumps(summary), encoding="utf-8")
+
+                    with self.assertRaisesRegex(
+                        RasaDatasetValidationError,
+                        rf"(?i){field}\\.train.*non-negative JSON integer",
+                    ):
+                        validate_rasa_hindi_female_dataset(root)
+
     def test_held_out_test_cannot_be_marked_as_training_data(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
