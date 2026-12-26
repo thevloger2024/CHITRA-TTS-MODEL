@@ -2,12 +2,46 @@
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 from pathlib import Path
 
 MAX_REFERENCE_SECONDS = 14.0
 MIN_REFERENCE_SECONDS = 3.0
 OUTPUT_SAMPLE_RATE = 24_000
+
+
+def reference_selection_signature(
+    source: str | Path,
+    *,
+    start_seconds: float,
+    clip_seconds: float,
+) -> tuple[str, int, int, int, int]:
+    """Fingerprint a source recording and crop so its transcript cannot be reused after changes."""
+    source_path = Path(source).expanduser().resolve()
+    if not source_path.is_file():
+        raise ReferenceAudioError(f"Reference file नहीं मिली: {source_path}")
+    try:
+        start = float(start_seconds)
+        duration = float(clip_seconds)
+    except (TypeError, ValueError) as exc:
+        raise ReferenceAudioError("Reference clip का start और duration number होना चाहिए।") from exc
+    if not math.isfinite(start) or not math.isfinite(duration):
+        raise ReferenceAudioError("Reference clip का start और duration finite number होना चाहिए।")
+    if start < 0:
+        raise ReferenceAudioError("Start time negative नहीं हो सकता।")
+    if not MIN_REFERENCE_SECONDS <= duration <= MAX_REFERENCE_SECONDS:
+        raise ReferenceAudioError(
+            f"Reference clip {MIN_REFERENCE_SECONDS:g} से {MAX_REFERENCE_SECONDS:g} सेकंड के बीच रखें।"
+        )
+    stat = source_path.stat()
+    return (
+        str(source_path),
+        stat.st_size,
+        stat.st_mtime_ns,
+        round(start * 1000),
+        round(duration * 1000),
+    )
 
 
 class ReferenceAudioError(RuntimeError):
