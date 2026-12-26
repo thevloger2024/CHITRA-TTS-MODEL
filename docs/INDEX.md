@@ -51,3 +51,7 @@
 - ../prototype/python/chitra_tts/audio_diagnostics.py — local objective PCM WAV checks only
 - ../prototype/python/chitra_tts/ — provider contract, fail-closed facade and IndicF5 adapter
 - ../.github/workflows/python-tests.yml — dependency-free CI contract tests
+
+## Native Android app handoff
+- ARCHITECTURE.md — full local TTS pipeline, Android layers, model/voice boundaries, offline rules and mandatory Liquid Glass design.
+- GOOGLE_AI_STUDIO_MASTER_PROMPT.md — single copy-paste instruction for native Kotlin/Compose app generation and on-device IndicF5 integration.
