@@ -85,6 +85,23 @@ class ReferenceAudioTests(unittest.TestCase):
             with self.assertRaises(ReferenceAudioError):
                 reference_selection_signature(source, start_seconds=float("nan"), clip_seconds=10)
 
+    def test_failed_ffmpeg_run_removes_partial_reference_wav(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "voice.ogg"
+            output = Path(directory) / "clip.wav"
+            source.write_bytes(b"source")
+
+            def fake_run(command):
+                if command[0] == "ffprobe":
+                    return json.dumps({"format": {"duration": "30"}})
+                Path(command[-1]).write_bytes(b"partial wav")
+                raise ReferenceAudioError("synthetic ffmpeg failure")
+
+            with patch("reference_audio._run", side_effect=fake_run):
+                with self.assertRaisesRegex(ReferenceAudioError, "synthetic ffmpeg failure"):
+                    prepare_reference_clip(source, output)
+            self.assertFalse(output.exists())
+
     def test_same_source_and_output_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "voice.ogg"
