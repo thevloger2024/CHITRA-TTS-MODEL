@@ -2,18 +2,19 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Audit date:** 2026-12-26  
-**Latest main commit:** 65f07f0ba034fe9cf81f3a2c11b146874790b422
+**Base main commit before this inference-contract repair:** f0973caaa717d7754609763f976a65923246a3f7
 
 ## What is actually complete
 
 | Area | Verified result | Boundary |
 |---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
-| Python package | Main CI repair for two Rasa integrity assertions committed | Run #90 passed 139 tests on Python 3.10 and 139 on Python 3.12 before merge; run #91 is validating the merged repair |
+| Python package | Current main compile and dependency-free tests passed | GitHub Actions run #115 passed compile and 162 unit tests on each of Python 3.10 and 3.12 |
 | Hindi frontend | Hindi-only normalization, supported numbers/dates/times/currency, punctuation and strict Devanagari input checks | Text/IPA processing only |
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
-| VoiceKit/inference | Fail-closed provider, request, WAV, streaming, lifecycle and metrics contracts | Fake provider tests only; no real backend |
+| VoiceKit/inference | Fail-closed Hindi request, WAV validation, local manifest lifecycle, optional sync/async PCM stream contracts and latency metrics | Contract tests use test providers; no real checkpoint is loaded and Coqui has no stream method |
 | Natural voice features | Rate, pitch, loudness/emotion settings and pause/intonation/breath metadata | Metadata only; no audible effects verified |
+| Local Coqui VITS adapter | Complete-WAV local runtime adapter, permission gate and artifact hash checks | Software-only; no ASSET-007 model pack/checkpoint or compatible runtime supplied; no genuine speech output |
 | Audio processing | Local reference preparation, WAV diagnostics and private VAD-segment helper | Technical checks only |
 | R5 private intake | ZIP integrity PASS; all 23 listed file checksums PASS; cleaned master and four segments pass technical format checks | Private Library only; no data added to Git |
 | R5 transcript work | Four phrases marked reviewed at phrase level | 101 word times are estimates, not forced alignment |
@@ -38,7 +39,7 @@ Permission is marked user-attested only; identity and rights are not independent
 - The new validator checks exact Rasa repository/config/revision/licence/filter summary, complete import marker, held-out test exclusion, split files, metadata/manifest equality, Devanagari text, path safety, WAV format/duration and per-file SHA-256 before model initialization.
 - CI validation uses temporary fake WAV fixtures. It does not contain Rasa audio or ASSET-007 audio.
 - Real import remains gated until the owner accepts Rasa conditions in their own Hugging Face account and sets HF_TOKEN locally. Do not send the token in chat.
-- No Rasa audio imported, no VITS training run, no checkpoint and no inference.
+- No Rasa audio imported, no VITS training run, no checkpoint and no real inference.
 
 ## Remaining blocked work
 
@@ -48,7 +49,7 @@ Permission is marked user-attested only; identity and rights are not independent
 4. Re-review speaker rights for the precise training/adaptation use.
 5. Capture actual owner-PC hardware/OS/driver/storage and then pin compatible training dependencies.
 6. Run VITS training and produce checkpoint, training logs and held-out metrics.
-7. Implement an approved offline inference backend and generate a genuine Hindi WAV.
+7. Supply a complete, permission-cleared ASSET-007 model pack and compatible local Coqui runtime; then load it offline and generate a genuine Hindi WAV.
 8. Conduct human listening for pronunciation, naturalness, prosody and target-speaker similarity separately.
 9. Build Android only after desktop acceptance; then verify the complete model graph, APK, airplane-mode inference and POCO M6 5G.
 10. Keep release blocked until licence, privacy, security, reproducibility and owner approvals pass.
