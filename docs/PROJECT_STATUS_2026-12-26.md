@@ -198,3 +198,11 @@ The private Library R5 ZIP passed CRC and all 23 entries in SHA256SUMS_R5.txt. H
 Other blockers from the sanitized report: one source recording / 34.29 seconds; 101 estimated word-time rows with zero verified boundaries; four transcript-disagreement rows; 13 Latin-script tokens under the Devanagari-only training contract; one-session data with no session-disjoint split evidence; user-attested permission only, with no signed consent or independent identity/rights check; and all splits excluded. The preflight returns BLOCKED (exit code 2). No private archive, transcript or audio was added to Git.
 
 The new validator does not correct the ZIP, fill missing files, rewrite transcripts, align words, infer speaker identity, grant permission, or train a model. ASSET-007 training/adaptation remains blocked.
+
+
+## Latest main verification — ASSET-007 R5 preflight PR #77
+
+- PR #77 merged to main as commit b49141f38affafb10651197fc5977f928a6d3b4a.
+- Post-merge GitHub Actions run #170: Python 3.10 and 3.12 both passed editable package installation, compile and 224/224 dependency-free tests.
+- R5 archive validation remains intentionally BLOCKED. ZIP CRC and 23/23 SHA checksums pass, but the internal inventory has 15 missing paths, 9 unlisted files and one README size/hash mismatch. Transcript, permission, one-session and session-disjoint split blockers remain.
+- The new validator is an offline preflight only. It does not fix the archive, verify speaker identity/rights independently, align speech, train a model, or generate audio.

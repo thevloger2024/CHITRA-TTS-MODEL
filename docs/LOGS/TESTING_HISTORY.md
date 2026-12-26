@@ -516,3 +516,13 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - The real private R5 audit is not a CI fixture and is not included in Git. It was checked locally using the Library archive only.
 - Actual R5 sanitized result: CRC PASS; 23/23 checksum entries PASS; inventory FAIL (28 declared, 22 archive data files, 15 missing, 9 unlisted, one present README size/SHA mismatch); four VAD WAVs technically PASS; 101 estimated word-time rows and zero verified boundaries; four transcript disagreement rows; 13 Latin tokens; one source recording/34.29 seconds; permission user-attested only; no session-disjoint split; training BLOCKED.
 - No real Coqui model, target checkpoint, training or synthesis is run by this validator.
+
+
+## 2026-12-26 — R5 archive preflight post-merge verification
+
+- PR #77 merged to main as b49141f38affafb10651197fc5977f928a6d3b4a.
+- GitHub Actions push run #170: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699.
+- Python 3.10: editable package install PASS, compile PASS, 224/224 dependency-free tests PASS.
+- Python 3.12: editable package install PASS, compile PASS, 224/224 dependency-free tests PASS.
+- The eight R5 preflight tests use generated synthetic ZIP fixtures. They do not include or open the private R5 archive; the actual archive audit is a separate local Library inspection.
+- No Coqui runtime, trained checkpoint, VITS training or speech generation was performed.
