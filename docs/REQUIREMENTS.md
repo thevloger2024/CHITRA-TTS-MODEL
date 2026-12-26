@@ -79,3 +79,18 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-041 — Training-ready permission-cleared corpus | BLOCKED | One 34.29-second session, four coarse VAD windows, no session split, no training-specific rights re-review and no approved model candidate |
 
 No training run has been started. These states must not be changed to TESTED/VERIFIED based solely on draft text or audio-file format checks.
+
+## Natural voice and prosody requirements added 2026-12-26
+
+| ID | Requirement | Initial state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-044 | Carry validated loudness and emotion controls in the model-independent voice request while preserving existing rate/pitch controls | IMPLEMENTED; full CI pending | ProsodySettings validation and VoiceRequest backward-compatible defaults |
+| CHI-045 | Produce deterministic sentence-level prosody metadata with exact source-text preservation and punctuation-aware intonation | IMPLEMENTED; full CI pending | 11 focused unit tests; Python 3.10/3.12 repository CI |
+| CHI-046 | Plan adjustable natural pauses at commas, clauses, sentences, lines and paragraph breaks | IMPLEMENTED; full CI pending | Pause position/duration tests and pause-scale/disable tests |
+| CHI-047 | Provide opt-in breath-placement metadata without synthesizing or claiming natural breath audio | IMPLEMENTED; full CI pending | Disabled-by-default marker tests; actual breath audio remains BLOCKED |
+| CHI-048 | Verify human-like acoustic quality and audible pitch/speed/loudness/emotion control with an approved local backend and human review | BLOCKED | Approved backend, real offline Hindi WAV, listening review and reproducible quality evidence required |
+
+## Natural voice verification update — 2026-12-26
+
+- CHI-044 through CHI-047 are implemented at the request/metadata layer. The newly added 11 focused tests passed in a local isolated Python harness; full repository CI is pending.
+- CHI-048 remains BLOCKED. No model or synthesis backend is selected, so audible naturalness, real pause insertion, breath audio, speaker similarity and emotional expression are not verified.

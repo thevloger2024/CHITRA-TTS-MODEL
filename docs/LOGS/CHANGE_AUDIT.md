@@ -228,3 +228,22 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Updated `private_dataset.py` to store `transcript_draft` separately, reserving `text` for entries explicitly human-verified. Added a unit test for this fail-closed behaviour.
 - Training remains BLOCKED: one 34.29-second session, four VAD windows, transcript acoustic verification pending, no session-safe split, no training-specific rights review and no active approved model candidate.
 - No ASR, TTS inference, training/fine-tuning, embeddings or speaker-similarity testing performed.
+
+## 2026-12-26 — Natural voice / prosody metadata foundation
+
+### Before
+- VoiceRequest carried basic rate and pitch scales but had no explicit loudness, emotion, pause or breath-placement contract.
+- No deterministic sentence-level modulation/pause planner was available.
+- No active model/backend is selected; this remains unchanged.
+
+### Added
+- Dependency-free ProsodySettings with validated loudness, emotion, pause scale, optional breathing markers and per-segment emotion labels.
+- VoiceRequest.prosody with a backward-compatible neutral default; existing rate/pitch fields remain unchanged.
+- plan_prosody() and VoiceKit.plan_prosody() for text-preserving segment, intonation and pause metadata.
+- Optional breath-placement markers that remain disabled by default and never synthesize breath audio.
+- 11 focused unit tests, natural-voice documentation, requirement entries and project-tree updates.
+
+### Boundaries
+- No synthesis backend, model candidate, hosted API, system-TTS fallback or alternative voice was added.
+- Audible controls, human-like quality and breath sounds are not verified and remain blocked.
+- The planner returns metadata only; no generated WAV or private voice data is introduced.

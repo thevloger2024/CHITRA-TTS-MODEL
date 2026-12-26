@@ -40,8 +40,8 @@ Implement Unicode normalization, number/date/time expansion, punctuation segment
 Exit: frozen Hindi pronunciation corpus passes.
 
 ### M6 — Robustness and prosody
-Measure duration, pauses, chunk continuity, cancellation support, memory and thermal behavior. Add only controls that the selected backend genuinely supports.
-Exit: robustness and quality error budgets pass.
+Implement backend-independent settings and deterministic pause/intonation/emotion metadata first. After a candidate is separately approved, measure actual audio duration, natural pause placement, chunk continuity, audible pitch/rate/loudness/emotion controls, breath realism, cancellation, memory and thermal behavior. Add only controls that the selected backend genuinely supports.
+Exit: metadata contracts pass; after backend approval, real-audio robustness and human listening quality error budgets pass.
 
 ### M7 — Runtime/mobile feasibility
 Profile target hardware and Android version before selecting ONNX or another runtime. Check the complete selected model graph, operators, ABI, packaging, memory, latency, thermal and offline startup. Quantize only after measuring quality changes.
@@ -95,3 +95,7 @@ The first language frontend source batch passed GitHub Actions run #28: compile 
 A provisional Hindi/Hinglish transcript draft has been retained in the owner's private dataset package from wording previously supplied in chat. No independent audio-to-text verification or forced alignment was performed; all four entries remain `verified: false`. The dataset helper now preserves unverified draft wording separately from the `text` field that is reserved for verified labels.
 
 The pilot remains 34.29 seconds across four coarse VAD windows from one session. It is not enough to start a meaningful TTS training/fine-tuning run, cannot be split session-safely, and lacks predeclared data acceptance thresholds and training-specific rights review. No model candidate is approved. TTS model training remains BLOCKED; do not run a random or placeholder trainer.
+
+## 2026-12-26 — M6 natural voice planning foundation
+
+Implemented a dependency-free ProsodySettings request contract and plan_prosody metadata planner. The layer preserves the exact input text, assigns punctuation-aware intonation, creates adjustable pause events, supports global/per-segment emotion hints, carries existing pitch/rate controls and exposes loudness metadata. Optional breath-placement markers are disabled by default and never generate audio. Focused 11-test local verification passed; full repository CI is pending. The no-backend gate remains unchanged.

@@ -106,3 +106,11 @@
 - Updated the local dataset helper to preserve unverified draft text separately from the verified `text` field; verified training labels remain blank until explicitly checked.
 - Added a focused unit test proving draft text is retained without being promoted to verified text.
 - Confirmed training readiness remains BLOCKED for the 34.29-second one-session pilot; no TTS training or fine-tuning was initiated and no model candidate was selected.
+
+## 2026-12-26 — Natural voice / prosody foundation
+
+- Added dependency-free ProsodySettings, pause/intonation planning, emotion metadata and optional breath-placement markers; preserved existing rate/pitch fields in VoiceRequest.
+- Added VoiceKit.plan_prosody() for metadata planning without requiring or activating a synthesis backend.
+- Added 11 focused tests and owner-facing natural-voice documentation.
+- No model, backend, runtime dependency, hosted API, voice sample, breathing audio or private voice data was added.
+- Actual acoustic naturalness, audible control effects and real breath generation remain BLOCKED pending a separately approved local backend and human listening review.

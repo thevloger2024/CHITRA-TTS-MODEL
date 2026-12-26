@@ -161,3 +161,12 @@
 - The four private transcript drafts remain in the owner's private package only; no exact transcript text or recording was added to Git.
 - Updated code preserves draft text independently of verified label text. Training remains blocked and no model was selected or trained.
 - GitHub Actions must be checked against the latest PR head before merge.
+
+## 2026-12-26 — Natural voice / prosody foundation branch
+
+- Target: thevloger2024/CHITRA-TTS-MODEL only.
+- Branch: feat/natural-voice-prosody-20261226.
+- Base: main commit a7825f4562c461e682b79dd721c62076c3b05d4d.
+- Change: backend-independent prosody controls/planner, tests and project documentation; no model or active backend.
+- Write method: Git database objects and a normal non-force branch update. The branch is being synchronized with newer main commits; main was not modified directly.
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/12. Final synchronized commit/CI state will be appended after verification.

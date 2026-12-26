@@ -34,6 +34,7 @@ An independent, local-first text-to-speech research and model-engineering projec
 - [Agent instructions](AGENTS.md)
 - [Project plan](docs/MASTER_PLAN.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Natural voice features and prosody](docs/NATURAL_VOICE_FEATURES.md)
 - [Requirements](docs/REQUIREMENTS.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Documentation index](docs/INDEX.md)

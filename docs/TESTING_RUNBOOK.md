@@ -42,3 +42,7 @@ python -m unittest discover -s tests -p test_private_dataset.py -v
 ~~~
 
 The output directory must be new and should remain under the ignored `private_voice/` folder. Transcript JSON is optional and private; an entry is used only when `verified: true`. The helper does not run ASR or training. VAD clips remain unsplit and unannotated until human review. See `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`.
+
+## Prosody metadata tests
+
+The dependency-free suite includes test_prosody.py. Run the same full suite using the commands above. The prosody tests verify settings bounds, exact text preservation, punctuation-based intonation, pause planning/scaling, per-segment emotion metadata and optional breath-placement markers. These tests do not generate audio and do not prove audible naturalness, actual pause insertion, breathing, speaker similarity or model compatibility.

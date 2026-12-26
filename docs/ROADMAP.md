@@ -8,7 +8,7 @@
 | M3 | Controlled artifact acquisition and first offline Hindi inference | Valid local WAV generated with network disabled | BLOCKED until M2 approval |
 | M4 | ASSET-007 identity and Hindi speech-quality review | Frozen corpus, blind listening and separate speaker-similarity review | BLOCKED; no real synthesis samples |
 | M5 | Hindi normalization, G2P and lexicon | Frozen pronunciation suite passes | PLANNED |
-| M6 | Long-form robustness, cancellation and audio diagnostics | Reliability and quality error budget passes | PLANNED; generic WAV diagnostics implemented |
+| M6 | Long-form robustness, cancellation, audio diagnostics and prosody | Metadata planner tests pass; after backend approval, real audio quality/error budget passes | PARTIAL IMPLEMENTATION; deterministic pause/emotion/intonation planning added; audible quality remains BLOCKED |
 | M7 | Native Kotlin/Compose Android app and on-device local model runtime | Approved complete graph synthesizes with ASSET-007 in airplane mode on POCO M6 5G | BLOCKED pending M2–M4; Android source absent |
 | M8 | Optional speaker adaptation/custom training | Authorized data and held-out improvement proven | PLANNED; not started |
 | M9 | Model packaging, Hugging Face publication and downstream integration | Licence/security/provenance/release approval | PLANNED |
@@ -36,3 +36,7 @@ M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now co
 ## 2026-12-26 — Language frontend CI result
 
 The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Actions run #28 passed compileall and 54/54 tests on Python 3.10 and 3.12. M5 remains PARTIAL IMPLEMENTATION because complete G2P, broader lexicons, Romanized Hindi, additional languages and native-speaker review have not passed their acceptance gates.
+
+## 2026-12-26 — Natural voice prosody foundation
+
+M6 now includes a dependency-free prosody settings contract and deterministic sentence-level metadata planner. Focused tests cover pauses, intonation, emotion overrides, loudness/rate/pitch metadata and optional breath markers. Actual audio modulation, breath sounds, model support and human-like quality remain blocked until an approved local backend is selected and evaluated.

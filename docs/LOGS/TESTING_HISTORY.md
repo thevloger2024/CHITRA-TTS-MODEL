@@ -194,3 +194,10 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Local verification against the working patch: 6 focused private-dataset unit tests PASS; compileall PASS; local FFmpeg conversion generated four valid 24 kHz mono PCM-16 WAVs and retained all four draft entries as unverified.
 - GitHub Actions for the new PR head: pending at the time of this log entry. The CI result must be checked before marking the branch fully tested.
 - No acoustic transcript verification, real TTS inference, training/fine-tuning, speaker similarity or Android tests were performed.
+
+## 2026-12-26 — Natural voice prosody tests added
+
+- Added test_prosody.py with 11 focused cases for exact text preservation, punctuation-aware pause events, pause scaling/disable, question/exclamation intonation, per-segment emotion overrides, loudness/rate/pitch metadata, optional breath markers, numeric punctuation and invalid-setting rejection.
+- Local isolated Python harness: 11/11 focused prosody tests PASS.
+- Full repository Python 3.10/3.12 GitHub Actions result: PENDING; do not infer it from the isolated harness.
+- These tests produce metadata only. They do not generate or evaluate speech, prove human-like naturalness, verify actual breath audio, confirm ASSET-007 similarity or validate an inference backend.
