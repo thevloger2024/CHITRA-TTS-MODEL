@@ -55,6 +55,7 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The product cont
 - [Natural voice/prosody features](docs/NATURAL_VOICE_FEATURES.md)
 - [Rasa VITS training path](docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md)
 - [Private ASSET-007 dataset and alignment status](docs/VOICE/PRIVATE_DATASET_PREPARATION.md)
+- [ASSET-007 R5 ZIP preflight CLI](prototype/python/scripts/validate_asset007_r5_archive.py) — local-only, aggregate report, never authorizes training.
 - [Local ASSET-007 VITS adapter and CLI](docs/VOICE/LOCAL_VITS_BACKEND.md)
 - [Training infrastructure and owner-PC preflight](docs/TRAINING_INFRASTRUCTURE.md)
 - [Testing runbook](docs/TESTING_RUNBOOK.md)
