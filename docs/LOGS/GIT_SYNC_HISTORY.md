@@ -96,3 +96,14 @@
 - Scope: retire active IndicF5 code/workflows, retain generic contracts and local utilities, update active docs/registries/tests, preserve archival research and append audit records.
 - Sync method: one normal Git tree commit and non-force branch ref update. The new commit SHA and CI run are verified after the GitHub response.
 - Only CHITRA-TTS-MODEL was modified; no other MARK repository was written.
+
+
+## 2026-12-26 — PR #7 opened for active IndicF5 retirement
+- PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/7.
+- Canonical MARK 39 identity correction was merged separately in PR #6 (merge commit `a5ae453fc16f115a3803a8fca0b65952131fb3c9`).
+- Model-retirement implementation commit: `47d507f4258b31dcde51731ba728cc1c6ce50a07`.
+- Candidate-specific code/launcher deletion commit: `f1f1983a7c40fdd90fda13aeda1a17faab558c14`.
+- Workflow compile-path correction commit: `b0670df29ce4eacedb276f89610463c2ddb934b4`.
+- Branch was synchronized to the current main base using a non-force merge commit: `90ee2685a08c49fee5376811325853bff70164d9` (base `a5ae453fc16f115a3803a8fca0b65952131fb3c9`).
+- PR #7 head at creation: `90ee2685a08c49fee5376811325853bff70164d9`; GitHub Actions PR run `51958540971` was queued for Python 3.10 and 3.12 when checked.
+- Only CHITRA-TTS-MODEL was changed. No other MARK repository was written.
