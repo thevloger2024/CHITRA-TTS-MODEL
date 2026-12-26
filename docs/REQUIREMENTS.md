@@ -71,3 +71,19 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 - The v2 language feature revision passed its Python 3.10 and 3.12 CI checks. This is code/unit-test evidence only; native-speaker quality, complete language coverage and generated speech are not verified.
 - The training-preflight feature revision passed its Python 3.10 and 3.12 CI checks. The owner's actual host/GPU was not inspected by this CI job.
 - No model candidate, synthesis backend, checkpoint, real TTS inference, speaker-similarity result, Android build or training run is claimed.
+
+## Natural voice and prosody requirements added 2026-12-26
+
+| ID | Requirement | Initial state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-057 | Carry validated loudness and emotion controls in the model-independent voice request while preserving existing rate/pitch controls | TESTED | ProsodySettings validation and VoiceRequest backward-compatible defaults |
+| CHI-058 | Produce deterministic sentence-level prosody metadata with exact source-text preservation and punctuation-aware intonation | TESTED | 12 focused unit tests; Python 3.10/3.12 repository CI |
+| CHI-059 | Plan adjustable natural pauses at commas, clauses, sentences, lines and paragraph breaks | TESTED as metadata | Pause-position/duration and scaling tests; actual silence insertion remains backend-dependent |
+| CHI-060 | Provide opt-in breath-placement metadata without synthesizing or claiming natural breath audio | TESTED as metadata | Disabled-by-default markers and long-segment/paragraph tests; actual breath audio remains BLOCKED |
+| CHI-061 | Verify human-like acoustic quality and audible pitch/speed/loudness/emotion control with an approved local backend and human review | BLOCKED | Approved backend, real offline Hindi WAV, listening review and reproducible quality evidence required |
+
+## Natural voice verification update — 2026-12-26
+
+- CHI-057 through CHI-060 are tested at the request/metadata-contract level.
+- GitHub Actions run #48 verified the earlier 11-test version on Python 3.10 and 3.12; the 12-test CRLF-corrected version is verified separately in TESTING_HISTORY after run #54.
+- CHI-061 remains BLOCKED. Source CI does not synthesize speech or verify audible naturalness, real breathing, ASSET-007 similarity, or acoustic emotion/pitch/loudness effects.

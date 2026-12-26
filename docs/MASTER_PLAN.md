@@ -40,8 +40,8 @@ Implement Unicode normalization, number/date/time expansion, punctuation segment
 Exit: frozen Hindi pronunciation corpus passes.
 
 ### M6 — Robustness and prosody
-Measure duration, pauses, chunk continuity, cancellation support, memory and thermal behavior. Add only controls that the selected backend genuinely supports.
-Exit: robustness and quality error budgets pass.
+Implement backend-independent settings and deterministic pause/intonation/emotion metadata first. After a candidate is separately approved, measure actual audio duration, natural pause placement, chunk continuity, audible pitch/rate/loudness/emotion controls, breath realism, cancellation, memory and thermal behavior. Add only controls that the selected backend genuinely supports.
+Exit: metadata contracts pass; after backend approval, real-audio robustness and human listening quality error budgets pass.
 
 ### M7 — Runtime/mobile feasibility
 Profile target hardware and Android version before selecting ONNX or another runtime. Check the complete selected model graph, operators, ABI, packaging, memory, latency, thermal and offline startup. Quantize only after measuring quality changes.
@@ -104,3 +104,7 @@ The dependency-free language frontend now has a wider partial foundation: Hindi 
 ## Training infrastructure preparation — 2026-12-26
 
 A read-only Python/CPU/RAM/storage/NVIDIA/PyTorch/CUDA host inventory and isolated optional audio/data tools profile are available. This does not install a training stack, select a model, download weights, authorize speaker use or create a training run. Host-specific checks and model/data/rights approval remain separate gates.
+
+## 2026-12-26 — M6 natural voice planning foundation
+
+Implemented a dependency-free ProsodySettings request contract and plan_prosody metadata planner. The layer preserves exact input text, assigns punctuation-aware intonation, creates adjustable pause events, supports global/per-segment emotion hints, carries existing pitch/rate controls and exposes loudness metadata. Optional breath-placement markers are disabled by default and never generate audio. The 12-test prosody module passed local verification and GitHub Actions on Python 3.10/3.12. The no-backend gate remains unchanged.

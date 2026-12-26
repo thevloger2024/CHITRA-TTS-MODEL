@@ -1,7 +1,9 @@
 """Stable, dependency-free contracts for pluggable AI voice providers."""
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol, runtime_checkable
+
+from .prosody import ProsodySettings
 
 DEFAULT_VOICE_ASSET_ID = "ASSET-007"
 SUPPORTED_LANGUAGES = frozenset({"auto", "hi-IN", "en-IN", "hi-Latn-IN", "hinglish"})
@@ -13,6 +15,7 @@ class VoiceRequest:
     rate: float = 1.0
     pitch: float = 1.0
     output_format: str = "wav"
+    prosody: ProsodySettings = field(default_factory=ProsodySettings)
 
 @dataclass(frozen=True, slots=True)
 class VoiceAudio:

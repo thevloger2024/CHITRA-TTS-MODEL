@@ -217,3 +217,14 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - The combined integration commit is expected to trigger the repository Python 3.10/3.12 workflow.
 - Until that workflow completes successfully, the integrated main state is CI-PENDING. Earlier feature-branch checks do not substitute for the combined-main run.
 - No real model inference, generated WAV, speaker-similarity, Android, or training result is claimed.
+
+## 2026-12-26 — Natural voice prosody CI verification
+
+- Initial natural voice revision: PR #12; GitHub Actions run #48 passed on Python 3.10 and 3.12.
+- Windows CRLF line/paragraph classification regression was then corrected; the final prosody suite contains 12 tests.
+- Final code revision tested: e6bb6806c93762faa29ebe3e651a7457dbf6bb19.
+- GitHub Actions run #54: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51963338115 — SUCCESS.
+- Python 3.10: compile source/tests PASS; complete dependency-free unittest suite PASS.
+- Python 3.12: compile source/tests PASS; complete dependency-free unittest suite PASS.
+- The 12 prosody tests passed on both Python versions as part of the full suite.
+- This verifies source/contracts and deterministic metadata only. No speech WAV, real synthesis, ASSET-007 listening review, naturalness/emotion accuracy, breath audio or Android inference was performed.

@@ -168,3 +168,12 @@
 - Integrated the previously tested language v2 source revision and training-preflight source revision on top of main after the private-dataset batch.
 - The two feature revisions are preserved as additional Git parents in the integration commit; no force-push or history rewrite was used.
 - Private voice data remains excluded from Git. The separate local v0.4 correction archive was not uploaded.
+
+## 2026-12-26 — Natural voice prosody integration status
+
+- Target: thevloger2024/CHITRA-TTS-MODEL only; no VAANI repository or file was modified.
+- Feature branch: feat/natural-voice-prosody-20261226.
+- Work adds metadata-only natural voice planning and tests; no model/backend or new runtime dependency.
+- PR #12 remains open and unmerged for review: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/12.
+- Final 12-test code revision e6bb6806c93762faa29ebe3e651a7457dbf6bb19 passed GitHub Actions run #54 on Python 3.10 and 3.12.
+- This branch is being synchronized with current main commit bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b to preserve concurrent language-v2 and training-preflight work. Main was not modified directly.

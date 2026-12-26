@@ -5,6 +5,8 @@ from .contracts import (
     DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend,
     VoiceRequest, VoiceStatus, VoiceUnavailableError,
 )
+from .prosody import ProsodyPlan, ProsodySettings, plan_prosody
+
 
 class VoiceKit:
     """Reusable AI-to-TTS adapter. Never silently selects a fallback voice."""
@@ -36,6 +38,12 @@ class VoiceKit:
             return VoiceStatus(False, s.voice_asset_id, True, False,
                                "Speaker identity and permission for this voice use are not verified.")
         return s
+
+    def plan_prosody(self, request: VoiceRequest) -> ProsodyPlan:
+        """Validate and plan prosody metadata; this method does not generate audio."""
+        self._validate(request)
+        return plan_prosody(request.text, rate=request.rate, pitch=request.pitch,
+                             settings=request.prosody)
 
     def synthesize(self, request: VoiceRequest) -> VoiceAudio:
         self._validate(request)
@@ -77,3 +85,5 @@ class VoiceKit:
             raise ValueError("rate must be finite and between 0.6 and 1.6")
         if not math.isfinite(request.pitch) or not 0.7 <= request.pitch <= 1.4:
             raise ValueError("pitch must be finite and between 0.7 and 1.4")
+        if not isinstance(request.prosody, ProsodySettings):
+            raise TypeError("prosody must be a ProsodySettings instance")

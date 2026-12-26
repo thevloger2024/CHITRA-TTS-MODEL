@@ -42,6 +42,7 @@
 - ../prototype/python/README.md — dependency-free contracts and reusable local utilities
 - ../prototype/python/chitra_tts/contracts.py — provider and voice data contracts
 - ../prototype/python/chitra_tts/kit.py — fail-closed provider facade; no default backend
+- ../prototype/python/chitra_tts/prosody.py — backend-independent natural-voice settings and metadata planner; no audio synthesis
 - ../prototype/python/chitra_tts/evaluation.py — generic local evaluation runner requiring an injected approved backend
 - ../prototype/python/chitra_tts/local_io.py — private transcript input and atomic local WAV helper
 - ../prototype/python/chitra_tts/audio_diagnostics.py — local objective PCM WAV checks
@@ -67,6 +68,7 @@
 
 ## Language frontend v2 and training preflight
 - LANGUAGE_FRONTEND.md — Hindi-first v2 frontend, partial Romanized Hindi and starter Indic packs, limitations and acceptance gates.
+- NATURAL_VOICE_FEATURES.md — prosody controls, natural-pause planning, emotion/intonation metadata and remaining acoustic gates.
 - TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
 - ../prototype/python/chitra_tts/language/romanized.py — conservative local Romanized-Hindi conversion.
 - ../prototype/python/chitra_tts/language/languages.py — locale capability/status registry.
