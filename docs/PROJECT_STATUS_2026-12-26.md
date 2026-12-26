@@ -24,6 +24,10 @@
 - **Rasa baseline evaluator:** separate offline CLI, explicitly labelled `Rasa baseline (not ASSET-007)`. It is not connected to VoiceKit, JARVIS or the ASSET-007 production adapter. No genuine baseline WAV exists.
 - **Compute:** last recorded owner-PC preflight showed Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, no NVIDIA GPU/CUDA and no PyTorch in the tools environment. Native Windows Coqui installation and CPU training have not been benchmarked.
 
+## ASSET-007 R5 preflight privacy and authorization boundary
+
+The merged R5 preflight validates ZIP paths, checksums, inventory, WAV properties/durations, transcript/review presence, word rows/timing, exact split assignments and rights flags. Its report is aggregate-only: no archive/member paths, raw transcript/audio or arbitrary metadata labels. It always sets `training_authorized=false` and `rights_human_review_required=true`. The 255-test CI uses synthetic ZIP fixtures; it does not rerun the hardened checker on the actual Library archive. The initial real audit remains BLOCKED as recorded below.
+
 ## ASSET-007 target voice
 
 The R5 archive preflight found valid ZIP CRC and 23/23 listed checksum entries, but an inconsistent internal file inventory: 28 declared paths, 22 archive data files, 15 missing, 9 unlisted and one README size/hash mismatch. Other blockers include one short source session/34.29 seconds, estimated word timestamps, transcript disagreements/Latin tokens, no session-disjoint split and user-attested-only permission. The archive is not training-ready.
