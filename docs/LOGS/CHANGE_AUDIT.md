@@ -239,6 +239,21 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - CI source evidence is from the tested feature commits noted in TESTING_HISTORY; current combined main commit will receive its own CI run.
 
 
+## 2026-12-26 — Owner-requested Hindi-only language scope
+
+### Scope
+- Active language is Hindi (hi-IN), Devanagari input only.
+- Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred from the active runtime.
+- The reason is quality: the prior English dictionary was limited and Romanized-Hindi fallback was approximate. The owner requested Hindi as the sole required language, so incomplete optional packs were removed rather than advertised.
+### Source changes
+- Restricted normalization and language routing to Hindi.
+- Kept Hindi G2P lexicon/rule fallback; Latin-script tokens in mixed text are explicit unsupported tokens.
+- Removed Romanized-Hindi code/export and removed non-Hindi language registry entries.
+- Replaced multilingual test seeds with Hindi-only regression tests/corpus.
+### Verification boundary
+- The earlier v2 CI run verified the previous multilingual source only; it is not evidence for the current Hindi-only state.
+- Fresh CI is PENDING. Native Hindi pronunciation review and held-out accuracy measurement remain pending.
+- No model/backend, API, audio or private voice material was added.
 ## 2026-12-26 — Model-neutral inference orchestration audit
 
 ### Before

@@ -90,11 +90,17 @@ Private runtime data is deliberately not part of this tree. `prototype/python/pr
 This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
 
 
-## Language frontend v2
-- `prototype/python/chitra_tts/language/romanized.py`
-- updated `language/__init__.py`, `languages.py`, `normalization.py` and `phonemizer.py`
-- `prototype/python/evaluation/language_pronunciation_corpus.json` (text-only development seeds)
-- `prototype/python/tests/test_language_extended.py`
+## Active Hindi-only language frontend
+- prototype/python/chitra_tts/language/__init__.py
+- prototype/python/chitra_tts/language/languages.py (hi-IN only)
+- prototype/python/chitra_tts/language/normalization.py
+- prototype/python/chitra_tts/language/phonemizer.py
+- prototype/python/evaluation/language_pronunciation_corpus.json (Hindi-only text seeds)
+- prototype/python/tests/test_language_frontend.py
+- prototype/python/tests/test_language_extended.py
+- docs/LANGUAGE_FRONTEND.md
+
+Romanized-Hindi and other-language runtime packs are not present in the active tree. The frontend remains text/IPA preparation only; it does not add a TTS model or synthesis backend.
 
 ## Training host preflight
 - `prototype/python/chitra_tts/training_preflight.py`

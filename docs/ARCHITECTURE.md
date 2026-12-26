@@ -212,6 +212,9 @@ The active optional Python frontend now includes Hindi lexical G2P regressions, 
 The candidate-neutral host preflight is read-only. It reports host facts but never installs dependencies, downloads models, accesses private voice data, or launches training. Optional training tools remain separate from the base dependency-free package. Model-specific PyTorch/CUDA pins, training loops and checkpoints remain blocked until a separately approved candidate and permission-cleared corpus exist.
 
 
+## Active language scope correction — Hindi only (2026-12-26)
+
+The current active language frontend is Hindi (India, hi-IN) with Devanagari input only. Previous v2 Romanized-Hindi, Hinglish, English, Marathi, Bengali and Tamil starter paths are historical/deferred, not active support. Their partial pronunciation coverage could produce unreliable readings, so they are not exposed in the current registry. Latin-script words embedded in Devanagari Hindi text are reported as unsupported instead of guessed. Devanagari is also used by languages such as Marathi, so script detection alone cannot prove that every Devanagari input is Hindi. The IPA output remains diagnostic metadata and is not fed into VoiceKit. No active TTS backend exists.
 ## Model-neutral inference orchestration contract (2026-12-26)
 
 A dependency-free orchestration layer has been added at `prototype/python/chitra_tts/inference.py`. It sits above the existing fail-closed `VoiceKit` contract and accepts only an explicitly injected provider.

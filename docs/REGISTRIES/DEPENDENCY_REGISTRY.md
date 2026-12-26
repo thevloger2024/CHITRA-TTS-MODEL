@@ -33,20 +33,14 @@ Do not add all candidate Android runtimes by default. Select one only after a fu
 ## Private dataset preparation utility
 - FFmpeg remains optional and user-managed; the private dataset helper uses it only for local conversion of VAD clips to mono 24 kHz PCM-16.
 - The helper uses Python standard-library modules (hashlib, json, pathlib, subprocess, tempfile, wave and shutil). It adds no hosted service, ASR or model runtime dependency.
-## Language frontend dependencies added 2026-12-26
+## Hindi-only language frontend — 2026-12-26
 
-| Component | Snapshot / constraint | Purpose | Approval state |
+| Component | Runtime dependency | Scope | State |
 |---|---|---|---|
-| Python standard library: unicodedata, re, dataclasses, typing | No added package; Python 3.10+ | Unicode NFC, script routing, locale-aware text expansion, sentence segmentation and lightweight frontend contracts | IMPLEMENTED in prototype; CI verification pending |
-| CHITRA language frontend | prototype/python/chitra_tts/language | Hindi Devanagari starter G2P, explicit English IPA lexicon, custom local lexicon registration | IMPLEMENTED as partial M5; native-language review and broader coverage pending |
+| Hindi frontend | Python standard library only | Devanagari normalization, Hindi number/date/time/currency wording, punctuation and diagnostic IPA | IMPLEMENTED in source; fresh CI pending |
+| Hindi G2P | Python standard library only | Curated word lexicon, conservative grapheme fallback and explicit warnings | PARTIAL; native-speaker review and held-out evaluation pending |
 
-No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.
-
-
-## Additional language frontend dependencies
-- Romanized-Hindi transliteration, locale routing and starter G2P packs use Python standard-library code only.
-- No online transliteration, pronunciation, ASR or TTS endpoint is called.
-- The language packs are partial frontend code; they do not imply model-level language support.
+The active language registry exposes only hi-IN. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred because their previous starter implementations did not meet the pronunciation-quality bar for the current Hindi-only milestone. No external transliteration/G2P API, package, runtime model or model download is used.
 
 ## Candidate-neutral training utility profile
 - `prototype/python/requirements-training-tools.txt` is an optional, separate environment for local audio/data tools (NumPy, SciPy, SoundFile, librosa, PyYAML, TensorBoard, tqdm and psutil).

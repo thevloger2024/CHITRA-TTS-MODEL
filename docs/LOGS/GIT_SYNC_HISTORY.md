@@ -170,6 +170,13 @@
 - Private voice data remains excluded from Git. The separate local v0.4 correction archive was not uploaded.
 
 
+## 2026-12-26 — Hindi-only language scope PR
+
+- Built on current main commit bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b to preserve the latest private-dataset and training-preflight work.
+- New branch: feat/hindi-only-language-scope-20261226.
+- Active language: Hindi hi-IN, Devanagari input only. Removed the active Romanized-Hindi module and disabled English, Hinglish, Marathi, Bengali and Tamil packs after identifying incomplete pronunciation/transliteration coverage.
+- Updated source, regression tests, Hindi-only pronunciation corpus, README, API guide, dependency registry, requirements, decision and history docs.
+- No force-push or direct main-branch write. Fresh Python 3.10/3.12 PR CI is required before this change is considered tested.
 ## 2026-12-26 — Inference engine PR #14 and main synchronization
 
 - Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14.

@@ -65,12 +65,15 @@
 - Current local pilot update: provisional transcript is present but unverified; dataset and model training gates remain blocked.
 
 
-## Language frontend v2 and training preflight
-- LANGUAGE_FRONTEND.md — Hindi-first v2 frontend, partial Romanized Hindi and starter Indic packs, limitations and acceptance gates.
+## Active Hindi language frontend
+- LANGUAGE_FRONTEND.md — Hindi-only frontend API, limitations and pronunciation acceptance gates.
+- ../prototype/python/chitra_tts/language/ — Hindi-only Devanagari normalization, registry and diagnostic IPA.
+- ../prototype/python/tests/test_language_frontend.py — Hindi normalization, numbers, punctuation, G2P and fail-closed unsupported-language tests.
+- ../prototype/python/tests/test_language_extended.py — Hindi schwa, conjunct, nukta, nasalization and scope regressions.
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — Hindi-only text development seed; not a gold standard.
+
+## Training host preflight
 - TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
-- ../prototype/python/chitra_tts/language/romanized.py — conservative local Romanized-Hindi conversion.
-- ../prototype/python/chitra_tts/language/languages.py — locale capability/status registry.
-- ../prototype/python/evaluation/language_pronunciation_corpus.json — text-only development seeds, not native-speaker gold labels.
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
 - ../prototype/python/requirements-training-tools.txt — optional candidate-neutral training utilities, not installed in base package.
 
