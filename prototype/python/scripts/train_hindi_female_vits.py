@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from pathlib import Path
 
 from chitra_tts.rasa_dataset import (
@@ -25,7 +26,18 @@ def read_meta(path: Path) -> list[str]:
         result.append(columns[2])
     return result
 
+def require_supported_python(version_info: tuple[int, ...]) -> None:
+    """Fail early when the pinned legacy Coqui recipe runs on an unsupported Python."""
+    if tuple(version_info[:2]) not in {(3, 10), (3, 11)}:
+        raise SystemExit(
+            "The pinned TTS==0.22.0 VITS recipe requires Python 3.10 or 3.11. "
+            "Create a separate .venv-vits; keep the Python 3.12 .venv-training "
+            "for contract tests and preparation tools."
+        )
+
+
 def main() -> int:
+    require_supported_python(sys.version_info)
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dataset-dir", type=Path, default=Path("private_voice/rasa_hindi_female"))
     p.add_argument("--output-dir", type=Path, default=Path("training/output/chitra_hi_female_vits"))
