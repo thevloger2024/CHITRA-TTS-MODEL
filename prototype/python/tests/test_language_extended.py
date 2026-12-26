@@ -18,8 +18,8 @@ class RomanizedHindiTests(unittest.TestCase):
         self.assertEqual(result.transliterated_text, "मुझे help please करो")
 
     def test_rule_based_fallback_converts_a_regular_token(self):
-        value, status = transliterate_word("chala")
-        self.assertEqual(value, "चला")
+        value, status = transliterate_word("chalat")
+        self.assertEqual(value, "चलत")
         self.assertEqual(status, "rule_based_ambiguous")
 
     def test_ambiguous_unknown_token_is_reported_not_silently_corrected(self):
@@ -57,9 +57,12 @@ class HindiPronunciationTests(unittest.TestCase):
         self.assertEqual(result.words[2].ipa, "foːn")
 
     def test_nasalization_and_common_hindi_words(self):
-        result = self.generator.phonemize("हिंदी धन्यवाद", "hi-IN")
-        self.assertIn("̃", result.words[0].ipa)
-        self.assertEqual(result.words[1].ipa, "d̪ʱən.jə.ʋaːd̪")
+        result = self.generator.phonemize("हिंदी हैं धन्यवाद", "hi-IN")
+        # In हिंदी, anusvara assimilates as a nasal consonant before द; in हैं,
+        # chandrabindu marks a nasalized vowel.
+        self.assertIn("n", result.words[0].ipa)
+        self.assertIn("̃", result.words[1].ipa)
+        self.assertEqual(result.words[2].ipa, "d̪ʱən.jə.ʋaːd̪")
 
     def test_unknown_hindi_uses_conservative_rules_and_warning(self):
         result = self.generator.phonemize("अपरिचित", "hi-IN")

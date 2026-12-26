@@ -152,3 +152,9 @@
 - Added Romanized-Hindi conversion, Hindi lexicon-first G2P improvements, Marathi/Bengali/Tamil starter packs and expanded regression tests.
 - New change is additive; no main-branch direct write or force update.
 - CI for the v2 head is pending; v1 run #28 is not evidence for these latest files.
+
+## 2026-12-26 — PR #8 merge and v2 review PR
+- PR #8 (v1 frontend) was merged by the repository owner at 2026-12-26T14:23:09Z; merge commit 7c9f21dfa8e3befca75a49cfca0aba4cc19753e6. Earlier log statements that called PR #8 open/unmerged are historical snapshots and are superseded by this entry.
+- V2 was reconciled with main commit a7825f4562c461e682b79dd721c62076c3b05d4d using merge commit afba45650cf6c3155894b7331e072106f2f6ce0f; no force-push or main-branch write was performed by this task.
+- V2 review pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/10.
+- First v2 CI run #29 found two incorrect test expectations; tests were corrected in the next feature commit and re-run is pending.

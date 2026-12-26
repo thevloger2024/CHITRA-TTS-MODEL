@@ -186,3 +186,10 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Added `evaluation/language_pronunciation_corpus.json` as a text-only development seed; entries are not a native-reviewed gold standard.
 - CI result for this expansion: pending. The prior run #28 verified the v1 source only; do not carry its PASS result forward to these new changes.
 - Native speaker review, held-out G2P accuracy and real TTS listening remain pending; there is still no active synthesis backend.
+
+## 2026-12-26 — Language frontend v2 first CI attempt and correction
+- GitHub Actions run #29: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51961580861.
+- Python 3.10 and 3.12 compileall both PASS; each unit-test job initially failed on two test assertions.
+- The Hindi test expected nasalization on हिंदी, where anusvara before dental द is realized as a nasal consonant /n/; the corrected test checks vowel nasalization on हैं instead.
+- The Roman fallback test used chala, which is intentionally a curated lexicon word; the corrected test uses chalat to exercise the grapheme fallback.
+- These were test-expectation errors, not reported runtime exceptions. The assertions are corrected in the next commit; fresh CI is required before a PASS can be recorded.
