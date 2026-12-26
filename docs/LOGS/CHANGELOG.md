@@ -37,5 +37,6 @@
 - Rejected Indic-Speak as the ASSET-007 path because its current model card explicitly says it does not support voice cloning and uses library voices.
 - Added a frozen 12-case Hindi text-only evaluation corpus for later local listening/regression work.
 - Added standard-library WAV diagnostics and a GUI action for sample-rate/channel/PCM validation, duration, peak/RMS, clipping, near-silence and DC offset.
-- Added six dependency-free unit tests. They do not synthesize speech or prove speaker similarity.
+- Added six WAV-diagnostics tests and five Hindi evaluation-runner tests (11 new dependency-free tests total). They use synthetic WAV data/fake backends and do not prove real model synthesis or speaker similarity.
+- Added a GUI action to run all 12 Hindi evaluation cases locally; generated WAVs/reports remain in the ignored output folder.
 - No model weights, private audio, transcript, embeddings, generated WAV or credentials were added.
