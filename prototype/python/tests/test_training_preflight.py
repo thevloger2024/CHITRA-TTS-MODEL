@@ -1,6 +1,10 @@
 import unittest
 
-from chitra_tts.training_preflight import parse_meminfo, parse_nvidia_smi
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from unittest.mock import patch
+
+from chitra_tts.training_preflight import GIB, collect_report, parse_meminfo, parse_nvidia_smi
 
 
 class TrainingPreflightParserTests(unittest.TestCase):
@@ -43,6 +47,41 @@ class TrainingPreflightParserTests(unittest.TestCase):
 
     def test_empty_nvidia_smi_output(self):
         self.assertEqual(parse_nvidia_smi(""), [])
+
+
+class TrainingPreflightReportTests(unittest.TestCase):
+    def test_collect_report_assembles_host_inventory_without_real_gpu(self):
+        with TemporaryDirectory() as workspace:
+            with patch(
+                "chitra_tts.training_preflight._memory_snapshot",
+                return_value={"total_bytes": 32 * GIB, "available_bytes": 16 * GIB},
+            ), patch(
+                "chitra_tts.training_preflight._gpu_snapshot",
+                return_value={"nvidia_smi_found": False, "devices": [], "detail": "not found"},
+            ), patch(
+                "chitra_tts.training_preflight._torch_snapshot",
+                return_value={
+                    "installed": False,
+                    "version": None,
+                    "cuda_available": False,
+                    "cuda_version": None,
+                    "devices": [],
+                    "detail": "not installed",
+                },
+            ), patch("chitra_tts.training_preflight.os_cpu_count", return_value=8):
+                report = collect_report(workspace)
+
+        self.assertEqual(report["ram"]["total_gib"], 32)
+        self.assertEqual(report["ram"]["available_gib"], 16)
+        self.assertEqual(report["cpu"]["logical_cores"], 8)
+        self.assertEqual(report["readiness"]["cuda_training"], "BLOCKED")
+        self.assertEqual(report["pytorch"]["installed"], False)
+
+    def test_collect_report_rejects_missing_workspace(self):
+        with TemporaryDirectory() as parent:
+            missing = Path(parent) / "does-not-exist"
+            with self.assertRaises(FileNotFoundError):
+                collect_report(missing)
 
 
 if __name__ == "__main__":
