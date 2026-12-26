@@ -414,3 +414,12 @@ Commit tested: `1f961144356f50d93811e63862fec25cf7718e07` (PR #44 source changes
 ## GitHub Actions run #51973097624 — 2026-12-26 — Rasa duplicate-audio post-merge verification
 
 Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Python 3.10 and Python 3.12 matrix jobs both passed compileall and the complete dependency-free unittest suite. Test coverage includes exact byte-identical WAV detection across separate audio paths/splits; fixture WAV payloads are intentionally distinct. This validates source/data-integrity contracts only, not near-duplicate speech similarity, model training, genuine synthesis or speaker identity.
+
+## 2026-12-26 — User-provided local Windows verification transcript (historical evidence)
+
+- Source: Library upload `Pasted text(1).txt`, created 2026-12-26 20:52:58 IST.
+- Captured environment: Windows 11 build 10.0.26300, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM and Intel UHD Graphics. `nvidia-smi` was absent; PyTorch was not installed and CUDA was unavailable.
+- `python -m compileall -q chitra_tts tests` completed successfully.
+- `python -m unittest discover -s tests -v`: 133 tests ran in 0.878 seconds; result `OK`. Temporary-directory ResourceWarning messages did not fail the run.
+- This is user-provided terminal evidence, not a fresh rerun for this documentation change. It is distinct from GitHub Actions run #123 (175/175 on Python 3.10 and 175/175 on Python 3.12).
+- Preflight reported Python contracts PASS, PyTorch runtime BLOCKED and CUDA training BLOCKED. No real model inference or speech generation was established.
