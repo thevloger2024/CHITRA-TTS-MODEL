@@ -318,3 +318,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Added checks for valid manifest/CSV/WAV matching, SHA-256 tampering, metadata mismatch, Latin/Hinglish transcripts, path traversal and held-out test protection.
 - CI on Python 3.10 and 3.12 is pending for this change set.
 - These tests validate importer/trainer safeguards only; they are not evidence of a downloaded corpus, TTS training, speech quality or speaker similarity.
+
+
+## 2026-12-26 — Cleanup and VITS compatibility regression tests (PR branch)
+
+- Added two tests for inference fake-backend TemporaryDirectory cleanup: explicit close and garbage-collection cleanup.
+- Added three dependency-free tests for the VITS TTS 0.22.0 Python compatibility gate: Python 3.10/3.11 accepted; Python 3.12 and incomplete version tuple rejected.
+- These tests have not yet been executed in owner environment or CI at this log entry. Do not report them as passing until the new PR workflow is green.
+- The owner's previous local result remains: compileall PASS; 133/133 tests PASS on Python 3.12.10, with ResourceWarning notices from fake temporary directories; this predates the cleanup patch and latest Rasa-validator tests.
