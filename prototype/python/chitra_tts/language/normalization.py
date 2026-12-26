@@ -158,8 +158,12 @@ class TextNormalizer:
             try:
                 date(year, month, day)
             except ValueError:
-                warnings.append("अमान्य ISO तारीख को बिना बदले रखा गया।")
-                return match.group(0)
+                warnings.append("अमान्य ISO तारीख को दिन, माह और वर्ष के रूप में पढ़ा गया।")
+                return (
+                    "तारीख " + _hi_integer(day)
+                    + " माह " + _hi_integer(month)
+                    + " वर्ष " + _hi_integer(year)
+                )
             return f"{_hi_integer(day)} {_MONTH_HI[month]} {_hi_integer(year)}"
 
         text = _ISO_DATE.sub(date_replacement, text)
