@@ -23,12 +23,18 @@ Exit: CI passes on the supported Python test matrix; tests do not require model 
 
 ### M2 — Prepare a controlled local IndicF5 environment
 
+Candidate reassessment (2026-12-26): keep IndicF5 as the first ASSET-007 reference-conditioning candidate. The current Indic-Speak card says it does not support voice cloning, so it is not a valid replacement for the target-speaker objective. See `RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md` and DEC-008.
+
+
 Current harness status (2026-12-26): root-level PowerShell setup/start entrypoints are implemented. The GUI can open before the prepared reference WAV or model weights exist. The owner-PC installer, model download, exact reference transcript and real inference are still unverified.
 
 Review the current official model card, source revision, licence, model code and dependencies. Install the isolated Python environment without changing unrelated Python installations. Obtain pinned model artifacts only after reviewing access conditions; verify files and hashes.
 Exit: local runtime and model artifacts are available with provenance; no inference claimed yet.
 
 ### M3 — First offline Hindi inference
+
+Current state: BLOCKED. This work runtime has no local IndicF5 weights and no working Hugging Face DNS/network route. The exact transcript of the selected ASSET-007 prompt is not available in the repo; it must be verified from the private recording rather than invented. No actual synthesis has been run.
+
 Verify authorized local reference audio, exact reference transcript and permission. Run the pinned candidate strictly from local files with network disabled. Keep inputs and output private; record command, environment, runtime, result and error.
 Exit: repeatable, valid Hindi WAV generation in airplane/offline mode. This proves candidate inference only, not voice similarity or release quality.
 
