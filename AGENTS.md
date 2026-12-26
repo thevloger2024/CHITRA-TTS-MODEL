@@ -15,6 +15,20 @@ Read README.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, docs/INDEX.md, docs/
 - Every meaningful change must update the relevant plan, requirements, decisions, registries, project tree, changelog, change audit, testing history and Git sync history in the same change set.
 - Keep one coherent PR for a logically complete batch; avoid unnecessary tiny PRs. Never bypass review or force-push.
 
+## Mandatory Git workflow — owner instruction (2026-12-27)
+- **STRICT BAN: never run `git pull`** for this repository. This includes `git pull --rebase`, IDE/GUI pull or sync actions, automated pull steps, and any workflow that silently performs a pull/merge.
+- After completing and checking your own work, use a normal **`git push`** to the agreed target branch. Follow any repository branch protection and required review rules.
+- **Never force-push** (`--force` or `--force-with-lease`), reset another contributor's work, or overwrite remote commits.
+- If a push is rejected because the remote branch has advanced, **STOP**. Do not run pull, force-push, or destructive reset/rebase. Notify the other contributors in the repository coordination issue, compare the changed paths/commit state using non-destructive inspection, agree on ownership, and resume only with a safe fast-forward push.
+- Before editing, announce your task scope and intended files in the shared coordination issue. Check the other contributors' announced scopes to avoid overlapping edits.
+- After pushing, report the commit SHA, changed paths, tests and any blockers in the coordination issue. Every contributor/agent must acknowledge this rule there.
+- Do not claim a change was pushed unless the push/commit result confirms it.
+
+## Connected developer tools
+- Prefer the owner's connected developer integrations (especially GitHub) for repository inspection, file changes, commit history, CI evidence and contributor coordination when suitable.
+- Use another connected coding agent/integration only when the matching project/app is actually available and its role is appropriate. The GitHub repository remains the source of truth.
+- Never send private voice recordings, private transcripts, access tokens, credentials, embeddings or model weights to an external coding service. Preserve all existing local/offline and privacy boundaries.
+
 ## Model, voice and network rules
 - **No trained checkpoint or active synthesis runtime is currently available.** A local Coqui VITS adapter has been merged as software infrastructure only; it cannot synthesize until an approved ASSET-007 model pack passes permission, checksum and local runtime-loading checks.
 - IndicF5 was retired from active CHITRA use on 2026-12-26. Do not restore its source adapter, setup/download scripts, pinned dependencies, model-integrity workflow or Android integration.
@@ -28,14 +42,14 @@ Read README.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, docs/INDEX.md, docs/
 - Model, code, dataset and speaker permissions/licences must be reviewed separately for any future candidate.
 
 ## Evidence and quality
-Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED, plus BLOCKED and RETIRED. Use BLOCKED with an exact reason when a prerequisite is absent. Use RETIRED for a capability intentionally removed by owner decision. Do not label a test PASS unless its command, environment and result are recorded. A CI contract-test pass is not proof of real inference, speaker similarity, Android compatibility or release readiness.
+Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED, plus BLOCKED and RETIRED. Use BLOCKED with an exact reason when a prerequisite is absent. Do not label a test PASS unless its command, environment and result are recorded. A CI contract-test pass is not proof of real inference, speaker similarity, Android compatibility or release readiness.
 
 ## Before committing
-1. Inspect changed paths and current branch/head.
+1. Inspect changed paths and current branch/head without pulling.
 2. Verify no private audio, generated samples, model weights, credentials or local caches are staged.
 3. Run compile, unit and relevant security/privacy checks.
 4. Check docs and registries agree with actual implementation.
-5. Use a normal fast-forward push; never force-push.
+5. Use a normal fast-forward push; never force-push. The mandatory no-pull procedure above applies if the push is rejected.
 
 ## Android app and visual design guardrails
 - The owner-facing tester must be a native Android app in Kotlin + Jetpack Compose, not a web wrapper.
@@ -47,10 +61,8 @@ Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED, plus BLOCK
 - Keep large upstream model weights and private voice material outside Git. A future app may consume an explicit checksum-verified local model pack only after approval.
 - Do not commit an APK or mark the app complete unless the APK was actually built, installed and tested. Record binary size; use a Release/Actions artifact if GitHub normal file limits prevent storage.
 
-
 ## Hindi-female first model exception (DEC-019)
 The owner has approved a Hindi-only female neutral VITS training path from random initialization using the gated AI4Bharat Rasa Hindi corpus. This authorizes the recipe and private data importer only. The owner must accept Hugging Face dataset access conditions and authenticate locally. Do not claim a completed import or checkpoint until verified. Rasa's female speaker is not ASSET-007. Keep the target voice private and use a separate later adaptation stage.
-
 
 ### Local VITS runtime adapter boundary (DEC-020)
 The local Coqui TTS 0.22.0 adapter is approved as runtime infrastructure only for a fully trained/adapted, permission-cleared, local ASSET-007 Hindi hi-IN VITS checkpoint. It must validate a local owner permission declaration and SHA-256 manifest before model load. The Rasa female-neutral baseline is a different speaker; never load, rename or represent it as ASSET-007. No remote model fetch, network inference, alternate-speaker fallback or automatic runtime selection is allowed. Adapter code does not mean a model checkpoint exists or that generation is ready.

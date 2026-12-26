@@ -845,3 +845,20 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Preserved one canonical CHITRA repository and owner approval before creating a separate workspace/source of truth.
 - Shared issue #94 now contains the owner's no-pull / branch-only push rule and asks each contributor to acknowledge it.
 - No external Replit App was modified; no source/model/training/inference code or private dataset was changed.
+
+## 2026-12-27 — Contributor Git workflow governance
+
+### Reviewed
+- Existing `AGENTS.md` and `PROJECT_RULES.md`, current repository identity/boundaries and the available GitHub coordination surface.
+
+### Change
+- Added an explicit no-`git pull` rule for all CHITRA contributors/agents, required normal non-force `git push`, and a stop-and-coordinate procedure if a push is rejected.
+- Required contributors to declare file/task ownership before editing and report commit SHA, tests and blockers after pushing.
+- Recorded the rule in GitHub Issue #97 and requested each active contributor's acknowledgment.
+- Added guidance to use connected developer integrations appropriately; GitHub remains the source of truth and private voice data/credentials/model assets must not be sent to external coding services.
+
+### Safety and verification
+- Documentation-only change. No application source, private recordings/transcripts, tokens, credentials, embeddings, model weights or checkpoints were changed or added.
+- MARK 38 VAANI S2S and MARK 37 JARVIS were not modified.
+- No local `git pull`, force-push, reset or branch rewrite was executed. These commits were made directly through the GitHub repository integration.
+- Python tests, Coqui runtime, model training and speech inference were not run because application code was not changed.

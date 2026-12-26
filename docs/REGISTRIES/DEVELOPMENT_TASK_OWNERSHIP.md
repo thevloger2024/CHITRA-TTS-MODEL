@@ -49,3 +49,13 @@ This register assigns bounded implementation work and records final PR/CI eviden
 - If main advances during work, stop and coordinate in issue #94. Do not pull or overwrite. Rebase/replay only your own work on a fresh branch from latest main after checking the diff, or ask the owner for a handoff.
 - Merge to main only by reviewed PR and owner approval.
 - Required acknowledgement: every contributor confirms the rule in [issue #94](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/94).
+## Active coordination and reservation register — 2026-12-27
+
+| Task | Contributor | Branch | Scope / exclusive paths | Status |
+|---|---|---|---|---|
+| CHI-085 — CPU-only VITS safety | C1 — `thevloger2024` | `fix/chi085-cpu-smoke-only-guard-20261227` / [draft PR #91](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/91) | CPU policy helper, trainer guard, regression tests and CHI-085 runbook/status/docs paths claimed in PR #91 | IN PROGRESS — Codex review has an unresolved finding that a full-dataset epoch is not necessarily a bounded CPU smoke; owner to address and pass CI |
+| CHI-086 — three-contributor coordination | C3 — ChatGPT coordinator | `coordination/three-contributor-control-20261227` / [open PR #96](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/96) | `docs/COORDINATION/**`, `docs/INDEX.md`, `docs/MASTER_PLAN.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/TREES/PROJECT_TREE.md`, `docs/LOGS/GIT_SYNC_HISTORY.md` | OPEN / REVIEWABLE — zero changed-path overlap with PR #91 |
+| OWNER-GATE-001 — gated Rasa access/import | C1 — repository owner | Owner private local environment; no Git path reservation | Owner accepts dataset terms, keeps HF_TOKEN local, imports and validates privately | BLOCKED / owner action |
+| C2 registration | `kgsvideo2025-star` historical PR login | Not assigned | No paths reserved | Awaiting identity, tool and next-task confirmation in issue #92 |
+
+The workstream board in [COORDINATION/WORKSTREAM_BOARD.md](../COORDINATION/WORKSTREAM_BOARD.md) is authoritative for current claims. These active entries do not change or supersede completed CHI-079–CHI-084 records.

@@ -445,3 +445,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Clarified that GitHub remains CHITRA's canonical source of truth; Replit is used only for a specifically resolved and owner-approved Replit App, Context7 for current technical documentation, and Coder's app-builder handoff is not a GitHub commit.
 - Recorded the no-pull / own-branch push policy in the shared issue #94 for contributor acknowledgement.
 - Tool availability is session/account-specific; no claim is made that all contributors have identical connections.
+
+## 2026-12-27 — Mandatory no-pull contributor workflow
+
+- Added the owner-mandated Git workflow to `AGENTS.md` and `PROJECT_RULES.md`: no contributor/agent may run `git pull`, including IDE/GUI or automated pull/merge actions; contributors must use ordinary non-force `git push` after validation.
+- Defined the rejected-push procedure: stop, coordinate in the shared issue, preserve remote commits and resume only with a safe fast-forward push.
+- Opened [Issue #97](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/97) for all active contributors to announce owned files/tasks and acknowledge the rule.
+- Added connected developer-integration guidance while preserving repository privacy and MARK 38/39 separation.
+- Documentation/governance only; no source code, model, private data, weights or generated speech changed. No model-training or inference claim is made.

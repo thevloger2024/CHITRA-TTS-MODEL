@@ -230,3 +230,8 @@
 - TEAM_COORDINATION.md — three workstreams, task claim template, path ownership, handoff and evidence rules.
 - REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md — active and completed CHI task reservations.
 - Shared GitHub communication thread: [issue #94](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/94).
+## Three-contributor coordination
+- COORDINATION/README.md — mandatory claim-before-edit, one-path/one-owner and handoff rules.
+- COORDINATION/CONTRIBUTOR_ROSTER.md — observed GitHub identities, declared coordinator role and self-registration template.
+- COORDINATION/WORKSTREAM_BOARD.md — exclusive path claims, reserved branches, owner-only blockers and gated next work.
+- GitHub issue [#92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92) — shared communication and progress/handoff thread for all contributors.
