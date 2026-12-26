@@ -182,3 +182,10 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 ### Verification boundary
 - Source/contract/helper CI must pass on the updated PR branch before this change is considered tested.
 - No real IndicF5 inference, replacement-model inference, Android inference, APK build or ASSET-007 listening review was performed by this change.
+
+
+## Post-change verification — PR #7
+- GitHub Actions run 51958540971 completed successfully on both Python 3.10 and 3.12 for the source-removal commit.
+- Retained active Python files were scanned for IndicF5, model-integrity loader, old GUI and setup/download references; no matches were found.
+- Recursive Git tree check found no IndicF5 backend, model-integrity source, candidate-bound GUI, model setup/download script, synthesis example or candidate-specific tests.
+- No real TTS, model inference, Android build or device inference was performed.
