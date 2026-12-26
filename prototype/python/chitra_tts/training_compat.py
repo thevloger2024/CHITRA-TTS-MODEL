@@ -20,3 +20,28 @@ def require_tts_022_python(version_info: Sequence[int]) -> None:
             "Create a separate .venv-vits; keep the Python 3.12 .venv-training "
             "for contract tests and preparation tools."
         )
+
+
+def require_cpu_smoke_settings(
+    cuda_available: bool,
+    allow_cpu: bool,
+    epochs: int,
+    batch_size: int,
+) -> None:
+    """Limit CPU-only VITS execution to a deliberate one-epoch smoke test.
+
+    Full training requires a compatible CUDA device. The CPU path exists only
+    to check that the installed training pipeline can execute one tiny run.
+    """
+    if cuda_available:
+        return
+    if not allow_cpu:
+        raise RuntimeError(
+            "CUDA GPU not found. Run on a CUDA workstation or explicitly use --allow-cpu."
+        )
+    if epochs != 1 or batch_size != 1:
+        raise RuntimeError(
+            "CPU-only CHITRA training is limited to a one-epoch, batch-size-one smoke test. "
+            "Pass --epochs 1 --batch-size 1; full training requires a compatible CUDA GPU."
+        )
+
