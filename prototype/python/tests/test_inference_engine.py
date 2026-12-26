@@ -138,6 +138,12 @@ class InferenceEngineTests(unittest.TestCase):
         with self.assertRaises(VoiceUnavailableError):
             engine.generate(InferenceRequest("नमस्ते"))
 
+    def test_truncated_wav_payload_is_rejected(self):
+        truncated = make_wav()[:-20]
+        engine = InferenceEngine(FakeBackend(audio=truncated))
+        with self.assertRaisesRegex(VoiceUnavailableError, "truncated"):
+            engine.generate(InferenceRequest("नमस्ते"))
+
     def test_header_metadata_mismatch_is_rejected(self):
         engine = InferenceEngine(FakeBackend(audio=make_wav(sample_rate=16_000)))
         with self.assertRaisesRegex(VoiceUnavailableError, "metadata"):
