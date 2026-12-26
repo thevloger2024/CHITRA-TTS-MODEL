@@ -324,3 +324,12 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - PR #62 merged as `e0e7e0ab38e959d589652772757da2266e5b88ce`; CI #157 and post-merge main CI #158 passed 210 tests on Python 3.10 and Python 3.12.
 - CI used a Coqui-compatible fake tokenizer. No real Coqui/corpus preflight, Rasa import, model training, checkpoint or speech generation was performed.
 
+
+
+## 2026-12-26 — PR #63 Hindi INR and identifier normalization
+
+- Merged PR #63 `Improve Hindi INR and identifier pronunciation` at `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Preserved leading zeroes for standalone numeric identifiers; expanded INR amounts with up to two fractional digits into rupees/paise; retained greater-than-two-digit precision; kept zero-padded date/time values natural.
+- Added regression tests and updated Hindi frontend documentation.
+- Main CI run #160 passed editable package install, compile and 214 tests on each of Python 3.10 and 3.12.
+- Text normalization only: no neural training, checkpoint, genuine generated audio or acoustic-quality claim.
