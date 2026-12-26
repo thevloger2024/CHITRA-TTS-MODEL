@@ -163,7 +163,7 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - These tests validate retained contracts/helpers and fake-backend evaluation paths only. They do not prove model inference, speech quality, speaker similarity, Android build or on-device TTS.
 
 ## 2026-12-26 — Private voice dataset helper
-- Environment: local Python 3.12 container runtime; FFmpeg available on PATH.
+- Environment: local Python 3.13.5 container runtime; FFmpeg available on PATH.
 - Command: `python -m unittest discover -s tests -p test_private_dataset.py -v`.
 - Result: PASS — 5 tests covering valid manifest ordering, path traversal rejection, duplicate segment rejection, human-verified transcript inclusion and unknown transcript rejection.
 - Command: `python -m compileall -q chitra_tts scripts tests`.
