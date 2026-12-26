@@ -51,3 +51,26 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 ### Verification boundary
 - GUI/helper Python syntax passed; six helper unit tests passed; local FFmpeg sample conversion passed.
 - No IndicF5 weights were downloaded in this environment and no real speech synthesis or voice similarity was verified.
+
+
+## 2026-12-26 — Windows tester startup reliability
+
+### Before
+- The inner tester launcher refused to open unless both model weights and the prepared reference WAV were already present, even though the GUI contains a reference-preparation workflow.
+- The public repository did not contain the root-level launcher filenames used by the personal ZIP instructions.
+
+### Added / changed
+- Added `SETUP-CHITRA-TEST.ps1` at the project root to call the pinned environment setup and one-time model download in order.
+- Added `START-CHITRA-TEST.ps1` at the project root to open the existing GUI.
+- Added `docs/WINDOWS_TESTER_QUICKSTART.md`.
+- Changed `prototype/python/scripts/run_chitra_tts_tester.ps1` to require only the Python environment and GUI source; missing model files produce a warning rather than blocking the GUI.
+- Added `prototype/python/tests/test_windows_entrypoints.py` for launcher contracts.
+- Updated README, documentation index, roadmap, master plan, requirements and project tree.
+
+### Safety / privacy
+- No execution-policy bypass, administrator elevation or security-control change was introduced.
+- No private voice audio, exact transcript, unlock key, generated speech or model weights were uploaded to GitHub.
+- MARK 37 JARVIS and all unrelated MARK repositories remain untouched.
+
+### Verification boundary
+- Static launcher contracts are added to CI; actual Windows PowerShell execution, policy behavior, Python install, model download and IndicF5 inference remain pending.
