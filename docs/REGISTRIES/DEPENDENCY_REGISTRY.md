@@ -8,7 +8,7 @@
 | Python standard library | dataclasses, typing, hashlib, json, pathlib, wave, array, tempfile, unittest | Active; no model runtime required |
 | FFmpeg | Optional local reference-audio conversion to mono 24 kHz PCM WAV | Utility only; user-managed local install |
 | FFprobe | Optional local reference-source metadata/duration checks | Utility only; user-managed local install |
-| GitHub Actions | Editable package installation, Python compile + dependency-free unit-test matrix | Active; current main run #160 passed Python 3.10 and 3.12, 214 tests each |
+| GitHub Actions | Editable package installation, Python compile + dependency-free unit-test matrix | Active; current main run #163 passed Python 3.10 and 3.12, 216 tests each |
 
 ## Retired candidate-specific dependencies
 
@@ -110,14 +110,14 @@ The adapter imports Coqui lazily after local bundle checks. It does not call a m
 
 ## Current main CI and runtime boundary — 2026-12-26
 
-Current main CI run #160 passed editable package installation, compile and 214 dependency-free tests on Python 3.10 and 214 on Python 3.12. The job does not install Coqui TTS, PyTorch or TorchAudio model-runtime dependencies.
+Current main CI run #163 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. The two matrix jobs completed successfully. The job does not install Coqui TTS, PyTorch or TorchAudio model-runtime dependencies.
 
 The Coqui VITS adapter and Hindi CLI are source implementations for a local ASSET-007 checkpoint; no target checkpoint is supplied or loaded. Rasa baseline import/training is still gated. EthioDeploy is status-only and is not a hosted TTS runtime.
 
  
 ## Current runtime and CI boundary — 2026-12-26
  
-Main run #160 passed editable package installation, compile and 214 dependency-free tests on Python 3.10 and 214 on Python 3.12. The job does not install Coqui TTS/PyTorch/TorchAudio model-runtime dependencies.
+Main run #163 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. The job does not install Coqui TTS/PyTorch/TorchAudio model-runtime dependencies.
  
 The Coqui VITS adapter is source software for a future ASSET-007 checkpoint; no target checkpoint is supplied or loaded. Rasa baseline import/training remains gated. EthioDeploy is health/status only and is not a hosted TTS service.
 
@@ -125,3 +125,8 @@ The Coqui VITS adapter is source software for a future ASSET-007 checkpoint; no 
 ## Hindi number/currency normalization — PR #63
 
 The Hindi frontend adds no runtime dependency for INR rupees/paise, precision-preserving decimal digits, standalone leading-zero identifiers and zero-padded date/time normalization. The behavior is covered by the dependency-free regression suite; native-speaker linguistic review remains a quality gate.
+
+
+## CHI-081 Hindi INR sign correction — 2026-12-26
+
+The fix reuses the existing Python standard library normalization path. No new package, runtime, downloader, network client, hosted inference dependency or model component was added.
