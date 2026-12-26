@@ -3,7 +3,8 @@
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Coordination issue:** [#92 — register contributors and prevent overlapping work](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92)  
 **Started:** 2026-12-27  
-**Baseline main SHA inspected:** `68bdb1ebc2dd34b3a1ee25f4e2f26f96424e4e30`
+**Initial main SHA inspected:** `68bdb1ebc2dd34b3a1ee25f4e2f26f96424e4e30`  
+**Latest shared base observed:** `6e4501d1ff8297e118eef31769a649f491de2515`
 
 This directory is the shared source of truth for contributor identity, task claims, file ownership, progress, blockers and handoffs. GitHub issue #92 is the live communication thread; the workstream board is the path-lock register.
 
@@ -23,9 +24,9 @@ A task claim is made in issue #92 first. The coordinator then records it in `WOR
 - One active contributor owns a path at a time. Never allow overlapping path lists.
 - Do not edit another contributor's claimed paths, branch, tests or in-progress PR.
 - Shared coordination files and the board are maintained by C3 (coordinator) only. Other contributors submit updates in issue #92; C3 transcribes the accepted state into the board.
-- Shared audit/log files are updated by one designated integrator after a coherent PR is reviewed/merged. Do not append to the same log simultaneously.
+- Shared audit/log/status/roadmap files are updated by one designated integrator only after checking all active PR file lists. Do not append to the same files simultaneously.
 - If a task requires another owner's path, stop and request a handoff in issue #92 rather than editing it.
-- If two branches unexpectedly touch the same path, pause both changes and resolve ownership before continuing.
+- If two branches unexpectedly touch the same path, pause the overlapping change and resolve ownership before continuing.
 
 ## Required status updates
 
@@ -46,7 +47,7 @@ Use `BLOCKED` when a prerequisite is missing and `RELEASED` when the owner inten
 ## Branch and PR rules
 
 - Use a fresh task-specific branch based on the latest verified `main`.
-- Re-check `main`, open PRs and the workstream board immediately before editing.
+- Re-check `main`, all open PRs and the workstream board immediately before editing.
 - Use a normal merge/fast-forward workflow. Never force-push, reset, rewrite public history or silently merge another contributor's branch.
 - Keep one coherent PR per logically complete task; do not create tiny documentation-only PRs for every status update.
 - Every PR must state task ID, exact changed paths, excluded paths, tests/commands, results, known limitations, private-data review and handoff.
