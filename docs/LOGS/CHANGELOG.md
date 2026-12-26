@@ -231,3 +231,11 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Restricted the VITS training alphabet to Devanagari characters and approved punctuation.
 - GitHub Actions run #123 passed compile and 175/175 tests on Python 3.10 and 175/175 on Python 3.12.
 - No Rasa audio import, VITS training, checkpoint, real Coqui inference or generated audio was performed.
+
+## 2026-12-26 — Rasa spoken-Hindi preflight and duplicate-source protection
+
+- Strengthened dataset validation to require transcript idempotence under the same spoken-Hindi normalizer used by the importer. Raw Devanagari/ASCII numerals cannot bypass preprocessing and reach VITS metadata.
+- Removed unreachable duplicate error raises from the Rasa validator.
+- Hardened the private importer to skip repeated source-audio records and deterministic sample IDs, avoid overwriting existing WAVs, and remove a newly written WAV if a later import step fails.
+- Added regression tests for unnormalized numerals and duplicate source audio.
+- No gated corpus import, VITS training, checkpoint, generated audio, credentials, private speaker material or MARK 38 VAANI changes were involved.
