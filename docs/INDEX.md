@@ -66,3 +66,40 @@
 ## Hindi-only TTS system
 - HINDI_ONLY_TTS_BLUEPRINT.md — the in-house Hindi-only TTS architecture, component status, dataset and training gates.
 - LANGUAGE_FRONTEND.md — strict Hindi-only text normalization, G2P and VoiceKit input contract.
+
+
+## Language frontend v2 and training preflight
+- LANGUAGE_FRONTEND.md — Hindi-first v2 frontend, partial Romanized Hindi and starter Indic packs, limitations and acceptance gates.
+- TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
+- ../prototype/python/chitra_tts/language/romanized.py — conservative local Romanized-Hindi conversion.
+- ../prototype/python/chitra_tts/language/languages.py — locale capability/status registry.
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — text-only development seeds, not native-speaker gold labels.
+- ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
+- ../prototype/python/requirements-training-tools.txt — optional candidate-neutral training utilities, not installed in base package.
+
+
+## Hindi-female first-model training
+- VOICE/HINDI_FEMALE_MODEL_TRAINING.md — Hindi-only female VITS path, gated Rasa access and ASSET-007 identity boundary
+- ../prototype/python/training/README.md — local data import and scratch training instructions
+- ../prototype/python/scripts/import_rasa_hindi_female.py — authenticated female/neutral/Hindi corpus importer
+- ../prototype/python/scripts/train_hindi_female_vits.py — local VITS training from random initialization
+- ../prototype/python/scripts/generate_hindi_female_recording_script.py — vowel/consonant/matra/nukta/conjunct/barakhadi prompts
+- ../prototype/python/chitra_tts/language/hindi_inventory.py — Hindi grapheme inventory and coverage checks
+## Active Hindi language frontend
+- LANGUAGE_FRONTEND.md — Hindi-only frontend API, limitations and pronunciation acceptance gates.
+- ../prototype/python/chitra_tts/language/ — Hindi-only Devanagari normalization, registry and diagnostic IPA.
+- ../prototype/python/tests/test_language_frontend.py — Hindi normalization, numbers, punctuation, G2P and fail-closed unsupported-language tests.
+- ../prototype/python/tests/test_language_extended.py — Hindi schwa, conjunct, nukta, nasalization and scope regressions.
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — Hindi-only text development seed; not a gold standard.
+
+## Training host preflight
+- TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
+- ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
+- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools.
+- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa signal-analysis stack.
+- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard metrics.
+
+
+## Inference engine foundation
+- ../prototype/python/chitra_tts/inference.py — model-neutral complete-WAV and optional streaming orchestration, local runtime attestation and latency metrics; no model bundled
+- ../prototype/python/tests/test_inference_engine.py — fail-closed, WAV validation, streaming and lifecycle contract tests using test doubles only

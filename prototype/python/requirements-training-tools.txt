@@ -1,0 +1,8 @@
+# Minimal candidate-neutral local preparation tools for an isolated CHITRA environment.
+# Deliberately excludes SciPy/librosa, PyTorch/TorchAudio, model downloads and providers.
+# Install optional audio-analysis or monitoring packages from their separate files only if needed.
+numpy>=1.26,<3.0
+soundfile>=0.12
+PyYAML>=6.0
+tqdm>=4.66
+psutil>=5.9

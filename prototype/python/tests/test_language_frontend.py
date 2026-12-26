@@ -30,6 +30,20 @@ class HindiOnlyTextNormalizerTests(unittest.TestCase):
 
     def test_devanagari_digits_expand_to_hindi_words(self):
         result = self.normalizer.normalize("मेरे पास २५ किताबें हैं।")
+        self.norm = TextNormalizer()
+
+    def test_hindi_script_and_numeric_only_routing(self):
+        self.assertEqual(self.norm.normalize("नमस्ते").language, "hi-IN")
+        self.assertEqual(self.norm.normalize("25").language, "hi-IN")
+
+    def test_non_hindi_language_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Hindi"):
+            self.norm.normalize("Hello there")
+        with self.assertRaisesRegex(ValueError, "Hindi"):
+            self.norm.normalize("नमस्ते", "en-IN")
+
+    def test_devanagari_digits_and_hindi_number(self):
+        result = self.norm.normalize("मेरे पास २५ किताबें हैं।", "hi-IN")
         self.assertIn("पच्चीस", result.normalized_text)
         self.assertNotIn("२५", result.normalized_text)
 
@@ -39,6 +53,8 @@ class HindiOnlyTextNormalizerTests(unittest.TestCase):
 
     def test_decimal_and_percentage_expand(self):
         result = self.normalizer.normalize("मूल्य 3.14 है और छूट 25% है।")
+    def test_decimal_and_percent(self):
+        result = self.norm.normalize("मूल्य 3.14 है और छूट 25% है।", "hi-IN")
         self.assertIn("तीन दशमलव एक चार", result.normalized_text)
         self.assertIn("पच्चीस प्रतिशत", result.normalized_text)
 
@@ -55,6 +71,10 @@ class HindiOnlyTextNormalizerTests(unittest.TestCase):
     def test_hindi_symbol_expansion_and_sentence_splitting(self):
         result = self.normalizer.normalize("राम + श्याम = पाँच!")
         self.assertIn("राम जोड़ श्याम बराबर पाँच", result.normalized_text)
+    def test_symbols_and_sentence_punctuation(self):
+        result = self.norm.normalize("नमस्ते & धन्यवाद = 5!", "hi-IN")
+        self.assertIn("और", result.normalized_text)
+        self.assertIn("बराबर", result.normalized_text)
         self.assertTrue(result.normalized_text.endswith("!"))
         self.assertEqual(len(result.segments), 1)
 
@@ -117,6 +137,26 @@ class HindiOnlyPhonemizerTests(unittest.TestCase):
         self.assertIsInstance(LanguageFrontend(), HindiOnlyFrontend)
         with self.assertRaises(HindiTextError):
             frontend.process("नमस्ते hello", "hinglish")
+    def test_unknown_hindi_is_reported_as_conservative(self):
+        result = PhonemeGenerator().phonemize("अपरिचित", "hi-IN")
+        self.assertEqual(result.words[0].status, "rule_based_conservative")
+        self.assertTrue(any("medial schwa" in warning for warning in result.warnings))
+
+    def test_non_hindi_is_not_guessed(self):
+        result = PhonemeGenerator().phonemize("Hello world", "en-IN")
+        self.assertFalse(result.complete)
+        self.assertEqual(result.unsupported_tokens, ("Hello world",))
+
+    def test_custom_hindi_lexicon(self):
+        generator = PhonemeGenerator()
+        generator.register_lexicon("hi-IN", {"कग": "kəɡ"})
+        self.assertEqual(generator.phonemize("कग", "hi-IN").words[0].ipa, "kəɡ")
+
+    def test_mixed_latin_tokens_are_fail_closed(self):
+        result = LanguageFrontend().process("नमस्ते hello", "hi-IN")
+        self.assertFalse(result.phonemes.complete)
+        self.assertEqual(result.phonemes.unsupported_tokens, ("hello",))
+        self.assertTrue(any("Latin-script" in warning for warning in result.phonemes.warnings))
 
 
 if __name__ == "__main__":

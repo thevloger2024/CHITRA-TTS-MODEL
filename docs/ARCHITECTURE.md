@@ -2,7 +2,7 @@
 
 ## Current implementation boundary
 
-CHITRA currently contains dependency-free provider contracts, a fail-closed `VoiceKit`, local reference-audio utilities, WAV diagnostics and a Hindi text evaluation corpus. **No active synthesis backend or model candidate is selected.** The former IndicF5 integration has been removed from active source. No real CHITRA synthesis or Android inference is currently possible.
+CHITRA contains dependency-free provider contracts, a fail-closed `VoiceKit`, local reference-audio utilities, WAV diagnostics and a Hindi text evaluation corpus. DEC-014 selects an optional local VITS-from-scratch training path for Hindi female neutral speech. **No trained checkpoint or active synthesis backend exists yet.** The former IndicF5 integration remains retired. No real CHITRA synthesis or Android inference is currently possible.
 
 ## Target processing path
 
@@ -208,3 +208,46 @@ The active CHITRA text boundary accepts only Devanagari Hindi (hi-IN). The previ
 Every VoiceKit.synthesize(VoiceRequest) call runs HindiOnlyFrontend first. VoiceKit then passes a PreparedHindiRequest containing normalized Devanagari text, word-level Hindi phoneme strings, rate, pitch, locale and output format to the provider contract. The phoneme sequence is now part of the model boundary, but its accuracy remains partial and needs a larger reviewed lexicon and medial-schwa work.
 
 The owner-approved future model path is a CHITRA-owned monolingual Hindi phone encoder, duration/prosody module, acoustic decoder and Hindi vocoder. This remains a design direction only: no neural model, vocoder, checkpoint, training loop or synthesis backend has been implemented. Training remains blocked by insufficient verified data and speaker-rights prerequisites. See docs/HINDI_ONLY_TTS_BLUEPRINT.md.
+
+
+## Language frontend v2 — implementation boundary
+
+The active optional Python frontend now includes Hindi lexical G2P regressions, conservative Romanized-Hindi transliteration, starter English and Marathi/Bengali/Tamil packs, locale-sensitive normalization guards and explicit unsupported-token reporting. These are partial text/IPA components only. They do not create audio and must not be represented as complete multilingual pronunciation or TTS support. IPA remains separate from the provider contract. Native-speaker review and held-out language-specific corpora remain required.
+
+## Training infrastructure boundary
+
+The candidate-neutral host preflight is read-only. It reports host facts but never installs dependencies, downloads models, accesses private voice data, or launches training. Optional training tools remain separate from the base dependency-free package. Model-specific PyTorch/CUDA pins, training loops and checkpoints remain blocked until a separately approved candidate and permission-cleared corpus exist.
+
+
+## Hindi-female dataset and training path (DEC-014)
+
+The offline training preparation path is separate from the runtime VoiceKit boundary:
+
+1. Authenticated acquisition of the pinned AI4Bharat Rasa Hindi dataset revision (CC-BY-4.0), after the owner accepts the Hugging Face access conditions.
+2. Filter Hindi + female + neutral rows only; resample to mono 22.05 kHz PCM-16; keep exact text and source metadata.
+3. Use an official training split with deterministic validation carved from train; preserve the official test split separately.
+4. Check transcript characters against the Hindi Devanagari inventory; never silently drop unsupported graphemes.
+5. Train VITS locally from random initialization with Coqui TTS 0.22.0. No checkpoint or hosted inference is silently loaded.
+6. Evaluate the test split and human-reviewed pronunciation before enabling any inference backend.
+
+Rasa uses a different studio female speaker from ASSET-007. It produces a Hindi-female baseline, not an owner voice clone. Target-speaker adaptation is separate and requires a larger, accurately transcribed ASSET-007 corpus. Audio, manifests, tokens and weights remain private and outside Git.
+## Active language scope correction — Hindi only (2026-12-26)
+
+The current active language frontend is Hindi (India, hi-IN) with Devanagari input only. Previous v2 Romanized-Hindi, Hinglish, English, Marathi, Bengali and Tamil starter paths are historical/deferred, not active support. Their partial pronunciation coverage could produce unreliable readings, so they are not exposed in the current registry. Latin-script words embedded in Devanagari Hindi text are reported as unsupported instead of guessed. Devanagari is also used by languages such as Marathi, so script detection alone cannot prove that every Devanagari input is Hindi. The IPA output remains diagnostic metadata and is not fed into VoiceKit. No active TTS backend exists.
+## Model-neutral inference orchestration contract (2026-12-26)
+
+A dependency-free orchestration layer has been added at `prototype/python/chitra_tts/inference.py`. It sits above the existing fail-closed `VoiceKit` contract and accepts only an explicitly injected provider.
+
+- **Text input:** `InferenceRequest` carries text, supported locale tag, rate, pitch, output format, delivery mode and a request ID. Both complete and streaming paths validate the same text/control constraints.
+- **Complete audio:** `generate()` returns one PCM-16 WAV only after reopening it with the standard-library WAV reader and checking compression, frame count, sample rate and channel metadata. It reports synthesis duration, audio duration and real-time factor.
+- **Streaming audio:** `stream()` is an optional, pull-based interface over ordered raw PCM-16LE chunks. It checks sequence numbers, chunk size, frame alignment and stable format. The first chunk's elapsed time is the first-audio latency measurement. Pull-based iteration provides backpressure; a consumer must stop playback if an exception is raised.
+- **Low-latency policy:** streaming is explicit opt-in. It never silently falls back to full-WAV synthesis. Audio already played cannot be recalled if a later chunk fails.
+- **Local execution gate:** provider runtime attestation must state a pinned model ID/revision, runtime, device, loaded state, verified artifact manifest SHA-256 and no network requirement. The adapter must actually hash/check every required file before reporting `artifacts_verified=true`; the contract validates the attestation fields but does not hash model files itself.
+- **Lifecycle:** optional provider `load()` / `unload()` hooks manage only the injected local model. No download, provider selection, cloud endpoint, system-TTS path or alternate speaker is added.
+
+**State boundary:** the orchestration contracts and deterministic test doubles are IMPLEMENTED in source; verification is pending CI. There is still no approved provider, model checkpoint or real speech output in CHITRA. The interface does not unblock M2 model selection or M3 offline inference.
+
+
+## Inference engine CI verification update (2026-12-26)
+
+The model-neutral inference contract and its deterministic tests passed GitHub Actions run #59 on Python 3.10 and 3.12. Both compile and dependency-free test steps succeeded. This moves the orchestration source contract to TESTED. It does not test or verify a real synthesis backend, model-file hashing, real-time performance, ASSET-007 voice identity, device execution or Android playback; those gates remain blocked.

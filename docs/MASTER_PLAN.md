@@ -1,7 +1,7 @@
 # MARK 39 — CHITRA TTS MODEL Master Plan
 
 Snapshot: 2026-12-26  
-Status: TTS contracts and reusable local utilities are retained; no active model candidate or synthesis backend is selected; no new model trained.
+Status: Hindi-female VITS from-scratch training path approved and implemented as scripts; gated corpus import and actual training have not run; no checkpoint or synthesis backend exists.
 
 ## 1. Mission
 Build a maintainable Hindi-first TTS engine that can run locally without hosted inference, has measurable speech quality, preserves the selected speaker identity only with required permission, and can later be evaluated for offline Android deployment. CHITRA is independent from MARK 37 JARVIS; JARVIS may consume a verified release later but is not the development workspace.
@@ -100,3 +100,40 @@ The pilot remains 34.29 seconds across four coarse VAD windows from one session.
 CHITRA is now strictly monolingual Hindi (hi-IN). English, Hinglish, Romanized Hindi, multilingual routing and other language packs are out of product scope. The owner has approved designing and implementing CHITRA-owned Hindi-only frontend and model components without importing a third-party model checkpoint. Indic NLP is reference material for language-processing functionality, not a speech model. IndicF5 remains retired. See docs/HINDI_ONLY_TTS_BLUEPRINT.md.
 
 The Hindi normalizer, G2P metadata and PreparedHindiRequest are now connected to VoiceKit. The frontend is partial and the repository still has no acoustic model, vocoder or real inference backend. The current private ASSET-007 intake is not sufficient for training; human transcript verification, more permission-cleared sessions, session-aware splits and training-specific speaker-rights review remain blocking gates.
+
+
+## M5 language frontend v2 update — 2026-12-26
+
+The dependency-free language frontend now has a wider partial foundation: Hindi lexical schwa/conjunct/nukta/nasal regressions, cautious Romanized-Hindi conversion, English starter dictionary/number routing, and starter Marathi/Bengali/Tamil G2P packs. These are text/IPA preparation paths, not synthesized multilingual speech or complete locale support. Native-speaker and held-out language reviews remain pending. IPA is not passed to VoiceKit or any future model without a separate accepted input contract.
+
+## Training infrastructure preparation — 2026-12-26
+
+A read-only Python/CPU/RAM/storage/NVIDIA/PyTorch/CUDA host inventory and isolated optional audio/data tools profile are available. This does not install a training stack, select a model, download weights, authorize speaker use or create a training run. Host-specific checks and model/data/rights approval remain separate gates.
+
+
+## M2.1 — Owner-approved Hindi-female baseline training path (2026-12-26)
+
+The owner directed that the first model be Hindi-only and female; English and other languages are deferred. DEC-014 records this scope. The chosen first training route is VITS from random initialization, using only female Hindi neutral rows from AI4Bharat Rasa (CC-BY-4.0) and Coqui TTS 0.22.0 as an optional local training toolkit.
+
+The source repository is gated on Hugging Face. The owner must accept its access conditions and provide a local read token before audio can be imported. The importer pins a source revision, filters language/gender/style, creates a deterministic validation subset from train, preserves official test separately, and records SHA-256 hashes. Partial imports are rejected by the trainer.
+
+The Rasa speaker is a separate studio female voice, not ASSET-007. It is suitable for a Hindi-female baseline, not for claiming owner voice identity. ASSET-007 adaptation requires additional clean, verified recordings from the same female speaker and separate session-disjoint evaluation.
+
+State: training path IMPLEMENTED in a feature branch; source import BLOCKED pending gated access; checkpoint NOT TRAINED; real inference NOT AVAILABLE. No hosted TTS API is used.
+## 2026-12-26 — Owner scope correction: Hindi only
+
+The active CHITRA language frontend is **Hindi (hi-IN) only**, accepting Devanagari input. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred. The earlier English dictionary was limited and the Romanized-Hindi fallback was approximate; exposing them would risk unreliable pronunciation. The current source reports Latin-script tokens in Hindi text as unsupported rather than guessing. Devanagari is shared across languages, so script detection alone does not prove the language is Hindi.
+
+M5 now focuses on Hindi normalization, lexicon coverage, schwa behavior, conjuncts, nukta, nasalization, native-speaker review and held-out pronunciation evaluation. Fresh CI is required for this Hindi-only source state; previous multilingual v2 CI is historical and does not validate these changes.
+## 2026-12-26 — Model-neutral inference orchestration foundation
+
+Added a provider-neutral Python inference façade for request validation, complete WAV structural checks, synthesis/real-time-factor metrics, optional ordered PCM streaming, first-audio timing, local runtime attestation and load/unload/stop lifecycle hooks. Streaming is pull-based and opt-in; it never falls back to complete generation.
+
+The façade has no default provider and no model-specific dependency. It requires the existing ASSET-007 identity, offline-only status and rights-verification contract, plus a loaded runtime whose artifact manifest has a SHA-256 and whose adapter attests that all files were checked offline. The adapter—not the façade—must compute and verify those actual file hashes.
+
+State: source foundation IMPLEMENTED; CI verification pending. This is not a real TTS model and does not generate audio without an approved provider. M2 remains BLOCKED pending a separate written owner-approved model decision; M3 real local WAV inference remains BLOCKED until M2 passes.
+
+
+## Inference orchestration CI result — 2026-12-26
+
+GitHub Actions run #59 passed the compile and dependency-free contract-test jobs on Python 3.10 and Python 3.12 for PR #14. The model-neutral orchestration source is now TESTED. Actual speech generation, stream latency, provider artifact verification, ASSET-007 review and local-device inference remain BLOCKED until an approved real provider is implemented.

@@ -38,7 +38,7 @@ At the owner's request, IndicF5 is removed from active CHITRA code and workflows
 ## DEC-012 — No automatic replacement model (2026-12-26)
 Do not replace IndicF5 with Indic-Speak, Piper, Android system TTS, a hosted provider or another model by default. The model-selection milestone remains BLOCKED until a separate written owner-approved decision records the new candidate's Hindi suitability, reference-speaker path, complete local/offline inference, source/code/data/model licences, speaker rights, artifact size, runtime dependencies and device feasibility. APPROVED.
 
-## DEC-013 — Local-only private voice dataset intake (2026-12-26)
+## DEC-014 — Local-only private voice dataset intake (2026-12-26)
 Owner request authorizes preparation of the supplied recording as a private local dataset intake only. The workflow may clean/segment/resample local working copies and produce a transcript template and manifest, but it must not publish private media/transcripts, call hosted ASR, train/fine-tune, create speaker embeddings or synthesize a likeness. Human transcript verification, recording/session coverage, rights re-review for the precise proposed use and a separately approved model remain mandatory gates. The first short pilot is not training-ready. APPROVED for local preparation only; training/adaptation/export remain BLOCKED.
 ## DEC-013 — Keep v1 language frontend dependency-free and model-agnostic (2026-12-26)
 
@@ -48,3 +48,31 @@ The owner explicitly requires CHITRA to support only Hindi. The active product c
 
 ## DEC-015 — CHITRA-owned Hindi-only model direction (2026-12-26)
 The owner asks to build CHITRA's own Hindi-only TTS rather than use a multilingual/third-party voice model. APPROVED for in-house Hindi frontend, model-boundary and acoustic-model/vocoder design. No external checkpoint, pretrained weights, source implementation or hosted service is approved by this decision. Actual neural model implementation, training, export and speaker-likeness release remain gated on sufficient verified Hindi data, training-specific ASSET-007 rights/provenance, model architecture review, hardware feasibility and a separate recorded training authorization. IndicF5 remains retired; no other model is silently substituted.
+
+
+## DEC-015 — Partial Romanized-Hindi and Indic frontend expansion (2026-12-26)
+
+Add optional, dependency-free text/IPA starter paths for Romanized Hindi, Hinglish routing, English starter lexicon/number normalization and Marathi/Bengali/Tamil script packs. These paths must preserve ambiguous tokens and disclose unsupported words. They are not complete language models or TTS synthesis. Each language remains partial until native-speaker review, a held-out corpus and separate quality acceptance pass. Keep IPA separate from the future provider input contract. APPROVED as a limited frontend milestone; not approval for model integration.
+
+## DEC-016 — Candidate-neutral training infrastructure only (2026-12-26)
+
+Provide a read-only host inventory and an optional isolated audio/data utility profile without selecting a model or installing model-specific dependencies. Do not pin PyTorch/TorchAudio/CUDA, download weights or start training until a replacement local candidate is separately approved and speaker/data permission, provenance, licence, hardware and evaluation gates pass. A successful host preflight is not model, dataset, training or release approval. APPROVED as infrastructure preparation only.
+
+
+## DEC-014 — First model is Hindi-only female VITS from scratch (2026-12-26)
+
+**Owner direction:** first deliverable is one Hindi female model; defer English and other languages. The owner identifies the supplied ASSET-007 recording as female.
+
+**Training choice:** VITS from random initialization using Coqui TTS 0.22.0 locally. Start with AI4Bharat Rasa Hindi female neutral speech only, pinned to revision 632f55c7ac590219d41cd7adffce5b440e4604f5, CC-BY-4.0. Hugging Face access is gated; the owner must accept the dataset conditions and authenticate locally. This does not authorize bypassing the gate.
+
+**Speaker boundary:** the Rasa studio speaker is not ASSET-007. A baseline trained on Rasa must not be called the owner's voice. Adapt ASSET-007 only later, using sufficient clean, verified same-speaker recordings and separate held-out evaluation.
+
+**Runtime boundary:** this decision authorizes the training recipe only. It does not enable hosted TTS, select a cloud service, or approve runtime inference. Training has not yet run and no checkpoint exists. Local/offline inference remains mandatory.
+## DEC-017 — Keep CHITRA's active language scope Hindi-only (2026-12-26)
+
+The active CHITRA language frontend must expose Hindi (India, hi-IN) only, using Devanagari input. Romanized-Hindi, Hinglish, English, Marathi, Bengali and Tamil packs are deferred from the active runtime because the previous starter implementations had incomplete pronunciation coverage or approximate transliteration. Do not include them merely to increase the language count. Latin-script tokens embedded in Devanagari Hindi text must be explicitly reported as unsupported, never silently guessed. Devanagari is shared by multiple languages and is not sufficient for reliable language identification by itself. Reconsider an additional language only after the Hindi baseline has native-speaker review and a separate owner-approved quality gate. This decision supersedes DEC-015's broader optional language-pack scope; historical implementation and CI records remain append-only. APPROVED by owner instruction.
+## DEC-014 — Add model-neutral inference orchestration without selecting a model (2026-12-26)
+
+Add a dependency-free inference façade above the existing `VoiceKit` contract. Support complete PCM-16 WAV validation and metrics, optional pull-based PCM streaming with strict chunk checks and first-audio timing, and load/unload hooks for an explicitly injected local provider. Require ASSET-007 identity, rights and offline status plus a loaded runtime attestation carrying a verified artifact-manifest SHA-256 and no network requirement. Streaming must not fall back silently to complete generation.
+
+This decision does **not** approve or select a TTS model/runtime, add a provider implementation, download weights, or claim real synthesis. M2 stays BLOCKED pending separate written owner approval; the provider adapter must perform actual per-file hash verification and pass local/offline inference gates. APPROVED for the model-neutral interface scope only.

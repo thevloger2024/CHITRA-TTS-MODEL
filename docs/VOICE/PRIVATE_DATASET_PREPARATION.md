@@ -75,3 +75,8 @@ The dataset helper now preserves unverified draft wording separately from verifi
 - No current model candidate is approved; IndicF5 remains retired by prior owner decision.
 
 No real TTS training/fine-tuning has been started. Starting one now would produce an untrustworthy result and conflict with the repository's no-automatic-model-selection and evidence rules.
+
+
+## v0.4 phrase-mapping correction — 2026-12-26
+
+The owner-controlled local package was corrected to align the four draft texts with the existing R4 phrase-level mapping to VAD segments. This addresses the earlier segment-to-text mismatch but does **not** establish verified labels: all four remain `verified=false`, manifest `text=null`, and the split remains unassigned. The mapping is phrase/segment-level; there are no word timestamps or independent forced-alignment results. The corrected v0.4 package remains outside Git and is not training-authorized.

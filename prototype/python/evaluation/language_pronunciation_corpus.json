@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Hindi-only text pronunciation regression seeds for CHITRA. IPA entries are development targets and require independent native-speaker/phonetics review before being treated as gold labels.",
+  "privacy": "No recordings, private transcripts, model weights or generated speech are included.",
+  "languages": {
+    "hi-IN": [
+      {"text": "नमस्ते", "ipa": "nə.məs.t̪eː", "category": "lexical-schwa"},
+      {"text": "कमल", "ipa": "kə.məl", "category": "medial-schwa"},
+      {"text": "नमक", "ipa": "nə.mək", "category": "medial-schwa"},
+      {"text": "लगभग", "ipa": "ləɡ.bʱəɡ", "category": "medial-schwa"},
+      {"text": "भारत", "ipa": "bʱaː.ɾət̪", "category": "final-schwa"},
+      {"text": "हिंदी", "ipa": "ɦɪn.d̪iː", "category": "nasalization"},
+      {"text": "धन्यवाद", "ipa": "d̪ʱən.jə.ʋaːd̪", "category": "conjunct"},
+      {"text": "कृपया", "ipa": "kɾɪ.pə.jaː", "category": "vocalic-r"},
+      {"text": "फ़ोन", "ipa": "foːn", "category": "nukta"},
+      {"text": "प्रश्न", "ipa": "pɾəʃ.nə", "category": "conjunct"},
+      {"text": "लड़की", "ipa": "ləɽ.kiː", "category": "nukta"},
+      {"text": "विद्यालय", "ipa": "ʋɪd̪.jaː.ləj", "category": "conjunct"},
+      {"text": "पुस्तक", "ipa": "pʊs.t̪ək", "category": "cluster"},
+      {"text": "कमरा", "ipa": "kəm.ɾaː", "category": "schwa-retention"}
+    ]
+  }
+}
