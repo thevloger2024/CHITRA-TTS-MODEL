@@ -364,3 +364,8 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Main CI run #163 passed 216 tests on Python 3.10 and 216 tests on Python 3.12.
 - The fix ensures one negative marker for negative INR values with more than two fractional digits while retaining all decimal digits.
 - No model, checkpoint, private voice asset, generated audio or runtime dependency changed.
+
+
+## 2026-12-26 — ASSET-007 R5 private archive preflight
+
+Added a local-only preflight that distinguishes archive CRC/SHA checks from manifest inventory completeness, segment WAV format, word-time integrity, Hindi-only transcript and permission/session-split readiness. The actual private R5 ZIP has valid CRC and 23/23 checksum entries but an inconsistent inventory: 28 declared paths, 22 archive data files, 15 missing paths, 9 unlisted files and one README size/SHA mismatch. The dataset remains blocked: only one source recording/34.29 seconds, estimated word times, transcript disagreements, Latin tokens and user-attested-only permission. PR #77 CI run #166 passed 224 tests on Python 3.10 and 3.12 using synthetic fixtures. No private media/transcripts were added and no training/speech generation was attempted.

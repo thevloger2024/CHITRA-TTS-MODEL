@@ -506,3 +506,13 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.12: **216/216 dependency-free tests PASS**; job completed successfully.
 - PR #72 regression tests cover `₹-1.234` and `₹-0.005`, exactly one negative marker and preservation of all fractional digits.
 - This verifies deterministic text/software contracts only; no gated Rasa data, real Coqui tokenizer/model, VITS training, target checkpoint or genuine speech was tested.
+
+
+## 2026-12-26 — ASSET-007 R5 archive preflight
+
+- Added chitra_tts.asset007_archive and scripts/validate_asset007_r5_archive.py. The tool opens the ZIP in place, checks CRC, SHA256 list coverage/hashes, exact package-inventory coverage, required segment WAV format, word-time structure and aggregate readiness gates. It never extracts, writes back, uploads or emits transcript/audio content.
+- Added synthetic ZIP tests for a valid package, checksum mismatch, declared-inventory mismatch, unsafe path rejection, private transcript redaction, overlapping session splits, user-attested-only permission and estimated/unverified word boundaries.
+- GitHub Actions PR run #166: Python 3.10 and 3.12 both passed editable package installation, compile, and 224/224 dependency-free tests.
+- The real private R5 audit is not a CI fixture and is not included in Git. It was checked locally using the Library archive only.
+- Actual R5 sanitized result: CRC PASS; 23/23 checksum entries PASS; inventory FAIL (28 declared, 22 archive data files, 15 missing, 9 unlisted, one present README size/SHA mismatch); four VAD WAVs technically PASS; 101 estimated word-time rows and zero verified boundaries; four transcript disagreement rows; 13 Latin tokens; one source recording/34.29 seconds; permission user-attested only; no session-disjoint split; training BLOCKED.
+- No real Coqui model, target checkpoint, training or synthesis is run by this validator.

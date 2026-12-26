@@ -213,3 +213,6 @@
 - prototype/python/tests/test_ethiodeploy_status_service.py — local HTTP/security contract tests.
 - docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md — status-only deployment decision.
 - Latest source CI run #153: editable package install, compile and 191 tests on Python 3.10 and Python 3.12.
+
+
+- ASSET-007 R5 private archive preflight: docs/VOICE/PRIVATE_DATASET_PREPARATION.md — local ZIP/checksum/inventory/readiness validator and actual R5 blockers.
