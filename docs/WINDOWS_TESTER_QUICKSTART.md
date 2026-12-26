@@ -17,7 +17,7 @@ flowchart TD
 
 ## 1. 🛠️ First-time setup
 
-The setup requires Windows PowerShell, Git for Windows, the Python Launcher (`py.exe`) and Python 3.10 x64. Existing Python versions can stay installed.
+The setup requires Windows PowerShell, Git for Windows, the Python Launcher (`py.exe`), Python 3.10 x64, FFmpeg and FFprobe, plus at least 8 GiB free disk space. Existing Python versions can stay installed.
 
 Check the prerequisites:
 
