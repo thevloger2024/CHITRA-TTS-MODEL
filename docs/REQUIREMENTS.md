@@ -87,3 +87,8 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 - CHI-057 through CHI-060 are tested at the request/metadata-contract level.
 - GitHub Actions run #48 verified the earlier 11-test version on Python 3.10 and 3.12; the 12-test CRLF-corrected version is verified separately in TESTING_HISTORY after run #54.
 - CHI-061 remains BLOCKED. Source CI does not synthesize speech or verify audible naturalness, real breathing, ASSET-007 similarity, or acoustic emotion/pitch/loudness effects.
+
+## Combined-branch verification update — 2026-12-26
+
+- After synchronizing with current main, GitHub Actions run #56 on merge commit d68ae4d3fc6641fe2ddcc1e8d8d2beef8e440188 passed both Python 3.10 and 3.12 compile/unit-test jobs.
+- CHI-057 through CHI-060 remain TESTED at source/metadata-contract level; CHI-061 remains BLOCKED until approved local inference and human listening validation.
