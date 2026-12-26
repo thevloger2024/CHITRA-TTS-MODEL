@@ -461,3 +461,13 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Opened [Issue #97](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/97) for all active contributors to announce owned files/tasks and acknowledge the rule.
 - Added connected developer-integration guidance while preserving repository privacy and MARK 38/39 separation.
 - Documentation/governance only; no source code, model, private data, weights or generated speech changed. No model-training or inference claim is made.
+
+## 2026-12-27 — CHI-087 bounded CPU-only VITS smoke samples
+
+- Added `limit_cpu_smoke_samples` to cap the CPU smoke path to at most 8 training and 2 validation samples.
+- Wired the selected lists immediately after Coqui dataset loading and before `Trainer` construction; CUDA runs retain all loaded samples.
+- Kept CHI-085's explicit `--allow-cpu --epochs 1 --batch-size 1` guard; CHI-087 closes the gap that a single epoch could still traverse the full dataset.
+- Added regression tests for deterministic CPU selection, the 8/2 caps, empty inputs and unchanged CUDA sample lists.
+- Updated the training runbook, README, status, roadmap, master plan, requirements, ownership board and audit records.
+- No dataset import, real training, checkpoint, inference, audio generation or private material was used. PR #100 CI result is pending; do not mark the change verified until both Python matrix jobs pass.
+
