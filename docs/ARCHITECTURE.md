@@ -2,7 +2,7 @@
 
 ## Current implementation boundary
 
-CHITRA contains dependency-free provider contracts, a fail-closed `VoiceKit`, local reference-audio utilities, WAV diagnostics and a Hindi text evaluation corpus. DEC-014 selects an optional local VITS-from-scratch training path for Hindi female neutral speech. **No trained checkpoint or active synthesis backend exists yet.** The former IndicF5 integration remains retired. No real CHITRA synthesis or Android inference is currently possible.
+CHITRA contains dependency-free provider contracts, a fail-closed `VoiceKit`, local reference-audio utilities, WAV diagnostics and a Hindi text evaluation corpus. DEC-019 selects an optional local VITS-from-scratch training path for Hindi female neutral speech. **No trained checkpoint or active synthesis backend exists yet.** The former IndicF5 integration remains retired. No real CHITRA synthesis or Android inference is currently possible.
 
 ## Target processing path
 
@@ -226,7 +226,7 @@ The active optional Python frontend now includes Hindi lexical G2P regressions, 
 The candidate-neutral host preflight is read-only. It reports host facts but never installs dependencies, downloads models, accesses private voice data, or launches training. Optional training tools remain separate from the base dependency-free package. Model-specific PyTorch/CUDA pins, training loops and checkpoints remain blocked until a separately approved candidate and permission-cleared corpus exist.
 
 
-## Hindi-female dataset and training path (DEC-014)
+## Hindi-female dataset and training path (DEC-019)
 
 The offline training preparation path is separate from the runtime VoiceKit boundary:
 

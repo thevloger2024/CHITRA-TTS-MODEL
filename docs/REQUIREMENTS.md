@@ -104,13 +104,13 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 
 | ID | Requirement | Current state | Evidence / acceptance |
 |---|---|---|---|
-| CHI-042 | First deliverable is Hindi-only female neutral-speech model; defer English and other languages | IMPLEMENTED as owner scope | DEC-014 and Hindi-female training document |
-| CHI-043 | Acquire only licence-cleared Hindi female neutral speech from pinned Rasa revision | BLOCKED | Importer exists; owner must accept gated Hugging Face conditions and authenticate |
-| CHI-044 | Keep train, validation and held-out test splits separate; record audio hashes and provenance | IMPLEMENTED in importer; execution pending | Local manifest and separate metadata files after full import |
-| CHI-045 | Train VITS from random initialization with grapheme coverage for Hindi script | IMPLEMENTED as training script; NOT RUN | Local Coqui recipe; checkpoint and held-out tests required |
-| CHI-046 | Cover vowels, consonants, matras, nukta forms, nasal marks, conjuncts and barakhadi prompts | IMPLEMENTED as inventory/script | Unit tests and real acoustic coverage still require verification |
-| CHI-047 | Keep Rasa baseline speaker separate from ASSET-007 and never claim identity equivalence | IMPLEMENTED as pipeline guard/documented gate | Separate speaker provenance and later target-speaker adaptation |
-| CHI-048 | Keep dataset files, transcripts, tokens, checkpoints and logs outside public Git | IMPLEMENTED as repository policy | Ignore rules plus repository/artifact scan |
+| CHI-063 | First deliverable is Hindi-only female neutral-speech model; defer English and other languages | IMPLEMENTED as owner scope | DEC-019 and Hindi-female training document |
+| CHI-064 | Acquire only licence-cleared Hindi female neutral speech from pinned Rasa revision | BLOCKED | Importer exists; owner must accept gated Hugging Face conditions and authenticate |
+| CHI-065 | Keep train, validation and held-out test splits separate; record audio hashes and provenance | IMPLEMENTED in importer; execution pending | Local manifest and separate metadata files after full import |
+| CHI-066 | Train VITS from random initialization with grapheme coverage for Hindi script | IMPLEMENTED as training script; NOT RUN | Local Coqui recipe; checkpoint and held-out tests required |
+| CHI-067 | Cover vowels, consonants, matras, nukta forms, nasal marks, conjuncts and barakhadi prompts | IMPLEMENTED as inventory/script | Unit tests and real acoustic coverage still require verification |
+| CHI-068 | Keep Rasa baseline speaker separate from ASSET-007 and never claim identity equivalence | IMPLEMENTED as pipeline guard/documented gate | Separate speaker provenance and later target-speaker adaptation |
+| CHI-069 | Keep dataset files, transcripts, tokens, checkpoints and logs outside public Git | IMPLEMENTED as repository policy | Ignore rules plus repository/artifact scan |
 
 ## Verification and scope notes
 
