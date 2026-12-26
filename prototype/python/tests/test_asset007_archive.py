@@ -29,7 +29,8 @@ def build_archive(
     split_overlap: bool = False, rights_ok: bool = True, word_boundary_valid: bool = True,
     readiness_status: str = "READY", splits_assigned: bool = True,
     empty_word_label: bool = False, bad_segment_duration: bool = False,
-    missing_review_file: bool = False,
+    missing_review_file: bool = False, private_unlisted_path: str | None = None,
+    consent_status: str = "INDEPENDENTLY_VERIFIED",
 ) -> None:
     files: dict[str, bytes] = {
         "audio/processed/segments/seg1.wav": wav_bytes(),
@@ -43,7 +44,7 @@ def build_archive(
             "audio/master/ASSET_007_source_master_24k_mono_pcm16.wav": {"full_scale_samples": 0}
         }).encode(),
         "consent/consent_status_user_attested.json": json.dumps({
-            "status": "INDEPENDENTLY_VERIFIED",
+            "status": consent_status,
             "speaker_identity_independently_verified": rights_ok,
             "signed_consent_document_present": rights_ok,
             "training_use_authorized": rights_ok,
@@ -91,6 +92,8 @@ def build_archive(
     }
     if missing_review_file:
         files.pop("review/transcript_disagreement_review.csv")
+    if private_unlisted_path:
+        files[private_unlisted_path] = b"private-marker-content"
     files["metadata/dataset_manifest_R5.json"] = json.dumps(manifest, ensure_ascii=False).encode()
     checksum_lines = []
     for name, raw in sorted(files.items()):
@@ -239,6 +242,54 @@ class Asset007ArchiveTests(unittest.TestCase):
             self.assertTrue(result["training_readiness"]["ready"])
             self.assertFalse(result["training_authorized"])
             self.assertTrue(result["rights_human_review_required"])
+
+    def test_report_never_returns_private_paths_or_unrecognized_consent_labels(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            secret_path = "transcripts/PRIVATE_IDENTIFIER_SENTINEL.txt"
+            secret_status = "PRIVATE_CONSENT_LABEL_SENTINEL"
+            build_archive(
+                archive,
+                private_unlisted_path=secret_path,
+                consent_status=secret_status,
+            )
+            result = validate_asset007_r5_archive(str(archive))
+            rendered = json.dumps(result, ensure_ascii=False)
+            self.assertNotIn(secret_path, rendered)
+            self.assertNotIn(secret_status, rendered)
+            self.assertNotIn("archive_name", result)
+            self.assertNotIn("declared_but_missing_files", result["dataset_manifest_inventory"])
+            self.assertNotIn("unlisted_archive_files", result["dataset_manifest_inventory"])
+            self.assertNotIn("hash_mismatch_files", result["checksum_manifest"])
+            self.assertEqual(result["speaker"]["permission_status"], "UNRECOGNIZED")
+
+    def test_missing_transcript_file_blocks_and_never_echoes_archive_text(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive)
+            # Rebuild the manifest with a non-existent transcript path while keeping the ZIP valid.
+            with zipfile.ZipFile(archive, "r") as source:
+                entries = {name: source.read(name) for name in source.namelist()}
+            manifest_name = ROOT + "metadata/dataset_manifest_R5.json"
+            manifest = json.loads(entries[manifest_name])
+            manifest["transcript"]["file"] = "transcripts/PRIVATE_MISSING_SENTINEL.txt"
+            entries[manifest_name] = json.dumps(manifest, ensure_ascii=False).encode()
+            # Update the self-referential checksum list entry set exactly as stored by the package format.
+            checksum_name = ROOT + "SHA256SUMS_R5.txt"
+            checksum_lines = []
+            for name, raw in sorted(entries.items()):
+                if name == checksum_name:
+                    continue
+                checksum_lines.append(f"{hashlib.sha256(raw).hexdigest()} *{name[len(ROOT):]}\\n")
+            entries[checksum_name] = "".join(checksum_lines).encode()
+            with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as writer:
+                for name, raw in entries.items():
+                    writer.writestr(name, raw)
+            result = validate_asset007_r5_archive(str(archive))
+            rendered = json.dumps(result, ensure_ascii=False)
+            self.assertIn("verified_transcript_file_missing_or_unreadable", result["training_readiness"]["blockers"])
+            self.assertNotIn("PRIVATE_MISSING_SENTINEL", rendered)
+            self.assertFalse(result["training_readiness"]["ready"])
 
     def test_report_never_returns_private_transcript_content(self):
         with tempfile.TemporaryDirectory() as folder:
