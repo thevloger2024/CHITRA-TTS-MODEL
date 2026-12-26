@@ -40,3 +40,8 @@ Added code for Hindi lexicon-first pronunciation and conservative final-schwa fa
 ## 2026-12-26 — M5 v2 CI verification
 
 The v2 frontend source is TESTED at code/unit-test level: GitHub Actions run #42 passed compileall and 70/70 tests on Python 3.10 and 3.12. Native-speaker Hindi/Romanized-Hindi review, complete language-specific phonology and held-out pronunciation evaluation remain open; M5 is PARTIAL, not VERIFIED.
+
+
+## 2026-12-26 — M5 scope correction: Hindi-only
+
+The current M5 active language target is Hindi (hi-IN) in Devanagari only. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred because the previous starter implementations did not meet a reliable pronunciation-quality bar. Prior v2 feature entries are historical. Next acceptance work is Hindi native-speaker review, a reviewed held-out corpus, error/coverage measurement and fresh CI for the Hindi-only code. No synthesis backend is active.
