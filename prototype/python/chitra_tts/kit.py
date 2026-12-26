@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 
 from .contracts import (
     DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, PreparedHindiRequest,
     VoiceAudio, VoiceBackend, VoiceRequest, VoiceStatus, VoiceUnavailableError,
 )
 from .prosody import ProsodyPlan, ProsodySettings, plan_prosody
+from .language import LanguageFrontend
 from .language import FrontendResult, HindiOnlyFrontend
 
 
@@ -23,6 +25,7 @@ class VoiceKit:
         if max_text_chars <= 0 or max_audio_bytes <= 0:
             raise ValueError("size limits must be positive")
         self._backend = backend
+        self._frontend = LanguageFrontend()
         self.voice_asset_id = voice_asset_id
         self.max_text_chars = max_text_chars
         self.max_audio_bytes = max_audio_bytes
@@ -55,12 +58,20 @@ class VoiceKit:
         return result
 
     def plan_prosody(self, request: VoiceRequest) -> ProsodyPlan:
+        """Plan Hindi pause/intonation/emotion metadata; does not synthesize audio."""
+        prepared = self._validate(request)
+        return plan_prosody(prepared, rate=request.rate, pitch=request.pitch,
         """Validate and plan prosody metadata; this method does not generate audio."""
         self._validate(request)
         return plan_prosody(request.text, rate=request.rate, pitch=request.pitch,
                              settings=request.prosody)
 
     def synthesize(self, request: VoiceRequest) -> VoiceAudio:
+        prepared_text = self._validate(request)
+        request = replace(request, text=prepared_text, language="hi-IN")
+        s = self.status()
+        if not s.ready:
+            raise VoiceUnavailableError(s.message or "Selected voice is unavailable.")
         self._validate(request)
         prepared = self.prepare_hindi_text(request.text)
         model_request = PreparedHindiRequest(
@@ -94,7 +105,7 @@ class VoiceKit:
         if self._backend is not None:
             self._backend.close()
 
-    def _validate(self, request: VoiceRequest) -> None:
+    def _validate(self, request: VoiceRequest) -> str:
         if not isinstance(request, VoiceRequest):
             raise TypeError("request must be a VoiceRequest")
         if not isinstance(request.text, str) or not request.text.strip():
@@ -111,3 +122,10 @@ class VoiceKit:
             raise ValueError("pitch must be finite and between 0.7 and 1.4")
         if not isinstance(request.prosody, ProsodySettings):
             raise TypeError("prosody must be a ProsodySettings instance")
+        prepared = self._frontend.process(request.text, request.language)
+        if prepared.phonemes.unsupported_tokens:
+            tokens = ", ".join(prepared.phonemes.unsupported_tokens[:8])
+            raise ValueError(
+                "CHITRA accepts Hindi in Devanagari only; unsupported Latin tokens: " + tokens
+            )
+        return prepared.normalized.normalized_text

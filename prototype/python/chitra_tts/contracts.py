@@ -1,11 +1,14 @@
 """Stable Hindi-only contracts for local CHITRA TTS providers."""
 from __future__ import annotations
 from dataclasses import dataclass, field
+
+from .prosody import ProsodySettings
 from typing import Protocol, runtime_checkable
 
 from .prosody import ProsodySettings
 
 DEFAULT_VOICE_ASSET_ID = "ASSET-007"
+SUPPORTED_LANGUAGES = frozenset({"auto", "hi-IN"})
 SUPPORTED_LANGUAGES = frozenset({"hi-IN"})
 
 
@@ -29,6 +32,7 @@ class PreparedHindiRequest:
     rate: float = 1.0
     pitch: float = 1.0
     output_format: str = "wav"
+    prosody: ProsodySettings = field(default_factory=ProsodySettings)
 
 
 @dataclass(frozen=True, slots=True)

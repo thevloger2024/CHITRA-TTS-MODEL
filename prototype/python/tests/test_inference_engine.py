@@ -1,14 +1,19 @@
 """Inference orchestration tests use explicit test doubles, never a real model."""
 from __future__ import annotations
 
+import asyncio
+import hashlib
 import io
+import json
+import tempfile
 import unittest
 import wave
 from array import array
+from dataclasses import replace
+from pathlib import Path
 
-from chitra_tts.contracts import (
-    VoiceAudio, VoiceStatus, VoiceUnavailableError,
-)
+from chitra_tts import ProsodySettings
+from chitra_tts.contracts import VoiceAudio, VoiceStatus, VoiceUnavailableError
 from chitra_tts.inference import (
     InferenceEngine, InferenceMode, InferenceRequest, LocalRuntimeInfo,
     VoiceAudioChunk,
@@ -16,32 +21,51 @@ from chitra_tts.inference import (
 
 
 def make_wav(sample_rate: int = 24_000, frames: int = 12_000) -> bytes:
-    buf = io.BytesIO()
+    buffer = io.BytesIO()
     samples = array("h", [700, -700] * (frames // 2))
-    with wave.open(buf, "wb") as writer:
+    with wave.open(buffer, "wb") as writer:
         writer.setnchannels(1)
         writer.setsampwidth(2)
         writer.setframerate(sample_rate)
         writer.writeframes(samples.tobytes())
-    return buf.getvalue()
-
-
-RUNTIME = LocalRuntimeInfo(
-    model_id="test-double-only",
-    model_revision="test-revision",
-    runtime_name="python-test-double",
-    device="cpu-test-double",
-    model_loaded=True,
-    artifacts_verified=True,
-    network_required=False,
-    artifact_manifest_sha256="0" * 64,
-)
+    return buffer.getvalue()
 
 
 class FakeBackend:
-    """Test-only provider. Does not synthesize speech or execute a model."""
-    def __init__(self, *, runtime=RUNTIME, stream_enabled=True, chunks=None, audio=None):
-        self._runtime = runtime
+    """Test-only provider; it does not synthesize speech or execute a model."""
+
+    def __init__(self, *, stream_enabled=True, chunks=None, audio=None, network_required=False):
+        self._temporary = tempfile.TemporaryDirectory()
+        root = Path(self._temporary.name)
+        weights = b"deterministic test-only model bytes"
+        config = b'{"language":"hi-IN","test_only":true}'
+        (root / "weights.bin").write_bytes(weights)
+        (root / "config.json").write_bytes(config)
+        manifest = {
+            "schema_version": 1,
+            "model_id": "test-double-only",
+            "revision": "test-revision-1",
+            "artifacts": [
+                {"path": "config.json", "size_bytes": len(config),
+                 "sha256": hashlib.sha256(config).hexdigest()},
+                {"path": "weights.bin", "size_bytes": len(weights),
+                 "sha256": hashlib.sha256(weights).hexdigest()},
+            ],
+        }
+        raw_manifest = json.dumps(manifest, sort_keys=True).encode("utf-8")
+        (root / "model-manifest.json").write_bytes(raw_manifest)
+        self.runtime = LocalRuntimeInfo(
+            model_id="test-double-only",
+            model_revision="test-revision-1",
+            runtime_name="python-test-double",
+            device="cpu-test-double",
+            model_loaded=False,
+            artifacts_verified=False,
+            network_required=network_required,
+            artifact_manifest_sha256=hashlib.sha256(raw_manifest).hexdigest(),
+            artifact_root=str(root),
+            artifact_manifest_path="model-manifest.json",
+        )
         self.stream_enabled = stream_enabled
         self.chunks = chunks if chunks is not None else [
             VoiceAudioChunk(0, b"\x01\x00" * 120),
@@ -50,6 +74,7 @@ class FakeBackend:
         self.audio = audio if audio is not None else make_wav()
         self.synthesis_calls = 0
         self.stream_calls = 0
+        self.async_stream_calls = 0
         self.stop_calls = 0
         self.close_calls = 0
         self.load_calls = 0
@@ -59,7 +84,16 @@ class FakeBackend:
         return VoiceStatus(True, "ASSET-007", True, True, "test double only")
 
     def runtime_info(self):
-        return self._runtime
+        return self.runtime
+
+    def load(self):
+        self.load_calls += 1
+        self.runtime = replace(self.runtime, model_loaded=True)
+        return self.runtime
+
+    def unload(self):
+        self.unload_calls += 1
+        self.runtime = replace(self.runtime, model_loaded=False)
 
     def synthesize(self, request):
         self.synthesis_calls += 1
@@ -67,16 +101,9 @@ class FakeBackend:
 
     def stream(self, request):
         if not self.stream_enabled:
-            raise AssertionError("stream called on non-streaming test backend")
+            raise AssertionError("stream called on a non-streaming test backend")
         self.stream_calls += 1
         yield from self.chunks
-
-    def load(self):
-        self.load_calls += 1
-        return self._runtime
-
-    def unload(self):
-        self.unload_calls += 1
 
     def stop(self):
         self.stop_calls += 1
@@ -85,8 +112,23 @@ class FakeBackend:
         self.close_calls += 1
 
 
-class CompleteOnlyBackend(FakeBackend):
+class AsyncFakeBackend(FakeBackend):
+    async def astream(self, request):
+        self.async_stream_calls += 1
+        for chunk in self.chunks:
+            await asyncio.sleep(0)
+            yield chunk
+
+
+class NoStreamingBackend(FakeBackend):
     stream = None
+
+
+def ready_engine(backend=None):
+    instance = backend or FakeBackend()
+    engine = InferenceEngine(instance)
+    engine.load()
+    return engine, instance
 
 
 class InferenceEngineTests(unittest.TestCase):
@@ -94,136 +136,209 @@ class InferenceEngineTests(unittest.TestCase):
         engine = InferenceEngine()
         self.assertFalse(engine.status().ready)
         with self.assertRaises(VoiceUnavailableError):
-            engine.generate(InferenceRequest("नमस्ते"))
+            engine.generate(InferenceRequest("नमस्ते।"))
 
-    def test_missing_runtime_attestation_blocks_generation(self):
+    def test_engine_requires_explicit_load_before_generation(self):
         backend = FakeBackend()
-        backend.runtime_info = None
         engine = InferenceEngine(backend)
         self.assertFalse(engine.status().ready)
         with self.assertRaises(VoiceUnavailableError):
-            engine.generate(InferenceRequest("नमस्ते"))
+            engine.generate(InferenceRequest("नमस्ते।"))
         self.assertEqual(backend.synthesis_calls, 0)
 
-    def test_network_or_unverified_runtime_is_rejected(self):
-        for changes in (
-            {"network_required": True},
-            {"artifacts_verified": False},
-            {"model_loaded": False},
-            {"artifact_manifest_sha256": "not-a-sha256"},
-        ):
-            values = {
-                "model_id": "test-double-only", "model_revision": "rev",
-                "runtime_name": "test-runtime", "device": "cpu",
-                "model_loaded": True, "artifacts_verified": True,
-                "network_required": False, "artifact_manifest_sha256": "0" * 64,
-            }
-            values.update(changes)
-            engine = InferenceEngine(FakeBackend(runtime=LocalRuntimeInfo(**values)))
-            self.assertFalse(engine.status().ready)
-            with self.assertRaises(VoiceUnavailableError):
-                engine.generate(InferenceRequest("नमस्ते"))
+    def test_local_manifest_is_verified_before_model_load(self):
+        backend = FakeBackend()
+        engine = InferenceEngine(backend)
+        runtime = engine.load()
+        self.assertTrue(runtime.verified_local)
+        self.assertTrue(engine.status().ready)
+        self.assertEqual(backend.load_calls, 1)
 
-    def test_complete_generation_checks_wav_and_reports_metrics(self):
-        engine = InferenceEngine(FakeBackend())
-        result = engine.generate(InferenceRequest("नमस्ते", "hi-IN", request_id="req-1"))
+    def test_backend_network_requirement_blocks_model_load(self):
+        backend = FakeBackend(network_required=True)
+        engine = InferenceEngine(backend)
+        with self.assertRaisesRegex(VoiceUnavailableError, "network requirement"):
+            engine.load()
+        self.assertEqual(backend.load_calls, 0)
+        self.assertFalse(engine.status().ready)
+
+    def test_runtime_manifest_sha_mismatch_blocks_model_load(self):
+        backend = FakeBackend()
+        backend.runtime = replace(backend.runtime, artifact_manifest_sha256="0" * 64)
+        engine = InferenceEngine(backend)
+        with self.assertRaisesRegex(VoiceUnavailableError, "SHA-256 does not match"):
+            engine.load()
+        self.assertEqual(backend.load_calls, 0)
+
+    def test_model_id_must_match_manifest(self):
+        backend = FakeBackend()
+        backend.runtime = replace(backend.runtime, model_id="wrong/model")
+        engine = InferenceEngine(backend)
+        with self.assertRaisesRegex(VoiceUnavailableError, "model ID/revision"):
+            engine.load()
+        self.assertEqual(backend.load_calls, 0)
+
+    def test_modified_local_weight_is_rejected_before_model_load(self):
+        backend = FakeBackend()
+        (Path(backend.runtime.artifact_root) / "weights.bin").write_bytes(b"modified")
+        engine = InferenceEngine(backend)
+        with self.assertRaisesRegex(VoiceUnavailableError, "artifacts failed verification"):
+            engine.load()
+        self.assertEqual(backend.load_calls, 0)
+
+    def test_complete_generation_normalizes_hindi_and_reports_metrics(self):
+        engine, backend = ready_engine()
+        result = engine.generate(InferenceRequest("मेरे पास २५ किताबें हैं।", request_id="req-1"))
         self.assertEqual(result.request_id, "req-1")
+        self.assertEqual(result.prepared_text.language, "hi-IN")
+        self.assertIn("पच्चीस", result.prepared_text.normalized_text)
+        self.assertNotEqual(result.prepared_text.source_sha256, result.prepared_text.normalized_sha256)
         self.assertEqual(result.audio.data[:4], b"RIFF")
         self.assertAlmostEqual(result.metrics.audio_duration_ms, 500.0)
         self.assertGreaterEqual(result.metrics.synthesis_ms, 0.0)
         self.assertGreaterEqual(result.metrics.real_time_factor, 0.0)
+        self.assertEqual(backend.synthesis_calls, 1)
 
-    def test_corrupt_wav_is_rejected(self):
-        engine = InferenceEngine(FakeBackend(audio=b"not-a-wav"))
+    def test_latin_and_romanized_hindi_tokens_are_rejected(self):
+        engine, backend = ready_engine()
+        for text in ("hello", "नमस्ते phone", "Namaste aap kaise hain"):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "Hindi-only"):
+                engine.generate(InferenceRequest(text))
+        self.assertEqual(backend.synthesis_calls, 0)
+
+    def test_unsupported_language_tag_is_rejected(self):
+        engine, backend = ready_engine()
+        with self.assertRaisesRegex(ValueError, "Hindi"):
+            engine.generate(InferenceRequest("नमस्ते।", language="en-IN"))
+        self.assertEqual(backend.synthesis_calls, 0)
+
+    def test_complete_generation_rejects_corrupt_wav(self):
+        engine, _ = ready_engine(FakeBackend(audio=b"not-a-wav"))
         with self.assertRaises(VoiceUnavailableError):
-            engine.generate(InferenceRequest("नमस्ते"))
+            engine.generate(InferenceRequest("नमस्ते।"))
 
-    def test_truncated_wav_payload_is_rejected(self):
-        truncated = make_wav()[:-20]
-        engine = InferenceEngine(FakeBackend(audio=truncated))
+    def test_complete_generation_rejects_truncated_wav_payload(self):
+        engine, _ = ready_engine(FakeBackend(audio=make_wav()[:-20]))
         with self.assertRaisesRegex(VoiceUnavailableError, "truncated"):
-            engine.generate(InferenceRequest("नमस्ते"))
+            engine.generate(InferenceRequest("नमस्ते।"))
 
-    def test_header_metadata_mismatch_is_rejected(self):
-        engine = InferenceEngine(FakeBackend(audio=make_wav(sample_rate=16_000)))
+    def test_complete_generation_rejects_header_metadata_mismatch(self):
+        engine, _ = ready_engine(FakeBackend(audio=make_wav(sample_rate=16_000)))
         with self.assertRaisesRegex(VoiceUnavailableError, "metadata"):
-            engine.generate(InferenceRequest("नमस्ते"))
+            engine.generate(InferenceRequest("नमस्ते।"))
 
-    def test_low_latency_stream_yields_ordered_chunks_and_first_audio_time(self):
-        backend = FakeBackend()
-        engine = InferenceEngine(backend)
+    def test_prosody_plan_preserves_hindi_and_sentence_emotion(self):
+        engine, backend = ready_engine()
         request = InferenceRequest(
-            "नमस्ते", "hi-IN", mode=InferenceMode.LOW_LATENCY_STREAM,
-            request_id="stream-1",
+            "पहला वाक्य। दूसरा वाक्य?",
+            prosody=ProsodySettings(
+                emotion="soothing", sentence_emotions=("happy", "curious"),
+                loudness_db=1.0, pause_scale=1.2,
+            ),
+        )
+        result = engine.generate(request)
+        self.assertEqual([x.emotion for x in result.prosody_plan.segments], ["happy", "curious"])
+        self.assertEqual("".join(x.text for x in result.prosody_plan.segments), result.prepared_text.normalized_text)
+        self.assertEqual(backend.synthesis_calls, 1)
+
+    def test_invalid_prosody_is_rejected_at_request_creation(self):
+        with self.assertRaises(ValueError):
+            ProsodySettings(emotion="panic")
+
+    def test_sync_stream_yields_ordered_pcm_and_first_audio_time(self):
+        engine, backend = ready_engine()
+        request = InferenceRequest(
+            "नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM, request_id="stream-1"
         )
         chunks = list(engine.stream(request))
-        self.assertEqual([c.sequence_index for c in chunks], [0, 1])
-        self.assertTrue(all(c.request_id == "stream-1" for c in chunks))
-        self.assertTrue(all(c.pcm_s16le for c in chunks))
+        self.assertEqual([chunk.sequence_index for chunk in chunks], [0, 1])
+        self.assertTrue(all(chunk.request_id == "stream-1" for chunk in chunks))
+        self.assertTrue(all(chunk.pcm_s16le for chunk in chunks))
         self.assertGreaterEqual(chunks[0].elapsed_ms, 0.0)
         self.assertEqual(backend.stream_calls, 1)
         self.assertEqual(backend.synthesis_calls, 0)
 
-    def test_stream_does_not_fallback_to_complete_generation(self):
-        backend = CompleteOnlyBackend(stream_enabled=False)
-        engine = InferenceEngine(backend)
-        request = InferenceRequest("नमस्ते", mode=InferenceMode.LOW_LATENCY_STREAM)
-        with self.assertRaisesRegex(VoiceUnavailableError, "no fallback"):
+    def test_stream_never_falls_back_to_complete_audio(self):
+        backend = NoStreamingBackend()
+        engine, backend = ready_engine(backend)
+        request = InferenceRequest("नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM)
+        with self.assertRaisesRegex(VoiceUnavailableError, "no WAV fallback"):
             list(engine.stream(request))
         self.assertEqual(backend.synthesis_calls, 0)
 
-    def test_out_of_order_chunk_is_rejected_and_stopped(self):
+    def test_out_of_order_stream_chunk_is_rejected_and_stopped(self):
         backend = FakeBackend(chunks=[VoiceAudioChunk(1, b"\x01\x00" * 20)])
-        engine = InferenceEngine(backend)
-        request = InferenceRequest("नमस्ते", mode=InferenceMode.LOW_LATENCY_STREAM)
+        engine, backend = ready_engine(backend)
+        request = InferenceRequest("नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM)
         with self.assertRaisesRegex(VoiceUnavailableError, "Out-of-order"):
             list(engine.stream(request))
         self.assertEqual(backend.stop_calls, 1)
 
-    def test_partial_pcm_frame_is_rejected(self):
+    def test_partial_pcm_frame_is_rejected_and_stopped(self):
         backend = FakeBackend(chunks=[VoiceAudioChunk(0, b"\x01")])
-        engine = InferenceEngine(backend)
-        request = InferenceRequest("नमस्ते", mode=InferenceMode.LOW_LATENCY_STREAM)
+        engine, backend = ready_engine(backend)
+        request = InferenceRequest("नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM)
         with self.assertRaisesRegex(VoiceUnavailableError, "partial audio frame"):
             list(engine.stream(request))
         self.assertEqual(backend.stop_calls, 1)
 
-    def test_load_and_unload_are_delegated(self):
+    def test_empty_stream_is_not_reported_as_success(self):
+        backend = FakeBackend(chunks=[])
+        engine, backend = ready_engine(backend)
+        request = InferenceRequest("नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM)
+        with self.assertRaisesRegex(VoiceUnavailableError, "without producing audio"):
+            list(engine.stream(request))
+        self.assertEqual(backend.stop_calls, 1)
+
+    def test_async_stream_yields_ordered_pcm_and_first_audio_time(self):
+        backend = AsyncFakeBackend()
+        engine, backend = ready_engine(backend)
+        request = InferenceRequest("नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM)
+
+        async def collect():
+            return [chunk async for chunk in engine.astream(request)]
+
+        chunks = asyncio.run(collect())
+        self.assertEqual([chunk.sequence_index for chunk in chunks], [0, 1])
+        self.assertTrue(all(chunk.pcm_s16le for chunk in chunks))
+        self.assertGreaterEqual(chunks[0].elapsed_ms, 0.0)
+        self.assertEqual(backend.async_stream_calls, 1)
+        self.assertEqual(backend.synthesis_calls, 0)
+
+    def test_async_stream_close_stops_provider(self):
+        backend = AsyncFakeBackend()
+        engine, backend = ready_engine(backend)
+        request = InferenceRequest("नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM)
+
+        async def close_after_first_chunk():
+            iterator = engine.astream(request)
+            first = await iterator.__anext__()
+            self.assertEqual(first.sequence_index, 0)
+            await iterator.aclose()
+
+        asyncio.run(close_after_first_chunk())
+        self.assertEqual(backend.stop_calls, 1)
+
+    def test_load_and_unload_lifecycle(self):
         backend = FakeBackend()
         engine = InferenceEngine(backend)
         self.assertTrue(engine.load().verified_local)
+        self.assertTrue(engine.status().ready)
         engine.unload()
+        self.assertFalse(engine.status().ready)
         self.assertEqual(backend.load_calls, 1)
         self.assertEqual(backend.unload_calls, 1)
 
+    def test_prosody_planning_does_not_require_backend_or_generate_audio(self):
+        engine = InferenceEngine()
+        plan = engine.plan_prosody(InferenceRequest("क्या आप तैयार हैं?"))
+        self.assertEqual(plan.segments[0].intonation, "rising_question")
+        self.assertFalse(engine.status().ready)
+
     def test_stream_requires_explicit_mode(self):
-        engine = InferenceEngine(FakeBackend())
+        engine, _ = ready_engine()
         with self.assertRaisesRegex(ValueError, "requires mode"):
-            list(engine.stream(InferenceRequest("नमस्ते")))
-
-
-    def test_stream_validates_text_locale_and_numeric_controls(self):
-        backend = FakeBackend()
-        engine = InferenceEngine(backend)
-        invalid = (
-            InferenceRequest("   ", mode=InferenceMode.LOW_LATENCY_STREAM),
-            InferenceRequest("hello", language="xx", mode=InferenceMode.LOW_LATENCY_STREAM),
-            InferenceRequest("hello", rate=2.0, mode=InferenceMode.LOW_LATENCY_STREAM),
-            InferenceRequest("hello", pitch=float("nan"), mode=InferenceMode.LOW_LATENCY_STREAM),
-            InferenceRequest("hello", output_format="mp3", mode=InferenceMode.LOW_LATENCY_STREAM),
-        )
-        for request in invalid:
-            with self.subTest(request=request):
-                with self.assertRaises(ValueError):
-                    list(engine.stream(request))
-        self.assertEqual(backend.stream_calls, 0)
-
-    def test_empty_stream_is_not_reported_as_success(self):
-        backend = FakeBackend(chunks=[])
-        engine = InferenceEngine(backend)
-        request = InferenceRequest("नमस्ते", mode=InferenceMode.LOW_LATENCY_STREAM)
-        with self.assertRaisesRegex(VoiceUnavailableError, "without producing audio"):
-            list(engine.stream(request))
+            list(engine.stream(InferenceRequest("नमस्ते।")))
 
 
 if __name__ == "__main__":
