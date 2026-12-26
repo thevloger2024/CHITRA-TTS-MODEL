@@ -950,4 +950,9 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Overall suite fails on eight CHI-090 summary-count cases that remain in main after test-only PR #102. This is a separate C2 task; production fix PR #103 passed 269/269 on both interpreters in run #221 but remains unmerged.
 - C2 will reapply its PR #104 change on a fresh branch after PR #103 merge, then rerun the full suite. No full-suite GREEN claim is made for PR #104 at this point.
 - Only synthetic error strings were used. No gated corpus, private transcript/audio, HF token, checkpoint or weight was accessed.
+## 2026-12-27 — CHI-092 documentation reconciliation handoff
+
+- Draft PR #105 contains only the six paths reserved by CHI-092; the changed-file list was checked against active C2 PR #103 and #104 and found no source/test overlap.
+- PR #105 has no Python workflow checks scheduled for the docs-only diff at the time of this record.
+- It remains draft and unmerged because current main's CHI-090 regression tests are red; C2's production follow-up PR #103 passed its own 269/269 Python 3.10/3.12 run but still needs owner merge. The docs PR must not be merged until the base is repaired and the full suite is green.
 
