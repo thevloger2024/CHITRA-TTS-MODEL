@@ -210,3 +210,17 @@ The active optional Python frontend now includes Hindi lexical G2P regressions, 
 ## Training infrastructure boundary
 
 The candidate-neutral host preflight is read-only. It reports host facts but never installs dependencies, downloads models, accesses private voice data, or launches training. Optional training tools remain separate from the base dependency-free package. Model-specific PyTorch/CUDA pins, training loops and checkpoints remain blocked until a separately approved candidate and permission-cleared corpus exist.
+
+
+## Model-neutral inference orchestration contract (2026-12-26)
+
+A dependency-free orchestration layer has been added at `prototype/python/chitra_tts/inference.py`. It sits above the existing fail-closed `VoiceKit` contract and accepts only an explicitly injected provider.
+
+- **Text input:** `InferenceRequest` carries text, supported locale tag, rate, pitch, output format, delivery mode and a request ID. Both complete and streaming paths validate the same text/control constraints.
+- **Complete audio:** `generate()` returns one PCM-16 WAV only after reopening it with the standard-library WAV reader and checking compression, frame count, sample rate and channel metadata. It reports synthesis duration, audio duration and real-time factor.
+- **Streaming audio:** `stream()` is an optional, pull-based interface over ordered raw PCM-16LE chunks. It checks sequence numbers, chunk size, frame alignment and stable format. The first chunk's elapsed time is the first-audio latency measurement. Pull-based iteration provides backpressure; a consumer must stop playback if an exception is raised.
+- **Low-latency policy:** streaming is explicit opt-in. It never silently falls back to full-WAV synthesis. Audio already played cannot be recalled if a later chunk fails.
+- **Local execution gate:** provider runtime attestation must state a pinned model ID/revision, runtime, device, loaded state, verified artifact manifest SHA-256 and no network requirement. The adapter must actually hash/check every required file before reporting `artifacts_verified=true`; the contract validates the attestation fields but does not hash model files itself.
+- **Lifecycle:** optional provider `load()` / `unload()` hooks manage only the injected local model. No download, provider selection, cloud endpoint, system-TTS path or alternate speaker is added.
+
+**State boundary:** the orchestration contracts and deterministic test doubles are IMPLEMENTED in source; verification is pending CI. There is still no approved provider, model checkpoint or real speech output in CHITRA. The interface does not unblock M2 model selection or M3 offline inference.

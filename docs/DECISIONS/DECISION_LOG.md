@@ -52,3 +52,10 @@ Add optional, dependency-free text/IPA starter paths for Romanized Hindi, Hingli
 ## DEC-016 — Candidate-neutral training infrastructure only (2026-12-26)
 
 Provide a read-only host inventory and an optional isolated audio/data utility profile without selecting a model or installing model-specific dependencies. Do not pin PyTorch/TorchAudio/CUDA, download weights or start training until a replacement local candidate is separately approved and speaker/data permission, provenance, licence, hardware and evaluation gates pass. A successful host preflight is not model, dataset, training or release approval. APPROVED as infrastructure preparation only.
+
+
+## DEC-014 — Add model-neutral inference orchestration without selecting a model (2026-12-26)
+
+Add a dependency-free inference façade above the existing `VoiceKit` contract. Support complete PCM-16 WAV validation and metrics, optional pull-based PCM streaming with strict chunk checks and first-audio timing, and load/unload hooks for an explicitly injected local provider. Require ASSET-007 identity, rights and offline status plus a loaded runtime attestation carrying a verified artifact-manifest SHA-256 and no network requirement. Streaming must not fall back silently to complete generation.
+
+This decision does **not** approve or select a TTS model/runtime, add a provider implementation, download weights, or claim real synthesis. M2 stays BLOCKED pending separate written owner approval; the provider adapter must perform actual per-file hash verification and pass local/offline inference gates. APPROVED for the model-neutral interface scope only.

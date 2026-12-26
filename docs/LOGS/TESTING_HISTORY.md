@@ -217,3 +217,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - The combined integration commit is expected to trigger the repository Python 3.10/3.12 workflow.
 - Until that workflow completes successfully, the integrated main state is CI-PENDING. Earlier feature-branch checks do not substitute for the combined-main run.
 - No real model inference, generated WAV, speaker-similarity, Android, or training result is claimed.
+
+
+## 2026-12-26 — Inference engine contract tests added
+
+- Added `tests/test_inference_engine.py` for no-backend fail-closed behavior, missing/unverified/network-dependent runtime rejection, complete-WAV framing and metadata checks, metrics, ordered streaming, first-chunk timing, no-fallback behavior, invalid chunk/frame handling and lifecycle delegation.
+- The new test provider and generated WAV fixture are deterministic test doubles; they are not a speech model or generated voice samples.
+- Compile and full Python 3.10/3.12 GitHub Actions matrix: PENDING at this log entry.
+- Real local inference, actual streaming, ASSET-007 listening, latency benchmarking and Android tests: NOT RUN; no approved backend exists.

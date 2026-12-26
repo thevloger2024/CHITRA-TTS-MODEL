@@ -42,3 +42,10 @@ The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Acti
 
 - Language frontend v2: IMPLEMENTED and tested in the Python 3.10/3.12 CI matrix on the feature revision; pronunciation coverage remains partial and native-speaker evaluation is pending.
 - Training host preflight: IMPLEMENTED and tested in the Python 3.10/3.12 CI matrix; actual owner-computer inventory, model/runtime approval and training remain BLOCKED.
+
+
+## 2026-12-26 — Inference orchestration foundation
+
+Added the model-neutral inference contract beneath M1: validated text/control requests; complete PCM-16 WAV validation; synthesis/audio-duration/real-time-factor metrics; optional ordered raw-PCM streaming with first-audio latency timing; bounded chunk validation; and local runtime load/unload/stop hooks. Streaming never falls back to complete generation, and local readiness requires a checksum-attested offline runtime.
+
+State: source implemented; CI pending. M1's new tests must pass on Python 3.10 and 3.12. M2 remains BLOCKED because no replacement model is approved; M3 remains BLOCKED because no real local inference backend or playable Hindi WAV exists. Do not report latency targets, real generation or streaming as verified from fake-provider tests.

@@ -237,3 +237,24 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Merged overlapping documentation into the current private-dataset-aware main baseline and renumbered CHI-039 through CHI-056 and DEC-014 through DEC-016 to avoid duplicate identifiers.
 - Preserved the local-only dataset boundary; no private audio, transcript, reference candidate, weights or generated speech was added to the repository.
 - CI source evidence is from the tested feature commits noted in TESTING_HISTORY; current combined main commit will receive its own CI run.
+
+
+## 2026-12-26 — Model-neutral inference orchestration audit
+
+### Before
+- Existing VoiceKit accepted text and returned complete audio from an injected provider, with fail-closed identity/offline/rights checks.
+- It had no reusable streaming API, local model load/unload contract, first-audio timing field or synthesis real-time-factor report.
+- The active model registry contained no selected model or backend following IndicF5 retirement.
+
+### Added
+- A model-neutral `InferenceEngine` with strict request validation for text, locale, rate, pitch, format and mode.
+- Complete PCM-16 WAV structural validation before the artifact is returned.
+- Optional ordered PCM-16LE streaming, bounded chunk checks, stable-format enforcement, first-audio timing and stop-on-error; no silent stream-to-complete fallback.
+- Local runtime attestation requiring model ID/revision, runtime, device, loaded state, a 64-character artifact-manifest SHA-256 and no network requirement.
+- Unit tests that use clearly labelled fake providers only.
+
+### Boundaries
+- No model candidate, concrete provider adapter, model weight, new third-party dependency, remote service, system-TTS fallback, alternate speaker or cloud path was introduced.
+- The runtime attestation contract does not itself hash model files; any future adapter must perform and document the real checks before setting its verified flag.
+- Source is implemented; CI verification is pending. Real synthesis, real streaming, speaker similarity, measured performance and Android inference remain NOT TESTED/BLOCKED.
+- Only CHITRA-TTS-MODEL was changed; MARK 37 JARVIS and MARK 38 VAANI remain untouched.
