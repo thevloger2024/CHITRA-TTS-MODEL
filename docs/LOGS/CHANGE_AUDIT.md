@@ -604,3 +604,19 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No dataset import, training run, checkpoint or hosted inference was started.
 - Only MARK 39 CHITRA was modified; MARK 38 VAANI was not touched.
 
+
+
+## 2026-12-26 — PR #63 numeric, INR and date/time normalization
+
+### Change
+- Leading-zero identifiers now retain every digit instead of collapsing to a quantity.
+- INR decimals up to two places are expanded as rupees and paise; greater precision remains explicitly spoken without rounding.
+- Zero-padded date/time components are normalized to natural Hindi number words.
+
+### Verification
+- PR #63 merged as `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Main CI run #160: Python 3.10 and 3.12 both passed editable installation, compile and 214/214 dependency-free tests.
+
+### Evidence boundary
+- This is text normalization, not an acoustic model change. No training, real model load, genuine speech WAV or native-speaker acoustic evaluation was performed.
+- No private audio, transcript, credentials, checkpoint or model weights were added.
