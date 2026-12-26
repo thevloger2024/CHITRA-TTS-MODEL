@@ -38,6 +38,8 @@ def clean_text(value: object) -> str:
     text = normalize_hindi_text(str(value or "")).replace(chr(13), " ").replace(chr(10), " ").strip()
     if not text or "|" in text or not any(0x0900 <= ord(c) <= 0x097F for c in text):
         raise ValueError("empty/invalid Hindi transcript")
+    if any(("A" <= c <= "Z") or ("a" <= c <= "z") for c in text):
+        raise ValueError("Latin/English letters are outside the Hindi-only training scope")
     missing = sorted({c for c in text if c not in ALLOWED})
     if missing:
         raise ValueError("unsupported graphemes: " + " ".join(repr(c) for c in missing))

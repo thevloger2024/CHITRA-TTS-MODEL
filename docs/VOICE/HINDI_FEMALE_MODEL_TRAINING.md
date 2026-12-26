@@ -1,5 +1,7 @@
 # Hindi-only female model training
 
+Decision: DEC-019.
+
 Owner direction dated 2026-12-26: first deliverable is one Hindi-only female voice model. English and other languages are deferred. The uploaded 36.6-second clip is identified by the owner as female. Runtime synthesis must remain local/offline; no hosted speech API.
 
 ## Selected first training path
@@ -33,3 +35,22 @@ Owner identifies the uploaded source as female Hindi. Its duration and unverifie
 - VITS checkpoint: not trained.
 - ASSET-007 adaptation: blocked pending more verified same-speaker audio.
 - Real synthesis/listening/held-out metrics/Android offline inference: not tested.
+
+
+## Mandatory local dataset preflight
+
+Before Coqui/PyTorch is imported, the trainer now calls the dependency-free
+`validate_rasa_hindi_female_dataset()` gate. It checks the pinned dataset
+revision and licence, female/neutral/Hindi provenance tags, every JSONL manifest
+record, one-to-one split membership, metadata text equality, held-out test
+separation, safe WAV paths, WAV SHA-256 digests and 22,050 Hz mono PCM-16 audio.
+Latin/English letters are rejected from both imported transcripts and the
+training package. A partial import, edited metadata file, replaced WAV or
+manifest mismatch stops training before model initialization.
+
+After accepting the Rasa dataset conditions in your own Hugging Face account
+and configuring `HF_TOKEN` locally, run the importer in a private local
+environment. Then run the trainer's preflight as part of the training command.
+The token and private corpus must never be committed or shared. The integrity
+tests use generated temporary WAV fixtures only; they do not contain Rasa or
+ASSET-007 recordings.

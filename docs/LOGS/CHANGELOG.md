@@ -172,3 +172,20 @@
 - Kept the in-house Hindi-only VITS direction and Hindi-only product contract unchanged; the active synthesis runtime remains None.
 - No model weights/source/dependencies, private voice data, generated audio, provider adapter or hosted API were added.
 - Hardware, ASSET-007 permission/reference, immutable checkpoint hash, full license review and actual offline inference remain blocked pending separate adoption approval.
+
+
+## 2026-12-26 — Hindi-female training decision and CI status reconciliation
+
+- Corrected the VITS baseline training decision reference to unique DEC-019; DEC-014 remains the model-neutral inference orchestration decision and DEC-017 remains the Hindi-only product-language scope decision.
+- Renumbered the new Hindi-female training requirements to CHI-063 through CHI-069 so they do not reuse earlier IDs.
+- Reconciled the roadmap and model registry: VITS training recipe is selected, but gated corpus import, training and checkpoint creation have not run; synthesis runtime remains unavailable.
+- The older repair PR #20 was closed as superseded by newer Hindi-pipeline repairs already on main.
+
+
+## 2026-12-26 — Hindi-only Rasa training data integrity guard
+
+- Added a standard-library validator for the pinned Rasa Hindi female-neutral import, including provenance, manifest, split isolation, CSV transcript matching, per-file SHA-256, safe paths and PCM-16 WAV properties.
+- Connected the validator to the VITS trainer before importing PyTorch/Coqui or initializing a model.
+- Rejected Latin/English letters in the Rasa importer to keep the training corpus aligned with the Hindi-only product scope.
+- Added generated-fixture tests for valid packages, altered WAVs, transcript mismatches, Latin text, path traversal and held-out test protection.
+- No gated corpus download or training was performed; CI is pending.
