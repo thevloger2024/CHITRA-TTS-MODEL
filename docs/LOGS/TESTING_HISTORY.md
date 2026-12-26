@@ -69,3 +69,10 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compile PASS; 32 tests PASS, one new static path assertion FAILED because the test expected a combined path literal while the PowerShell script intentionally composes it with nested Join-Path calls.
 - Corrected the static test to assert the actual two-step path construction; implementation behavior was not changed by this correction.
 - Python 3.10 run was still in progress when this correction was recorded; the rerun must pass both interpreter jobs before merge.
+
+
+## 2026-12-26 — Follow-up static assertion fix
+- Re-inspection showed the first attempt to rewrite the new test assertion had not replaced the stale expectation; the existing test file still expected a combined path literal.
+- Rewrote the test file to assert the actual nested Join-Path expressions used by both root entrypoints.
+- This is a test-only correction; no implementation paths or runtime behavior changed.
+- Latest-head CI is required before this PR can be merged.
