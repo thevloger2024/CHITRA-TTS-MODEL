@@ -301,3 +301,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #37: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/37.
 - No dataset import, checkpoint training, generated audio, local token, or private speaker material was used. MARK 38 VAANI was not touched.
 - PR CI was queued at this log entry; do not mark the change tested until the Python 3.10 and 3.12 jobs finish.
+
+
+## 2026-12-26 — Prepared Hindi inference contract consistency PR
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Initial branch `fix/inference-prepared-hindi-contract-20261226` was found behind concurrent main changes to the VITS backend and pack tooling; that PR branch is not the merge candidate.
+- Recreated the work on `fix/inference-prepared-hindi-current-main-20261226` from the refreshed main commit, preserving latest Coqui model-pack hardening and tests.
+- Change scope: canonical one-pass Hindi preparation and PreparedHindiRequest provider consistency, plus fail-closed Coqui streaming regression coverage and documentation/log reconciliation.
+- No force-push or destructive ref update was used. CI and final PR identifiers will be recorded after verification.
