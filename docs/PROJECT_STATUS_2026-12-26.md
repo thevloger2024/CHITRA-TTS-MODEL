@@ -2,61 +2,65 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Audit date:** 2026-12-26  
-**Latest main commit:** 65f07f0ba034fe9cf81f3a2c11b146874790b422
+**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
 
-## What is actually complete
+## Verified implementation
 
-| Area | Verified result | Boundary |
+| Area | State | Evidence boundary |
 |---|---|---|
-| Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
-| Python package | Main CI repair for two Rasa integrity assertions committed | Run #90 passed 139 tests on Python 3.10 and 139 on Python 3.12 before merge; run #91 is validating the merged repair |
-| Hindi frontend | Hindi-only normalization, supported numbers/dates/times/currency, punctuation and strict Devanagari input checks | Text/IPA processing only |
-| Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
-| VoiceKit/inference | Fail-closed provider, request, WAV, streaming, lifecycle and metrics contracts | Fake provider tests only; no real backend |
-| Natural voice features | Rate, pitch, loudness/emotion settings and pause/intonation/breath metadata | Metadata only; no audible effects verified |
-| Audio processing | Local reference preparation, WAV diagnostics and private VAD-segment helper | Technical checks only |
-| R5 private intake | ZIP integrity PASS; all 23 listed file checksums PASS; cleaned master and four segments pass technical format checks | Private Library only; no data added to Git |
-| R5 transcript work | Four phrases marked reviewed at phrase level | 101 word times are estimates, not forced alignment |
-| R5 permission | Consent record says user-attested permission was recorded | Not independent verification or a blanket distribution licence |
-| Dataset status | 34.29 seconds of VAD speech from one source session | All train/validation/test splits excluded; not training-ready |
-| First training path | DEC-019 selects local VITS from random initialization for Hindi-female-neutral baseline | Rasa import gated; no import/training/checkpoint |
-| New integrity gate | Pinned Rasa provenance/licence/filter/split/text/path/WAV/hash validator added and fixture-tested | Does not import or validate the real gated corpus until owner access is accepted |
-| Host preflight | Read-only host inventory tool and tests exist | Owner's PC/GPU/driver/RAM/storage not inspected |
-| Android design | Kotlin + Jetpack Compose and Liquid Glass documented | No Android source, APK or device inference |
+| Project identity | IMPLEMENTED | MARK 39 CHITRA; MARK 38 VAANI is separate. |
+| Hindi product frontend | TESTED | hi-IN Devanagari normalization, numeric/date/time/currency expansion, punctuation and explicit unsupported-token handling. |
+| Hindi G2P | PARTIAL / TESTED | Curated lexicon and conservative grapheme rules; native-speaker review, wider lexicon and held-out accuracy remain. |
+| VoiceKit and inference orchestration | TESTED | Fail-closed provider, input/output checks, lifecycle, complete/streaming contracts and metrics; unit tests use fake providers. |
+| Prosody | TESTED as metadata | Rate/pitch/loudness/emotion settings, pauses, intonation and optional breath markers. No claim of audible effects. |
+| WAV/audio helpers | TESTED | Reference prep, local diagnostics, VAD dataset helper and format/hash checks. |
+| Rasa dataset integrity gate | TESTED with fixtures | Pinned provenance/revision/licence/filter checks, manifest/split/text/path/WAV/SHA-256 checks and held-out test isolation. No real Rasa audio was imported. |
+| VITS training recipe | IMPLEMENTED as scripts; NOT RUN | Hindi-female-neutral VITS from random initialization using gated Rasa baseline data. No checkpoint. |
+| Local ASSET-007 Coqui VITS adapter | IMPLEMENTED / TESTED with fake synthesizer | Local-only loader, permission declaration gate, model metadata, artifact checksums, output WAV serialization and CLI. No real Coqui model loaded. |
+| Local model-pack helper | IMPLEMENTED / TESTED with synthetic fixtures | Private pack metadata/manifest and permission-template path. The helper does not create model weights or verify speaker identity. |
+| ASSET-007 real model/output | BLOCKED | No target checkpoint/model pack, no installed Coqui runtime and no genuine CHITRA WAV. |
+| R5 private intake | TECHNICAL CHECK PASS | ZIP integrity and 23/23 listed checksums pass; cleaned 24 kHz mono PCM-16 master and four VAD WAVs pass technical checks. |
+| R5 transcript | PARTIAL | Four phrases marked reviewed; 101 word boundaries are estimates, not forced alignment or training labels. |
+| R5 rights | BLOCKED for training/inference release | Permission record is user-attested only, not independent identity/rights verification. |
+| Android | PLANNED / BLOCKED | No Android source, APK, emulator or physical-device inference. |
 
-## Dataset and alignment
+## R5 dataset findings
 
-The newest private R5 manifest records one source recording and four VAD windows: 7.89, 3.24, 9.72 and 13.44 seconds, totaling 34.29 seconds of speech-window audio. All four phrase-level reviews are recorded. The 101-word time index is duration-weighted and marked estimated/not-for-training; no exact word-boundary accuracy is claimed. All dataset splits remain excluded pending permission and word-level QA.
+The private R5 manifest records one source recording and four VAD windows of 7.89, 3.24, 9.72 and 13.44 seconds (34.29 seconds total). Phrase-level review is recorded for all four. The 101-word timing index is duration-weighted and explicitly estimated/not-for-training. Train, validation and test splits remain excluded.
 
-The cleaned 24 kHz mono PCM-16 master is 36.614 seconds, peak -1.15 dBFS, with zero full-scale samples. The four VAD WAVs are mono 24 kHz PCM-16 and have no full-scale samples. The original source master has full-scale peaks. These are technical file checks, not transcript, identity or quality acceptance.
-
-Permission is marked user-attested only; identity and rights are not independently verified.
+The cleaned master is 36.614 seconds, mono 24 kHz PCM-16, peak -1.15 dBFS and zero full-scale samples. The four VAD WAVs are mono 24 kHz PCM-16 with no full-scale samples. The original source master has full-scale peaks. These are file-integrity/audio-level checks only; they do not establish word boundaries, speaker identity or legal rights.
 
 ## Training status
 
-- VITS training recipe is selected; trainer and importer scripts exist.
-- The new validator checks exact Rasa repository/config/revision/licence/filter summary, complete import marker, held-out test exclusion, split files, metadata/manifest equality, Devanagari text, path safety, WAV format/duration and per-file SHA-256 before model initialization.
-- CI validation uses temporary fake WAV fixtures. It does not contain Rasa audio or ASSET-007 audio.
-- Real import remains gated until the owner accepts Rasa conditions in their own Hugging Face account and sets HF_TOKEN locally. Do not send the token in chat.
-- No Rasa audio imported, no VITS training run, no checkpoint and no inference.
+1. The VITS-from-random-initialization recipe targets a Rasa Hindi-female-neutral **baseline speaker**. It is not ASSET-007.
+2. The Rasa importer is gated. The owner must accept the dataset conditions in their own Hugging Face account and authenticate locally. No HF token was requested or handled in chat.
+3. A fail-closed validator checks the imported dataset before Coqui/PyTorch/model initialization. CI uses temporary generated WAV fixtures only.
+4. The trainer has not run. No Rasa corpus import, checkpoint, training log or held-out score exists.
+5. The owner PC currently has no reported NVIDIA GPU, no `nvidia-smi`, no PyTorch in the tools venv and no CUDA. Coqui TTS 0.22.0 needs a separate Python 3.10/3.11 environment; Windows installation is unverified and CPU training unbenchmarked.
+6. ASSET-007 needs more clean multi-session recordings, exact word-level transcript alignment, separate training/adaptation rights review and its own target-speaker training/adaptation workflow.
 
-## Remaining blocked work
+## Local inference adapter status
 
-1. Owner accepts gated Rasa dataset conditions and authenticates locally.
-2. Import and validate the full female-neutral Hindi Rasa corpus; verify split counts and provenance.
-3. Complete ASSET-007 word-level transcript alignment and record more clean sessions; the current one-session pilot is too short for training/adaptation.
-4. Re-review speaker rights for the precise training/adaptation use.
-5. Capture actual owner-PC hardware/OS/driver/storage and then pin compatible training dependencies.
-6. Run VITS training and produce checkpoint, training logs and held-out metrics.
-7. Implement an approved offline inference backend and generate a genuine Hindi WAV.
-8. Conduct human listening for pronunciation, naturalness, prosody and target-speaker similarity separately.
-9. Build Android only after desktop acceptance; then verify the complete model graph, APK, airplane-mode inference and POCO M6 5G.
-10. Keep release blocked until licence, privacy, security, reproducibility and owner approvals pass.
+A separate Coqui TTS 0.22.0 VITS adapter accepts a local ASSET-007 pack with Devanagari character input, owner permission declaration and SHA-256 artifact manifest. It does not download models or use Rasa as a substitute speaker. Its fake-synthesizer tests verify software contracts only.
 
-## R5 archive disposition
+The permission JSON is an owner-supplied declaration. Its flags and evidence-hash format are checked mechanically, but the software cannot independently verify the underlying consent evidence or biometric identity. Human review and the private evidence remain required.
 
-The private R5 TTS execution pack contains historical WAV gates, a 55-case text suite, preflight and Maya/Mithi smoke scripts. It is retained as historical material only: Mithi is not ASSET-007 and Maya is not an adopted CHITRA backend. No smoke test or model download was run. See RESEARCH/ASSET007_TTS_EXECUTION_R5_DISPOSITION.md.
+Supported by this adapter: VITS duration-scale speech-rate control, prosody-planned digital pauses, and loudness gain. Explicitly unsupported: pitch shifting, non-neutral emotion, breath synthesis and streaming. These requests are rejected rather than silently ignored.
 
-## Separation from MARK 38
+## Remaining work, in order
 
-CHITRA is MARK 39 and VAANI is MARK 38. Current repository trees show no CHITRA code import/runtime dependency in VAANI and no identical tracked Git blobs. The VAANI speech-generation subsystem is maintained inside MARK 38 and is not supplied by CHITRA.
+1. Accept Rasa gated data terms and authenticate locally; import and verify all source/split hashes and licence attribution.
+2. Install-test a separate Python 3.10/3.11 environment for Coqui TTS 0.22.0 and matching PyTorch/TorchAudio. Do not install CUDA without compatible NVIDIA hardware/driver.
+3. Complete the Rasa baseline training run only after dataset, environment, rights and experiment authorization pass; retain the checkpoint privately.
+4. Build a separate ASSET-007 training/adaptation path after word-level transcript QA, more multi-session recordings, and training-specific rights review.
+5. Produce a permitted ASSET-007 checkpoint, create its private model pack and verify model-manifest revision/hash consistency.
+6. Load the real checkpoint with the local Coqui runtime, generate a genuine Hindi WAV and test with networking disabled.
+7. Perform human listening for intelligibility, pronunciation, naturalness, prosody and target-speaker similarity separately.
+8. Expand Hindi G2P with native-speaker review and held-out pronunciation evaluation.
+9. Build Android only after desktop acceptance; then verify model portability, APK and POCO M6 5G airplane-mode inference.
+10. Complete privacy, licensing, security, reproducibility, quality and owner release reviews.
+
+## Project boundary
+
+MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice media, transcripts, checkpoints, dependencies, runtime services, private assets or development logs.
