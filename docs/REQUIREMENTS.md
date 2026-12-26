@@ -50,8 +50,8 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-038 | Provide deterministic Unicode text normalization and punctuation-preserving sentence segmentation without external runtime services | IMPLEMENTED; CI pending | Unit tests for NFC, Devanagari digits, whitespace and sentence segments |
 | CHI-039 | Expand common Hindi/English numbers, decimals, percentages, ISO dates, clock times and currency markers using locale-aware rules | IMPLEMENTED; CI pending | Regression tests for Hindi/English and Indian grouping; ambiguous formats remain outside v1 |
 | CHI-040 | Provide Hindi Devanagari grapheme-to-IPA starter rules and reviewed common-word overrides | PARTIAL IMPLEMENTATION; CI pending | Unit tests plus future native-speaker/phonetics review; full schwa deletion and lexicon remain pending |
-| CHI-041 | Provide English pronunciation lookup without guessing unsupported words | PARTIAL IMPLEMENTATION; CI pending | Starter lexicon tests; unsupported Latin words must be returned explicitly |
-| CHI-042 | Provide an extensible locale/lexicon path for mixed and future multilingual input without claiming unimplemented language support | IMPLEMENTED; CI pending | Locale routing and custom-lexicon tests; each new locale needs its own rules and corpus |
+| CHI-041 | Provide English pronunciation lookup without guessing unsupported words | DEFERRED (Hindi-only scope) | Not included in the active language registry; reconsider only after Hindi quality gates |
+| CHI-042 | Provide an extensible locale/lexicon path for mixed and future multilingual input without claiming unimplemented language support | DEFERRED (Hindi-only scope) | Current registry exposes hi-IN only; any additional locale requires a separate owner-approved milestone |
 | CHI-043 | Keep language preparation independent from the selected voice/model and do not pass IPA to a backend without an approved input contract | IMPLEMENTED by separation | No synthesis backend exists; integration requires a separate reviewed adapter change |
 
 ## Language frontend verification update — 2026-12-26
@@ -69,9 +69,9 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | ID | Requirement | Initial state | Evidence / acceptance |
 |---|---|---|---|
 | CHI-044 | Improve Hindi IPA with curated schwa, conjunct, nukta and nasalization regressions | PARTIAL IMPLEMENTATION | Lexical overrides and conservative fallback tests; native-speaker review and a held-out gold corpus remain required |
-| CHI-045 | Convert common Romanized Hindi into Devanagari without silently altering ambiguous/unsupported tokens | IMPLEMENTED; CI pending | Lexicon + longest-match fallback; explicit unsupported-token reporting and mixed-English preservation |
-| CHI-046 | Add local Bengali and Tamil starter G2P packs and explicit Marathi Devanagari pack | PARTIAL IMPLEMENTATION; CI pending | Script routing, basic grapheme inventories and regression tests; locale-specific phonology remains incomplete |
-| CHI-047 | Prevent Hindi/English number-word rules from being applied to Marathi/Bengali/Tamil without locale data | IMPLEMENTED; CI pending | New packs preserve digits/date/time/currency forms and emit an explicit warning |
+| CHI-045 | Convert common Romanized Hindi into Devanagari without silently altering ambiguous/unsupported tokens | DEFERRED (Hindi-only scope) | Romanized-Hindi module removed from active source because fallback transliteration was approximate |
+| CHI-046 | Add local Bengali and Tamil starter G2P packs and explicit Marathi Devanagari pack | DEFERRED (Hindi-only scope) | These packs are not exposed or included in the active runtime registry |
+| CHI-047 | Prevent Hindi/English number-word rules from being applied to Marathi/Bengali/Tamil without locale data | DEFERRED (Hindi-only scope) | No Marathi/Bengali/Tamil language path is active in this milestone |
 | CHI-048 | Keep all language processing dependency-free/offline and keep IPA separate from TTS provider requests | IMPLEMENTED by design | Standard-library-only modules; no external API, model, download or backend added |
 
 ## Language frontend v2 verification — 2026-12-26
@@ -84,3 +84,8 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-047 | TESTED | Marathi/Bengali/Tamil numeric/date forms remain unchanged; no Hindi/English number reading is incorrectly borrowed |
 | CHI-048 | TESTED (source contract) | No network/API/model dependency added; IPA remains separate from VoiceKit |
 - Evidence: GitHub Actions run #42, 70/70 tests PASS on Python 3.10 and 3.12, including compileall. See LOGS/TESTING_HISTORY.md.
+
+  
+## Owner language scope correction — 2026-12-26
+
+DEC-015 supersedes the active multilingual direction in DEC-014. CHITRA's only active language pack is Hindi (hi-IN), with Devanagari input. CHI-041, CHI-042 and CHI-045–CHI-047 are deferred, not acceptance work for the current milestone. Latin tokens embedded in Hindi text must be explicitly reported as unsupported. The latest Hindi-only source change needs its own fresh Python 3.10/3.12 CI result; prior v2 CI evidence is historical and must not be reused.
