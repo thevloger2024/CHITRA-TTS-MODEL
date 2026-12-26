@@ -192,3 +192,14 @@ A host probe cannot verify the remaining owner, data, rights, dependency or runt
 The local Coqui VITS adapter and Hindi WAV CLI are now part of main. The adapter is not a trained checkpoint; it requires a separately prepared and permission-cleared ASSET-007 VITS pack. No actual Coqui model load, real speech generation or CPU training benchmark has been performed on the owner PC.
 
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
+
+
+## Authoritative owner-PC and CI status — 2026-12-26
+
+Recorded preflight: Windows 11; Python 3.12.10 tools venv; Intel CPU, 12 logical cores; 31.59 GiB RAM; 15.79 GiB available RAM; 169.99 GiB free storage; no NVIDIA GPU/nvidia-smi; no PyTorch/CUDA in tools venv.
+
+Coqui TTS 0.22.0 requires Python 3.10 or 3.11. A separate .venv-vits is not install-tested on native Windows. CPU training is unbenchmarked; do not assume performance or install CUDA without compatible NVIDIA hardware/driver.
+
+Main CI run #153 installed the editable package without runtime dependencies, compiled source and scripts, and passed 191 tests on Python 3.10 and 191 on Python 3.12. It does not install the Coqui/PyTorch model runtime or prove a checkpoint/training run.
+
+The gated Rasa baseline has not been imported/trained. The ASSET-007 R5 pilot remains one session with 34.29 seconds of VAD speech; its 101 word time values are estimated/not-for-training. Permission is user-attested only.

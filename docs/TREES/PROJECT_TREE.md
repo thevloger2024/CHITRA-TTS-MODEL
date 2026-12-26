@@ -1,80 +1,8 @@
 # CHITRA Repository Tree — Current Main
 
-~~~text
-/
-├── .github/
-│   ├── workflows/python-tests.yml
-│   └── pull_request_template.md
-├── AGENTS.md
-├── PROJECT_RULES.md
-├── README.md
-├── MARK_PROJECT_REGISTRY.md
-├── LICENSES_AND_ATTRIBUTIONS.md
-├── SECURITY.md
-├── PROVENANCE.md
-├── .gitignore
-├── .gitattributes
-├── docs/
-│   ├── INDEX.md
-│   ├── WINDOWS_TESTER_QUICKSTART.md
-│   ├── TESTING_RUNBOOK.md
-│   ├── TESTING_LISTENING_REVIEW_TEMPLATE.md
-│   ├── MASTER_PLAN.md
-│   ├── ARCHITECTURE.md
-│   ├── REQUIREMENTS.md
-│   ├── ROADMAP.md
-│   ├── GOOGLE_AI_STUDIO_MASTER_PROMPT.md
-│   ├── DECISIONS/DECISION_LOG.md
-│   ├── REGISTRIES/
-│   ├── VOICE/ASSET-007_STATUS_RECONCILIATION.md
-│   ├── TREES/PROJECT_TREE.md
-│   ├── RESEARCH/
-│   │   ├── CURRENT_MODEL_REASSESSMENT_2026-12-26.md (ARCHIVED)
-│   │   ├── UPSTREAM_SOURCE_INDEX.md
-│   │   ├── JARVIS_TTS_RESEARCH_2026/ (original eight-file snapshot)
-│   │   └── JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md
-│   └── LOGS/
-│       ├── CHANGELOG.md
-│       ├── CHANGE_AUDIT.md
-│       ├── TESTING_HISTORY.md
-│       └── GIT_SYNC_HISTORY.md
-└── prototype/python/
-    ├── README.md
-    ├── pyproject.toml
-    ├── requirements-training-tools.txt
-    ├── requirements-training-audio.txt
-    ├── requirements-training-monitoring.txt
-    ├── chitra_tts/
-    │   ├── __init__.py
-    │   ├── audio_diagnostics.py
-    │   ├── evaluation.py
-    │   ├── local_io.py
-    │   ├── contracts.py
-    │   ├── kit.py
-    │   └── backends/__init__.py (no active provider)
-    ├── reference_audio.py
-    ├── scripts/prepare_reference_audio.ps1
-    ├── evaluation/
-    │   ├── README.md
-    │   └── hindi_baseline_corpus.json
-    ├── tests/
-    │   ├── test_audio_diagnostics.py
-    │   ├── test_hindi_evaluation.py
-    │   ├── test_local_io.py
-    │   ├── test_reference_audio.py
-    │   └── test_voice_kit.py
-    ├── models/README.md
-    ├── private_voice/README.md
-    └── output/README.md
-~~~
-
-## Retired active paths
-The IndicF5 backend, model-integrity loader, model downloader/setup scripts, model-bound synthesis example, candidate-specific Windows GUI/launchers and their tests were removed by DEC-011. They remain recoverable from Git history; no private voice media or model weights were deleted because none were present in the tracked repository tree.
-
-The Hindi corpus is text-only. The remaining evaluation runner accepts an injected backend, but current CI uses fake backends only; no real synthesis is available.
-**Snapshot:** 2026-12-26  
-**Main at start of this tree refresh:** `fdfa35a74ab81e7815ca84bc5d44629f7403b1d5`  
-**Tracked file blobs before this documentation commit:** 118. Private voice recordings, exact transcripts, permissions, credentials, model weights and generated speech are excluded by design.
+Snapshot: 2026-12-26  
+Main commit at capture: c368c42ba5c673c71ca8afce75a2678d1a22056d  
+Tracked file blobs: 128. Private media, credentials, permissions, embeddings, model weights and generated speech remain outside Git.
 
 ## Tracked paths
 
@@ -90,7 +18,14 @@ PROJECT_RULES.md
 PROVENANCE.md
 README.md
 SECURITY.md
+deployment/__init__.py
+deployment/ethiodeploy/README.md
+deployment/ethiodeploy/__init__.py
+deployment/ethiodeploy/status_service.py
 docs/ARCHITECTURE.md
+docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md
+docs/CHAT_HISTORY/INDEX.md
+docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md
 docs/DECISIONS/DECISION_INDEX.md
 docs/DECISIONS/DECISION_LOG.md
 docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md
@@ -106,6 +41,7 @@ docs/NATURAL_VOICE_FEATURES.md
 docs/PROJECT_STATUS_2026-12-26.md
 docs/REGISTRIES/ASSET_REGISTRY.md
 docs/REGISTRIES/DEPENDENCY_REGISTRY.md
+docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md
 docs/REGISTRIES/MODEL_REGISTRY.md
 docs/REQUIREMENTS.md
 docs/RESEARCH/ASSET007_TTS_EXECUTION_R5_DISPOSITION.md
@@ -131,6 +67,7 @@ docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md
 docs/VOICE/LOCAL_VITS_BACKEND.md
 docs/VOICE/PRIVATE_DATASET_PREPARATION.md
 docs/WINDOWS_TESTER_QUICKSTART.md
+main.py
 prototype/python/README.md
 prototype/python/chitra_tts/__init__.py
 prototype/python/chitra_tts/artifact_manifest.py
@@ -176,6 +113,7 @@ prototype/python/scripts/train_hindi_female_vits.py
 prototype/python/templates/voice-permission.template.json
 prototype/python/tests/test_artifact_manifest.py
 prototype/python/tests/test_audio_diagnostics.py
+prototype/python/tests/test_ethiodeploy_status_service.py
 prototype/python/tests/test_hindi_evaluation.py
 prototype/python/tests/test_hindi_inventory.py
 prototype/python/tests/test_inference_engine.py
@@ -199,36 +137,13 @@ prototype/python/training/requirements-data.txt
 prototype/python/training/requirements-training.txt
 ~~~
 
-- prototype/python/scripts/synthesize_hindi.py — local-only Hindi WAV generation command.
-- prototype/python/tests/test_synthesize_hindi_cli.py — text-file input and no-overwrite output tests.
+## Scope notes
 
-
-## EthioDeploy status-only addition
-- `main.py` — minimal deployment entrypoint; starts the status-only service.
-- `deployment/__init__.py` and `deployment/ethiodeploy/__init__.py` — deployment package markers.
-- `deployment/ethiodeploy/status_service.py` — standard-library HTTP health/status surface; no text/audio input or synthesis route.
-- `deployment/ethiodeploy/README.md` — owner-run deployment guide and free-tier constraints.
-- `prototype/python/tests/test_ethiodeploy_status_service.py` — seven local HTTP and fail-closed tests.
-- `docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md` — deployment policy boundary.
-    docs/TRAINING_INFRASTRUCTURE.md
-    prototype/python/requirements-training-tools.txt
-    prototype/python/requirements-training-audio.txt
-    prototype/python/requirements-training-monitoring.txt
-    prototype/python/chitra_tts/training_preflight.py
-    prototype/python/tests/test_training_preflight.py
-## Current scope and exclusions
-
-- Product text input is Devanagari Hindi (hi-IN) only.
-- Active source includes spoken-Hindi training text normalization, Devanagari character inventory, Rasa dataset validation, VITS baseline training script, and local ASSET-007 Coqui VITS adapter/model-pack CLI.
-- Main CI run #123 passed 175 tests on Python 3.10 and 175 on Python 3.12.
-- No trained ASSET-007 checkpoint or real CHITRA-generated WAV exists.
-- Gated Rasa baseline has not been imported/trained; Rasa is not ASSET-007.
-- Private R5 ASSET-007 media remains outside Git; phrase review is recorded but word timing estimates are not training labels.
-- MARK 38 VAANI S2S is a separate project. Never copy its code, data or runtime into CHITRA.
-
-## Conversation archive addition — 2026-12-26
-```text
-docs/CHAT_HISTORY/INDEX.md
-docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md
-```
-These files contain dated, evidence-labelled conversation summaries and terminal-log provenance only. They contain no private audio, exact private transcripts, credentials, embeddings, model weights or MARK 38 VAANI project material.
+- MARK 39 CHITRA accepts Devanagari Hindi (hi-IN) only.
+- Source includes spoken-Hindi text normalization, Devanagari VITS inventory, Rasa importer/validator, duplicate-audio checks, VITS baseline trainer and local ASSET-007 Coqui VITS adapter.
+- Inference reuses a PreparedHindiRequest across complete and provider-streaming interfaces; Coqui itself does not stream.
+- EthioDeploy service is health/status only, with synthesis permanently unavailable.
+- Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and Python 3.12.
+- No trained ASSET-007 checkpoint or genuine CHITRA-generated Hindi WAV exists.
+- Rasa gated baseline has not been imported/trained; it is not ASSET-007.
+- MARK 38 VAANI S2S is a separate repository and must not be merged into CHITRA.

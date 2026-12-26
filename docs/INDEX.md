@@ -191,3 +191,13 @@
 - CHAT_HISTORY/INDEX.md — chronological archive index and inclusion rules.
 - CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md — available TTS conversation summaries, IST timestamps, PowerShell setup/error/test evidence, consolidated owner requirements, decisions, research links, source-code map, current status and next-step plan.
 - The archive is not a full account-wide ChatGPT export; exact timestamps absent from source metadata are marked unavailable. Private media, transcripts, credentials and weights are excluded.
+
+
+## Current main additions — 2026-12-26
+
+- deployment/ethiodeploy/README.md and status_service.py — status/health endpoints only; no text/audio or TTS.
+- prototype/python/chitra_tts/local_io.py — exact transcript input and exclusive local file creation.
+- prototype/python/chitra_tts/training_text.py — spoken-Hindi training transcript normalization.
+- prototype/python/tests/test_ethiodeploy_status_service.py — local HTTP/security contract tests.
+- docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md — no-synthesis deployment boundary.
+- Latest CI run #153: editable install, compile and 191/191 tests on Python 3.10 and Python 3.12.

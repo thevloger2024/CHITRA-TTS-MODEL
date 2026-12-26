@@ -106,3 +106,10 @@ No dependency adds a hosted API, model-hub download, telemetry or online fallbac
 | PyTorch / TorchAudio | Matching CPU or CUDA runtime | Owner-managed local installation; exact compatible versions must be recorded on the target host |
 
 The adapter imports Coqui lazily after local bundle checks. It does not call a model hub, downloader, hosted TTS API or network fallback. Model weights are never stored in Git.
+
+
+## Current main CI and runtime boundary — 2026-12-26
+
+Main CI run #153 passed editable package installation, compile and 191 dependency-free tests on Python 3.10 and 191 on Python 3.12. The job does not install Coqui TTS, PyTorch or TorchAudio model-runtime dependencies.
+
+The Coqui VITS adapter and Hindi CLI are source implementations for a local ASSET-007 checkpoint; no target checkpoint is supplied or loaded. Rasa baseline import/training is still gated. EthioDeploy is status-only and is not a hosted TTS runtime.

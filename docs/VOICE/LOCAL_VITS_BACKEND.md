@@ -91,3 +91,10 @@ The latest recorded owner-PC preflight reports Windows 11, Python 3.12.10 tools 
 ## Spoken-Hindi training text
 
 The Rasa importer now calls `normalize_hindi_training_text()` before creating metadata. Supported numerals, dates, times, currency and punctuation are converted into spoken Devanagari Hindi. Latin/Hinglish text, other scripts and unsupported graphemes are rejected. The VITS training alphabet excludes Latin letters and ASCII digits. CI covers representative text cases; this does not prove complete spoken-form coverage or acoustic pronunciation quality.
+
+
+## Authoritative current verification — 2026-12-26
+
+Main CI run #153 passed editable package installation, compile and 191/191 tests on Python 3.10 and 191/191 on Python 3.12. Backend tests use fake synthesizers and synthetic model-pack data; no real Coqui weights or ASSET-007 checkpoint were loaded. The adapter is source-complete for its declared controls but no target pack is available. Coqui VITS does not stream and rejects streaming requests. No genuine CHITRA Hindi WAV or speaker-similarity result exists.
+
+Do not confuse adapter software or a checksum manifest with a trained model. ASSET-007 permission metadata is a local attestation gate, not independent rights/identity verification.
