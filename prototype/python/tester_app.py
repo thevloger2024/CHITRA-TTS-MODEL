@@ -17,6 +17,7 @@ os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 
 from chitra_tts.audio_diagnostics import AudioDiagnosticsError, analyze_wav
 from chitra_tts.evaluation import DEFAULT_OUTPUT_ROOT, run_hindi_evaluation
+from chitra_tts.model_integrity import verify_model_manifest
 from chitra_tts import (
     DEFAULT_VOICE_ASSET_ID,
     IndicF5Backend,
@@ -248,17 +249,23 @@ class ChitraTester:
             self.status_var.set(f"Reference blocked: {exc}")
 
     def _refresh_model_status(self) -> None:
-        config = MODEL_DIR / "config.json"
         weights = MODEL_DIR / "model.safetensors"
-        if config.is_file() and weights.is_file():
+        if weights.is_file():
+            valid, integrity_message = verify_model_manifest(MODEL_DIR, verify_hashes=False)
+            if valid:
+                self.model_status_label.config(
+                    text=f"Pinned model files found ({weights.stat().st_size / (1024**3):.2f} GiB weights). "
+                         "Manifest and sizes OK; full SHA-256 is checked before model load."
+                )
+                return
             self.model_status_label.config(
-                text=f"Model files found ({weights.stat().st_size / (1024**3):.2f} GiB weights). "
-                     "First real synthesis still needs testing."
+                text=f"Model files are not verified: {integrity_message} "
+                     "Run SETUP-CHITRA-TEST.ps1 and review the download result."
             )
         else:
             self.model_status_label.config(
                 text="Model missing. पहले SETUP-CHITRA-TEST.ps1 चलाएँ; official pinned model "
-                     "लगभग 1.4 GB (करीब 1.31 GiB) weights download करेगा।"
+                     "लगभग 1.31 GiB weights download करेगा।"
             )
 
     def _analyze_output(self) -> None:
@@ -298,8 +305,12 @@ class ChitraTester:
                 raise ValueError("Voice permission acknowledgement tick करना जरूरी है।")
             if not self.terms_var.get():
                 raise ValueError("IndicF5 terms acknowledgement tick करना जरूरी है।")
-            if not (MODEL_DIR / "config.json").is_file() or not (MODEL_DIR / "model.safetensors").is_file():
-                raise ValueError("Local IndicF5 model नहीं मिला। पहले SETUP-CHITRA-TEST.ps1 चलाएँ।")
+            model_ready, model_message = verify_model_manifest(MODEL_DIR, verify_hashes=False)
+            if not model_ready:
+                raise ValueError(
+                    f"Local IndicF5 model verify नहीं हुआ: {model_message} "
+                    "पहले SETUP-CHITRA-TEST.ps1 चलाएँ।"
+                )
         except (ValueError, OSError, ReferenceAudioError) as exc:
             messagebox.showwarning("Cannot generate yet", str(exc))
             return
