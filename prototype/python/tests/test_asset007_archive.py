@@ -178,7 +178,7 @@ class Asset007ArchiveTests(unittest.TestCase):
             for name, raw in sorted(entries.items()):
                 if name == checksum_name:
                     continue
-                lines.append(f"{hashlib.sha256(raw).hexdigest()} *{name[len(ROOT):]}\\n")
+                lines.append(f"{hashlib.sha256(raw).hexdigest()} *{name[len(ROOT):]}\n")
             entries[checksum_name] = "".join(lines).encode()
             with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as writer:
                 for name, raw in entries.items():
@@ -316,7 +316,7 @@ class Asset007ArchiveTests(unittest.TestCase):
             for name, raw in sorted(entries.items()):
                 if name == checksum_name:
                     continue
-                checksum_lines.append(f"{hashlib.sha256(raw).hexdigest()} *{name[len(ROOT):]}\\n")
+                checksum_lines.append(f"{hashlib.sha256(raw).hexdigest()} *{name[len(ROOT):]}\n")
             entries[checksum_name] = "".join(checksum_lines).encode()
             with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as writer:
                 for name, raw in entries.items():
