@@ -83,7 +83,8 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 
 
 ## 2026-12-26 — Offline WAV diagnostics and candidate reassessment batch
-- Added six unit tests using deterministic synthetic PCM data for valid output metadata, empty WAV, wrong sample rate, stereo rejection, clipping detection and silent WAV reporting.
+- Added six audio-diagnostics tests using deterministic synthetic PCM data for valid output metadata, empty WAV, wrong sample rate, stereo rejection, clipping detection and silent WAV reporting.
+- Added five Hindi evaluation-runner tests for full fake-backend corpus execution, private report creation, duplicate-ID rejection, non-Hindi corpus rejection, unavailable voice blocking, and continuation after an individual case failure.
 - Added a 12-case Hindi text-only evaluation corpus; this is an input asset, not a test result.
 - Added the GUI-level WAV diagnostics view; it reports objective file/audio properties only and explicitly does not claim intelligibility, naturalness or speaker similarity.
 - CI status for this batch: pending.
