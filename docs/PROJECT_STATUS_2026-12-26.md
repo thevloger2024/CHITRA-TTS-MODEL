@@ -39,3 +39,7 @@ The R5 archive preflight found valid ZIP CRC and 23/23 listed checksum entries, 
 ## Project boundaries
 
 Inference remains local/offline. Rasa is a separate baseline speaker, not ASSET-007. Private audio, transcripts, credentials, embeddings and checkpoints remain outside Git. MARK 38 VAANI and MARK 39 CHITRA remain strictly separate. Android and live EthioDeploy deployment are not complete.
+
+## 2026-12-27 — CHI-085 CPU training safety
+
+A code-level guard now restricts CPU-only VITS execution to an explicit one-epoch, batch-size-one smoke run. The normal 1000-epoch/batch-size-12 defaults and all larger CPU configurations are rejected when CUDA is unavailable. CUDA-enabled runs retain their normal configured training settings. CI for this change is pending on its pull request; no dataset import, training, checkpoint or WAV was produced by this guard change.
