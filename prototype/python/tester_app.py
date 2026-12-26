@@ -24,7 +24,11 @@ from chitra_tts import (
     VoiceRequest,
 )
 from chitra_tts.demo import write_wav_atomically
-from reference_audio import ReferenceAudioError, prepare_reference_clip
+from reference_audio import (
+    ReferenceAudioError,
+    prepare_reference_clip,
+    reference_selection_signature,
+)
 
 ROOT = Path(__file__).resolve().parent
 MODEL_DIR = ROOT / "models" / "IndicF5"
@@ -50,7 +54,11 @@ class ChitraTester:
         self.permission_var = tk.BooleanVar(value=False)
         self.terms_var = tk.BooleanVar(value=False)
 
+        self._prepared_reference_signature = None
         self._build_ui()
+        self.reference_var.trace_add("write", self._invalidate_prepared_reference)
+        self.start_var.trace_add("write", self._invalidate_prepared_reference)
+        self.duration_var.trace_add("write", self._invalidate_prepared_reference)
         self._refresh_model_status()
         self.root.after(150, self._poll_events)
 
@@ -152,6 +160,36 @@ class ChitraTester:
         ).pack(side="left", padx=8)
         ttk.Label(outer, textvariable=self.status_var, wraplength=790).pack(anchor="w", pady=(8, 0))
 
+    def _invalidate_prepared_reference(self, *_args) -> None:
+        self._prepared_reference_signature = None
+        if hasattr(self, "transcript_box"):
+            self.transcript_box.delete("1.0", "end")
+        if hasattr(self, "status_var"):
+            self.status_var.set(
+                "Reference selection changed — फिर से Prepare & Listen करें और exact transcript जाँचें।"
+            )
+
+    def _current_reference_signature(self) -> tuple[str, int, int, int, int]:
+        return reference_selection_signature(
+            self.reference_var.get(),
+            start_seconds=float(self.start_var.get()),
+            clip_seconds=float(self.duration_var.get()),
+        )
+
+    def _validated_reference_transcript(self) -> str:
+        if not PREPARED_REFERENCE.is_file():
+            raise ValueError("पहले Prepare & Listen दबाकर reference clip तैयार करें।")
+        current_signature = self._current_reference_signature()
+        if self._prepared_reference_signature != current_signature:
+            raise ValueError(
+                "Reference recording या crop बदल गया है। फिर से Prepare & Listen दबाएँ, "
+                "clip सुनें और उसका exact transcript दोबारा लिखें।"
+            )
+        transcript = self.transcript_box.get("1.0", "end").strip()
+        if not transcript:
+            raise ValueError("Reference clip में बोले गए exact words भरना जरूरी है।")
+        return transcript
+
     def _browse_reference(self) -> None:
         chosen = filedialog.askopenfilename(
             title="Select ASSET-007 reference recording",
@@ -180,24 +218,32 @@ class ChitraTester:
             source = Path(self.reference_var.get()).expanduser().resolve()
             start = float(self.start_var.get())
             duration = float(self.duration_var.get())
+            signature = self._current_reference_signature()
             if (
                 PREPARED_REFERENCE.is_file()
-                and source == DEFAULT_REFERENCE.resolve()
-                and abs(start) < 1e-6
-                and abs(duration - 10.0) < 1e-6
+                and self._prepared_reference_signature == signature
             ):
-                self.status_var.set(f"Ready: {PREPARED_REFERENCE} — selected clip सुनकर exact transcript भरें।")
+                self.status_var.set(
+                    f"Ready: {PREPARED_REFERENCE} — इसी चुने हुए clip का transcript जाँचें।"
+                )
                 self._open_path(PREPARED_REFERENCE)
                 return
+
+            self._prepared_reference_signature = None
+            self.transcript_box.delete("1.0", "end")
             if PREPARED_REFERENCE.exists():
                 PREPARED_REFERENCE.unlink()
             prepared = prepare_reference_clip(
-                source, PREPARED_REFERENCE,
-                start_seconds=start, clip_seconds=duration,
+                source,
+                PREPARED_REFERENCE,
+                start_seconds=start,
+                clip_seconds=duration,
             )
-            self.status_var.set(f"Prepared: {prepared} — अब exact transcript भरें।")
+            self._prepared_reference_signature = signature
+            self.status_var.set(f"Prepared: {prepared} — clip सुनें, फिर exact transcript भरें।")
             self._open_path(prepared)
         except (ValueError, OSError, ReferenceAudioError) as exc:
+            self._prepared_reference_signature = None
             messagebox.showerror("Reference preparation failed", str(exc))
             self.status_var.set(f"Reference blocked: {exc}")
 
@@ -243,13 +289,9 @@ class ChitraTester:
     def _generate(self) -> None:
         if self.worker_running:
             return
-        transcript = self.transcript_box.get("1.0", "end").strip()
         text = self.text_box.get("1.0", "end").strip()
         try:
-            if not PREPARED_REFERENCE.is_file():
-                raise ValueError("पहले Prepare & Listen दबाकर reference clip तैयार करें।")
-            if not transcript:
-                raise ValueError("Reference clip में बोले गए exact words भरना जरूरी है।")
+            transcript = self._validated_reference_transcript()
             if not text:
                 raise ValueError("बोलने के लिए Hindi text खाली है।")
             if not self.permission_var.get():
@@ -258,7 +300,7 @@ class ChitraTester:
                 raise ValueError("IndicF5 terms acknowledgement tick करना जरूरी है।")
             if not (MODEL_DIR / "config.json").is_file() or not (MODEL_DIR / "model.safetensors").is_file():
                 raise ValueError("Local IndicF5 model नहीं मिला। पहले SETUP-CHITRA-TEST.ps1 चलाएँ।")
-        except ValueError as exc:
+        except (ValueError, OSError, ReferenceAudioError) as exc:
             messagebox.showwarning("Cannot generate yet", str(exc))
             return
         self.worker_running = True
@@ -270,19 +312,15 @@ class ChitraTester:
     def _run_evaluation(self) -> None:
         if self.worker_running:
             return
-        transcript = self.transcript_box.get("1.0", "end").strip()
         try:
-            if not PREPARED_REFERENCE.is_file():
-                raise ValueError("पहले Prepare & Listen दबाकर reference clip तैयार करें।")
-            if not transcript:
-                raise ValueError("Reference clip में बोले गए exact words भरना जरूरी है।")
+            transcript = self._validated_reference_transcript()
             if not self.permission_var.get():
                 raise ValueError("Voice permission acknowledgement tick करना जरूरी है।")
             if not self.terms_var.get():
                 raise ValueError("IndicF5 terms acknowledgement tick करना जरूरी है।")
             if not (MODEL_DIR / "config.json").is_file() or not (MODEL_DIR / "model.safetensors").is_file():
                 raise ValueError("Local IndicF5 model नहीं मिला। पहले SETUP-CHITRA-TEST.ps1 चलाएँ।")
-        except ValueError as exc:
+        except (ValueError, OSError, ReferenceAudioError) as exc:
             messagebox.showwarning("Cannot run evaluation yet", str(exc))
             return
         self.worker_running = True
