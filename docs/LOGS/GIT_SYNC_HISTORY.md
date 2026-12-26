@@ -24,7 +24,10 @@
 ## 2026-12-26 — Windows tester startup reliability PR #2
 - PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/2
 - Branch: fix/windows-tester-entrypoints-20261226.
-- PR opening head: 9856a2f066df7f90602939945a851c73c46c0762; base: a4fa7571d4cb61841c4f439262b95a255e50c47d.
+- PR opening head: 9856a2f066df7f90602939945a851c73c46c0762; CI-corrected code head: 74825914084d29522a216f83874ce5e7f621ee41; final documentation head recorded below; base: a4fa7571d4cb61841c4f439262b95a255e50c47d.
 - Change scope: 15 files, 237 additions and 7 deletions at PR creation.
-- GitHub Actions verification is pending; merge is withheld until CI passes.
+- GitHub Actions run 51912577621 passed on Python 3.10 and 3.12 (33 tests each).
 - Only CHITRA-TTS-MODEL was modified. No private voice assets, credentials, model weights or generated speech were committed.
+
+- Final docs-only PR head after CI evidence sync: fa45cb50b998ffba342c2ca953e9035dd3678fe6.
+- Squash merge follows successful latest code CI; no force push is used.
