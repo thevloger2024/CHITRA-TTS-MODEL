@@ -30,7 +30,7 @@ The tests use fake backends and temporary placeholder assets. They verify contra
 6. Prepare a local private reference WAV with scripts/prepare_reference_audio.ps1.
 7. Run scripts/run_chitra_tts.ps1 or examples/run_indicf5_local.py with the exact private reference transcript and explicit permission/model-terms acknowledgements.
 
-The actual model download and first inference have not been completed by this repository bootstrap. Keep reference audio, exact transcript, credentials and output WAV private. Never commit them.
+The actual model download and first inference have not been completed in this work session. The Windows downloader checks the pinned revision's expected weight size, creates a local SHA-256 manifest for `config.json`, `model.py` and `model.safetensors`, and verifies the files before inference. The manifest stays inside the ignored model directory. Keep reference audio, exact transcript, credentials and output WAV private. Never commit them.
 
 ## Root-level Windows entrypoints
 
@@ -49,6 +49,12 @@ A minimal GUI is available for the first owner listening test:
 5. The generated WAV is saved to `output/CHITRA-ASSET-007-basic-test.wav`.
 
 The GUI uses the existing `IndicF5Backend` and `VoiceKit`; it does not substitute another voice. The first setup needs a one-time model download. The GUI has not yet completed an actual synthesis run; a successful file write and a good ASSET-007 voice match remain unverified.
+
+## Reference integrity and model integrity
+
+The GUI binds the prepared reference clip to the selected source recording and crop using the source's resolved path, size, modification time, SHA-256, start offset and duration. Changing the source or crop clears the previous transcript; both generation actions require a freshly prepared clip and matching fingerprint.
+
+The pinned model downloader checks the official weight file size and saves a local SHA-256 manifest. The backend verifies those hashes immediately before model loading and fails closed if the model files differ. The manifest does not claim publisher-signed provenance; it records the bytes acquired by the local setup process.
 
 ## Generated WAV diagnostics and Hindi evaluation corpus
 
