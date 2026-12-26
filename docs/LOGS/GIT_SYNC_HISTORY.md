@@ -447,3 +447,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Squash merge commit: `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - Read-after-merge verified main points to the merge commit and the tracked tree contains 130 files, including the tokenizer module and tests.
 - No force-push or direct write to main was used.
+
+
+## 2026-12-26 — PR #72 negative INR precision fix
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA).
+- PR #72: `fix/negative-inr-decimal-sign-20261226`; merged to main as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- PR CI run #161 passed on Python 3.10 and 3.12; post-merge main run #163 passed 216 tests on both versions.
+- Stale duplicate PR #68 was closed unmerged; it contained the same source correction on an older base. Stale/duplicate PR #70 and #74 were reconciled; no open PR remained when this log was prepared.
+- No force-push, private asset upload or unrelated MARK-repository write was used. MARK 38 VAANI was not modified.
+
