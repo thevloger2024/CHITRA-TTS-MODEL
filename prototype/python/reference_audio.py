@@ -1,6 +1,7 @@
 """Prepare a short, unaltered PCM prompt clip for local CHITRA testing."""
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import subprocess
@@ -35,10 +36,15 @@ def reference_selection_signature(
             f"Reference clip {MIN_REFERENCE_SECONDS:g} से {MAX_REFERENCE_SECONDS:g} सेकंड के बीच रखें।"
         )
     stat = source_path.stat()
+    digest = hashlib.sha256()
+    with source_path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
     return (
         str(source_path),
         stat.st_size,
         stat.st_mtime_ns,
+        digest.hexdigest(),
         round(start * 1000),
         round(duration * 1000),
     )
