@@ -189,3 +189,10 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Retained active Python files were scanned for IndicF5, model-integrity loader, old GUI and setup/download references; no matches were found.
 - Recursive Git tree check found no IndicF5 backend, model-integrity source, candidate-bound GUI, model setup/download script, synthesis example or candidate-specific tests.
 - No real TTS, model inference, Android build or device inference was performed.
+
+## Final verification — MARK 39 IndicF5 retirement
+- PR #7 was squash-merged to main as `8e2229a765b4f232e3abd0c7859aaf9b613cdd40`.
+- Recursive main tree scan found no IndicF5 backend, candidate-specific model-integrity helper, candidate downloader/setup, synthesis example, Windows generation GUI/launcher or candidate-specific test paths.
+- Active Python source/tests/scripts were scanned for IndicF5/model-integrity/old GUI/download references; no matches were found.
+- No model weights or private voice files were present in tracked Git tree.
+- No alternate model/provider/system-TTS/cloud fallback was added. JARVIS, VAANI and all unrelated MARK repositories were not modified.
