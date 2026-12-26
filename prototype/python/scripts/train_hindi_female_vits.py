@@ -98,7 +98,6 @@ def main() -> int:
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(args.seed)
 
-    args.output_dir.mkdir(parents=True, exist_ok=True)
     data_config = BaseDatasetConfig(
         formatter="ljspeech", dataset_name="rasa_hi_female_neutral",
         meta_file_train="metadata_train.csv", meta_file_val="metadata_validation.csv",
@@ -150,6 +149,8 @@ def main() -> int:
     train_samples, eval_samples = load_tts_samples(data_config, eval_split=True)
     if not train_samples or not eval_samples:
         raise SystemExit("Coqui could not load train and validation samples.")
+    # Do not create training output until the real configured tokenizer passes.
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     model = Vits(config, ap, tokenizer, speaker_manager=None)
     trainer = Trainer(TrainerArgs(), config, str(args.output_dir.resolve()),
                       model=model, train_samples=train_samples, eval_samples=eval_samples)

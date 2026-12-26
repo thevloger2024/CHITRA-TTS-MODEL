@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Current main head:** `ac77047f2be369d1363f38a878aaba808fecb52f` (documentation update follows source commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`)  
-**Latest source CI:** GitHub Actions run #123 — Python 3.10: **175/175 PASS**; Python 3.12: **175/175 PASS**; compile passed on both.
+**Task branch base:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`. **CHI-079 source/tests:** added on `feat/tokenizer-oov-preflight-current-20261226`; branch CI pending. Latest merged main CI before this task: run #147 — 184/184 tests on Python 3.10 and Python 3.12.
 
 ## Status definitions
 
@@ -239,6 +239,7 @@ MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Code, datasets, recordings, transcr
 - The local ASSET-007 adapter accepts a separate owner-attested, checksum-verified local Hindi VITS pack. No real ASSET-007 checkpoint or approved pack is available. The Rasa baseline must never be passed off as ASSET-007.
 - The private R5 ASSET-007 archive passed ZIP integrity and all 23 listed checksums. Four VAD phrases are phrase-reviewed; 101 word times are estimates/not-for-training. One source recording and 34.29 seconds of VAD speech are insufficient for target adaptation/training.
 - The owner-PC preflight reports Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free storage, no NVIDIA GPU/`nvidia-smi`, and no PyTorch/CUDA in the current tools venv. Coqui TTS 0.22.0 needs an isolated Python 3.10/3.11 environment; Windows installation is unverified.
+- CHI-079 now adds a pre-training check against the actual Coqui 0.22.0 tokenizer interface for all three metadata splits and fixed smoke prompts; it captures/discards Coqui's OOV stdout so raw transcript text is not printed. No OOV test has yet been run with the real Coqui package or real gated corpus.
 - The active loaded synthesis runtime remains **NONE**. No genuine CHITRA-generated Hindi WAV, audible naturalness result, ASSET-007 speaker match, Android app or APK has been verified.
 
 ## Permission and identity boundary
