@@ -56,6 +56,9 @@
 - VOICE/PRIVATE_DATASET_PREPARATION.md — local-only VAD dataset workflow, transcript gate and readiness status.
 - ../prototype/python/chitra_tts/private_dataset.py — private audio conversion, manifest generation and human-verified transcript gate.
 - ../prototype/python/scripts/prepare_private_voice_dataset.py — local-only CLI.
+- ../prototype/python/chitra_tts/asset007_archive.py — read-only R5 ZIP integrity/readiness checker; aggregate output only, no extraction or training authorization.
+- ../prototype/python/scripts/validate_asset007_r5_archive.py — local CLI for CRC, SHA-256, manifest inventory, WAV, transcript/word-alignment, rights and split gates.
+- ../prototype/python/tests/test_asset007_archive.py — synthetic ZIP safety/readiness regressions.
 - ../prototype/python/tests/test_private_dataset.py — manifest and transcript-safety unit tests.
 - LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
 - ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
