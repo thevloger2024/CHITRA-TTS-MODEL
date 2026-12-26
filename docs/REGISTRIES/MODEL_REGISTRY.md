@@ -145,3 +145,11 @@ This is exact-byte identity only; near-duplicate audio similarity and speaker id
 ## Conversation and research provenance archive — 2026-12-26
 - `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md` indexes available conversation summaries, execution evidence and historical planning files.
 - This archive does not add or select a model. DEC-011/012, DEC-018, DEC-019 and DEC-020 remain the controlling current decisions; no active replacement model or real synthesis runtime is implied.
+
+## INR normalizer correctness follow-up — 2026-12-26
+
+The Hindi text frontend preserves all digits in extended-precision INR values and emits one negative marker for negative amounts. CHI-080 is a frontend correctness fix only; it does not select, train, load or change any acoustic model. Active synthesis remains blocked pending the permitted ASSET-007 checkpoint and local runtime.
+
+## CHI-080 completion note — 2026-12-26
+
+The negative INR precision correction is merged to main through PR #72 (`66f3126f98bfef346f8310c0d40fbbf12894285f`). CI run #161 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. This update adds no model, checkpoint, runtime binary, private audio or new source path.

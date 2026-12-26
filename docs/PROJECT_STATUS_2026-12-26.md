@@ -4,6 +4,7 @@
 **Audit date:** 2026-12-26  
 
 
+## Latest authoritative snapshot — post PR #63 (2026-12-26)
 ## Latest authoritative snapshot — after PR #63 (2026-12-26)
 
 - **Main commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` — PR #63 merged the Hindi INR/identifier pronunciation improvement.
@@ -17,18 +18,21 @@
 - **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
 ## Latest authoritative snapshot — post CHI-079 (2026-12-26)
 
-- **Latest main commit at this snapshot:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
-- **Latest post-merge source CI for CHI-079:** GitHub Actions run #158 — Python 3.10 and 3.12 both PASS; compile and editable package install passed; 210 tests on each interpreter. **Latest main CI snapshot:** run #160 — Python 3.10 and 3.12 both PASS; editable package install, compile and 214 tests on each interpreter.
-- **Inference consistency:** VoiceKit performs the canonical Hindi normalization/G2P pass once and passes `PreparedHindiRequest` to complete and optional stream providers. The Coqui VITS adapter itself remains complete-WAV only and does not implement streaming.
-- **CHI-079 complete:** Coqui 0.22.0 tokenizer preflight rejects OOV/missing/extra/duplicate vocabulary symbols, checks blank-token and token-ID bounds, suppresses third-party transcript output, and validates all three split metadata sets plus fixed smoke sentences before VITS construction. PR #62 merged as `e0e7e0a`; CI #157 and main CI #158 each passed 210 tests on Python 3.10/3.12.
-- **Evidence boundary:** tokenizer unit tests use a Coqui-compatible fake; the pinned Coqui tokenizer has not yet been run against the owner's gated local corpus. The Rasa corpus is not imported, training has not run, and no trained checkpoint or genuine CHITRA WAV exists.
-- **Next external gate:** owner accepts the Rasa dataset terms and authenticates locally, completes the private corpus import and rights checks, then runs the documented `--validate-tokenizer-only` command inside the separate Python 3.10/3.11 Coqui environment. This is a prerequisite, not authorization to train.
+- **Current main:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- **Latest post-merge source CI:** GitHub Actions run [#160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**; editable package install and compile passed.
+- **Hindi numeric normalization:** PR #63 merged. INR fractions up to two digits are read as rupees/paise; higher precision is preserved without rounding. Leading zeroes in standalone identifiers are spoken individually; ordinary quantities, dates and times retain natural Hindi grouping.
+- **Inference consistency:** VoiceKit performs the canonical Hindi normalization/G2P pass once and passes `PreparedHindiRequest` to complete and optional streaming providers. The Coqui adapter itself remains complete-WAV only and does not implement streaming.
+- **CHI-079 complete:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank-token and token-ID bounds, suppresses transcript output, and validates all three split metadata sets plus fixed smoke sentences before VITS construction. PR #62 merged as `e0e7e0a`; CI #157 and main CI #158 each passed 210 tests on Python 3.10/3.12.
+- **Remaining model boundary:** tokenizer unit tests use a Coqui-compatible fake; the pinned Coqui tokenizer has not yet been run against the owner's gated local corpus. Rasa is not imported, training has not run, and no trained checkpoint or genuine CHITRA WAV exists.
+- **Next external gate:** owner accepts the Rasa dataset terms and authenticates locally, completes private corpus import and rights checks, then runs `--validate-tokenizer-only` in the isolated Python 3.10/3.11 Coqui environment. This does not authorize training by itself.
 
-**Source commit audited:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896` (main)  
+## Historical source/CI snapshots
+
+**Historical source commit:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`  
 **CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
-**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**Historical source commit:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
 **CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
-**Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
+**Historical source commit:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`  
 **CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
 
 ### Historical CI snapshots and earlier source audits
@@ -37,14 +41,13 @@ The records below are retained as historical milestones; use the post-PR #63 sna
 
 ## Verified implementation
 
-| Coqui tokenizer preflight | IMPLEMENTED / TESTED (fake-tokenizer contract) | CHI-079; validates exact Hindi vocabulary, OOV handling, blank token/ID, token bounds and all three text splits plus fixed prompts before model construction. Real Coqui/corpus execution remains pending. |
-
 | Area | State | Evidence boundary |
 |---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
-| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #147 passed package install, compile and 184 tests on Python 3.10 and Python 3.12 |
-| Hindi frontend | Hindi-only normalization, supported numbers/dates/times/currency, punctuation and strict Devanagari input checks | Text/IPA processing only |
+| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #160 passed package install, compile and 214 tests on Python 3.10 and Python 3.12 |
+| Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
+| Hindi numeric normalization | INR rupees/paise, precision-preserving decimals, leading-zero identifiers and padded date/time wording | Implemented and regression-tested in PR #63; native-speaker review remains |
 | VoiceKit/inference | Fail-closed provider, prepared-request, WAV, lifecycle and metrics contracts | Fake provider tests only; no trained checkpoint or real model execution |
 | Natural voice features | Rate, pitch, loudness/emotion settings and pause/intonation/breath metadata | Metadata only; no audible effects verified |
 | Audio processing | Local reference preparation, WAV diagnostics and private VAD-segment helper | Technical checks only |
@@ -191,3 +194,7 @@ Main commit audited: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`.
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 The package CI now installs the project in editable mode without runtime dependencies, compiles source/tests, then runs the complete dependency-free suite on Python 3.10 and 3.12. This verifies package metadata and software contracts only. It does not verify Coqui runtime installation, trained weights, speech naturalness, ASSET-007 identity or Android playback.
+
+## Hindi INR normalization review follow-up — 2026-12-26
+
+CHI-080 corrects duplicate negative-marker output for INR values with more than two fractional digits. The source fix merged via PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`; CI run #161 passed 216/216 dependency-free tests on Python 3.10 and 3.12. PR #68 carries the documentation, requirement and audit trail. No neural model, trained checkpoint, local inference runtime or genuine speech output is added or claimed.

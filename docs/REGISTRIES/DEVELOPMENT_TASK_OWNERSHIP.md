@@ -7,6 +7,7 @@ This register assigns bounded work before implementation to prevent overlapping 
 | Task ID | Responsibility | Assigned owner | Branch | Status | Reserved implementation paths | Recorded |
 |---|---|---|---|---|---|---|
 | CHI-079 | Fail-closed validation of the pinned Coqui TTS 0.22.0 character tokenizer against all approved Hindi VITS text splits and fixed smoke sentences | Independent AI/ML development engineer (ChatGPT session, acting under owner authorization) | `fix/chi079-token-count-and-blank-guard-20261226` | DONE — PR #62 merged (`e0e7e0a`); CI #157 and post-merge #158 passed, 210 tests on Python 3.10 and 3.12 | `prototype/python/chitra_tts/tokenizer_validation.py`; `prototype/python/tests/test_tokenizer_validation.py`; integration in `prototype/python/scripts/train_hindi_female_vits.py`; this task's documentation/log entries | 2026-12-26 |
+| CHI-080 | Fix duplicate negative marker for INR decimals beyond paise and record the change in project history | Independent AI/ML development engineer (ChatGPT session, acting under owner authorization) | `fix/inr-negative-sign-and-project-history-20261226` | SOURCE DONE — merged via PR #72 (`66f3126`); CI #161 passed 216 tests on Python 3.10 and 3.12. Documentation traceability is in PR #68. | `prototype/python/chitra_tts/language/normalization.py`; `prototype/python/tests/test_language_frontend.py`; frontend guide, plan, architecture, requirements and project-history records | 2026-12-26 |
 
 ### CHI-079 scope and boundaries
 

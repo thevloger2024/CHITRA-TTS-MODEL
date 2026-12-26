@@ -149,3 +149,11 @@ prototype/python/training/requirements-training.txt
 - Latest main CI at tree capture: run #160 passed editable package install, compile and 214 tests on Python 3.10 and Python 3.12.
 - No trained ASSET-007 checkpoint or genuine CHITRA-generated WAV exists. The Rasa baseline has not been imported/trained and is not ASSET-007.
 - MARK 38 VAANI S2S is a separate repository and must not be merged into CHITRA.
+
+## CHI-080 tracked-path update — 2026-12-26
+
+No new source or asset path was created. CHI-080 updates the existing Hindi normalization module and frontend regression test, plus the documented plan, requirement, architecture, registries, audit/testing and Git sync history. No private voice asset or runtime binary is tracked.
+
+## CHI-080 completion note — 2026-12-26
+
+The negative INR precision correction is merged to main through PR #72 (`66f3126f98bfef346f8310c0d40fbbf12894285f`). CI run #161 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. This update adds no model, checkpoint, runtime binary, private audio or new source path.

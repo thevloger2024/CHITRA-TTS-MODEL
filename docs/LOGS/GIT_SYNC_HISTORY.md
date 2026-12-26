@@ -423,6 +423,14 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 
 
 
+## 2026-12-26 — Hindi INR and identifier pronunciation merge (PR #63)
+- Repository: `thevloger2024/CHITRA-TTS-MODEL`.
+- PR #63 `Improve Hindi INR and identifier pronunciation` merged to main as `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Scope: rupees/paise wording, no-rounding precision preservation, leading-zero identifiers and padded time/date normalization; only the Hindi normalization module, tests and frontend documentation changed.
+- CI run #159 passed on Python 3.10/3.12; post-merge main run #160 passed 214 tests on both versions.
+- Stale duplicate CHI-079 PR #66 was closed unmerged because its older branch snapshot was superseded by PR #62 and the final corrections. No force-push was used.
+- No private media, HF token, model weights or generated audio was committed. MARK 38 VAANI was not accessed or modified.
+
 ## 2026-12-26 — PR #63 Hindi normalization update
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39) only.
@@ -439,3 +447,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Squash merge commit: `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - Read-after-merge verified main points to the merge commit and the tracked tree contains 130 files, including the tokenizer module and tests.
 - No force-push or direct write to main was used.
+
+## 2026-12-26 — CHI-080 code merge and documentation reconciliation
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA) only.
+- Source/test fix merged into `main` through PR #72 as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #161 passed 216/216 tests on Python 3.10 and Python 3.12, with editable install and compile passing.
+- PR #68 is retained as documentation/traceability follow-up; its branch has been synchronized to the latest main and no longer proposes a duplicate source change.
+- No force-push, direct main write or private asset upload was used. MARK 37 and MARK 38 were not modified.
