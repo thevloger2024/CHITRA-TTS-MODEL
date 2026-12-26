@@ -14,23 +14,24 @@
 - **Remaining model boundary:** tokenizer unit tests use a Coqui-compatible fake; the pinned Coqui tokenizer has not yet been run against the owner's gated local corpus. Rasa is not imported, training has not run, and no trained checkpoint or genuine CHITRA WAV exists.
 - **Next external gate:** owner accepts the Rasa dataset terms and authenticates locally, completes private corpus import and rights checks, then runs `--validate-tokenizer-only` in the isolated Python 3.10/3.11 Coqui environment. This does not authorize training by itself.
 
-**Source commit audited:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896` (main)  
+## Historical source/CI snapshots
+
+**Historical source commit:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`  
 **CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
-**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**Historical source commit:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
 **CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
-**Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
+**Historical source commit:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`  
 **CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
 
 ## Verified implementation
 
-| Coqui tokenizer preflight | IMPLEMENTED / TESTED (fake-tokenizer contract) | CHI-079; validates exact Hindi vocabulary, OOV handling, blank token/ID, token bounds and all three text splits plus fixed prompts before model construction. Real Coqui/corpus execution remains pending. |
-
 | Area | State | Evidence boundary |
 |---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
-| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #147 passed package install, compile and 184 tests on Python 3.10 and Python 3.12 |
-| Hindi frontend | Hindi-only normalization, supported numbers/dates/times/currency, punctuation and strict Devanagari input checks | Text/IPA processing only |
+| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #160 passed package install, compile and 214 tests on Python 3.10 and Python 3.12 |
+| Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
+| Hindi numeric normalization | INR rupees/paise, precision-preserving decimals, leading-zero identifiers and padded date/time wording | Implemented and regression-tested in PR #63; native-speaker review remains |
 | VoiceKit/inference | Fail-closed provider, prepared-request, WAV, lifecycle and metrics contracts | Fake provider tests only; no trained checkpoint or real model execution |
 | Natural voice features | Rate, pitch, loudness/emotion settings and pause/intonation/breath metadata | Metadata only; no audible effects verified |
 | Audio processing | Local reference preparation, WAV diagnostics and private VAD-segment helper | Technical checks only |
