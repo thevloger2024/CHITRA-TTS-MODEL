@@ -55,5 +55,57 @@ class TrainingDevicePolicyTests(unittest.TestCase):
         )
 
 
+
+class CpuTrainingSampleLimitTests(unittest.TestCase):
+    def test_cpu_smoke_uses_at_most_eight_train_and_two_validation_samples(self):
+        from chitra_tts.training_compat import limit_cpu_smoke_samples
+
+        train_samples = [f"train-{index}" for index in range(20)]
+        eval_samples = [f"eval-{index}" for index in range(10)]
+
+        selected_train, selected_eval = limit_cpu_smoke_samples(
+            train_samples, eval_samples, cuda_available=False
+        )
+
+        self.assertEqual(selected_train, train_samples[:8])
+        self.assertEqual(selected_eval, eval_samples[:2])
+        self.assertLessEqual(len(selected_train), 8)
+        self.assertLessEqual(len(selected_eval), 2)
+
+    def test_cpu_smoke_sample_selection_is_deterministic(self):
+        from chitra_tts.training_compat import limit_cpu_smoke_samples
+
+        train_samples = [f"train-{index}" for index in range(12)]
+        eval_samples = [f"eval-{index}" for index in range(4)]
+
+        first = limit_cpu_smoke_samples(train_samples, eval_samples, cuda_available=False)
+        second = limit_cpu_smoke_samples(train_samples, eval_samples, cuda_available=False)
+
+        self.assertEqual(first, second)
+
+    def test_cuda_training_keeps_every_train_and_validation_sample(self):
+        from chitra_tts.training_compat import limit_cpu_smoke_samples
+
+        train_samples = [f"train-{index}" for index in range(20)]
+        eval_samples = [f"eval-{index}" for index in range(10)]
+
+        selected_train, selected_eval = limit_cpu_smoke_samples(
+            train_samples, eval_samples, cuda_available=True
+        )
+
+        self.assertEqual(selected_train, train_samples)
+        self.assertEqual(selected_eval, eval_samples)
+
+    def test_cpu_smoke_limit_accepts_empty_sequences_without_inventing_samples(self):
+        from chitra_tts.training_compat import limit_cpu_smoke_samples
+
+        selected_train, selected_eval = limit_cpu_smoke_samples(
+            [], [], cuda_available=False
+        )
+
+        self.assertEqual(selected_train, [])
+        self.assertEqual(selected_eval, [])
+
+
 if __name__ == "__main__":
     unittest.main()
