@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import TypeVar
 
 
 SUPPORTED_TTS_022_PYTHON = {(3, 10), (3, 11)}
@@ -44,4 +45,30 @@ def require_cpu_smoke_settings(
             "CPU-only CHITRA training is limited to a one-epoch, batch-size-one smoke test. "
             "Pass --epochs 1 --batch-size 1; full training requires a compatible CUDA GPU."
         )
+
+
+CPU_SMOKE_MAX_TRAIN_SAMPLES = 8
+CPU_SMOKE_MAX_EVAL_SAMPLES = 2
+
+
+_T = TypeVar("_T")
+
+
+def limit_cpu_smoke_samples(
+    train_samples: Sequence[_T],
+    eval_samples: Sequence[_T],
+    *,
+    cuda_available: bool,
+) -> tuple[list[_T], list[_T]]:
+    """Bound CPU smoke work while leaving CUDA training data unchanged.
+
+    The selected prefix is deterministic and contains references to existing
+    samples only. The helper does not copy, mutate, infer or invent examples.
+    """
+    if cuda_available:
+        return list(train_samples), list(eval_samples)
+    return (
+        list(train_samples[:CPU_SMOKE_MAX_TRAIN_SAMPLES]),
+        list(eval_samples[:CPU_SMOKE_MAX_EVAL_SAMPLES]),
+    )
 
