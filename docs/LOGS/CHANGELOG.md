@@ -39,4 +39,5 @@
 - Added standard-library WAV diagnostics and a GUI action for sample-rate/channel/PCM validation, duration, peak/RMS, clipping, near-silence and DC offset.
 - Added six WAV-diagnostics tests and five Hindi evaluation-runner tests (11 new dependency-free tests total). They use synthetic WAV data/fake backends and do not prove real model synthesis or speaker similarity.
 - Added a GUI action to run all 12 Hindi evaluation cases locally; generated WAVs/reports remain in the ignored output folder.
+- Added the full Windows owner testing runbook and blank human listening scorecard. CI run 51915406620 passed compile and all 44 tests on both Python 3.10 and 3.12.
 - No model weights, private audio, transcript, embeddings, generated WAV or credentials were added.
