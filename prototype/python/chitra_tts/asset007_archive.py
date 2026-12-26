@@ -179,7 +179,7 @@ def _word_alignment_info(raw: bytes, manifest: dict[str, Any]) -> dict[str, int]
     return counts
 
 
-def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
+def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
     """Return a sanitized integrity/readiness report for a private ASSET-007 R5 ZIP."""
     from pathlib import Path
 
@@ -443,24 +443,39 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
         if (consent.get("training_use_authorized") is not True
                 or consent.get("inference_use_authorized") is not True):
             blockers.append("training_and_inference_rights_not_explicitly_verified")
-        if (word_stats["rows"] == 0 or word_stats["verified"] < word_stats["rows"]
-                or segment_word_verified < len(segments)
-                or transcript.get("word_level_timestamps", "").startswith("NOT_CREATED")):
+        if (
+            word_stats["rows"] == 0
+            or word_stats["verified"] < word_stats["rows"]
+            or word_stats["empty_word_labels"] > 0
+            or segment_word_verified < len(segments)
+            or not str(transcript.get("word_level_timestamps", "")).startswith("CREATED_AND_VERIFIED")
+        ):
             blockers.append("true_word_level_alignment_missing")
-        if any(word_stats[k] for k in ("time_errors", "segment_errors", "index_errors")):
+        if any(word_stats[k] for k in ("time_errors", "segment_errors", "index_errors", "empty_word_labels")):
             blockers.append("word_timestamp_structure_invalid")
+        if disagreement_review_error:
+            blockers.append("transcript_disagreement_review_missing_or_unreadable")
         if disagreement_count:
             blockers.append("transcript_disagreement_review_pending")
+        if transcript_error or transcript_empty:
+            blockers.append("verified_transcript_file_missing_or_unreadable")
         if latin_token_count:
             blockers.append("latin_script_tokens_conflict_with_hindi_only_training_contract")
+        if segment_metadata_error:
+            blockers.append("segment_manifest_metadata_missing_or_invalid")
         if source_recording_count < _MIN_SPLIT_SESSIONS:
             blockers.append("too_few_recording_sessions_for_session_disjoint_splits")
         if not split_valid:
             blockers.append("session_disjoint_split_evidence_missing_or_invalid")
-        if "EXCLUDED" in str(manifest.get("dataset_split", {})):
-            blockers.append("train_validation_test_splits_quarantined")
-        if str(readiness.get("status", "")).startswith("QUARANTINED"):
-            blockers.append("manifest_marks_dataset_quarantined")
+        dataset_split = manifest.get("dataset_split")
+        assigned_splits = (
+            isinstance(dataset_split, dict)
+            and all(dataset_split.get(key) == "ASSIGNED" for key in ("training", "validation", "test"))
+        )
+        if not assigned_splits:
+            blockers.append("train_validation_test_splits_not_explicitly_assigned")
+        if readiness.get("status") != "READY":
+            blockers.append("manifest_training_readiness_not_explicitly_ready")
 
         return {
             "schema_version": 1,
@@ -486,14 +501,19 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
                 "estimated_time_range_errors": word_stats["time_errors"],
                 "outside_segment_time_range_count": word_stats["segment_errors"],
                 "word_index_sequence_errors": word_stats["index_errors"],
+                "empty_word_labels": word_stats["empty_word_labels"],
                 "transcript_disagreement_rows": disagreement_count,
+                "transcript_file_error": transcript_error,
+                "transcript_file_empty": transcript_empty,
+                "disagreement_review_error": disagreement_review_error,
                 "latin_script_token_count": latin_token_count,
             },
             "recording": {
                 "source_recording_count": source_recording_count,
                 "session_split_evidence": "PASS" if split_valid else "MISSING_OR_INVALID",
                 "session_split_counts": split_counts,
-                "speech_segment_seconds": segment_seconds,
+                "speech_segment_seconds_declared": segment_seconds,
+                "speech_segment_seconds_measured_from_wavs": round(actual_audio_seconds, 3),
             },
             "audio": {
                 "segments_validated": wav_checked,
@@ -506,5 +526,20 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
                 "status": "READY" if not blockers else "BLOCKED",
                 "blockers": sorted(set(blockers)),
             },
+            "training_authorized": False,
+            "training_authorization_note": "Archive preflight is not owner authorization to import data, train, adapt or publish a speaker model.",
+            "rights_human_review_required": True,
             "private_content_emitted": False,
         }
+
+
+def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
+    """Return a sanitized report; convert malformed ZIP/manifest failures to a closed error."""
+    try:
+        return _validate_asset007_r5_archive_impl(archive_path)
+    except Asset007ArchiveError:
+        raise
+    except (OSError, zipfile.BadZipFile, EOFError, RuntimeError, ValueError, TypeError, KeyError, IndexError, OverflowError):
+        raise Asset007ArchiveError(
+            "R5 archive metadata या payload malformed है; कोई private content जारी नहीं किया गया।"
+        ) from None
