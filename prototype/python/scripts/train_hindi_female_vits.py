@@ -15,6 +15,10 @@ from chitra_tts.rasa_dataset import (
 from chitra_tts.language.hindi_inventory import (
     HINDI_TRAINING_CHARACTERS, TRAINING_PUNCTUATION, missing_training_characters
 )
+from chitra_tts.tokenizer_validation import (
+    TokenizerPreflightError,
+    validate_tokenizer_splits,
+)
 
 def read_meta(path: Path) -> list[str]:
     if not path.is_file():
@@ -125,6 +129,24 @@ def main() -> int:
     # No checkpoint path or pretrained model is supplied: random initialization.
     ap = AudioProcessor.init_from_config(config)
     tokenizer, config = TTSTokenizer.init_from_config(config)
+    smoke_sentences = [
+        sentence
+        for group in config.test_sentences
+        for sentence in (group if isinstance(group, (list, tuple)) else (group,))
+    ]
+    try:
+        tokenizer_report = validate_tokenizer_splits(
+            tokenizer,
+            {
+                "train": train_texts,
+                "validation": val_texts,
+                "test": test_texts,
+            },
+            smoke_sentences=smoke_sentences,
+        )
+    except TokenizerPreflightError as exc:
+        raise SystemExit("Coqui tokenizer OOV preflight failed: " + str(exc)) from exc
+    print("Coqui tokenizer preflight passed:", json.dumps(tokenizer_report, ensure_ascii=False))
     train_samples, eval_samples = load_tts_samples(data_config, eval_split=True)
     if not train_samples or not eval_samples:
         raise SystemExit("Coqui could not load train and validation samples.")

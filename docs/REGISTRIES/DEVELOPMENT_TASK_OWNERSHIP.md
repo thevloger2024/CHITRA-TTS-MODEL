@@ -6,7 +6,7 @@ This register assigns bounded work before implementation to prevent overlapping 
 
 | Task ID | Responsibility | Assigned owner | Branch | Status | Reserved implementation paths | Recorded |
 |---|---|---|---|---|---|---|
-| CHI-079 | Fail-closed validation of the pinned Coqui TTS 0.22.0 character tokenizer against all approved Hindi VITS text splits and fixed smoke sentences | Independent AI/ML development engineer (ChatGPT session, acting under owner authorization) | `feat/tokenizer-oov-preflight-20261226` | IN_PROGRESS | `prototype/python/chitra_tts/tokenizer_validation.py`; `prototype/python/tests/test_tokenizer_validation.py`; integration in `prototype/python/scripts/train_hindi_female_vits.py`; this task's documentation/log entries | 2026-12-26 |
+| CHI-079 | Fail-closed validation of the pinned Coqui TTS 0.22.0 character tokenizer against all approved Hindi VITS text splits and fixed smoke sentences | Independent AI/ML development engineer (ChatGPT session, acting under owner authorization) | `feat/tokenizer-oov-preflight-current-20261226` | IN_PROGRESS — source and tests added; CI pending | `prototype/python/chitra_tts/tokenizer_validation.py`; `prototype/python/tests/test_tokenizer_validation.py`; integration in `prototype/python/scripts/train_hindi_female_vits.py`; this task's documentation/log entries | 2026-12-26 |
 
 ### CHI-079 scope and boundaries
 
