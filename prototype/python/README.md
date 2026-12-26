@@ -37,9 +37,9 @@ The helper does not overwrite the source or an existing output. Keep the source,
 
 No provider implementation is currently bundled. A future backend must be separately approved, implement the VoiceBackend contract, enforce ASSET-007 identity and permission, report offline-only behavior, validate model/source provenance and pass actual offline inference/listening gates. Do not restore IndicF5 or automatically substitute another model.
 
-## Language frontend foundation
+## Hindi-only language frontend
 
-The optional language frontend is model-independent and dependency-free:
+The local, dependency-free frontend currently supports **Hindi (India) in Devanagari script only**:
 
     from chitra_tts.language import LanguageFrontend
     result = LanguageFrontend().process("नमस्ते! आज 26 दिसंबर 2026 है।", "hi-IN")
@@ -47,18 +47,12 @@ The optional language frontend is model-independent and dependency-free:
     print(result.phonemes.ipa_text)
     print(result.phonemes.unsupported_tokens)
 
-Run its regression suite with the existing command:
+Run its regression suite from this directory:
 
-    PYTHONPATH=. python -m unittest discover -s tests -v
+    python -m compileall -q chitra_tts tests
+    python -m unittest discover -s tests -v
 
-The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
+The frontend prepares normalized Hindi text and diagnostic IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P remains partial: common words use lexical overrides, uncovered words use conservative grapheme rules, and native-speaker pronunciation review is still required. Latin-script tokens inside Hindi text are reported as unsupported rather than guessed.
 
-## Expanded language frontend
-
-The local dependency-free frontend also exposes Romanized Hindi transliteration and starter Marathi, Bengali and Tamil G2P routes:
-
-    from chitra_tts.language import LanguageFrontend, transliterate_romanized_hindi
-    devanagari = transliterate_romanized_hindi("Namaste, aap kaise hain?")
-    result = LanguageFrontend().process("Mujhe aaj ghar jaana hai", "hi-Latn-IN")
-
-Hindi G2P uses a curated word lexicon for known schwa/conjunct/nukta cases and warns when it falls back to conservative rules. The additional Indic packs are partial script/pronunciation frontends, not complete TTS language support. See ../../docs/LANGUAGE_FRONTEND.md.
+Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are intentionally deferred. No partial English or multilingual pack is advertised as supported.
+See ../../docs/LANGUAGE_FRONTEND.md for scope, limitations and acceptance gates.
