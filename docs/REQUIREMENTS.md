@@ -94,3 +94,11 @@ No training run has been started. These states must not be changed to TESTED/VER
 
 - CHI-044 through CHI-047 are implemented at the request/metadata layer. The newly added 11 focused tests passed in a local isolated Python harness; full repository CI is pending.
 - CHI-048 remains BLOCKED. No model or synthesis backend is selected, so audible naturalness, real pause insertion, breath audio, speaker similarity and emotional expression are not verified.
+
+## Natural voice CI verification update — 2026-12-26
+
+- GitHub Actions workflow run #48 (51963005476) passed on the synchronized PR #12 head 86613c0577cf5f4b1497cbf029dd7f40556acadb.
+- Python 3.10: compileall PASS; dependency-free unit suite PASS.
+- Python 3.12: compileall PASS; dependency-free unit suite PASS.
+- CHI-044 through CHI-047 are TESTED at the request/metadata-contract level.
+- CHI-048 remains BLOCKED: CI does not synthesize speech or verify audible naturalness, real breathing, ASSET-007 similarity, or acoustic emotion/pitch/loudness effects.

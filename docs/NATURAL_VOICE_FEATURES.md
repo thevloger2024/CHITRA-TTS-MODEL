@@ -60,7 +60,7 @@ These are starting metadata values, not scientifically tuned acoustic settings. 
 
 ## Verification and remaining gates
 
-The 11 focused prosody unit tests cover input validation, exact text reconstruction, Hindi/English punctuation handling, numeric punctuation, pause timing/scaling, question/exclamation intonation, emotion overrides, pitch/rate/loudness metadata and optional breathing markers. Full repository CI is tracked separately in LOGS/TESTING_HISTORY.md.
+The 11 focused prosody unit tests cover input validation, exact text reconstruction, Hindi/English punctuation handling, numeric punctuation, pause timing/scaling, question/exclamation intonation, emotion overrides, pitch/rate/loudness metadata and optional breathing markers. GitHub Actions run #48 passed the complete repository compile/unit-test suite on Python 3.10 and 3.12. These are metadata/contract tests only, not speech-quality validation.
 
 Still BLOCKED:
 1. Owner-approved, licence-reviewed local TTS candidate and backend.
