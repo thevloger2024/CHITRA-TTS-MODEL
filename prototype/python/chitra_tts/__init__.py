@@ -1,21 +1,10 @@
-"""CHITRA Hindi-only TTS contracts and local inference utilities."""
+"""Public exports for CHITRA's local Hindi TTS contracts and utilities.
 
+Importing this package does not select, download, or load a speech model.
+"""
 from .contracts import (
-    DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend,
-    VoiceRequest, VoiceStatus, VoiceUnavailableError,
-"""CHITRA Hindi-only TTS contracts and local utilities; no backend is bundled."""
-
-from .contracts import (
-    DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend,
-    VoiceRequest, VoiceStatus, VoiceUnavailableError,
-    DEFAULT_VOICE_ASSET_ID,
-    SUPPORTED_LANGUAGES,
-    PreparedHindiRequest,
-    VoiceAudio,
-    VoiceBackend,
-    VoiceRequest,
-    VoiceStatus,
-    VoiceUnavailableError,
+    DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, PreparedHindiRequest,
+    VoiceAudio, VoiceBackend, VoiceRequest, VoiceStatus, VoiceUnavailableError,
 )
 from .kit import VoiceKit
 from .prosody import (
@@ -23,35 +12,20 @@ from .prosody import (
     ProsodySettings, plan_prosody,
 )
 from .inference import (
-    AsyncStreamingLocalInferenceProvider, InferenceAudioChunk,
-    InferenceEngine, InferenceMetrics, InferenceMode, InferenceRequest,
-    InferenceResult, InferenceStatus, LocalInferenceProvider, LocalRuntimeInfo,
+    AsyncStreamingLocalInferenceProvider, InferenceAudioChunk, InferenceEngine,
+    InferenceMetrics, InferenceMode, InferenceRequest, InferenceResult,
+    InferenceStatus, LocalInferenceProvider, LocalRuntimeInfo,
+    ManagedLocalInferenceProvider, PreparedHindiText,
     StreamingLocalInferenceProvider, VoiceAudioChunk,
 )
 
 __all__ = [
     "DEFAULT_VOICE_ASSET_ID", "SUPPORTED_LANGUAGES", "SUPPORTED_EMOTIONS",
-    "VoiceAudio", "VoiceBackend", "VoiceRequest", "VoiceStatus",
-    "VoiceUnavailableError", "VoiceKit",
+    "PreparedHindiRequest", "PreparedHindiText", "VoiceAudio", "VoiceAudioChunk",
+    "VoiceBackend", "VoiceKit", "VoiceRequest", "VoiceStatus", "VoiceUnavailableError",
     "PauseEvent", "ProsodyPlan", "ProsodySegment", "ProsodySettings", "plan_prosody",
-    "InferenceAudioChunk", "InferenceEngine",
+    "AsyncStreamingLocalInferenceProvider", "InferenceAudioChunk", "InferenceEngine",
     "InferenceMetrics", "InferenceMode", "InferenceRequest", "InferenceResult",
     "InferenceStatus", "LocalInferenceProvider", "LocalRuntimeInfo",
-    "StreamingLocalInferenceProvider", "AsyncStreamingLocalInferenceProvider",
-    "VoiceAudioChunk",
-
-__all__ = [
-    "DEFAULT_VOICE_ASSET_ID", "SUPPORTED_LANGUAGES", "SUPPORTED_EMOTIONS",
-    "PauseEvent", "ProsodyPlan", "ProsodySegment", "ProsodySettings",
-    "VoiceAudio", "VoiceBackend", "VoiceKit", "VoiceRequest", "VoiceStatus",
-    "VoiceUnavailableError", "plan_prosody",
-    "DEFAULT_VOICE_ASSET_ID",
-    "SUPPORTED_LANGUAGES",
-    "PreparedHindiRequest",
-    "VoiceAudio",
-    "VoiceBackend",
-    "VoiceKit",
-    "VoiceRequest",
-    "VoiceStatus",
-    "VoiceUnavailableError",
+    "ManagedLocalInferenceProvider", "StreamingLocalInferenceProvider",
 ]
