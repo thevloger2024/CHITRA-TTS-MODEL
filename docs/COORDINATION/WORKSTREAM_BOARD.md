@@ -26,6 +26,7 @@
 
 - Current main head at CHI-092 branch creation: `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`.
 - Latest main run at CHI-092 branch creation: [run #220](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52005334810) failed because test-first CHI-090 cases had merged before their production validator. C2 follow-up [PR #103 run #221](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52005498353) passed 269 tests on both Python versions.
+- C2's [PR #104 run #224](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52005853710) passed editable install, compile and both new privacy tests on Python 3.10/3.12; its full suite has eight failures only from the separate CHI-090 cases on main. C2 will rerun from fresh main after PR #103 is merged.
 - PR #91's full-dataset CPU sample-count review finding was resolved by CHI-087 / PR #100; the merged CPU path caps the actual lists sent to Coqui Trainer at 8 train and 2 validation samples while CUDA keeps all loaded samples.
 - Main contains Hindi-only frontend and normalization, training/data validation tools, a VITS-from-random-initialization recipe, resume guards, a separate Rasa baseline evaluator and a local ASSET-007 Coqui adapter.
 - There is no trained acoustic model, checkpoint, loaded synthesis runtime or genuine CHITRA WAV in the public repository.
