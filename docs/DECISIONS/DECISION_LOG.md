@@ -86,6 +86,13 @@ No checkpoint/source acquisition, model-weight download, dependency installation
 The Maya evaluation must reject hosted inference and must not add a different speaker or fallback. The active CHITRA synthesis runtime remains **None** until a separate adoption decision and end-to-end offline verification pass. APPROVED for research-only screening; integration/acquisition remain BLOCKED.
 
 
+## DEC-020 — Reconcile current training/runtime gates and legacy decision labels (2026-12-26)
+
+The active product language scope is Hindi (hi-IN), Devanagari input only, under DEC-017. The first baseline recipe is VITS from random initialization under DEC-019, using Coqui TTS 0.22.0 and the gated Rasa Hindi-female neutral corpus. This is a training recipe, not a trained checkpoint or inference backend. Training remains blocked until local dataset access/import, source-speaker/training-use rights, transcript and split review, compatible isolated runtime and separately authorized experiment are satisfied. The Rasa studio voice is not ASSET-007.
+
+The pinned TTS 0.22.0 package declares Python >=3.9,<3.12. Keep Python 3.12 contract/tools environment separate from Python 3.10/3.11 VITS environment. CPU training is unbenchmarked and does not make the CUDA gate pass. Maya 2 Native remains research-only under DEC-018; IndicF5 remains retired under DEC-011.
+
+Historical decision text is append-only, but this log contains repeated DEC-014 and DEC-015 labels from concurrent additions. Existing text is retained; until archival re-indexing is separately performed, cite historical decisions by their full title, not by the ambiguous number alone. New decisions must use unique increasing identifiers. APPROVED as a documentation/status reconciliation.
 ## Decision ID reconciliation note — 2026-12-26
 
 A review found that legacy same-day entries reused numeric headers DEC-014 and DEC-015 for different decision titles. Their historical text remains unchanged. Use the full title and the canonical [Decision Index](DECISION_INDEX.md) to disambiguate. Do not cite a bare reused number as a unique decision reference.
