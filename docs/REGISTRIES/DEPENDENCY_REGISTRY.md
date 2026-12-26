@@ -149,3 +149,11 @@ The INR correction uses existing Python code only. No package, runtime, model do
 ## CHI-081 INR precision correction — PR #72
 
 The negative high-precision INR correction uses the existing Python standard library only. PR CI #161 and post-merge source CI #163 passed the 216-test Python 3.10/3.12 matrix. PR #75 completed the audit trail. No package, model runtime, downloader or hosted service was added.
+
+## CHI-083/084 — resumable training, Rasa baseline evaluator and log privacy — 2026-12-26
+
+- No new Python package was added for resume; it uses the existing Coqui Trainer `TrainerArgs.continue_path`.
+- The pinned TTS 0.22.0 metadata allows `trainer>=0.0.32`; the minimum tagged Trainer source exposes `continue_path`. This is an API/source compatibility check only, not proof that the owner has a working local runtime or that optimizer restore has been executed.
+- The baseline CLI uses the existing TTS 0.22.0 Synthesizer API, but tests inject a fake Synthesizer; no real Coqui inference is verified.
+- The CLI captures Synthesizer stdout/stderr so private evaluation text and third-party diagnostics are not written to terminal logs.
+- The original `TTS==0.22.0` package remains a legacy pin. `coqui-tts` is a separate distribution; migration requires a separate environment and explicit tokenizer/VITS/Trainer/Synthesizer/runtime checks. No package swap was made.
