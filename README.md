@@ -66,6 +66,19 @@ The current prosody module plans pause, intonation, emotion, rate, pitch, loudne
 
 ## Native Android direction
 
+Training guide: docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md.
+
+
+## Local Hindi voice-generation backend
+
+CHITRA now includes an optional **local-only Coqui VITS adapter** for a future approved ASSET-007 Hindi checkpoint. It does not download a model, call a hosted TTS API or substitute another speaker. A real voice is produced only when an owner-approved ASSET-007 model pack, verified local permission declaration, checksum manifest and compatible local runtime are present. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
+
+The adapter is backend software, not a trained model. The available private pilot has only 34.29 seconds across four segments and unverified transcript drafts from one session; it is not training-ready. The separate gated Rasa baseline speaker is not ASSET-007. No target-speaker checkpoint or real CHITRA-generated sample currently exists.
+
+
+### Local command-line entry point
+
+After an approved ASSET-007 model pack is installed locally, the CLI can create a WAV using Devanagari text or a UTF-8 text file. It never overwrites an existing output and never uses a hosted TTS service. Usage and model requirements are documented in docs/VOICE/LOCAL_VITS_BACKEND.md.
 - Native Kotlin + Jetpack Compose.
 - Liquid Glass only.
 - Local/offline model and audio path; no hosted speech runtime, Gemini runtime dependency, telemetry or online fallback.

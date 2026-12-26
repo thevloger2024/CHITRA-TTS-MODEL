@@ -182,6 +182,14 @@
 - The older repair PR #20 was closed as superseded by newer Hindi-pipeline repairs already on main.
 
 
+## 2026-12-26 — Local VITS backend adapter
+
+Added a local Coqui TTS 0.22.0 VITS adapter for an explicitly supplied Hindi hi-IN ASSET-007 model pack. Added permission and model-file checksum verification, local WAV assembly, VITS duration-scale rate control, punctuation pause insertion, a local model-pack metadata/manifest creator and backend contract tests with an injected fake synthesizer. Also restored the Hindi frontend/package modules from the last known-good source snapshot while incorporating the latest main-branch frontend repairs. No trained ASSET-007 checkpoint or generated voice sample is included or claimed.
+
+
+## 2026-12-26 — Local synthesis CLI
+
+Added a small command-line entry point for local Hindi synthesis once a permitted ASSET-007 model pack exists. It accepts Devanagari text or a UTF-8 text file, uses the local InferenceEngine/Coqui VITS adapter, records synthesis timing metadata and refuses to overwrite an existing WAV. Added four CLI contract tests. No model or voice sample is bundled.
 ## 2026-12-26 — Hindi-only Rasa training data integrity guard
 
 - Added a standard-library validator for the pinned Rasa Hindi female-neutral import, including provenance, manifest, split isolation, CSV transcript matching, per-file SHA-256, safe paths and PCM-16 WAV properties.

@@ -68,3 +68,13 @@ The external candidate screen does not change the active synthesis runtime (**No
 | Real speech generation / naturalness / speaker similarity | Blocked / not tested | Requires a permitted local checkpoint and real-audio review |
 
 The gated Rasa female-neutral baseline remains a separate speaker and must never be presented as ASSET-007.
+
+## Local inference adapter status — 2026-12-26 (DEC-020)
+
+| Component | State | Boundary |
+|---|---|---|
+| Coqui VITS local adapter | Implemented in prototype/python/chitra_tts/backends/coqui_vits.py | Lazy-loads Coqui TTS 0.22.0 using local files only; supports the ASSET-007 pack contract |
+| ASSET-007 VITS checkpoint | Not present / blocked | Must be trained or adapted from permitted same-speaker material and kept outside public Git |
+| Rasa Hindi-female-neutral VITS | Separate baseline only | Different speaker; not accepted or substituted as ASSET-007 |
+| Local model metadata + SHA-256 manifest | Implemented | Verifies checkpoint, config, metadata and permission declaration before loading |
+| Real voice generation | Blocked | Requires a valid local ASSET-007 checkpoint, verified permission evidence and installed compatible runtime |

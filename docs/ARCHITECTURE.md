@@ -264,3 +264,7 @@ The model-neutral inference contract and its deterministic tests passed GitHub A
 The optional Coqui TTS 0.22.0 adapter is an explicitly injected local provider. Before loading it validates the ASSET-007 identity, Hindi Devanagari character-input configuration, owner permission declaration and local artifact manifest. Model files are checksum-verified and no hosted API, model hub, downloader or alternate-speaker fallback is used.
 
 The adapter source and fake-synthesizer contract tests do not constitute a trained model or real synthesis verification. It rejects pitch shifting, non-neutral emotion and breathing audio until those features are implemented and tested acoustically. Real inference remains blocked pending a permitted ASSET-007 checkpoint and compatible local runtime.
+
+## Local Hindi VITS execution layer — 2026-12-26
+
+The inference path now has an explicit local Coqui VITS adapter behind InferenceEngine. It validates local model metadata, a separate permission declaration and the SHA-256 manifest before loading. The model pack must be Hindi hi-IN, Devanagari character-input, single-speaker ASSET-007 and pinned to Coqui TTS 0.22.0. The current Hindi IPA/G2P output is diagnostic metadata; the initial character-input VITS recipe does not consume it as model input. Real inference remains unavailable until a permitted ASSET-007 checkpoint is installed locally.

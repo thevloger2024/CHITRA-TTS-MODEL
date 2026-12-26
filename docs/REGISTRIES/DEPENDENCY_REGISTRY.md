@@ -90,3 +90,12 @@ The provider-neutral inference layer uses only the existing Python standard libr
 | ASSET-007 checkpoint | Target-speaker VITS weights | Must be trained/adapted locally with verified permission; never committed to Git |
 
 No dependency adds a hosted API, model-hub download, telemetry or online fallback.
+
+## Optional local VITS runtime dependency — 2026-12-26
+
+| Component | Version / role | State |
+|---|---|---|
+| Coqui TTS | TTS==0.22.0; local VITS checkpoint loader and waveform output | Optional isolated runtime profile; base tests do not install/import it |
+| PyTorch / TorchAudio | Matching CPU or CUDA runtime | Owner-managed local installation; exact compatible versions must be recorded on the target host |
+
+The adapter imports Coqui lazily after local bundle checks. It does not call a model hub, downloader, hosted TTS API or network fallback. Model weights are never stored in Git.

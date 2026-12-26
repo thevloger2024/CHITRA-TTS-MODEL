@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "chitra-tts-prototype"
 version = "0.2.0"
 description = "Hindi-only CHITRA TTS contracts, local inference orchestration and optional local VITS adapter"
+description = "Hindi-only CHITRA TTS contracts, local inference orchestration and optional local VITS backend"
 requires-python = ">=3.10"
 dependencies = []
 

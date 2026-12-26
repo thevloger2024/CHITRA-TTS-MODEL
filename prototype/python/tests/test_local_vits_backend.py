@@ -13,6 +13,7 @@ from types import SimpleNamespace
 
 from chitra_tts import InferenceEngine, InferenceRequest, ProsodySettings, VoiceUnavailableError
 from chitra_tts.backends.coqui_vits import CoquiVitsBackend, MODEL_ID, _safe_relative_path
+from chitra_tts.backends.coqui_vits import CoquiVitsBackend, MODEL_ID
 
 
 class FakeSynthesizer:
