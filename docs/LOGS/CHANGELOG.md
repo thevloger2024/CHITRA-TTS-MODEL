@@ -508,3 +508,10 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Exact claimed paths: `import_rasa_hindi_female.py`, new dependency-free `rasa_import_safety.py`, and `test_rasa_import_safety.py`.
 - Initial PR is test-first; its checks are not yet fully GREEN. Do not claim the privacy fix complete until integration and both Python CI jobs pass.
 - CHI-092 is the separate C3 documentation reconciliation; it does not modify C2's paths.
+## 2026-12-27 — CHI-091 Rasa importer rejection redaction implementation
+
+- C2's PR #104 replaces `rejected[str(exc)]` with `record_rejection`, which increments only fixed categories (`audio_io_error`, `invalid_sample_type`, `invalid_sample`, `sample_processing_error`). Exception text, transcript fragments and local paths are not serialized as rejection keys.
+- PR #104 run #224: editable install and compile passed on Python 3.10 and 3.12; both new privacy sentinel tests passed on both versions.
+- The full suite result is FAIL only because eight CHI-090 summary-count regression cases still fail on main. The matching production fix is green on C2 PR #103 (run #221, 269/269 on both versions) but has not yet merged.
+- C2 will replay the privacy change on a fresh main branch and rerun the full suite after PR #103 integration. Do not call PR #104 fully CI-green before that run.
+
