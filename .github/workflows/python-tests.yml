@@ -29,6 +29,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install package metadata without runtime dependencies
+        run: python -m pip install --no-deps -e prototype/python
       - name: Compile source and tests
         run: python -m compileall -q prototype/python/chitra_tts prototype/python/tests prototype/python/scripts prototype/python/reference_audio.py
       - name: Run dependency-free contract tests
