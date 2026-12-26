@@ -63,7 +63,7 @@ def _audio_file(root: Path, value: Any, sample_id: str) -> Path:
         or len(relative.parts) != 2 or relative.parts[0] != "wavs"
         or relative.suffix.lower() != ".wav"
     ):
-        raise RasaDatasetValidationError(f"{sample_id}: केवल सुरक्षित wavs/*.wav path स्वीकार है.")
+        raise RasaDatasetValidationError(f"{sample_id}: only safe wavs/*.wav paths are accepted (केवल सुरक्षित WAV path स्वीकार हैं).")
     path = root.joinpath(*relative.parts)
     if (root / "wavs").is_symlink() or path.is_symlink():
         raise RasaDatasetValidationError(f"{sample_id}: symlink audio path स्वीकार नहीं है.")
@@ -138,7 +138,7 @@ def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any
     if summary.get("complete_import") is not True:
         raise RasaDatasetValidationError("Dataset import partial/incomplete है; training रोक दी गई.")
     if summary.get("test_split_used_for_training") is not False:
-        raise RasaDatasetValidationError("Held-out test split training में उपयोग नहीं हो सकता.")
+        raise RasaDatasetValidationError("Held-out test split cannot be used for training (test split training में उपयोग नहीं हो सकता).")
 
     metadata = {split: _metadata(root / f"metadata_{split}.csv", split) for split in SPLITS}
     manifest_path = root / "manifest.jsonl"
