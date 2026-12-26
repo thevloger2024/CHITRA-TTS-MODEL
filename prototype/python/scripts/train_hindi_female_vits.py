@@ -158,7 +158,7 @@ def main() -> int:
     print("Coqui TTS 0.22.0 tokenizer preflight passed:",
           json.dumps(tokenizer_report, ensure_ascii=False))
     if args.validate_tokenizer_only:
-        print("Validation-only mode: audio was not loaded and training did not start.")
+        print("Validation-only mode: audio samples were not passed to a trainer and training did not start.")
         return 0
 
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
