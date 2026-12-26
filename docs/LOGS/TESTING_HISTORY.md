@@ -352,3 +352,10 @@ The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed an
 - Updated the assertion to use a case-insensitive regex. This changes no validator behavior or safety gate.
 - The same run still showed the fake-backend `TemporaryDirectory` ResourceWarnings. Deterministic close/GC cleanup is included in this PR branch.
 - Re-run CI on this branch is pending; do not mark either correction TESTED until both Python matrix jobs pass.
+
+## GitHub Actions run #51971618503 — 2026-12-26 — Hindi-only VITS training text hardening
+
+Commit tested: `2171f8662e7af315146e07a20402aa54649bcd94` (PR #37 code changes).
+Python matrix: 3.10 and 3.12; both jobs passed compileall and the full dependency-free unittest suite.
+Coverage added for the Devanagari-only VITS character inventory, spoken-form normalization of numerals/dates/currency, numeric-only Hindi, Latin/Hinglish rejection, unsupported script/symbol rejection and importer preprocessing.
+These are source/contract tests only. No gated Rasa files were imported; no Coqui training, checkpoint creation, neural inference, generated WAV or voice-quality assessment was performed.
