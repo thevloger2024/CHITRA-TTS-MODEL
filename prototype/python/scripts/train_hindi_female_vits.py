@@ -130,7 +130,7 @@ def main() -> int:
         "voice_identity_note": "Rasa source voice, not ASSET-007; adapt separately after sufficient verified target audio.",
     }
     (args.output_dir / "training_result.json").write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
