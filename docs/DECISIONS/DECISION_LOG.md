@@ -84,3 +84,12 @@ The owner explicitly approved starting a research/documentation evaluation of Ma
 No checkpoint/source acquisition, model-weight download, dependency installation, code import, provider adapter, runtime activation, voice conditioning, ASSET-007 audio use, training, fine-tuning, or publication is authorized by this evaluation-only decision. Those actions require a separate written owner-approved decision after the exact hardware, immutable model revision, model/code/component/data terms, speaker rights, offline artifact closure, reference transcript and real-audio acceptance gates are reviewed.
 
 The Maya evaluation must reject hosted inference and must not add a different speaker or fallback. The active CHITRA synthesis runtime remains **None** until a separate adoption decision and end-to-end offline verification pass. APPROVED for research-only screening; integration/acquisition remain BLOCKED.
+
+
+## DEC-020 — Current-state and legacy decision-label reconciliation (2026-12-26)
+
+The active product scope is Hindi (hi-IN), Devanagari input only, under DEC-017. The first baseline recipe is Hindi-female VITS from random initialization under DEC-019, using Coqui TTS 0.22.0 as the training toolkit and the gated AI4Bharat Rasa Hindi-female neutral corpus as its baseline data source. This does not use a pretrained checkpoint, does not claim the Rasa speaker is ASSET-007, and does not establish an inference backend. Training remains blocked until dataset access, source-speaker/training-use rights, verified data/splits, compatible isolated environment and a separately recorded run authorization are satisfied.
+
+The Python 3.12 contract/tools environment is separate from the current VITS recipe's Python 3.10/3.11 environment. CPU-only training is optional and unbenchmarked; lack of NVIDIA/CUDA is not to be reported as PASS. Maya 2 Native remains evaluation-only under DEC-018, and IndicF5 remains retired under DEC-011.
+
+Historical merge records contain repeated bare labels DEC-014 and DEC-015. Their original text is retained, but a bare duplicated number is ambiguous; cite the complete decision heading/title until a dedicated archival reindex is approved. Future decisions must use unique, monotonically increasing IDs. This reconciliation does not rewrite or silently supersede the historical decision texts.
