@@ -234,7 +234,7 @@ class InferenceEngineTests(unittest.TestCase):
     def test_latin_and_romanized_hindi_tokens_are_rejected(self):
         engine, backend = ready_engine()
         for text in ("hello", "नमस्ते phone", "Namaste aap kaise hain"):
-            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "Hindi-only"):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "(?i)Hindi-only|देवनागरी हिन्दी"):
                 engine.generate(InferenceRequest(text))
         self.assertEqual(backend.synthesis_calls, 0)
 
