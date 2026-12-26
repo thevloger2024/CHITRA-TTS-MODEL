@@ -938,3 +938,16 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - C2 owns `prototype/python/scripts/import_rasa_hindi_female.py`, `prototype/python/chitra_tts/rasa_import_safety.py` and `prototype/python/tests/test_rasa_import_safety.py`.
 - Initial changes are test-first; PR #104 has not yet passed both Python matrix jobs. No claim of a completed privacy fix is made at this point.
 - C3's CHI-092 work is docs-only and excludes these three paths.
+## 2026-12-27 — CHI-091 rejection-message privacy implementation review
+
+### Implemented on C2 PR #104
+- `import_rasa_hindi_female.py` now calls `record_rejection(rejected, exc)` instead of using `str(exc)` as a dictionary key.
+- The new dependency-free helper maps exceptions to stable, content-free categories only; no exception text, private transcript marker or path is included in the rejection summary.
+- Synthetic sentinel tests cover ValueError, TypeError, OSError and RuntimeError categories.
+
+### Verification and limitation
+- PR #104 run #224 passed package install and compile on Python 3.10 and 3.12; both new privacy tests passed on both interpreters.
+- Overall suite fails on eight CHI-090 summary-count cases that remain in main after test-only PR #102. This is a separate C2 task; production fix PR #103 passed 269/269 on both interpreters in run #221 but remains unmerged.
+- C2 will reapply its PR #104 change on a fresh branch after PR #103 merge, then rerun the full suite. No full-suite GREEN claim is made for PR #104 at this point.
+- Only synthetic error strings were used. No gated corpus, private transcript/audio, HF token, checkpoint or weight was accessed.
+
