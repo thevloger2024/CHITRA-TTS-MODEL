@@ -92,3 +92,13 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - These are source/contract/helper tests only. They do not download IndicF5, perform real synthesis, or approve ASSET-007 speaker similarity.
 - No real IndicF5 inference or private voice review occurred in this work session.
 - Added owner-facing `docs/TESTING_RUNBOOK.md` and blank `docs/TESTING_LISTENING_REVIEW_TEMPLATE.md`; the template must be copied into ignored local output before private notes are entered.
+
+
+
+## 2026-12-26 — Post-merge main verification (PR #4)
+- Main commit: f677965506e1434fd7b5c45ab52b17c6e18278b9.
+- GitHub Actions run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51915616345.
+- Python 3.10: compile PASS; unittest PASS, 44 tests.
+- Python 3.12: compile PASS; unittest PASS, 44 tests.
+- Both main-branch jobs completed successfully.
+- These automated tests use fake/test backends and synthetic PCM fixtures; no real IndicF5 weights were downloaded by CI, and no ASSET-007 sample, speaker-similarity or offline network-blocking result is claimed.
