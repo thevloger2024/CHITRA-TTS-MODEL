@@ -297,7 +297,7 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 ## 2026-12-26 — EthioDeploy status-only deployment branch
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 only).
-- Base: latest main commit `f7a786e66508078580e05afb776f206109cc5568`.
+- Base: latest main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` (verified by branch comparison).
 - Branch: `deploy/ethiodeploy-status-only-current-20261226`.
 - Added a root Python entrypoint, a standard-library health/status-only service, deploy guide, status-only decision DEC-021, requirement CHI-067, tests and synchronized project records.
 - Service endpoints: GET/HEAD `/healthz` and `/v1/status` only. No synthesis, text/audio upload, transcript storage, model download or cloud inference route exists.
