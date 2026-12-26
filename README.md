@@ -3,24 +3,18 @@
 Independent, local-first **Hindi-only Text-to-Speech** project. The active product contract accepts Devanagari Hindi (`hi-IN`) only. English, Hinglish, Romanized Hindi and other languages are deferred.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
-**Current main:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`  
-**Latest CI:** GitHub Actions run [#160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**; editable package install and compile passed.  
-**Latest merged feature:** PR [#63](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/63) — Hindi INR/paise wording, leading-zero identifier pronunciation and zero-padded time/date normalization.
-**Snapshot:** 2026-12-26  
-**Latest main commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged)  
-**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**. Editable package installation and compile also passed.
-
-**Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
+**Current main:** `93a886b750fd1a38ee825a5b397be1ade4563f58`  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**; editable package installation and compile passed.
 
 ## Current truthful status
 
-- Hindi-only text normalization, diagnostic G2P, VoiceKit request preparation, inference orchestration, WAV validation, prosody metadata, private-data helpers, Rasa integrity validation and the local Coqui VITS adapter/CLI exist in source.
-- INR amounts with up to two decimals are normalized to rupees/paise; greater-than-two-decimal precision is spoken digit-by-digit without rounding. Standalone zero-padded identifiers preserve every digit; ordinary quantities, dates and times use natural Hindi number wording.
-- CHI-079 Coqui TTS 0.22.0 tokenizer preflight is merged. It checks OOV characters, exact Hindi vocabulary, special/blank tokens, token-ID bounds, train/validation/test text and fixed prompts before VITS construction. The tokenizer's transcript-printing diagnostics are suppressed.
-- **No loaded synthesis runtime, trained checkpoint or genuine CHITRA Hindi WAV exists.** CI uses fake tokenizer/synthesizer fixtures; it does not install Coqui, import the gated corpus, train a model or establish voice quality.
-- DEC-019's Hindi-female-neutral VITS baseline uses gated AI4Bharat Rasa data. The owner must accept the dataset conditions in their own Hugging Face account and authenticate locally before import. Rasa's speaker is not ASSET-007.
+- Hindi-only text normalization, diagnostic G2P, VoiceKit request preparation, inference orchestration, WAV validation, prosody metadata, private-data helpers, Rasa integrity validation, a VITS baseline training recipe, and local Coqui VITS adapter/CLI software exist in source.
+- Hindi text normalization covers INR rupees/paise, preserves every digit in standalone zero-padded identifiers, retains more-than-two-digit decimal precision without rounding, and reads negative INR values with exactly one negative marker. Tests include `₹-1.234` and `₹-0.005`.
+- CHI-079 Coqui TTS 0.22.0 tokenizer preflight is merged. It checks OOV characters, exact Hindi vocabulary, special/blank tokens, token-ID bounds, train/validation/test text and fixed prompts before VITS construction. Coqui transcript-printing diagnostics are suppressed.
+- **There is no loaded synthesis runtime, trained checkpoint or genuine CHITRA Hindi WAV.** CI uses fake tokenizer/synthesizer fixtures; it does not install Coqui, import the gated corpus, train a model or establish audible quality or speaker identity.
+- DEC-019's Hindi-female-neutral VITS baseline uses gated AI4Bharat Rasa data. The owner must accept dataset conditions in their own Hugging Face account and authenticate locally before import. The Rasa speaker is not ASSET-007.
 - The private ASSET-007 R5 pilot contains 34.29 seconds of VAD speech from one session. Four phrases have phrase-level review, but 101 word timestamps are estimates/not-for-training; this is not training-ready data. Permission is user-attested only, not independent rights or identity verification.
-- The owner-PC report showed Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, no NVIDIA GPU/`nvidia-smi`, and no PyTorch/CUDA in the tools environment. Coqui 0.22.0 requires a separate Python 3.10/3.11 environment; native Windows installation and CPU training have not been verified.
+- The last owner-PC report showed Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, no NVIDIA GPU/`nvidia-smi`, and no PyTorch/CUDA in the tools environment. Coqui 0.22.0 requires a separate Python 3.10/3.11 environment; native Windows installation and CPU training have not been verified.
 - Android remains planned: no Kotlin app, APK, emulator or POCO M6 5G inference evidence exists. The Coqui adapter is complete-WAV only; pitch change, non-neutral emotion, breath synthesis and streaming are unsupported and rejected.
 - Private recordings, transcripts, embeddings, credentials, checkpoints and generated voice samples remain outside public Git.
 
@@ -45,21 +39,27 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 ## Training and inference are separate
 
-**Rasa baseline:** gated AI4Bharat Rasa Hindi-female-neutral corpus, imported only after the owner accepts the dataset terms locally. Its VITS-from-scratch trainer is not run. The resulting Rasa speaker is not ASSET-007.
+**Rasa baseline:** gated AI4Bharat Rasa Hindi-female-neutral corpus. Import only after the owner accepts the dataset terms locally and completes source/licence/transcript checks. The VITS-from-scratch trainer has not run. The Rasa speaker is not ASSET-007.
 
-**ASSET-007 target voice:** the optional local adapter accepts only a separate ASSET-007 model pack. The current private pilot needs exact word-level alignment, additional multi-session recordings, and specific training/adaptation rights review. No ASSET-007 adaptation/training checkpoint exists.
+**ASSET-007 target voice:** the optional local adapter accepts only a separate permission-cleared ASSET-007 model pack. The current private pilot needs exact word-level alignment, additional multi-session recordings and purpose-specific training/adaptation rights review. No ASSET-007 adaptation checkpoint exists.
 
-## Owner-PC and dependency gates
+## Local validation and training gates
 
-The latest recorded host preflight reports Windows 11, Python 3.12.10 in `.venv-training`, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free storage, no NVIDIA GPU/`nvidia-smi`, no PyTorch in the current tools environment and no CUDA. Coqui TTS 0.22.0 requires a separate Python 3.10/3.11 environment. Windows installation and CPU training have not been verified or benchmarked.
+After accepting Rasa's gated terms and importing the dataset privately, run the real tokenizer preflight in a separate Python 3.10/3.11 environment with pinned `TTS==0.22.0`:
 
-The owner must accept Rasa's gated terms in their own Hugging Face account and configure `HF_TOKEN` locally; never paste a token into chat or Git.
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts\train_hindi_female_vits.py --dataset-dir private_voice\rasa_hindi_female --validate-tokenizer-only
+~~~
+
+This validates the real local Coqui tokenizer and local train/validation/test metadata; it does not start training. CI's fake-tokenizer tests are not a substitute for this owner-environment check. Keep `HF_TOKEN` local; never paste it into chat or Git.
+
+The latest recorded owner-PC inventory showed no NVIDIA GPU/CUDA and no PyTorch in the tools environment. CPU training is unbenchmarked and must not be represented as production-ready.
 
 ## Natural voice and Android
 
-The prosody planner provides metadata for pauses, intonation, rate, pitch, loudness, emotion and optional breath placement. It is not proof of audible control. The local VITS adapter currently rejects pitch changes, non-neutral emotion, breathing synthesis and stream requests rather than claiming unsupported behavior.
+The prosody planner provides metadata for pauses, intonation, rate, pitch, loudness, emotion and optional breath placement; it is not proof of audible control. The Coqui VITS adapter currently rejects pitch changes, non-neutral emotion, breathing synthesis and stream requests.
 
-The Android target is native Kotlin + Jetpack Compose with Liquid Glass only, after desktop training/inference passes. Do not create fake Generate output or use Android system TTS as a fallback.
+The Android target is native Kotlin + Jetpack Compose with Liquid Glass only, after desktop training/inference passes. Do not create fake Generate output or use Android system TTS/cloud fallback.
 
 ## Project separation
 
@@ -67,28 +67,8 @@ MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recor
 
 ## EthioDeploy status-only deployment
 
-A tiny Python-standard-library service is prepared for EthioDeploy at the repository root. It exposes only `/healthz` and `/v1/status`; it has no speech-generation, audio-upload, transcript or user-content endpoint, and it always reports synthesis unavailable. CHITRA's speech path remains local/offline. See [the deployment guide](deployment/ethiodeploy/README.md) and [DEC-021](docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md). Connecting the owner's EthioDeploy account and creating the hosted project still require the owner to authorize GitHub access.
-The adapter is backend software, not a trained model. The available private pilot has only 34.29 seconds across four segments and unverified transcript drafts from one session; it is not training-ready. The separate gated Rasa baseline speaker is not ASSET-007. No target-speaker checkpoint or real CHITRA-generated sample currently exists.
+The repository includes a Python-standard-library status service exposing only `/healthz` and `/v1/status`. It has no speech-generation, audio-upload, transcript or user-content endpoint and always reports synthesis unavailable. Connecting the owner's EthioDeploy account and creating the hosted project still require owner authorization. See [the deployment guide](deployment/ethiodeploy/README.md) and [DEC-021](docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md).
 
+## Conversation archive
 
-### Local command-line entry point
-
-After an approved ASSET-007 model pack is installed locally, the CLI can create a WAV using Devanagari text or a UTF-8 text file. It never overwrites an existing output and never uses a hosted TTS service. Usage and model requirements are documented in docs/VOICE/LOCAL_VITS_BACKEND.md.
-- Native Kotlin + Jetpack Compose.
-- Liquid Glass only.
-- Local/offline model and audio path; no hosted speech runtime, Gemini runtime dependency, telemetry or online fallback.
-- Android follows desktop model/training and inference acceptance; no app is claimed today.
-
-## Local ASSET-007 VITS backend (software only)
-
-A local Coqui TTS 0.22.0 VITS adapter is available behind CHITRA's inference engine. It accepts only a checksum-verified, Devanagari Hindi hi-IN model pack explicitly attested for ASSET-007. It never downloads a model or calls hosted inference. The adapter is not a trained checkpoint: real speech generation remains blocked until the owner provides the permitted ASSET-007 model and a compatible local runtime. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
-
-
-## EthioDeploy status-only deployment
-
-A tiny Python-standard-library service is prepared for EthioDeploy at the repository root. It exposes only `/healthz` and `/v1/status`; it has no speech-generation, audio-upload, transcript or user-content endpoint, and it always reports synthesis unavailable. CHITRA's speech path remains local/offline. See [the deployment guide](deployment/ethiodeploy/README.md) and [DEC-021](docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md). Connecting the owner's EthioDeploy account and creating the hosted project still require the owner to authorize GitHub access.
-MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recordings, transcripts, model weights, dependencies, runtime services, private assets and logs must remain separate.
-
-## Conversation history and project archive
-
-The dated CHITRA conversation/evidence archive is indexed in [docs/CHAT_HISTORY](docs/CHAT_HISTORY/INDEX.md). It consolidates the available 2026-12-26 chat summaries, terminal-log evidence, research pointers, decisions, source-code map and next steps. It is not a full account-wide chat export; unavailable timestamps are marked as such. Private voice recordings, exact private transcripts, credentials, embeddings and model weights are excluded.
+The available CHITRA TTS conversation/evidence archive is indexed in [docs/CHAT_HISTORY](docs/CHAT_HISTORY/INDEX.md). It is not a full account-wide export; unavailable timestamps are marked as such. Private voice recordings, exact private transcripts, credentials, embeddings and model weights are excluded.
