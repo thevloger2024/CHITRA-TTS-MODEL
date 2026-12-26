@@ -4,14 +4,21 @@ from __future__ import annotations
 import math
 
 from .contracts import (
-    DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, PreparedHindiRequest,
-    VoiceAudio, VoiceBackend, VoiceRequest, VoiceStatus, VoiceUnavailableError,
+    DEFAULT_VOICE_ASSET_ID,
+    SUPPORTED_LANGUAGES,
+    PreparedHindiRequest,
+    VoiceAudio,
+    VoiceBackend,
+    VoiceRequest,
+    VoiceStatus,
+    VoiceUnavailableError,
 )
 from .language import FrontendResult, HindiOnlyFrontend
 from .prosody import ProsodyPlan, ProsodySettings, plan_prosody
 
 
 class VoiceKit:
+    """Validate Hindi text, prepare it locally, and never select a fallback voice."""
     """Validate Hindi text and pass normalized Hindi to an injected backend."""
 
     def __init__(
@@ -28,6 +35,8 @@ class VoiceKit:
             raise ValueError("max_text_chars must be a positive integer")
         if isinstance(max_audio_bytes, bool) or not isinstance(max_audio_bytes, int) or max_audio_bytes <= 0:
             raise ValueError("max_audio_bytes must be a positive integer")
+
+        self._backend = backend
         self._backend = backend
         self._frontend = HindiOnlyFrontend()
         self.voice_asset_id = voice_asset_id
@@ -36,21 +45,33 @@ class VoiceKit:
 
     def status(self) -> VoiceStatus:
         if self._backend is None:
-            return VoiceStatus(False, self.voice_asset_id, False, False,
-                               "No local voice synthesis backend is installed.")
+            return VoiceStatus(
+                False, self.voice_asset_id, False, False,
+                "No local voice synthesis backend is installed.",
+            )
         status = self._backend.status()
         if status.voice_asset_id != self.voice_asset_id:
-            return VoiceStatus(False, status.voice_asset_id, status.offline_only, status.rights_verified,
-                               "Provider voice identity does not match the selected voice.")
+            return VoiceStatus(
+                False, status.voice_asset_id, status.offline_only, status.rights_verified,
+                "Provider voice identity does not match the selected voice.",
+            )
         if not status.offline_only:
-            return VoiceStatus(False, status.voice_asset_id, False, status.rights_verified,
-                               "Provider is not verified for offline-only operation.")
+            return VoiceStatus(
+                False, status.voice_asset_id, False, status.rights_verified,
+                "Provider is not verified for offline-only operation.",
+            )
         if not status.rights_verified:
-            return VoiceStatus(False, status.voice_asset_id, True, False,
-                               "Speaker identity and permission for this voice use are not verified.")
+            return VoiceStatus(
+                False, status.voice_asset_id, True, False,
+                "Speaker identity and permission for this voice use are not verified.",
+            )
         return status
 
     def prepare_hindi_text(self, text: str) -> FrontendResult:
+        """Run the Hindi-only frontend used before every synthesis request."""
+        if not isinstance(text, str) or not text.strip() or len(text) > self.max_text_chars:
+            raise ValueError("Hindi text is empty, invalid or exceeds the configured limit.")
+        result = self._hindi_frontend.process(text, "hi-IN")
         """Run the same strict Hindi frontend used before every synthesis request."""
         if not isinstance(text, str) or not text.strip():
             raise ValueError("हिन्दी पाठ खाली नहीं हो सकता।")
@@ -65,6 +86,7 @@ class VoiceKit:
         return result
 
     def plan_prosody(self, request: VoiceRequest) -> ProsodyPlan:
+        """Plan pause/intonation/emotion metadata; this does not synthesize audio."""
         """Plan pause, intonation and delivery metadata without generating audio."""
         self._validate(request)
         prepared = self.prepare_hindi_text(request.text)
@@ -75,6 +97,7 @@ class VoiceKit:
             settings=request.prosody,
         )
 
+    def synthesize(self, request: VoiceRequest) -> VoiceAudio:
     def prepare_request(self, request: VoiceRequest) -> tuple[FrontendResult, PreparedHindiRequest]:
         """Validate and prepare text exactly once for any local backend operation."""
         self._validate(request)
@@ -85,6 +108,9 @@ class VoiceKit:
             language="hi-IN",
             rate=request.rate,
             pitch=request.pitch,
+            output_format=request.output_format,
+            prosody=request.prosody,
+        )
             output_format="wav",
             prosody=request.prosody,
         )
@@ -162,6 +188,11 @@ class VoiceKit:
         if request.output_format != "wav":
             raise ValueError("version 1 supports WAV output only")
         if isinstance(request.rate, bool) or not isinstance(request.rate, (int, float)):
+            raise TypeError("rate must be a number")
+        if not math.isfinite(request.rate) or not 0.6 <= request.rate <= 1.6:
+            raise ValueError("rate must be finite and between 0.6 and 1.6")
+        if isinstance(request.pitch, bool) or not isinstance(request.pitch, (int, float)):
+            raise TypeError("pitch must be a number")
             raise ValueError("rate must be a finite number")
         if not math.isfinite(request.rate) or not 0.6 <= request.rate <= 1.6:
             raise ValueError("rate must be finite and between 0.6 and 1.6")
