@@ -1,7 +1,7 @@
 # MARK 38 — CHITRA TTS MODEL Master Plan
 
 Snapshot: 2026-12-26  
-Status: research and prototype foundation; no new model trained
+Status: research, prototype and Windows test harness foundation; no new model trained
 
 ## 1. Mission
 Build a maintainable Hindi-first TTS engine that can run locally without hosted inference, has measurable speech quality, preserves the selected speaker identity only with required permission, and can later be evaluated for offline Android deployment. CHITRA is an independent model-engineering project; JARVIS may consume a verified release later, but JARVIS is not the development workspace for this repository.
@@ -22,6 +22,9 @@ Compile the CHITRA Python package. Run unit tests for the voice contract, fail-c
 Exit: CI passes on the supported Python test matrix; tests do not require model weights.
 
 ### M2 — Prepare a controlled local IndicF5 environment
+
+Current harness status (2026-12-26): root-level PowerShell setup/start entrypoints are implemented. The GUI can open before the prepared reference WAV or model weights exist. The owner-PC installer, model download, exact reference transcript and real inference are still unverified.
+
 Review the current official model card, source revision, licence, model code and dependencies. Install the isolated Python environment without changing unrelated Python installations. Obtain pinned model artifacts only after reviewing access conditions; verify files and hashes.
 Exit: local runtime and model artifacts are available with provenance; no inference claimed yet.
 
