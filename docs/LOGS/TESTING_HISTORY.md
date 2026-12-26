@@ -330,3 +330,25 @@ Python matrix: 3.10 and 3.12.
 Both jobs passed the compile step. The 9 tests in test_local_vits_backend.py passed, including pack metadata/load, local runtime attestation, generated PCM-16 WAV from a test-only fake synthesizer, rate scaling, ASSET-007 permission gate, checkpoint tamper detection, wrong-speaker rejection and unsupported phoneme config rejection. These tests do not execute Coqui or real model weights.
 
 The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed and 2 Rasa dataset validation assertions failed because expected English phrases are case-sensitive and do not match the raised error wording. The two failing assertions are test_held_out_test_cannot_be_marked_as_training_data (expected "held-out test"; message starts "Held-out test") and test_path_traversal_is_rejected (expected "safe wavs"; message uses the Hindi phrase "सुरक्षित wavs"). Compile and backend-specific tests are therefore PASS; overall CI remains FAIL until those validator message/test expectations are reconciled and the suite reruns.
+## 2026-12-26 — Rasa corpus integrity gate tests
+
+- Added dependency-free test fixtures that create temporary mono PCM-16 WAVs at the required sample rate.
+- Added checks for valid manifest/CSV/WAV matching, SHA-256 tampering, metadata mismatch, Latin/Hinglish transcripts, path traversal and held-out test protection.
+- CI on Python 3.10 and 3.12 is pending for this change set.
+- These tests validate importer/trainer safeguards only; they are not evidence of a downloaded corpus, TTS training, speech quality or speaker similarity.
+
+
+## 2026-12-26 — Cleanup and VITS compatibility regression tests (PR branch)
+
+- Added two tests for inference fake-backend TemporaryDirectory cleanup: explicit close and garbage-collection cleanup.
+- Added three dependency-free tests for the VITS TTS 0.22.0 Python compatibility gate: Python 3.10/3.11 accepted; Python 3.12 and incomplete version tuple rejected.
+- These tests have not yet been executed in owner environment or CI at this log entry. Do not report them as passing until the new PR workflow is green.
+- The owner's previous local result remains: compileall PASS; 133/133 tests PASS on Python 3.12.10, with ResourceWarning notices from fake temporary directories; this predates the cleanup patch and latest Rasa-validator tests.
+
+
+## 2026-12-26 — Main CI #91 failure diagnosis and assertion fix
+
+- Inspected the failed Python 3.10 and 3.12 jobs on main commit `65f07f0`: compile steps passed and 139 tests ran; one Rasa-validator test failed only because the regex expected lowercase `held-out test` while the correct error begins with uppercase `Held-out test`.
+- Updated the assertion to use a case-insensitive regex. This changes no validator behavior or safety gate.
+- The same run still showed the fake-backend `TemporaryDirectory` ResourceWarnings. Deterministic close/GC cleanup is included in this PR branch.
+- Re-run CI on this branch is pending; do not mark either correction TESTED until both Python matrix jobs pass.

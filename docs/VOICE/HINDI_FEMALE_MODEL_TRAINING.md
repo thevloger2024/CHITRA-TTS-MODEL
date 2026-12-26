@@ -42,3 +42,20 @@ Owner identifies the uploaded source as female Hindi. Its duration and unverifie
 A local Coqui TTS 0.22.0 VITS adapter is available in the CHITRA feature branch. It is designed to load only a separately approved ASSET-007 Hindi checkpoint with a local permission declaration and verified artifact manifest. It does not load the Rasa female-neutral baseline as ASSET-007. The Rasa baseline training route and the ASSET-007 target-speaker route remain separate.
 
 The adapter's contract tests pass using a fake synthesizer. This is not a Rasa model training result, an ASSET-007 model checkpoint, or proof of real synthesis. The training process remains gated on the accepted gated-corpus access conditions, local import, complete train/validation/test split and successful trainer run. ASSET-007 adaptation remains blocked by insufficient verified same-speaker audio and rights evidence.
+## Mandatory local dataset preflight
+
+Before Coqui/PyTorch is imported, the trainer now calls the dependency-free
+`validate_rasa_hindi_female_dataset()` gate. It checks the pinned dataset
+revision and licence, female/neutral/Hindi provenance tags, every JSONL manifest
+record, one-to-one split membership, metadata text equality, held-out test
+separation, safe WAV paths, WAV SHA-256 digests and 22,050 Hz mono PCM-16 audio.
+Latin/English letters are rejected from both imported transcripts and the
+training package. A partial import, edited metadata file, replaced WAV or
+manifest mismatch stops training before model initialization.
+
+After accepting the Rasa dataset conditions in your own Hugging Face account
+and configuring `HF_TOKEN` locally, run the importer in a private local
+environment. Then run the trainer's preflight as part of the training command.
+The token and private corpus must never be committed or shared. The integrity
+tests use generated temporary WAV fixtures only; they do not contain Rasa or
+ASSET-007 recordings.

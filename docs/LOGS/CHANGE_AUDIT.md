@@ -356,3 +356,35 @@ The owner's Windows Python 3.12 setup reported that its configured package sourc
 ## 2026-12-26 — Offline synthesis CLI
 
 Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation after model-pack preparation. Input remains local, text is not printed in the CLI report, output is WAV-only and exclusive-create, and no remote API/download path exists. Added four tests for text-file input and output safety. This is an invocation layer; real synthesis still needs a valid local checkpoint/runtime.
+## 2026-12-26 — Rasa dataset integrity preflight
+
+### Added
+- Added dependency-free validation for the pinned Rasa Hindi female-neutral dataset before the Coqui/PyTorch training stack is imported.
+- Cross-checks the JSONL provenance and source splits against all three metadata CSVs, validates transcript equality and strictly rejects Latin/English letters.
+- Verifies each WAV path remains inside the private dataset folder, rejects symlink paths, checks SHA-256, and confirms 22,050 Hz mono PCM-16 WAV framing.
+- Added training-time failure gates for partial imports, mismatched summaries, altered metadata, corrupted audio, duplicate sample/source paths and held-out test leakage.
+- Tightened the Rasa importer to reject Roman/Latin letters rather than silently treating them as Hindi training characters.
+
+### Not performed
+- No HF_TOKEN was requested, read, saved or printed.
+- No gated Rasa audio was downloaded. No local training, checkpoint generation, ASSET-007 adaptation, real inference or Android integration was run.
+- No MARK 38 VAANI or MARK 37 JARVIS files were modified.
+
+
+## 2026-12-26 — Deterministic test cleanup and training compatibility guard
+
+### Before
+- Inference test-double instances relied on implicit TemporaryDirectory finalizers; the owner's unittest run emitted ResourceWarning messages even though assertions passed.
+- The VITS trainer depended on Coqui TTS 0.22.0 but did not stop early on Python 3.12. The owner uses a Python 3.12 contract/tools venv, distinct from the pinned trainer's supported interpreter range.
+- Active docs mixed earlier model-selection and multilingual states with the current Hindi-only/VITS training recipe.
+
+### Changed
+- Registered deterministic cleanup for fake-backend temp artifacts and added explicit-close/garbage-collection regression tests.
+- Added `chitra_tts.training_compat` and trainer startup check for Python 3.10/3.11, plus interpreter compatibility tests.
+- Corrected Python/training setup instructions, current owner-PC status, milestone roadmap and master-plan status. Added DEC-020 to reconcile current scope and explain legacy duplicate decision labels without rewriting history.
+
+### Not done / gates retained
+- No change to main has been made by this branch. The branch is based on the latest main that includes Rasa dataset integrity validation; pull request CI is pending.
+- No CUDA device/driver was added; no PyTorch was installed into the user's existing venv. CPU training is unbenchmarked.
+- No Rasa import, ASSET-007 adaptation, training run, checkpoint, inference backend, Android build or speech synthesis was performed.
+- MARK 38 VAANI S2S files/data/weights/configs were not touched.

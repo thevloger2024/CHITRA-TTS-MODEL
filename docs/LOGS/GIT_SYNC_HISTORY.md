@@ -285,3 +285,10 @@ GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce
 Created feature branch feat/local-vits-backend-20261226 from main. After main advanced with syntax repairs and further Hindi frontend updates, merged the latest main source into this feature branch without reverting the new Hindi work. Added local backend source, model-pack metadata/manifest helper, permission template, fake-synthesizer tests and backend documentation. Open pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/25
 
 Latest recorded feature docs commit before the testing-history update: ffc44ce8581d9c451cabd01bcf73e7e505abc255. No private audio, transcripts, speaker embeddings, model weights, generated sample, credentials or local caches were committed. PR remains separate from main pending CI/review; do not report a merge until the repository confirms it.
+## 2026-12-26 — Rasa dataset integrity preflight branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base: main commit `0e0b7867027cd87c093ec798baa5ab91010ecf71`.
+- Branch: `feat/rasa-dataset-integrity-guard-20261226`.
+- Added the local Rasa manifest/audio/transcript verifier, connected it to the VITS training preflight, and added Hindi-only transcript enforcement.
+- New generated-WAV unit tests and Python 3.10/3.12 CI are pending. No gated audio, credentials, checkpoint or private voice samples were accessed.

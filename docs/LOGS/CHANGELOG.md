@@ -190,3 +190,19 @@ Added a local Coqui TTS 0.22.0 VITS adapter for an explicitly supplied Hindi hi-
 ## 2026-12-26 — Local synthesis CLI
 
 Added a small command-line entry point for local Hindi synthesis once a permitted ASSET-007 model pack exists. It accepts Devanagari text or a UTF-8 text file, uses the local InferenceEngine/Coqui VITS adapter, records synthesis timing metadata and refuses to overwrite an existing WAV. Added four CLI contract tests. No model or voice sample is bundled.
+## 2026-12-26 — Hindi-only Rasa training data integrity guard
+
+- Added a standard-library validator for the pinned Rasa Hindi female-neutral import, including provenance, manifest, split isolation, CSV transcript matching, per-file SHA-256, safe paths and PCM-16 WAV properties.
+- Connected the validator to the VITS trainer before importing PyTorch/Coqui or initializing a model.
+- Rejected Latin/English letters in the Rasa importer to keep the training corpus aligned with the Hindi-only product scope.
+- Added generated-fixture tests for valid packages, altered WAVs, transcript mismatches, Latin text, path traversal and held-out test protection.
+- No gated corpus download or training was performed; CI is pending.
+
+
+## 2026-12-26 — Test cleanup and VITS environment guard
+
+- Fixed the inference test double's temporary-directory lifecycle by registering deterministic cleanup on backend close and garbage collection; added tests for both paths to remove the ResourceWarning source seen in the owner-PC run.
+- Added a dependency-free compatibility guard so the VITS 0.22.0 trainer stops before loading dependencies when run outside Python 3.10/3.11. Added tests for supported and rejected interpreter versions.
+- Rewrote the Python and training guides to make the Hindi-only product boundary, approved Rasa/VITS recipe, data-integrity validation, Python environment split, and CPU-vs-CUDA status explicit.
+- Reconciled the training infrastructure, roadmap and master plan against latest main's Rasa manifest validator and the owner's actual preflight (no NVIDIA GPU/PyTorch in the contract venv).
+- No package was installed, dataset imported, private voice data accessed, model trained, checkpoint created or audio synthesized as part of these changes. Branch CI is pending.

@@ -4,8 +4,14 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from pathlib import Path
 
+from chitra_tts.training_compat import require_tts_022_python
+from chitra_tts.rasa_dataset import (
+    RasaDatasetValidationError,
+    validate_rasa_hindi_female_dataset,
+)
 from chitra_tts.language.hindi_inventory import (
     HINDI_TRAINING_CHARACTERS, TRAINING_PUNCTUATION, missing_training_characters
 )
@@ -22,6 +28,10 @@ def read_meta(path: Path) -> list[str]:
     return result
 
 def main() -> int:
+    try:
+        require_tts_022_python(sys.version_info)
+    except RuntimeError as exc:
+        raise SystemExit(str(exc)) from exc
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dataset-dir", type=Path, default=Path("private_voice/rasa_hindi_female"))
     p.add_argument("--output-dir", type=Path, default=Path("training/output/chitra_hi_female_vits"))
@@ -30,16 +40,13 @@ def main() -> int:
     p.add_argument("--seed", type=int, default=20261226)
     p.add_argument("--allow-cpu", action="store_true")
     args = p.parse_args()
+    try:
+        validation = validate_rasa_hindi_female_dataset(args.dataset_dir)
+    except RasaDatasetValidationError as exc:
+        raise SystemExit("Dataset integrity validation failed: " + str(exc)) from exc
     summary_path = args.dataset_dir / "import_summary.json"
-    if not summary_path.is_file():
-        raise SystemExit("No dataset import summary. Import the corpus first.")
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    expected = {"dataset": "ai4bharat/Rasa", "license": "CC-BY-4.0",
-                "language_filter": "Hindi", "speaker_gender_filter": "female", "style_filter": "neutral"}
-    if not summary.get("complete_import") or any(summary.get(k) != v for k, v in expected.items()):
-        raise SystemExit("Dataset is incomplete or does not match Hindi-female-neutral scope.")
-    if summary.get("test_split_used_for_training"):
-        raise SystemExit("Held-out test data cannot be used for training.")
+    print("Validated local Hindi-female dataset:", json.dumps(validation, ensure_ascii=False))
     train_texts = read_meta(args.dataset_dir / "metadata_train.csv")
     val_texts = read_meta(args.dataset_dir / "metadata_validation.csv")
     test_texts = read_meta(args.dataset_dir / "metadata_test.csv")
