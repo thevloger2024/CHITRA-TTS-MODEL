@@ -60,3 +60,12 @@ The private R5 TTS execution pack contains historical WAV gates, a 55-case text 
 ## Separation from MARK 38
 
 CHITRA is MARK 39 and VAANI is MARK 38. Current repository trees show no CHITRA code import/runtime dependency in VAANI and no identical tracked Git blobs. The VAANI speech-generation subsystem is maintained inside MARK 38 and is not supplied by CHITRA.
+
+
+## EthioDeploy deployment status — DEC-021
+
+- A status-only Python service is implemented on the review branch; it exposes health and non-sensitive readiness metadata only.
+- It has no synthesis, text, transcript, audio, upload, database, storage or model-loading route. It always reports speech generation unavailable.
+- Seven local HTTP/security tests pass on Python 3.13.5. This does not prove hosted deployment.
+- EthioDeploy account connection, GitHub App authorization and project creation remain owner actions; no live URL is claimed.
+- Free-tier compute is for the status process only; it is not suitable for the CHITRA VITS model or speech inference.
