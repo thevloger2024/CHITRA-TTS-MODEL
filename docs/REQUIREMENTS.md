@@ -12,7 +12,7 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-006 | Require explicit speaker permission and model licence acknowledgement | TESTED | Negative permission/terms tests pass; private provenance review still required before real use |
 | CHI-007 | Evaluate IndicF5 as first Hindi reference-conditioning candidate | PLANNED / candidate only | Pinned revision, local inference and comparative report |
 | CHI-008 | Preserve research, architecture, risk, roadmap and test evidence | IMPLEMENTED | Imported JARVIS TTS research snapshot |
-| CHI-009 | Maintain reproducible Python prototype and dependency-free tests | TESTED | Latest merged main baseline: 33/33 tests on Python 3.10 and 3.12; compile steps pass (run 51912577621 on PR #2 head; post-merge run 51912714183 also passed) |
+| CHI-009 | Maintain reproducible Python prototype and dependency-free tests | TESTED | Latest merged main run 51915616345: compile PASS; 44/44 tests on Python 3.10 and 3.12 |
 | CHI-010 | Produce valid 24 kHz mono WAV from candidate inference | PLANNED | WAV metadata and listening check after real local inference |
 | CHI-011 | Measure Hindi intelligibility, pronunciation, naturalness and speaker similarity independently | PLANNED | Frozen corpus and predeclared listening protocol |
 | CHI-012 | Add Hindi normalization, G2P and pronunciation dictionary | PLANNED | Unit and regression corpus |
