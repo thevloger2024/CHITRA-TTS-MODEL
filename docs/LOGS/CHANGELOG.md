@@ -257,3 +257,10 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Updated synthetic WAV fixtures to be distinct and added a regression for identical audio bytes on separate paths across splits.
 - PR #52 merged as `65e51e2855266a2917224309737ca64b44a378de`. Post-merge CI run #51973097624 passed Python 3.10 and 3.12.
 - This does not detect near-duplicates or prove speaker identity. No gated dataset import, VITS training, checkpoint or generated audio occurred.
+
+## 2026-12-26 — Consolidated CHITRA TTS conversation archive
+
+- Added `docs/CHAT_HISTORY/` with a dated archive of the available CHITRA TTS conversation summaries, IST date/time provenance, Windows terminal setup and test evidence, owner requirements, current decision references, research pointers, source-code map and next-step plan.
+- Linked the archive from README, documentation index, master plan, requirements, decision index, model registry and project tree.
+- The archive is explicitly scoped to records available for this repository task; unavailable times are not guessed and it is not represented as a full account-wide export.
+- Documentation-only change. No code, model weights, checkpoints, private recordings/transcripts, credentials, runtime, or MARK 38 VAANI material was added.
