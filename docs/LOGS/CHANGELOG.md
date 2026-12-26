@@ -62,3 +62,13 @@
 - Added Android requirements CHI-029 through CHI-037, M7 delivery sub-gates, dependency/model registry notes and navigation.
 - This is documentation and handoff planning only. It does not add Kotlin/Gradle source, convert the model, run Android inference or build an APK.
 - Preserved the offline-only rule, ASSET-007-only voice path and private voice-data boundary.
+
+
+## 2026-12-26 — Correct canonical project identity to MARK 39
+- **Owner instruction:** Confirm CHITRA TTS MODEL as MARK 39; MARK 38 remains assigned to VAANI S2S MODEL.
+- **Correction:** Current identity documents changed from MARK 38 to MARK 39: README, AGENTS, PROJECT_RULES, MARK_PROJECT_REGISTRY, MASTER_PLAN and CHI-001 in REQUIREMENTS.
+- **Decision record:** Added DEC-009 to supersede the number in DEC-001 without deleting or rewriting historical decisions.
+- **Historical preservation:** The initial bootstrap changelog/audit entries remain intact. This appended correction identifies their MARK 38 label as the original numbering mistake.
+- **Scope:** Documentation/identity only. No TTS source, model, reference media, dataset, private voice data, dependencies, runtime, CI workflow or release artifact changed.
+- **Verification:** Updated files are read back from the PR branch. Application tests/build and real TTS inference are NOT RUN; this documentation correction does not claim any runtime verification.
+- **Deployment:** None. No model or APK published.
