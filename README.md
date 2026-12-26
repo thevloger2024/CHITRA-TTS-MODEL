@@ -4,8 +4,10 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged)  
-**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**. Editable package installation and compile also passed.
+**Latest main/source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged)  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**. Editable install and compile passed.
+
+**Latest Hindi text fixes:** PR #63 adds rupees/paise and leading-zero identifier pronunciation; PR #72 preserves one negative marker for high-precision negative INR values such as `₹-1.234` and `₹-0.005`. These are text-normalization changes, not acoustic-model improvements.
 
 **Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
 
@@ -13,8 +15,6 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 - Hindi text normalization, diagnostic G2P, VoiceKit contracts, inference orchestration, prosody metadata, WAV diagnostics and private dataset helpers are implemented and covered by dependency-free tests.
 **Audited source commit:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`  
-**Latest source CI:** GitHub Actions run #123 — Python 3.10: **175/175 PASS**; Python 3.12: **175/175 PASS**
-
 ## Current truthful status
 
 - The active synthesis runtime is **NONE**. There is no trained checkpoint and no genuine CHITRA speech WAV has been generated.
