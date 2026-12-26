@@ -143,8 +143,8 @@ class RasaDatasetIntegrityTests(unittest.TestCase):
             summary["test_split_used_for_training"] = True
             (root / "import_summary.json").write_text(json.dumps(summary), encoding="utf-8")
             with self.assertRaisesRegex(RasaDatasetValidationError, "(?i)held-out test") as caught:
-            with self.assertRaisesRegex(RasaDatasetValidationError, "(?i)held-out test"):
                 validate_rasa_hindi_female_dataset(root)
+            self.assertIn("test", str(caught.exception).casefold())
 
     def test_path_traversal_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
