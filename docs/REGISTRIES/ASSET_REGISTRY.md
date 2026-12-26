@@ -8,3 +8,6 @@ No source recording, reference transcript, speaker embedding, encryption payload
 
 ## Current private intake status
 A single private intake session has been prepared locally as four VAD windows totaling 34.29 seconds; transcript annotation remains pending and the pilot is not training-ready. No source recording, derived audio, exact transcript, speaker embedding, encryption payload or generated voice sample is included in this repository.
+
+## Transcript update — 2026-12-26
+A provisional Hindi/Hinglish transcript draft has been attached to the four clips in the owner's private local package from wording previously supplied by the owner. It has not been acoustically checked in this run; every entry remains unverified. The public repository contains neither the transcript text nor any recording media. Verified training-label text remains empty.
