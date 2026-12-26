@@ -87,5 +87,8 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Added five Hindi evaluation-runner tests for full fake-backend corpus execution, private report creation, duplicate-ID rejection, non-Hindi corpus rejection, unavailable voice blocking, and continuation after an individual case failure.
 - Added a 12-case Hindi text-only evaluation corpus; this is an input asset, not a test result.
 - Added the GUI-level WAV diagnostics view; it reports objective file/audio properties only and explicitly does not claim intelligibility, naturalness or speaker similarity.
-- CI status for this batch: pending.
+- GitHub Actions run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51915406620 — compile PASS and unittest PASS, 44 tests on Python 3.10 and 44 tests on Python 3.12.
+- The 44 tests include the six WAV diagnostics tests and five fake-backend evaluation-runner tests.
+- These are source/contract/helper tests only. They do not download IndicF5, perform real synthesis, or approve ASSET-007 speaker similarity.
 - No real IndicF5 inference or private voice review occurred in this work session.
+- Added owner-facing `docs/TESTING_RUNBOOK.md` and blank `docs/TESTING_LISTENING_REVIEW_TEMPLATE.md`; the template must be copied into ignored local output before private notes are entered.
