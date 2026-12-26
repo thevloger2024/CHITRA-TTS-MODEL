@@ -45,3 +45,8 @@ Implement text normalization and pronunciation metadata as an optional local Pyt
 ## DEC-014 — Expand the language frontend with conservative local Indic packs (2026-12-26)
 
 Extend the existing frontend with a common-word Hindi pronunciation lexicon, explicit Romanized-Hindi conversion, and starter Marathi, Bengali and Tamil G2P packs, using only Python standard-library code. Do not implement universal medial-schwa deletion; use lexical exceptions plus a conservative fallback and report uncertainty. Preserve unsupported or ambiguous Roman tokens instead of silently correcting them. Additional Indic packs must not reuse Hindi/English number verbalization until locale-specific rules are implemented. IPA remains diagnostic metadata and must not be sent to a backend without an approved input contract. APPROVED as the next incremental language milestone.
+
+
+## DEC-015 — Keep CHITRA's active language scope Hindi-only (2026-12-26)
+
+The active CHITRA language frontend must expose Hindi (India, hi-IN) only, using Devanagari input. Remove/deactivate Romanized-Hindi, Hinglish, English, Marathi, Bengali and Tamil packs from the active runtime registry. Their previous implementations had incomplete pronunciation coverage or approximate transliteration and could give unreliable readings. Do not include them merely to increase the language count. Latin-script tokens embedded in Hindi text must be explicitly reported as unsupported, never silently guessed. Reconsider an additional language only after the Hindi baseline has native-speaker review and a separate owner-approved quality gate. This decision supersedes DEC-014's broader pack expansion for active scope; historical implementation/test records remain append-only. APPROVED by owner instruction.
