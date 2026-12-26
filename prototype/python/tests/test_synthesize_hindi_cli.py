@@ -40,6 +40,11 @@ class HindiSynthesisCliTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 safe_file(Path(folder), unsafe_path)
 
+    def test_model_pack_rejects_parent_traversal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(SystemExit):
+                safe_file(Path(folder), "../outside.pth")
+
     def test_rejects_non_wav_output(self):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaisesRegex(ValueError, "end in .wav"):
