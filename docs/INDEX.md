@@ -36,6 +36,8 @@
 
 ## Windows tester
 - WINDOWS_TESTER_QUICKSTART.md — root PowerShell setup/start flow and local testing steps
+- TESTING_RUNBOOK.md — complete owner testing sequence: single Hindi paragraph, 12-case corpus, local output and offline/release gates
+- TESTING_LISTENING_REVIEW_TEMPLATE.md — blank scorecard; copy to the ignored local output directory before entering private listening notes
 
 ## Evaluation assets
 - ../prototype/python/evaluation/README.md
