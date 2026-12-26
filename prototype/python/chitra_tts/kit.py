@@ -59,7 +59,7 @@ class VoiceKit:
         result = self._frontend.process(text, "hi-IN")
         if result.phonemes.unsupported_tokens:
             tokens = ", ".join(result.phonemes.unsupported_tokens[:8])
-            raise ValueError("CHITRA केवल देवनागरी हिन्दी स्वीकार करता है: " + tokens)
+            raise ValueError("Hindi-only CHITRA केवल देवनागरी हिन्दी स्वीकार करता है: " + tokens)
         if not result.phonemes.complete:
             raise ValueError("हिन्दी उच्चारण तैयार नहीं हुआ।")
         return result
