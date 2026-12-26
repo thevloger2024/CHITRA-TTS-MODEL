@@ -221,3 +221,11 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Removed Latin letters and ASCII digits from the VITS character inventory; the training alphabet is now Devanagari Hindi plus approved punctuation.
 - Added regression coverage for Hindi-only rejection, numeric expansion, currency/date normalization and alphabet boundaries.
 - No dataset was downloaded, no model was trained, no checkpoint/audio was created, and no MARK 38 VAANI project content was touched.
+
+## 2026-12-26 — Rasa spoken-Hindi integrity and duplicate-source protection
+
+- Strengthened the fail-closed training preflight so imported transcripts must already match normalized spoken Hindi, not merely contain allowed Devanagari characters.
+- Removed unreachable duplicate error raises from the Rasa dataset validator.
+- Hardened the private Rasa importer to skip repeated source-audio records and sample IDs, record duplicate rejection reasons, avoid overwriting existing WAVs, and clean up a failed WAV write.
+- Added regression tests for raw Hindi/ASCII numerals in metadata and duplicated source audio.
+- No gated corpus import, training run, checkpoint, audio synthesis, credentials, or MARK 38 VAANI modifications were performed.
