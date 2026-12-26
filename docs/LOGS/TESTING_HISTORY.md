@@ -211,6 +211,14 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 
 ## 2026-12-26 — Language frontend v2 feature checks
 
+- PR: #11 — https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/11.
+- Tested commit: 3d2430689a4f34ab07497c469797ebd2b03f6cca.
+- GitHub Actions run #44 / 51961992163: SUCCESS.
+- Python 3.10: compile PASS; unittest PASS, 62 tests.
+- Python 3.12: compile PASS; unittest PASS, 62 tests.
+- Added coverage checks Linux memory parsing, nvidia-smi parsing, host-report aggregation with mocked hardware and missing workspace failure.
+- Actual owner PC GPU, NVIDIA driver, CUDA-enabled PyTorch, model training, data access and speech inference: NOT TESTED.
+
 - Tested feature revision: `d9f86ccffab81f5857fb1a168c16dac2467f87de`.
 - GitHub Actions run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51961924144.
 - Python 3.10 and Python 3.12 jobs completed successfully.
@@ -291,6 +299,8 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 
 - Simplified requirements-training-tools.txt to minimal local preparation packages.
 - Isolated SciPy/librosa and TensorBoard into separate optional requirements files.
+- This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by the repository automation.
+- The 62/62 Python 3.10/3.12 unit-test evidence from run #44 remains valid for source code; this profile split awaits the PR's subsequent CI run.
 - This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by repository automation.
 - The earlier Python 3.10/3.12 CI evidence remains valid for unchanged source; this requirements split awaits the follow-up PR CI run.
 

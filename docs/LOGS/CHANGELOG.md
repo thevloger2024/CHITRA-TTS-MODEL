@@ -116,6 +116,12 @@
 
 ## 2026-12-26 — Language frontend v2 and training-host preflight integration
 
+- GitHub Actions PR run #44 / 51961992163: SUCCESS.
+- Python 3.10: compile PASS; 62/62 unit tests PASS.
+- Python 3.12: compile PASS; 62/62 unit tests PASS.
+- Tests cover memory/GPU output parsing and host inventory report assembly with mocked hardware, including missing-workspace rejection.
+- This does not verify the owner's GPU/driver, CUDA installation, real model, dataset or training run.
+
 - Added partial Hindi G2P regression coverage, cautious Romanized-Hindi conversion, English starter routing/lookup, and Marathi/Bengali/Tamil starter IPA packs.
 - Added a text-only language pronunciation development corpus; it contains no private audio and is not a native-speaker gold standard.
 - Added read-only training host preflight for Python, CPU, RAM, storage, NVIDIA and PyTorch/CUDA visibility.

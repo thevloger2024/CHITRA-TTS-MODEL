@@ -135,6 +135,8 @@
 - ../prototype/python/scripts/train_hindi_female_vits.py — VITS scratch training entrypoint; not run
 - ../prototype/python/training/README.md — isolated local training instructions
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory
+- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools\n- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa stack\n- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard
+- ../prototype/python/tests/test_training_preflight.py — parser tests for memory and NVIDIA inventory
 - ../prototype/python/requirements-training-tools.txt — optional minimal prep profile
 - ../prototype/python/requirements-training-audio.txt — optional audio-analysis profile
 - ../prototype/python/requirements-training-monitoring.txt — optional metrics profile

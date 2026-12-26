@@ -55,6 +55,23 @@ The selected legacy training pin `TTS==0.22.0` declares Python `>=3.9,<3.12` (se
 PowerShell, from `prototype/python`:
 
 ~~~powershell
+cd prototype/python
+py -3.12 -m venv .venv-training
+.\.venv-training\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+.\.venv-training\Scripts\python.exe -m pip install -r requirements-training-tools.txt
+~~~
+
+The minimal requirements file contains NumPy, SoundFile, PyYAML, tqdm and psutil. It intentionally excludes SciPy/librosa and TensorBoard, so the basic data-preparation environment does not depend on those larger optional packages.
+
+Install optional signal-processing tools only when needed:
+~~~powershell
+.\.venv-training\Scripts\python.exe -m pip install -r requirements-training-audio.txt
+~~~
+
+Install optional local metrics/dashboard tooling only when needed:
+~~~powershell
+.\.venv-training\Scripts\python.exe -m pip install -r requirements-training-monitoring.txt
 py -0p
 py -3.11 -m venv .venv-vits
 .\.venv-vits\Scripts\python.exe -m pip install --upgrade pip
@@ -62,6 +79,16 @@ py -3.11 -m venv .venv-vits
 
 Do not delete or repurpose `.venv-training`. Install the model-specific dependencies only in `.venv-vits`.
 
+### Diagnosing "No matching distribution found"
+
+SciPy 1.11.2 publishes a Windows x86-64 CPython 3.12 wheel, so Python 3.12 alone does not explain an empty SciPy candidate list. Check whether the configured index/mirror exposes SciPy and whether PyPI can be reached:
+~~~powershell
+.\.venv-training\Scripts\python.exe -m pip index versions scipy --index-url https://pypi.org/simple
+~~~
+
+If this explicit PyPI query lists compatible versions, an approved optional audio install can use `--index-url https://pypi.org/simple`. If it cannot connect, inspect the network/proxy/TLS path with `-vv`; do not disable certificate verification and do not paste package-index credentials into logs or chat. See the official PyPI troubleshooting guide for verbose pip diagnostics.
+
+## PyTorch and CUDA installation
 ## PyTorch / CPU / CUDA
 
 Use the [official PyTorch installer selector](https://pytorch.org/get-started/locally/) and install matching PyTorch/TorchAudio builds. Do not guess a wheel.
@@ -108,6 +135,7 @@ The strict command must return exit code 2 when PyTorch cannot see CUDA. A GPU l
 |---|---|---|
 | PyTorch | Tensor/autograd/model training and inference | Not installed/pinned by this change; candidate-specific selection required |
 | TorchAudio | Audio transforms/datasets only where the selected backend requires it | Not installed/pinned by this change; must match the chosen PyTorch release |
+| NumPy | Numeric arrays and local signal data | Minimal training-tools profile |\n| SciPy | Scientific/signal-processing utilities | Optional training-audio profile |
 | NumPy | Numeric arrays and local signal data | Minimal training-tools profile |
 | SciPy | Scientific/signal-processing utilities | Optional training-audio profile |
 | SoundFile | Local audio read/write | Minimal training-tools profile |

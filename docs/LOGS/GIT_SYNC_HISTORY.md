@@ -254,6 +254,27 @@ GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce
 ## 2026-12-26 — Training package profile correction branch
 
 - Target: thevloger2024/CHITRA-TTS-MODEL only.
+- Base: main at a7825f4562c461e682b79dd721c62076c3b05d4d.
+- Branch: feat/training-infrastructure-preflight-20261226.
+- Added read-only host inventory, parser tests, optional candidate-neutral tooling requirements and documentation/registry updates.
+- No main-branch update, force-push, model download, training run or cross-MARK repository change was performed in this batch. CI/PR state will be recorded after verification.
+
+## 2026-12-26 — PR #11 training infrastructure preflight verification
+
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/11 (OPEN; not merged at this record).
+- Branch: feat/training-infrastructure-preflight-20261226.
+- Final code head tested: 3d2430689a4f34ab07497c469797ebd2b03f6cca.
+- Latest GitHub Actions run #44 / 51961992163: Python 3.10 and Python 3.12 compile + 62/62 unit tests both SUCCESS.
+- No direct local host GPU/CUDA test, model download, training run or speech inference occurred.
+- Main branch was not modified; only the CHITRA feature branch was updated.
+
+
+## 2026-12-26 — PR #11 optional package profile correction
+
+- Updated feature branch feat/training-infrastructure-preflight-20261226 after the owner's Windows Python 3.12 pip output.
+- Separated minimal preparation packages from optional SciPy/librosa audio-analysis and TensorBoard monitoring dependencies.
+- Added troubleshooting instructions for verifying SciPy against official PyPI without disabling TLS verification.
+- No main-branch update, model install, data transfer, training or cross-MARK change occurred in this correction.
 - Branch: fix/training-package-profiles-20261226 from current main.
 - Split minimal preparation dependencies from optional SciPy/librosa audio analysis and TensorBoard monitoring after the owner's Windows pip report.
 - Added official PyPI index diagnostics; no TLS-verification bypass, secret or credential handling was introduced.
