@@ -382,3 +382,14 @@ Added a local-only preflight that distinguishes archive CRC/SHA checks from mani
 ## 2026-12-26 — R5 preflight merged and main CI passed
 
 Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator and synthetic ZIP fixtures. Post-merge Actions run #170 passed editable installation, compile and 224 tests on Python 3.10 and Python 3.12. The real private archive still fails the package-inventory and training-readiness gates; no training or speech generation was performed.
+
+
+## 2026-12-26 — CHI-082 R5 archive preflight hardening follow-up
+- Hardened word CSV checks for required headers, finite timestamps, valid segment bounds, unique/contiguous word indices, non-empty word labels and at least one indexed word row per segment.
+- Requires exact manifest readiness `READY`, all three dataset split assignments `ASSIGNED`, exact independent-consent status plus identity/signature/training/inference flags, complete phrase review, readable transcript and disagreement-review files, and consistent segment metadata/WAV durations.
+- Rejects ZIP directory traversal, symlink directory entries, non-regular members and case-insensitive duplicate paths; also rejects duplicate checksum paths on case-insensitive filesystems.
+- Removes archive name, archive/member paths and arbitrary permission strings from output. Reports contain aggregate counts and blocker identifiers only; no transcript/audio content.
+- Adds explicit `training_authorized=false` and `rights_human_review_required=true` to every report.
+- Adds synthetic ZIP tests for the newly hardened gates. CI is pending; the hardened code has not yet been rerun against the actual private R5 ZIP.
+- No private R5 archive, transcript, audio, permission document, key or model artifact was added to Git.
+
