@@ -65,3 +65,7 @@ Build and verify one small foundation at a time. Keep the provider contract inde
 - Exact transcript annotation is pending. VAD windows are not sentence-aligned utterances, and the pilot is not training-ready.
 - No ASR model, training/fine-tuning, speaker embedding, TTS backend or replacement model was added. CHITRA's existing model-selection and speaker-rights gates remain in force.
 - See [Private Voice Dataset Preparation](docs/VOICE/PRIVATE_DATASET_PREPARATION.md).
+
+## Transcript and training readiness reassessment — 2026-12-26
+
+A provisional Hindi/Hinglish text draft from wording previously supplied by the owner has been attached locally to the four VAD clips. It remains **unverified**: the text has not been independently acoustically checked or forced-aligned to the clips. It is retained as `transcript_draft`, never as a training label. The current pilot still has only 34.29 seconds from one session, four coarse VAD windows, no session-aware split and no active approved model candidate. Training readiness remains BLOCKED and no training run has been started. See [private dataset preparation](docs/VOICE/PRIVATE_DATASET_PREPARATION.md).
