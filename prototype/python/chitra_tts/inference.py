@@ -21,11 +21,10 @@ from typing import AsyncIterator, Iterator, Protocol
 
 from .artifact_manifest import ArtifactManifestError, verify_artifact_manifest
 from .contracts import (
-    SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend, VoiceRequest,
+    SUPPORTED_LANGUAGES, PreparedHindiRequest, VoiceAudio, VoiceBackend, VoiceRequest,
     VoiceUnavailableError,
 )
 from .kit import VoiceKit
-from .language import LanguageFrontend
 from .prosody import ProsodyPlan, ProsodySettings, plan_prosody
 
 
@@ -110,11 +109,11 @@ class ManagedLocalInferenceProvider(LocalInferenceProvider, Protocol):
 
 
 class StreamingLocalInferenceProvider(ManagedLocalInferenceProvider, Protocol):
-    def stream(self, request: VoiceRequest) -> Iterator[VoiceAudioChunk]: ...
+    def stream(self, request: PreparedHindiRequest) -> Iterator[VoiceAudioChunk]: ...
 
 
 class AsyncStreamingLocalInferenceProvider(ManagedLocalInferenceProvider, Protocol):
-    def astream(self, request: VoiceRequest) -> AsyncIterator[VoiceAudioChunk]: ...
+    def astream(self, request: PreparedHindiRequest) -> AsyncIterator[VoiceAudioChunk]: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -176,7 +175,6 @@ class InferenceEngine:
         self._voice = VoiceKit(backend, voice_asset_id=voice_asset_id)
         self._max_chunk_bytes = max_chunk_bytes
         self._verified_runtime: LocalRuntimeInfo | None = None
-        self._frontend = LanguageFrontend()
 
     def status(self) -> InferenceStatus:
         voice_status = self._voice.status()
@@ -272,21 +270,13 @@ class InferenceEngine:
         if request.mode is not InferenceMode.COMPLETE:
             raise ValueError("Use stream() or astream() for LOW_LATENCY_STREAM requests.")
         runtime = self._require_ready()
-        prepared = self._prepare_hindi_text(request)
+        prepared, model_request = self._prepare_hindi_request(request)
         prosody = plan_prosody(
             prepared.normalized_text, rate=request.rate, pitch=request.pitch,
             settings=request.prosody,
         )
-        voice_request = VoiceRequest(
-            prepared.normalized_text,
-            language=prepared.language,
-            rate=request.rate,
-            pitch=request.pitch,
-            output_format=request.output_format,
-            prosody=request.prosody,
-        )
         started = time.perf_counter()
-        audio = self._voice.synthesize(voice_request)
+        audio = self._voice._synthesize_prepared(model_request)
         elapsed = time.perf_counter() - started
         duration = _validated_wav_duration(audio)
         duration_ms = duration * 1000.0
@@ -313,11 +303,7 @@ class InferenceEngine:
         if request.mode is not InferenceMode.LOW_LATENCY_STREAM:
             raise ValueError("stream() requires mode=LOW_LATENCY_STREAM.")
         self._require_ready()
-        prepared = self._prepare_hindi_text(request)
-        voice_request = VoiceRequest(
-            prepared.normalized_text, language=prepared.language, rate=request.rate,
-            pitch=request.pitch, output_format="wav", prosody=request.prosody,
-        )
+        _, model_request = self._prepare_hindi_request(request)
         if self._backend is None or not callable(getattr(self._backend, "stream", None)):
             raise VoiceUnavailableError("No synchronous streaming method is installed; no WAV fallback was attempted.")
 
@@ -326,7 +312,7 @@ class InferenceEngine:
         expected_sequence = 0
         emitted = 0
         try:
-            for chunk in self._backend.stream(voice_request):
+            for chunk in self._backend.stream(model_request):
                 _validate_pcm_chunk(chunk, self._max_chunk_bytes)
                 if chunk.sequence_index != expected_sequence:
                     raise VoiceUnavailableError(
@@ -368,11 +354,7 @@ class InferenceEngine:
         if request.mode is not InferenceMode.LOW_LATENCY_STREAM:
             raise ValueError("astream() requires mode=LOW_LATENCY_STREAM.")
         self._require_ready()
-        prepared = self._prepare_hindi_text(request)
-        voice_request = VoiceRequest(
-            prepared.normalized_text, language=prepared.language, rate=request.rate,
-            pitch=request.pitch, output_format="wav", prosody=request.prosody,
-        )
+        _, model_request = self._prepare_hindi_request(request)
         if self._backend is None or not callable(getattr(self._backend, "astream", None)):
             raise VoiceUnavailableError("No asynchronous streaming method is installed; no fallback was attempted.")
 
@@ -381,7 +363,7 @@ class InferenceEngine:
         expected_sequence = 0
         emitted = 0
         try:
-            async for chunk in self._backend.astream(voice_request):
+            async for chunk in self._backend.astream(model_request):
                 _validate_pcm_chunk(chunk, self._max_chunk_bytes)
                 if chunk.sequence_index != expected_sequence:
                     raise VoiceUnavailableError(
@@ -422,7 +404,7 @@ class InferenceEngine:
     def plan_prosody(self, request: InferenceRequest) -> ProsodyPlan:
         """Return Hindi prosody metadata without generating or playing audio."""
         self._validate_request(request)
-        prepared = self._prepare_hindi_text(request)
+        prepared, _ = self._prepare_hindi_request(request)
         return plan_prosody(
             prepared.normalized_text, rate=request.rate, pitch=request.pitch,
             settings=request.prosody,
@@ -434,24 +416,29 @@ class InferenceEngine:
             raise VoiceUnavailableError(status.message)
         return status.runtime
 
-    def _prepare_hindi_text(self, request: InferenceRequest) -> PreparedHindiText:
-        result = self._frontend.process(request.text, request.language)
-        unsupported = result.phonemes.unsupported_tokens
-        if unsupported:
-            preview = ", ".join(unsupported[:8])
-            raise ValueError(
-                "Hindi-only CHITRA does not accept Latin/Romanized tokens; convert them to Devanagari first: "
-                + preview
-            )
-        normalized = result.normalized.normalized_text
-        return PreparedHindiText(
+    def _prepare_hindi_request(
+        self, request: InferenceRequest
+    ) -> tuple[PreparedHindiText, PreparedHindiRequest]:
+        """Use VoiceKit's Hindi-only normalization/G2P once for every provider mode."""
+        voice_request = VoiceRequest(
+            text=request.text,
+            language=request.language,
+            rate=request.rate,
+            pitch=request.pitch,
+            output_format=request.output_format,
+            prosody=request.prosody,
+        )
+        frontend, model_request = self._voice.prepare_request(voice_request)
+        normalized = model_request.text
+        prepared_text = PreparedHindiText(
             source_text=request.text,
             normalized_text=normalized,
-            language="hi-IN",
+            language=model_request.language,
             source_sha256=hashlib.sha256(request.text.encode("utf-8")).hexdigest(),
             normalized_sha256=hashlib.sha256(normalized.encode("utf-8")).hexdigest(),
-            warnings=result.warnings,
+            warnings=frontend.warnings,
         )
+        return prepared_text, model_request
 
     @staticmethod
     def _validate_request(request: InferenceRequest) -> None:
