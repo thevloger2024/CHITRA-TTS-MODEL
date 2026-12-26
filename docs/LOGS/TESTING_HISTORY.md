@@ -496,3 +496,14 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - PR #72 merged the source/test fix at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
 - GitHub Actions run #161 (`51979544922`): Python 3.10 — editable install PASS, compile PASS, 216/216 tests PASS; Python 3.12 — editable install PASS, compile PASS, 216/216 tests PASS.
 - This validates deterministic text normalization only. No Coqui runtime, trained checkpoint, genuine WAV, speaker identity or acoustic quality was tested.
+
+
+## 2026-12-26 — Current main source verification and CHI-081 final record
+
+- Source commit tested by main CI run #163: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- Python 3.10: editable package installation PASS, compile PASS, 216/216 dependency-free tests PASS.
+- Python 3.12: editable package installation PASS, compile PASS, 216/216 dependency-free tests PASS.
+- Coverage includes the CHI-081 regressions for `₹-1.234` and `₹-0.005`; negative marker occurs exactly once and no fractional digit is rounded/discarded.
+- Documentation-only PR #75 then merged as `172fe13ea4c3af66037801ce1a0066ba18de3691`. It did not change source code and did not require a separate Python CI run.
+- Not tested: actual Coqui install/tokenizer on gated local corpus, Rasa import, VITS training, checkpoint creation, real speech inference, speaker identity/quality, or Android device inference.
+
