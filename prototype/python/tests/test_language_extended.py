@@ -43,9 +43,11 @@ class HindiPronunciationTests(unittest.TestCase):
 
     def test_english_roman_and_other_indic_modes_stay_deferred(self):
         normalizer = TextNormalizer()
-        for text in ("Namaste aap kaise hain", "Hello world", "বাংলা", "தமிழ்", "मराठी"):
+        for text in ("Namaste aap kaise hain", "Hello world", "বাংলা", "தமிழ்"):
             with self.assertRaises(ValueError):
                 normalizer.normalize(text)
+        with self.assertRaises(ValueError):
+            normalizer.normalize("मराठी", "mr-IN")
 
 
 if __name__ == "__main__":
