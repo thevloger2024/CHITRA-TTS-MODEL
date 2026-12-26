@@ -2,17 +2,16 @@
 from __future__ import annotations
 
 import math
-from dataclasses import replace
 
 from .contracts import (
-    DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend,
-    VoiceRequest, VoiceStatus, VoiceUnavailableError,
+    DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, PreparedHindiRequest,
+    VoiceAudio, VoiceBackend, VoiceRequest, VoiceStatus, VoiceUnavailableError,
 )
 from .language import FrontendResult, HindiOnlyFrontend
 
 
 class VoiceKit:
-    """Validate Hindi text, prepare it locally, and never select a fallback voice."""
+    """Validate Hindi text and pass normalized Hindi plus G2P to the backend."""
 
     def __init__(self, backend: VoiceBackend | None = None, *,
                  voice_asset_id: str = DEFAULT_VOICE_ASSET_ID,
@@ -50,23 +49,26 @@ class VoiceKit:
             raise ValueError("Hindi text is empty, invalid or exceeds the configured limit.")
         result = self._hindi_frontend.process(text, "hi-IN")
         if not result.phonemes.complete:
-            unknown = "، ".join(result.phonemes.unsupported_tokens)
+            unknown = ", ".join(result.phonemes.unsupported_tokens)
             raise ValueError("हिन्दी उच्चारण तैयार नहीं हुआ: " + unknown)
         return result
 
     def synthesize(self, request: VoiceRequest) -> VoiceAudio:
         self._validate(request)
         prepared = self.prepare_hindi_text(request.text)
-        normalized_request = replace(
-            request,
+        model_request = PreparedHindiRequest(
             text=prepared.normalized.normalized_text,
+            phoneme_words=tuple(word.ipa for word in prepared.phonemes.words),
             language="hi-IN",
+            rate=request.rate,
+            pitch=request.pitch,
+            output_format=request.output_format,
         )
         status = self.status()
         if not status.ready:
             raise VoiceUnavailableError(status.message or "Selected voice is unavailable.")
         assert self._backend is not None
-        audio = self._backend.synthesize(normalized_request)
+        audio = self._backend.synthesize(model_request)
         if not isinstance(audio, VoiceAudio) or not isinstance(audio.data, bytes) or not audio.data:
             raise VoiceUnavailableError("Provider returned empty or invalid audio.")
         if len(audio.data) > self.max_audio_bytes:

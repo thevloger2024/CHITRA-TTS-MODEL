@@ -1,7 +1,7 @@
 import unittest
 
 from chitra_tts import (
-    DEFAULT_VOICE_ASSET_ID, VoiceAudio, VoiceKit, VoiceRequest,
+    DEFAULT_VOICE_ASSET_ID, PreparedHindiRequest, VoiceAudio, VoiceKit, VoiceRequest,
     VoiceStatus, VoiceUnavailableError,
 )
 
@@ -45,6 +45,9 @@ class VoiceKitHindiOnlyTests(unittest.TestCase):
         self.assertEqual(audio.data, b"RIFF-test")
         self.assertIn("पच्चीस", backend.last_request.text)
         self.assertEqual(backend.last_request.language, "hi-IN")
+        self.assertIsInstance(backend.last_request, PreparedHindiRequest)
+        self.assertTrue(backend.last_request.phoneme_words)
+        self.assertNotIn("२५", backend.last_request.text)
 
     def test_voice_kit_exposes_same_preparation_pipeline(self):
         prepared = VoiceKit().prepare_hindi_text("आज 2026-12-26 है।")

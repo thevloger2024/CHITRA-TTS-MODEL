@@ -9,7 +9,19 @@ SUPPORTED_LANGUAGES = frozenset({"hi-IN"})
 
 @dataclass(frozen=True, slots=True)
 class VoiceRequest:
+    """Unprepared owner text entering CHITRA's Hindi-only frontend."""
     text: str
+    language: str = "hi-IN"
+    rate: float = 1.0
+    pitch: float = 1.0
+    output_format: str = "wav"
+
+
+@dataclass(frozen=True, slots=True)
+class PreparedHindiRequest:
+    """Normalized Hindi and word-level phone sequence passed to a model backend."""
+    text: str
+    phoneme_words: tuple[str, ...]
     language: str = "hi-IN"
     rate: float = 1.0
     pitch: float = 1.0
@@ -40,6 +52,6 @@ class VoiceUnavailableError(RuntimeError):
 @runtime_checkable
 class VoiceBackend(Protocol):
     def status(self) -> VoiceStatus: ...
-    def synthesize(self, request: VoiceRequest) -> VoiceAudio: ...
+    def synthesize(self, request: PreparedHindiRequest) -> VoiceAudio: ...
     def stop(self) -> None: ...
     def close(self) -> None: ...
