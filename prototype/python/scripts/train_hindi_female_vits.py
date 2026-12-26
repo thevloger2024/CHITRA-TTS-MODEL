@@ -27,7 +27,18 @@ def read_meta(path: Path) -> list[str]:
         result.append(columns[2])
     return result
 
+def require_supported_python(version_info: tuple[int, ...]) -> None:
+    """Fail early when the pinned legacy Coqui recipe runs on an unsupported Python."""
+    if tuple(version_info[:2]) not in {(3, 10), (3, 11)}:
+        raise SystemExit(
+            "The pinned TTS==0.22.0 VITS recipe requires Python 3.10 or 3.11. "
+            "Create a separate .venv-vits; keep the Python 3.12 .venv-training "
+            "for contract tests and preparation tools."
+        )
+
+
 def main() -> int:
+    require_supported_python(sys.version_info)
     try:
         require_tts_022_python(sys.version_info)
     except RuntimeError as exc:

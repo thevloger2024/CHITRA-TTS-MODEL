@@ -1,5 +1,19 @@
 # CHITRA Python — MARK 39
 
+The Python package contains model-independent Hindi text/runtime contracts, reusable local utilities, and an optional Hindi-female VITS-from-random-initialization training recipe. **There is still no trained checkpoint, active synthesis backend, or working speech-generation runtime.** The VITS recipe is a training path, not an inference backend. IndicF5 remains retired by DEC-011.
+
+## Contents
+- `chitra_tts/contracts.py`: dependency-free request, audio, status and backend protocol types.
+- `chitra_tts/kit.py`: fail-closed VoiceKit facade. With no injected backend it reports unavailable; it never chooses a fallback.
+- `chitra_tts/prosody.py`: dependency-free prosody settings, sentence/intonation metadata, pause planning and optional breath-placement markers; no audio is synthesized.
+- `chitra_tts/local_io.py`: exact reference-transcript input helper and atomic local WAV writer.
+- `chitra_tts/audio_diagnostics.py`: objective WAV format/signal checks; it does not score pronunciation or speaker similarity.
+- `chitra_tts/evaluation.py`: generic Hindi corpus runner that accepts an injected VoiceKit-compatible backend. Current tests use fake backends only.
+- `reference_audio.py`: local source/crop fingerprinting and reference-audio preparation helpers.
+- `scripts/prepare_reference_audio.ps1`: optional FFmpeg local conversion helper.
+- `scripts/import_rasa_hindi_female.py`: gated, pinned local import of the approved Hindi-female neutral Rasa baseline corpus.
+- `scripts/train_hindi_female_vits.py`: VITS from-random-initialization training entrypoint; it requires the dedicated training environment and a complete approved dataset.
+- `evaluation/hindi_baseline_corpus.json`: text-only 12-case Hindi evaluation inputs.
 This package contains the Hindi-only frontend, prosody planning, model-neutral local inference orchestration and a local Coqui VITS adapter. **The adapter is backend software, not a trained TTS model.** It loads only a checksum-verified, permission-cleared Hindi ASSET-007 model pack supplied in a private local folder. The public repository contains no checkpoint or voice recording.
 
 ## Main components
@@ -158,4 +172,10 @@ The helper does not overwrite source or existing output. Keep the source, prepar
 
 ## Retired/research-only model boundaries
 
+This is an orchestration interface, **not an active TTS backend**. Test doubles in `tests/test_inference_engine.py` do not generate speech. No real local model, generated WAV, streaming provider or latency result is currently available; M2 model approval and M3 real inference remain BLOCKED.
+
+
+## VITS training environment
+
+The VITS recipe is pinned to Coqui TTS 0.22.0 and must run in a separate Python 3.10 or 3.11 environment. The existing Python 3.12 `.venv-training` is for contracts and preparation utilities; it is not the VITS environment. See `training/README.md` for the CPU/CUDA distinction, gated dataset import and training gates. CPU training is unbenchmarked and requires the trainer's explicit `--allow-cpu` flag. No real training or speech synthesis has been run.
 IndicF5 is retired and must not be restored. Maya 2 Native was screened as documentation/source research only under DEC-018; no code, weights or dependencies are approved for acquisition or integration. Neither is an active fallback.
