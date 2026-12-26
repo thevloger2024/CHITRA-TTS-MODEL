@@ -339,3 +339,12 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Refreshed the project status snapshot, linked the tokenizer implementation/tests from the documentation index, and regenerated the tracked project tree from main (130 tracked files).
 - PR #67 merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - This was documentation-only; no implementation, dataset, voice asset, model artifact or runtime was changed.
+
+
+## 2026-12-26 — PR #72 negative high-precision INR sign fix
+
+- PR #72 merged source commit: `ca053d68c04f5350e50682a48bc580c22329679c`; main merge commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- Fixed negative INR values with more than two fractional digits so the negative marker is emitted exactly once.
+- Added regressions for `₹-1.234` and `₹-0.005`, preserving all fractional digits without a double-negative phrase.
+- Main CI run #163 passed editable package installation, compile and 216 tests on each of Python 3.10 and Python 3.12.
+- Text-normalization fix only; no acoustic model, checkpoint or genuine speech output changed.
