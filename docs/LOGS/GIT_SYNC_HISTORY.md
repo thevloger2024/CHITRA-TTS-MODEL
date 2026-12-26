@@ -531,6 +531,16 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - No private dataset/audio/transcript, HF token, checkpoint, weights or generated WAV is included.
 - MARK 38 VAANI and MARK 37 JARVIS were not modified.
 
+## 2026-12-27 — CHI-086 coordination branch and issue #92
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base: `main` at `68bdb1ebc2dd34b3a1ee25f4e2f26f96424e4e30`.
+- Branch: `coordination/three-contributor-control-20261227` (created from `main`).
+- Shared coordination thread: https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92.
+- Final PR #96 scope: new contributor coordination docs plus `docs/INDEX.md`, `docs/MASTER_PLAN.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/TREES/PROJECT_TREE.md` and this Git sync record. Roadmap, current status, changelog, audit and testing history were restored to main's versions to release all CHI-085 PR #91 paths.
+- The existing `fix/chi085-cpu-smoke-only-guard-20261227` branch was not edited. It is confirmed as C1's draft PR #91; this branch excludes all 11 PR #91 paths. The final 8-file comparison for PR #96 has zero path overlap.
+- PR #96: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/96 — open/reviewable; no source-code CI is triggered by the docs-only PR filter. No main-branch direct write, force-push, reset, branch rewrite or merge of another contributor branch was used.
+- No private data, HF token, model weights/checkpoints, generated audio or other MARK repository changes are included.
 
 ## 2026-12-27 — Mandatory no-pull contributor policy
 

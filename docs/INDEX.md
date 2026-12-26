@@ -225,3 +225,9 @@
 - ../prototype/python/scripts/synthesize_rasa_baseline.py — separate local WAV evaluator for a completed Rasa run; explicitly not ASSET-007.
 - ../prototype/python/tests/test_synthesize_rasa_baseline.py — synthetic-run and fake-synthesizer tests; no real model weights or speech quality claim.
 - ../prototype/python/training/README.md — isolated environment, Rasa import, tokenizer preflight, training, resume and baseline listening commands.
+
+## Three-contributor coordination
+- COORDINATION/README.md — mandatory claim-before-edit, one-path/one-owner and handoff rules.
+- COORDINATION/CONTRIBUTOR_ROSTER.md — observed GitHub identities, declared coordinator role and self-registration template.
+- COORDINATION/WORKSTREAM_BOARD.md — exclusive path claims, reserved branches, owner-only blockers and gated next work.
+- GitHub issue [#92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92) — shared communication and progress/handoff thread for all contributors.
