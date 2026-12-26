@@ -301,3 +301,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #37: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/37.
 - No dataset import, checkpoint training, generated audio, local token, or private speaker material was used. MARK 38 VAANI was not touched.
 - PR CI was queued at this log entry; do not mark the change tested until the Python 3.10 and 3.12 jobs finish.
+
+## 2026-12-26 — Rasa spoken-Hindi integrity hardening
+
+- Base: main commit `ac77047f2be369d1363f38a878aaba808fecb52f`.
+- Branch: `fix/rasa-spoken-text-integrity-20261226`.
+- Added normalized spoken-Hindi enforcement to dataset preflight and duplicate-source/audio-ID protection to the private corpus importer; removed unreachable duplicate errors and added regression tests.
+- PR #40: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/40.
+- CI status was not yet available at this log entry. No gated data download, training run, checkpoint, generated audio, secret or private speaker material was used. MARK 38 VAANI was not touched.
