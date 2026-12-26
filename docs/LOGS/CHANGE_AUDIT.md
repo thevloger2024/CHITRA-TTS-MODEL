@@ -409,3 +409,16 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - This change does not download gated Rasa audio, satisfy access acceptance, establish new speaker rights, authorize a training run, create a VITS checkpoint or demonstrate speech generation.
 - No secrets, private audio/transcripts, model weights or generated speech were added to Git.
 - MARK 38 VAANI remains untouched and separate.
+
+## 2026-12-26 — Rasa spoken-Hindi preflight and duplicate-source audit
+
+### Changed
+- Dataset validation now re-runs the same Hindi training-text normalizer used by the importer and requires transcript idempotence before accepting metadata.
+- Importer tracks source split + source filename and deterministic sample IDs to reject duplicate source audio rather than overwriting/repeating it.
+- Importer refuses a pre-existing output WAV path and removes the just-written WAV when a later file/manifest operation fails.
+- Added tests for numeral normalization and duplicate-source integrity, and removed duplicate unreachable validator raises.
+
+### Not done / gates retained
+- No Hugging Face authentication, gated Rasa download, permission review, VITS training, checkpoint or generated speech was performed.
+- These safeguards do not resolve speaker identity, data access or experiment approval. Rasa remains separate from ASSET-007.
+- No private voice media, transcripts, tokens, model weights or other MARK project content were added.
