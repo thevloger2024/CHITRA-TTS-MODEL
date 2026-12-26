@@ -897,3 +897,9 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No Rasa data was imported, no private ASSET-007 media was read, no checkpoint/training/inference/WAV was produced, and no credentials or weights were committed.
 - Only MARK 39 CHITRA is in scope. MARK 37 JARVIS and MARK 38 VAANI remain untouched.
 
+## 2026-12-27 — CHI-087 post-implementation CI verification
+
+- PR #100 run #207 passed package installation and compileall on Python 3.10 and 3.12.
+- The full dependency-free test suite passed 265/265 on each interpreter; all four sample-selection regression tests passed.
+- The draft PR remains open for Codex and owner review. No branch was merged by the coordinator.
+- This is a sample-selection/contract test result only; no real Coqui runtime, approved corpus, VITS training, checkpoint, ASSET-007 inference or audio quality evaluation was exercised.
