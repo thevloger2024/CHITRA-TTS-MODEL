@@ -4,7 +4,7 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 
 | ID | Requirement | Initial state | Evidence / acceptance |
 |---|---|---|---|
-| CHI-001 | Maintain an independent MARK38 repository and preserve source provenance | IMPLEMENTED | Project registry, source index and change audit |
+| CHI-001 | Maintain an independent MARK39 repository and preserve source provenance | IMPLEMENTED | Project registry, source index and change audit |
 | CHI-002 | Runtime TTS must operate locally without hosted inference | PLANNED | Airplane-mode cold-start and network-denial test |
 | CHI-003 | No hosted TTS API or silent cloud/system-voice fallback | IMPLEMENTED in adapter design | Provider/identity gate tests plus network trace |
 | CHI-004 | Preserve ASSET-007 identity; reject mismatched provider | TESTED | Provider contract tests pass in GitHub Actions |
