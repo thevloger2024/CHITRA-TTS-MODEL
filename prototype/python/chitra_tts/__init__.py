@@ -10,7 +10,7 @@ from .prosody import (
     ProsodySettings, plan_prosody,
 )
 from .inference import (
-    AsyncStreamingLocalInferenceProvider, InferenceAudioChunk, InferenceCapabilities,
+    AsyncStreamingLocalInferenceProvider, InferenceAudioChunk,
     InferenceEngine, InferenceMetrics, InferenceMode, InferenceRequest,
     InferenceResult, InferenceStatus, LocalInferenceProvider, LocalRuntimeInfo,
     StreamingLocalInferenceProvider, VoiceAudioChunk,
@@ -21,7 +21,7 @@ __all__ = [
     "VoiceAudio", "VoiceBackend", "VoiceRequest", "VoiceStatus",
     "VoiceUnavailableError", "VoiceKit",
     "PauseEvent", "ProsodyPlan", "ProsodySegment", "ProsodySettings", "plan_prosody",
-    "InferenceAudioChunk", "InferenceCapabilities", "InferenceEngine",
+    "InferenceAudioChunk", "InferenceEngine",
     "InferenceMetrics", "InferenceMode", "InferenceRequest", "InferenceResult",
     "InferenceStatus", "LocalInferenceProvider", "LocalRuntimeInfo",
     "StreamingLocalInferenceProvider", "AsyncStreamingLocalInferenceProvider",
