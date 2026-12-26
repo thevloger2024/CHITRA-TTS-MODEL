@@ -397,3 +397,14 @@ Added a local-only preflight that distinguishes archive CRC/SHA checks from mani
 ## 2026-12-26 — R5 preflight merged and main CI passed
 
 Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator and synthetic ZIP fixtures. Post-merge Actions run #170 passed editable installation, compile and 224 tests on Python 3.10 and Python 3.12. The real private archive still fails the package-inventory and training-readiness gates; no training or speech generation was performed.
+
+
+## 2026-12-26 — CHI-082 fail-closed R5 archive preflight follow-up
+- Hardened the merged PR #77 archive validator and tests without changing CHI-083 training/resume code.
+- Adds finite numeric/timing validation, required CSV header handling, non-empty labels, complete per-segment word coverage and manifest-to-WAV duration comparison.
+- Requires exact `READY` manifest status, all three split values `ASSIGNED`, exact independently verified consent status plus identity/signature/training/inference flags, complete phrase review, and readable transcript/review files.
+- Rejects traversal/symlink directory entries, non-regular ZIP members, case-insensitive duplicate archive paths and duplicate checksum paths.
+- Removes archive/member paths, archive filename and arbitrary metadata strings from JSON reports. Every report explicitly states `training_authorized=false` and `rights_human_review_required=true`.
+- CI for this follow-up is pending; it has not yet been rerun against the actual private Library ZIP. The initial independent archive audit remains BLOCKED as documented.
+- No private media, transcript, permission record, model weight or checkpoint has entered Git.
+
