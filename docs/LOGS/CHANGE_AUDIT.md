@@ -751,3 +751,21 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Main Actions run #170 passed Python 3.10 and 3.12 editable package installation, source/test/script compilation and 224/224 tests on each interpreter.
 - The actual Library R5 ZIP is checksum-valid but the internal inventory fails. Transcript, word alignment, rights and session-split gates remain blocked. No private file or transcript content was committed.
 - The merge changes repository code/docs/tests only; it does not train the model, load Coqui or produce a speech sample.
+
+
+## 2026-12-26 — CHI-082 archive preflight hardening follow-up
+
+### Additional fail-closed controls
+- Manifest readiness must be exactly `READY`; training, validation and test split states must each be exactly `ASSIGNED`.
+- Consent status must be explicitly `INDEPENDENTLY_VERIFIED`; identity, signed consent, training use and inference use flags must all be true. Unknown status labels are sanitized and block readiness.
+- Every segment must have non-empty word labels and at least one word-index row; all indices are contiguous and timestamps finite/inside segment boundaries. Every boundary and every segment alignment flag must be verified.
+- Every transcript/review file must exist, decode and parse; segment metadata and measured WAV duration must agree.
+- ZIP directory entries receive path checks; symlink directories, non-regular entries, traversal, case-insensitive duplicates and duplicate checksum paths are rejected.
+- Reports contain only aggregate counts and blocker identifiers. File paths, archive names, transcript words/audio, and arbitrary manifest values are not returned.
+- Every result sets `training_authorized=false` and `rights_human_review_required=true`.
+
+### Verification boundary
+- Synthetic regression cases are added; CI is pending.
+- The initial actual R5 archive audit is unchanged and BLOCKED; the hardened implementation has not yet been run against that private ZIP.
+- No data import, training, checkpoint, voice inference or audio output was performed.
+
