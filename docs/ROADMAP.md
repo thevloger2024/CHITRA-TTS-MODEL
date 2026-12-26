@@ -3,14 +3,15 @@
 **Snapshot:** 2026-12-26  
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
-**Latest source CI:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS. Package metadata install and compile steps also passed.
-**Latest source CI:** run #119 — 168/168 tests on Python 3.10 and 168/168 on Python 3.12.
-**Latest source CI:** run #123 — 175/175 tests on Python 3.10 and 175/175 on Python 3.12.
+**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf` — editable package installation and compile PASS; Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**.
+**Latest merged text improvement:** PR #63 — INR rupees/paise, leading-zero identifiers, zero-padded date/time normalization; text-only improvement, not an acoustic model milestone.
+**Current main:** docs-only commit `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` follows the source commit above.
+
+Earlier CI runs #119, #123, #147 and #158 are historical milestones.
 
 | Milestone | Scope | Current state | Remaining acceptance gate |
 |---|---|---|---|
 | M0 | Repository governance, privacy, provenance, logs and CI | IMPLEMENTED / TESTED | Maintain MARK 38/39 separation and keep private assets out of Git. |
-| M1 | Hindi frontend, G2P, VoiceKit, inference contracts, WAV and dataset helpers | TESTED / PARTIAL | Native-speaker G2P review, more held-out language cases and real-audio tests. |
 | M1 | Hindi frontend, spoken-Hindi training text, Devanagari inventory, G2P, VoiceKit, inference contracts, WAV and dataset helpers | TESTED / PARTIAL | Training text normalization is tested; native-speaker G2P review, more held-out cases and real-audio tests remain. |
 | M1.5 | Private ASSET-007 reference intake | PARTIAL | Four phrase reviews recorded; 101 estimated word times remain not-for-training; multi-session data and rights review required. |
 | M2 | First Hindi-female-neutral Rasa baseline recipe | RECIPE SELECTED; NOT RUN | Accept gated access, authenticate locally, import complete Rasa corpus and verify splits/rights. |
