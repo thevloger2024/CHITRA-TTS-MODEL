@@ -10,6 +10,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import re
 import stat
 import wave
@@ -116,32 +117,61 @@ def _wav_info(raw: bytes) -> dict[str, Any]:
 
 
 def _word_alignment_info(raw: bytes, manifest: dict[str, Any]) -> dict[str, int]:
-    counts = {"rows": 0, "verified": 0, "time_errors": 0, "segment_errors": 0, "index_errors": 0}
-    try:
-        rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
-    except (UnicodeDecodeError, csv.Error) as exc:
-        raise Asset007ArchiveError("Word timestamp CSV पढ़ी नहीं जा सकी।") from exc
-    counts["rows"] = len(rows)
-    bounds = {
-        str(item.get("segment_id")): (float(item.get("start_seconds", 0.0)), float(item.get("end_seconds", 0.0)))
-        for item in manifest.get("segments", [])
-        if isinstance(item, dict) and item.get("segment_id") is not None
+    counts = {
+        "rows": 0, "verified": 0, "time_errors": 0,
+        "segment_errors": 0, "index_errors": 0, "empty_word_labels": 0,
     }
+    try:
+        reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+        required = {"segment_id", "word_index_in_segment", "word", "start_seconds_est", "end_seconds_est", "verified_word_boundary"}
+        if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+            raise Asset007ArchiveError("Word timestamp CSV में आवश्यक columns नहीं हैं।")
+        rows = list(reader)
+    except Asset007ArchiveError:
+        raise
+    except (UnicodeDecodeError, csv.Error):
+        raise Asset007ArchiveError("Word timestamp CSV पढ़ी नहीं जा सकी।") from None
+    counts["rows"] = len(rows)
+    bounds: dict[str, tuple[float, float]] = {}
+    segments = manifest.get("segments")
+    if not isinstance(segments, list):
+        counts["segment_errors"] += 1
+        segments = []
+    for item in segments:
+        if not isinstance(item, dict) or not isinstance(item.get("segment_id"), str):
+            counts["segment_errors"] += 1
+            continue
+        try:
+            start_bound = float(item.get("start_seconds"))
+            end_bound = float(item.get("end_seconds"))
+            segment_id = item["segment_id"].strip()
+            if not segment_id or segment_id in bounds or not (math.isfinite(start_bound) and math.isfinite(end_bound) and 0 <= start_bound < end_bound):
+                raise ValueError
+            bounds[segment_id] = (start_bound, end_bound)
+        except (TypeError, ValueError, OverflowError):
+            counts["segment_errors"] += 1
     indexes: dict[str, list[int]] = {}
     for row in rows:
-        counts["verified"] += int(str(row.get("verified_word_boundary", "")).strip().casefold() in {"true", "1", "yes"})
-        segment_id = str(row.get("segment_id", ""))
+        flag = str(row.get("verified_word_boundary", "")).strip().casefold()
+        counts["verified"] += int(flag in {"true", "1", "yes"})
+        word = row.get("word")
+        if not isinstance(word, str) or not word.strip():
+            counts["empty_word_labels"] += 1
+        segment_id = str(row.get("segment_id", "")).strip()
+        if not segment_id:
+            counts["segment_errors"] += 1
         try:
             index = int(row.get("word_index_in_segment", ""))
             start = float(row.get("start_seconds_est", ""))
             end = float(row.get("end_seconds_est", ""))
-            if index <= 0 or not (0 <= start < end):
+            if index <= 0 or not (math.isfinite(start) and math.isfinite(end) and 0 <= start < end):
                 counts["time_errors"] += 1
-            indexes.setdefault(segment_id, []).append(index)
+            if segment_id:
+                indexes.setdefault(segment_id, []).append(index)
             segment_bounds = bounds.get(segment_id)
             if segment_bounds is None or start < segment_bounds[0] - 0.05 or end > segment_bounds[1] + 0.05:
                 counts["segment_errors"] += 1
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             counts["time_errors"] += 1
     for values in indexes.values():
         if values != list(range(1, len(values) + 1)):
