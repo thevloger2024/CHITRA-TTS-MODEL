@@ -310,3 +310,12 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.10: compile source/tests PASS; dependency-free unit tests PASS.
 - Python 3.12: compile source/tests PASS; dependency-free unit tests PASS.
 - This verifies the current Hindi-only frontend/VoiceKit/inference contract source and its fake-backend tests. It does not download Rasa audio, run VITS training, generate speech, validate an ASSET-007 voice match, or verify Android inference.
+
+
+## 2026-12-26 — Backend adapter contract tests and CI status
+
+The current-main commit e65c1f82ae6de10c72ff173d55f14aadef03f18c previously failed the Python compile step on both Python 3.10 and 3.12 in five source files; the unit-test step was skipped. The feature branch incorporates the subsequent main-branch syntax repairs and the latest Hindi frontend/VoiceKit changes before adding the backend.
+
+Added tests with an injected fake Coqui synthesizer and a temporary test-only pack. Coverage includes local bundle metadata, SHA-256 verification before loader invocation, ASSET-007-only identity, permission fail-closed behavior, VITS character-input config, rate duration scaling, WAV assembly and explicit rejection of unsupported pitch/emotion/breathing. These tests do not install or execute Coqui, do not use trained weights and do not demonstrate acoustic quality or speaker similarity.
+
+Fresh GitHub Actions results for the final feature-branch head must be checked before marking CI passed. Real Coqui runtime integration, actual ASSET-007 model inference and offline performance are still untested.

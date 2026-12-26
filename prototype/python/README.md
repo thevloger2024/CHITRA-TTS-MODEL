@@ -1,97 +1,87 @@
 # CHITRA Python Contracts and Local Utilities
 
-The Python package currently contains model-independent contracts and reusable local utilities. **There is no active synthesis backend or model candidate.** The former IndicF5 implementation and its model-specific setup/download/Windows GUI workflows were removed by owner decision DEC-011.
+This package contains the Hindi-only frontend, prosody planning, model-neutral local inference orchestration and a local Coqui VITS adapter. **The adapter is backend software, not a trained TTS model.** It loads only a checksum-verified, permission-cleared Hindi ASSET-007 model pack supplied in a private local folder. The public repository contains no checkpoint or voice recording.
 
-## Contents
-- `chitra_tts/contracts.py`: dependency-free request, audio, status and backend protocol types.
-- `chitra_tts/kit.py`: fail-closed VoiceKit facade. With no injected backend it reports unavailable; it never chooses a fallback.
-- `chitra_tts/prosody.py`: dependency-free prosody settings, sentence/intonation metadata, pause planning and optional breath-placement markers; no audio is synthesized.
-- `chitra_tts/local_io.py`: exact reference-transcript input helper and atomic local WAV writer.
-- `chitra_tts/audio_diagnostics.py`: objective WAV format/signal checks; it does not score pronunciation or speaker similarity.
-- `chitra_tts/evaluation.py`: generic Hindi corpus runner that accepts an injected VoiceKit-compatible backend. Current tests use fake backends only.
-- `reference_audio.py`: local source/crop fingerprinting and reference-audio preparation helpers.
-- `scripts/prepare_reference_audio.ps1`: optional FFmpeg local conversion helper.
-- `evaluation/hindi_baseline_corpus.json`: text-only 12-case Hindi evaluation inputs.
+## Main components
 
-## Tests
+- chitra_tts/language/: strict Hindi Devanagari normalization and diagnostic G2P/IPA metadata.
+- chitra_tts/kit.py: fail-closed VoiceKit.
+- chitra_tts/prosody.py: pause/intonation and delivery metadata.
+- chitra_tts/inference.py: local model lifecycle, manifest verification, complete WAV validation and provider streaming contracts.
+- chitra_tts/backends/coqui_vits.py: local-only Coqui VITS runtime adapter.
+- chitra_tts/artifact_manifest.py: file-size and SHA-256 verification.
+- scripts/create_local_vits_model_pack.py: private local metadata/manifest creator; it does not download or train.
+- templates/voice-permission.template.json: blank owner-permission declaration.
 
-From this directory, use Python 3.10 or newer:
+## Install and test
+
+Run from this directory with Python 3.10+:
 
 ~~~powershell
-python -m compileall -q chitra_tts tests
+python -m compileall -q chitra_tts tests scripts
 python -m unittest discover -s tests -v
 ~~~
 
-The GitHub Actions workflow checks Python 3.10 and 3.12. The tests do not download a model or call a hosted speech service. Fake-backend evaluation tests verify contract and report handling only; they are not real speech-generation tests.
+The base contract tests use the standard library. Backend tests inject a fake synthesizer and fake test-only checkpoint bytes; they do not prove real speech generation or naturalness.
 
-## Reference audio utility
+## Local Coqui VITS runtime
 
-A private reference clip may be prepared locally with FFmpeg:
+The optional runtime is pinned to Coqui TTS 0.22.0 in requirements-runtime-coqui-vits.txt. Use an isolated compatible Python 3.10/3.11 environment and install a matching local PyTorch/TorchAudio build first. Do not install globally. The adapter imports Coqui lazily and does not fetch model files.
 
-~~~powershell
-.\scripts\prepare_reference_audio.ps1 -Source "C:\path\to\recording.ogg" -Output "C:\private\ASSET-007-reference.wav"
+### Private model-pack layout
+
+After a separate authorized ASSET-007 VITS training/adaptation run, keep the local pack outside Git:
+
+~~~text
+ASSET-007-vits/
+├── config.json
+├── best_model.pth
+├── voice-permission.json
+├── model-metadata.json
+└── model-manifest.json
 ~~~
 
-The helper does not overwrite the source or an existing output. Keep the source, prepared WAV and exact transcript private and out of Git.
+Copy templates/voice-permission.template.json into the private model directory as voice-permission.json. Set its owner_attested, training_use_authorized and inference_use_authorized fields to true only after the specific recording's provenance and permission evidence has been reviewed. Record only a SHA-256 reference to private permission evidence. The template deliberately has all permissions disabled.
 
-## Future backend boundary
+The separate Rasa Hindi female-neutral baseline belongs to a different speaker; it is not ASSET-007 and cannot be passed off as the target voice.
 
-No provider implementation is currently bundled. A future backend must be separately approved, implement the VoiceBackend contract, enforce ASSET-007 identity and permission, report offline-only behavior, validate model/source provenance and pass actual offline inference/listening gates. Do not restore IndicF5 or automatically substitute another model.
+### Create the local pack manifest
 
-## Private voice dataset preparation
-
-`chitra_tts/private_dataset.py` and `scripts/prepare_private_voice_dataset.py` prepare local VAD segments as mono 24 kHz PCM-16 clips, create a JSONL manifest and write an empty transcript template. Only entries marked `verified: true` in a local transcript JSON file are included as text. The output folder should be under the ignored `private_voice/` directory. This helper performs no ASR, training, adaptation, embedding generation or synthesis. See `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`.
-## Hindi-only language frontend
-
-The local, dependency-free frontend currently supports **Hindi (India) in Devanagari script only**:
-
-    from chitra_tts.language import LanguageFrontend
-    result = LanguageFrontend().process("नमस्ते! आज 26 दिसंबर 2026 है।", "hi-IN")
-    print(result.normalized.normalized_text)
-    print(result.phonemes.ipa_text)
-    print(result.phonemes.unsupported_tokens)
-
-Run its regression suite from this directory:
-
-    python -m compileall -q chitra_tts tests
-    python -m unittest discover -s tests -v
-
-The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
-
-The frontend prepares normalized Hindi text and diagnostic IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P remains partial: common words use lexical overrides, uncovered words use conservative grapheme rules, and native-speaker pronunciation review is still required. Latin-script tokens inside Hindi text are reported as unsupported rather than guessed.
-
-Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are intentionally deferred. No partial English or multilingual pack is advertised as supported.
-See ../../docs/LANGUAGE_FRONTEND.md for scope, limitations and acceptance gates.
-
-## Language frontend v2
-The dependency-free frontend adds cautious Romanized-Hindi conversion, an English starter dictionary/number route, and partial Marathi/Bengali/Tamil script-to-IPA packs. These are experimental text/IPA preparation capabilities, not full language coverage or speech synthesis. Unknown and ambiguous tokens are surfaced rather than silently guessed. See `../../docs/LANGUAGE_FRONTEND.md`.
-
-## Training host preflight
-Run a read-only host inventory from this directory:
+After config.json, best_model.pth and the completed permission file exist:
 
 ~~~powershell
-python -m chitra_tts.training_preflight --workspace .
-python -m chitra_tts.training_preflight --workspace . --json
+python scripts/create_local_vits_model_pack.py --model-dir "D:\private\chitra\ASSET-007-vits" --revision "asset007-vits-r1"
 ~~~
 
-The optional `requirements-training-tools.txt` profile belongs in a separate virtual environment. It does not install PyTorch, TorchAudio, a TTS model, or a provider. Training remains blocked until candidate, rights, data and actual hardware gates pass. See `../../docs/TRAINING_INFRASTRUCTURE.md`.
+The script checks the local VITS character-input config and creates metadata and a SHA-256/size manifest for the config, checkpoint, permission declaration and metadata. It does not download, copy or upload model files.
 
-## Natural voice / prosody foundation
+### Generate a local WAV
 
-`VoiceRequest` retains its existing rate and pitch controls and also accepts validated `ProsodySettings`. Use `VoiceKit().plan_prosody(request)` to inspect exact-text-preserving sentence segments, punctuation-based intonation, pause timings and optional breath markers without a backend. This method creates metadata only; it does not generate audio. See `../../docs/NATURAL_VOICE_FEATURES.md` for limits and remaining model/listening gates.
+~~~python
+from pathlib import Path
+from chitra_tts import InferenceEngine, InferenceRequest
+from chitra_tts.backends import CoquiVitsBackend
 
-## Hindi-female VITS training (DEC-014)
+backend = CoquiVitsBackend(Path(r"D:\private\chitra\ASSET-007-vits"), device="cpu")
+engine = InferenceEngine(backend)
+engine.load()  # checks permission declaration and local SHA-256 manifest
+result = engine.generate(InferenceRequest("नमस्ते। आज हम हिन्दी में बात करेंगे।"))
+Path("chitra-output.wav").write_bytes(result.audio.data)
+engine.close()
+~~~
 
-The optional first training path is Hindi-only, female and neutral. See prototype/python/training/README.md. The importer requires gated AI4Bharat Rasa access accepted by the owner and a local HF_TOKEN; it filters female-neutral Hindi, pins the source revision and stores all media outside Git. The trainer initializes VITS from random weights and refuses partial imports. It does not enable VoiceKit inference.
+A missing/invalid checkpoint, permission declaration, checksum or local runtime causes an unavailable/error response. No dummy audio, silence, Android TTS, hosted API or alternate-speaker fallback is generated.
 
-Rasa's studio speaker is not ASSET-007. A later ASSET-007 adaptation requires substantially more clean same-speaker recordings with exact verified transcripts.
-## Model-neutral inference orchestration
+## Capabilities and limitations
 
-`chitra_tts/inference.py` adds `InferenceEngine`, `InferenceRequest` and two explicit output modes:
+- Hindi Devanagari input only (hi-IN); Latin-script tokens and other languages are rejected.
+- Model input is Devanagari graphemes because this VITS recipe uses use_phonemes=false. CHITRA's IPA output is diagnostic metadata, not the model's phoneme input.
+- WAV output is mono PCM-16, at the local model's configured sample rate.
+- Rate is controlled with the VITS duration scale; punctuation pauses are inserted as digital silence.
+- Pitch shifting, non-neutral emotion conditioning, breath audio and streaming are not implemented by this adapter and are rejected rather than simulated.
 
-- `InferenceMode.COMPLETE`: returns one structurally validated PCM-16 WAV with synthesis time, audio duration and real-time-factor metrics.
-- `InferenceMode.LOW_LATENCY_STREAM`: yields ordered raw PCM-16LE chunks from a provider that explicitly implements streaming. The first chunk reports elapsed time from request start. Chunk size, sequence, frame alignment and format consistency are checked.
+## Current blocker
 
-A provider must be injected; the module does not choose or download a model. Before use, the existing ASSET-007/offline/rights checks and a local runtime attestation are required. The provider adapter must pin its model revision and actually verify its local artifact files before reporting the manifest SHA-256 as verified. No network-dependent runtime is accepted. Streaming is opt-in and does not fall back to complete generation after a stream failure.
+No trained ASSET-007 checkpoint, approved local permission evidence or local Coqui runtime was supplied in this repository session. The current private pilot is four segments totaling 34.29 seconds with unverified transcript drafts from one recording session. It is not enough for a useful target-speaker TTS training run. Human transcript verification, broader same-speaker recording coverage, recording/session-held-out evaluation and training/inference permissions still block model training.
 
-This is an orchestration interface, **not an active TTS backend**. Test doubles in `tests/test_inference_engine.py` do not generate speech. No real local model, generated WAV, streaming provider or latency result is currently available; M2 model approval and M3 real inference remain BLOCKED.
+The current PR adds only tested software contracts. Real synthesis, pronunciation quality, ASSET-007 similarity, offline cold-start, runtime performance, GPU/CPU compatibility and Android deployment remain unverified until a real local pack is available.
