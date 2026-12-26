@@ -115,3 +115,13 @@ This is the team's required workflow:
 - Contributors must acknowledge this policy in issue #94. The repository owner retains final control of merges.
 
 This rule avoids the pull workflow that has caused friction while preserving isolated work, review and protection from overwriting another contributor's commits.
+
+## Connected developer tools — assistant workstream
+
+Use an available connected tool only where it matches the task and the owner has authorized the relevant project action. Do not claim every contributor has the same ChatGPT connections; availability is account/session-specific.
+
+- **GitHub connector:** inspect CHITRA branches, commits, files, Actions, issues and PRs; create/update files on a named branch; review and manage PRs. For this assistant workstream, repository edits may create remote GitHub commits through the connector. Do not claim a local `git push` command was executed unless a real Git client confirms it.
+- **Context7:** resolve and read current official library/framework/API documentation before implementing code against an unfamiliar or changing SDK/API.
+- **Replit:** inspect or modify a Replit App only after resolving the exact existing app ID. It is not automatically a direct editor for this GitHub repository; do not create a second source of truth or duplicate CHITRA code into Replit without owner approval.
+- **Coder:** provides an optional external app-builder handoff/link; it does not itself edit or push this GitHub repository. Do not treat a generated build brief as a committed code change.
+- Use specialist tools only when relevant; report exactly which tool was used and what it changed. Keep one canonical CHITRA source of truth in this repository unless the owner approves another target.
