@@ -94,7 +94,7 @@ CUDA workstation command:
 .\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice/rasa_hindi_female --output-dir training/output/chitra_hi_female_vits --epochs 1000 --batch-size 12
 ~~~
 
-The latest owner-PC preflight did not find NVIDIA hardware or PyTorch. CUDA training is BLOCKED there. The trainer has an explicit CPU-only escape hatch, but CPU speed and stability on that machine have **not** been benchmarked. Do not start a long CPU run. After the complete data/rights gates pass, a short one-epoch, batch-size-one smoke run may be evaluated in a separate CPU venv using `--allow-cpu`; it is only a pipeline smoke test, not a useful final model.
+The latest owner-PC preflight did not find NVIDIA hardware or PyTorch. CUDA training is BLOCKED there. The trainer has an explicit CPU-only escape hatch, but CPU speed and stability on that machine have **not** been benchmarked. CPU mode is now enforced in code: when CUDA is unavailable, `--allow-cpu` is accepted only with exactly `--epochs 1 --batch-size 1`; the default 1000-epoch/batch-size-12 run and every larger CPU run are rejected. This is only a pipeline smoke test, not a useful final model. Do not start a long CPU run.
 
 After all dataset, permission, and run-approval gates pass, launch on a compatible CUDA workstation:
 
