@@ -221,3 +221,13 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Removed Latin letters and ASCII digits from the VITS character inventory; the training alphabet is now Devanagari Hindi plus approved punctuation.
 - Added regression coverage for Hindi-only rejection, numeric expansion, currency/date normalization and alphabet boundaries.
 - No dataset was downloaded, no model was trained, no checkpoint/audio was created, and no MARK 38 VAANI project content was touched.
+
+
+## 2026-12-26 — Spoken-Hindi Rasa training text and Devanagari-only inventory
+
+- Added deterministic normalization of private Rasa transcripts into spoken Hindi before writing VITS metadata.
+- Expanded supported numerals, dates, time, currency and punctuation to Hindi words.
+- Rejected Latin/Hinglish/other scripts and unsupported graphemes; did not silently transliterate or drop text.
+- Restricted the VITS training alphabet to Devanagari characters and approved punctuation.
+- GitHub Actions run #123 passed compile and 175/175 tests on Python 3.10 and 175/175 on Python 3.12.
+- No Rasa audio import, VITS training, checkpoint, real Coqui inference or generated audio was performed.

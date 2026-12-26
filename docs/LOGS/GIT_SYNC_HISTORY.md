@@ -301,3 +301,13 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #37: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/37.
 - No dataset import, checkpoint training, generated audio, local token, or private speaker material was used. MARK 38 VAANI was not touched.
 - PR CI was queued at this log entry; do not mark the change tested until the Python 3.10 and 3.12 jobs finish.
+
+
+## 2026-12-26 — Spoken-Hindi training text normalization and CI
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Source commit: `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`; adds spoken-Hindi training transcript normalization, Devanagari-only character inventory and regression tests.
+- GitHub Actions run #123: Python 3.10 and 3.12 compile PASS; 175/175 tests PASS on each.
+- Follow-up documentation commit: `fdfa35a74ab81e7815ca84bc5d44629f7403b1d5`; replaces duplicated requirements register with 78 unique canonical IDs and reconciles README/status/roadmap/local backend docs.
+- No private audio, transcript, HF token, model weights, checkpoint or generated speech were committed.
+- MARK 38 VAANI S2S and MARK 37 JARVIS repositories were not modified by the CHITRA source commit.

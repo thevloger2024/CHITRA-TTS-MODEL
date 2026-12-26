@@ -359,3 +359,15 @@ Commit tested: `2171f8662e7af315146e07a20402aa54649bcd94` (PR #37 code changes).
 Python matrix: 3.10 and 3.12; both jobs passed compileall and the full dependency-free unittest suite.
 Coverage added for the Devanagari-only VITS character inventory, spoken-form normalization of numerals/dates/currency, numeric-only Hindi, Latin/Hinglish rejection, unsupported script/symbol rejection and importer preprocessing.
 These are source/contract tests only. No gated Rasa files were imported; no Coqui training, checkpoint creation, neural inference, generated WAV or voice-quality assessment was performed.
+
+
+## 2026-12-26 — Spoken-Hindi training text and VITS character inventory
+
+- Source commit: `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`.
+- Added `normalize_hindi_training_text()` for Rasa metadata creation: supported numerals, dates, time, currency and punctuation are normalized into spoken Devanagari Hindi.
+- Latin/Hinglish, other scripts, pipe delimiters and unsupported graphemes are rejected instead of transliterated or silently dropped.
+- Tightened the VITS training inventory to the configured Devanagari alphabet and allowed punctuation.
+- GitHub Actions run #123: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51971723181.
+- Python 3.10: compile PASS; unittest PASS, 175/175.
+- Python 3.12: compile PASS; unittest PASS, 175/175.
+- No gated Rasa data import, training, checkpoint creation, Coqui weight loading, real speech generation or ASSET-007 listening review was performed.

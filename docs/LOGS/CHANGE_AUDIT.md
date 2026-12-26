@@ -409,3 +409,22 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - This change does not download gated Rasa audio, satisfy access acceptance, establish new speaker rights, authorize a training run, create a VITS checkpoint or demonstrate speech generation.
 - No secrets, private audio/transcripts, model weights or generated speech were added to Git.
 - MARK 38 VAANI remains untouched and separate.
+
+
+## 2026-12-26 — Spoken-Hindi training text normalization
+
+### Changed
+- Added a shared training-text normalizer so importer metadata uses spoken Devanagari Hindi rather than raw digits or non-spoken punctuation.
+- Rejected Latin/Hinglish and unsupported scripts/graphemes instead of dropping or transliterating them.
+- Restricted the training character inventory to the configured Hindi Devanagari set and punctuation.
+- Updated canonical CHITRA requirements to 78 unique IDs and reconciled README/status/roadmap/local-backend docs with main CI run #123.
+
+### Verified
+- Source commit: `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`.
+- Main CI run #123 passed compile and 175 tests on Python 3.10 and 175 on Python 3.12.
+- The tests cover text normalization and code contracts only; they do not prove acoustic pronunciation, training, real inference, target-speaker identity or naturalness.
+
+### Not done
+- No private/gated Rasa or ASSET-007 audio was imported/used by this change.
+- No training/checkpoint, genuine WAV, Coqui runtime installation, Android app/APK or phone test.
+- No MARK 38 VAANI files/data/runtime were changed.
