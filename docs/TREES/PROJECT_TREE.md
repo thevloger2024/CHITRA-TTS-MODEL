@@ -20,6 +20,7 @@
 │   ├── INDEX.md
 │   ├── WINDOWS_TESTER_QUICKSTART.md
 │   ├── MASTER_PLAN.md
+│   ├── RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md
 │   ├── ARCHITECTURE.md
 │   ├── REQUIREMENTS.md
 │   ├── ROADMAP.md
@@ -40,12 +41,17 @@
     ├── README.md
     ├── pyproject.toml
     ├── chitra_tts/
+    │   └── audio_diagnostics.py
     ├── examples/run_indicf5_local.py
     ├── tester_app.py (minimal Windows ASSET-007 test GUI)
     ├── reference_audio.py (short prompt preparation)
     ├── scripts/
     │   └── run_chitra_tts_tester.ps1
+    ├── evaluation/
+    │   ├── README.md
+    │   └── hindi_baseline_corpus.json
     ├── tests/
+    │   └── test_audio_diagnostics.py
     │   └── test_windows_entrypoints.py
     ├── models/README.md
     ├── private_voice/README.md
