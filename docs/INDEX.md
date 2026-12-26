@@ -124,15 +124,19 @@
 
 ## Training and private dataset
 - TRAINING_INFRASTRUCTURE.md — host preflight, isolated dependencies and current training gate
-- VOICE/HINDI_FEMALE_MODEL_TRAINING.md — DEC-019 VITS baseline recipe and gated Rasa import
+- VOICE/HINDI_FEMALE_MODEL_TRAINING.md — DEC-019 VITS baseline recipe, gated Rasa import and spoken-Hindi metadata normalization
 - VOICE/PRIVATE_DATASET_PREPARATION.md — R5 phrase review, word alignment, rights and data sufficiency
 - VOICE/ASSET-007_STATUS_RECONCILIATION.md — source permission/provenance note
 - RESEARCH/ASSET007_TTS_EXECUTION_R5_DISPOSITION.md — private R5 execution archive status
 - ../prototype/python/chitra_tts/rasa_dataset.py — fail-closed Rasa integrity validator
 - ../prototype/python/scripts/import_rasa_hindi_female.py — authenticated local Rasa importer
+- ../prototype/python/chitra_tts/training_text.py — spoken-Hindi transcript normalization before VITS metadata creation
+- ../prototype/python/chitra_tts/language/hindi_inventory.py — Devanagari-only VITS character inventory
 - ../prototype/python/scripts/train_hindi_female_vits.py — VITS scratch training entrypoint; not run
 - ../prototype/python/training/README.md — isolated local training instructions
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory
+- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools\n- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa stack\n- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard
+- ../prototype/python/tests/test_training_preflight.py — parser tests for memory and NVIDIA inventory
 - ../prototype/python/requirements-training-tools.txt — optional minimal prep profile
 - ../prototype/python/requirements-training-audio.txt — optional audio-analysis profile
 - ../prototype/python/requirements-training-monitoring.txt — optional metrics profile

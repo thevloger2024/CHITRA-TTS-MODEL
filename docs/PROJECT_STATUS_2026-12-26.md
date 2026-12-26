@@ -4,11 +4,37 @@
 **Audit date:** 2026-12-26  
 **Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
 **CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
+**Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
+**CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
 
 ## Verified implementation
 
 | Area | State | Evidence boundary |
 |---|---|---|
+| Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
+| Python package | Main CI repair for two Rasa integrity assertions committed | Run #90 passed 139 tests on Python 3.10 and 139 on Python 3.12 before merge; run #91 is validating the merged repair |
+| Hindi frontend | Hindi-only normalization, supported numbers/dates/times/currency, punctuation and strict Devanagari input checks | Text/IPA processing only |
+| Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
+| VoiceKit/inference | Fail-closed provider, request, WAV, streaming, lifecycle and metrics contracts | Fake provider tests only; no real backend |
+| Natural voice features | Rate, pitch, loudness/emotion settings and pause/intonation/breath metadata | Metadata only; no audible effects verified |
+| Audio processing | Local reference preparation, WAV diagnostics and private VAD-segment helper | Technical checks only |
+| R5 private intake | ZIP integrity PASS; all 23 listed file checksums PASS; cleaned master and four segments pass technical format checks | Private Library only; no data added to Git |
+| R5 transcript work | Four phrases marked reviewed at phrase level | 101 word times are estimates, not forced alignment |
+| R5 permission | Consent record says user-attested permission was recorded | Not independent verification or a blanket distribution licence |
+| Dataset status | 34.29 seconds of VAD speech from one source session | All train/validation/test splits excluded; not training-ready |
+| First training path | DEC-019 selects local VITS from random initialization for Hindi-female-neutral baseline | Rasa import gated; no import/training/checkpoint |
+| Local inference adapter | Local Coqui VITS 0.22.0 provider and Hindi WAV CLI merged | Software source and fake-provider contracts only; no loaded ASSET-007 checkpoint or real voice output |
+| New integrity gate | Pinned Rasa provenance/licence/filter/split/text/path/WAV/hash validator added and fixture-tested | Does not import or validate the real gated corpus until owner access is accepted |
+| Host preflight | Read-only host inventory tool and tests exist | Owner's PC/GPU/driver/RAM/storage not inspected |
+| Android design | Kotlin + Jetpack Compose and Liquid Glass documented | No Android source, APK or device inference |
+
+## Dataset and alignment
+
+The newest private R5 manifest records one source recording and four VAD windows: 7.89, 3.24, 9.72 and 13.44 seconds, totaling 34.29 seconds of speech-window audio. All four phrase-level reviews are recorded. The 101-word time index is duration-weighted and marked estimated/not-for-training; no exact word-boundary accuracy is claimed. All dataset splits remain excluded pending permission and word-level QA.
+
+The cleaned 24 kHz mono PCM-16 master is 36.614 seconds, peak -1.15 dBFS, with zero full-scale samples. The four VAD WAVs are mono 24 kHz PCM-16 and have no full-scale samples. The original source master has full-scale peaks. These are technical file checks, not transcript, identity or quality acceptance.
+
+Permission is marked user-attested only; identity and rights are not independently verified.
 | Project identity | IMPLEMENTED | MARK 39 CHITRA; MARK 38 VAANI is separate. |
 | Hindi product frontend | TESTED | hi-IN Devanagari normalization, numeric/date/time/currency expansion, punctuation and explicit unsupported-token handling. |
 | Hindi G2P | PARTIAL / TESTED | Curated lexicon and conservative grapheme rules; native-speaker review, wider lexicon and held-out accuracy remain. |
@@ -67,8 +93,61 @@ MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice me
 
 ## EthioDeploy deployment status — DEC-021
 
+
+The permission JSON is an owner-supplied declaration. Its flags and evidence-hash format are checked mechanically, but the software cannot independently verify the underlying consent evidence or biometric identity. Human review and the private evidence remain required.
+
+Supported by this adapter: VITS duration-scale speech-rate control, prosody-planned digital pauses, and loudness gain. Explicitly unsupported: pitch shifting, non-neutral emotion, breath synthesis and streaming. These requests are rejected rather than silently ignored.
+
+## Remaining work, in order
+
+1. Accept Rasa gated data terms and authenticate locally; import and verify all source/split hashes and licence attribution.
+2. Install-test a separate Python 3.10/3.11 environment for Coqui TTS 0.22.0 and matching PyTorch/TorchAudio. Do not install CUDA without compatible NVIDIA hardware/driver.
+3. Complete the Rasa baseline training run only after dataset, environment, rights and experiment authorization pass; retain the checkpoint privately.
+4. Build a separate ASSET-007 training/adaptation path after word-level transcript QA, more multi-session recordings, and training-specific rights review.
+5. Produce a permitted ASSET-007 checkpoint, create its private model pack and verify model-manifest revision/hash consistency.
+6. Load the real checkpoint with the local Coqui runtime, generate a genuine Hindi WAV and test with networking disabled.
+7. Perform human listening for intelligibility, pronunciation, naturalness, prosody and target-speaker similarity separately.
+8. Expand Hindi G2P with native-speaker review and held-out pronunciation evaluation.
+9. Build Android only after desktop acceptance; then verify model portability, APK and POCO M6 5G airplane-mode inference.
+10. Complete privacy, licensing, security, reproducibility, quality and owner release reviews.
+
+1. Owner accepts gated Rasa dataset conditions and authenticates locally.
+2. Import and validate the full female-neutral Hindi Rasa corpus; verify split counts and provenance.
+3. Complete ASSET-007 word-level transcript alignment and record more clean sessions; the current one-session pilot is too short for training/adaptation.
+4. Re-review speaker rights for the precise training/adaptation use.
+5. Capture actual owner-PC hardware/OS/driver/storage and then pin compatible training dependencies.
+6. Run VITS training and produce checkpoint, training logs and held-out metrics.
+7. Supply an approved ASSET-007 checkpoint/permission pack, load it through the local adapter and generate a genuine Hindi WAV.
+8. Conduct human listening for pronunciation, naturalness, prosody and target-speaker similarity separately.
+9. Build Android only after desktop acceptance; then verify the complete model graph, APK, airplane-mode inference and POCO M6 5G.
+10. Keep release blocked until licence, privacy, security, reproducibility and owner approvals pass.
+## Project boundary
+
+MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice media, transcripts, checkpoints, dependencies, runtime services, private assets or development logs.
+
+
+## Latest spoken-Hindi training-text change
+
+CHITRA is MARK 39 and VAANI is MARK 38. Current repository trees show no CHITRA code import/runtime dependency in VAANI and no identical tracked Git blobs. The VAANI speech-generation subsystem is maintained inside MARK 38 and is not supplied by CHITRA.
+
+
+## EthioDeploy deployment status — DEC-021
+
 - A status-only Python service is implemented on the review branch; it exposes health and non-sensitive readiness metadata only.
 - It has no synthesis, text, transcript, audio, upload, database, storage or model-loading route. It always reports speech generation unavailable.
 - Seven local HTTP/security tests pass on Python 3.13.5. This does not prove hosted deployment.
 - EthioDeploy account connection, GitHub App authorization and project creation remain owner actions; no live URL is claimed.
 - Free-tier compute is for the status process only; it is not suitable for the CHITRA VITS model or speech inference.
+## Local backend status after PR #25 / PR #33 / PR #34 — 2026-12-26
+
+The local Coqui TTS 0.22.0 VITS adapter and offline Hindi WAV CLI are now merged into main. The adapter checks the ASSET-007 identity, hi-IN Devanagari character-input config, local permission declaration and model-file SHA-256 manifest before loading. It has no hosted API, model downloader or alternate-speaker fallback.
+
+This completes the backend software layer only. The active synthesis runtime remains **NONE** because no trained ASSET-007 checkpoint, completed local permission-evidence pack or installed compatible Coqui/PyTorch runtime was supplied. The Rasa female-neutral baseline remains a different speaker and may not be represented as ASSET-007. The private pilot is still four VAD segments / 34.29 seconds from one session with unverified word-level alignment; it is not suitable for target-voice training. No real CHITRA WAV or speaker-similarity result is claimed.
+
+GitHub Actions run #115 passed Python 3.10 and 3.12 compile plus 162/162 dependency-free contract tests. Backend adapter tests use an injected fake synthesizer; they do not load the real Coqui runtime or neural checkpoint. The next blocked gates are verified ASSET-007 audio/transcripts/rights, training, checkpoint creation, real local WAV generation and human listening review.
+
+
+### Latest verification update
+
+After local VITS model-pack/manifest hardening on main commit `43355f65ac7599f9344353ea2009ab2893e6c93c`, GitHub Actions run #119 passed compile and all 168 dependency-free contract tests on Python 3.10 and 3.12. The result is source/contract verification only. It does not change the active synthesis runtime state: no trained ASSET-007 checkpoint or real CHITRA speech output exists.
+Source commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` adds a deterministic training-text normalizer that expands supported numerals, dates, times, currency and punctuation into spoken Hindi before VITS metadata is written. It rejects Latin/Hinglish/other scripts rather than transliterating or dropping them. The training character inventory is explicitly Devanagari. This is text-preparation logic; it does not prove that the model has acoustically learned every grapheme.

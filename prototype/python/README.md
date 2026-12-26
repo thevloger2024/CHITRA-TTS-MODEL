@@ -177,5 +177,6 @@ This is an orchestration interface, **not an active TTS backend**. Test doubles 
 
 ## VITS training environment
 
+Optional candidate-neutral preparation tools live in requirements-training-tools.txt. Signal-processing extras are separate in requirements-training-audio.txt, and local metrics extras are in requirements-training-monitoring.txt. Install only into the isolated training venv. PyTorch, TorchAudio and CUDA wheels must be selected after a future model/runtime decision and a hardware/driver check. See ../../docs/TRAINING_INFRASTRUCTURE.md. The base pyproject remains dependency-free.
 The VITS recipe is pinned to Coqui TTS 0.22.0 and must run in a separate Python 3.10 or 3.11 environment. The existing Python 3.12 `.venv-training` is for contracts and preparation utilities; it is not the VITS environment. See `training/README.md` for the CPU/CUDA distinction, gated dataset import and training gates. CPU training is unbenchmarked and requires the trainer's explicit `--allow-cpu` flag. No real training or speech synthesis has been run.
 IndicF5 is retired and must not be restored. Maya 2 Native was screened as documentation/source research only under DEC-018; no code, weights or dependencies are approved for acquisition or integration. Neither is an active fallback.

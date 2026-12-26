@@ -10,6 +10,23 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 ## Current truthful status
 
 - Hindi text normalization, diagnostic G2P, VoiceKit contracts, inference orchestration, prosody metadata, WAV diagnostics and private dataset helpers are implemented and covered by dependency-free tests.
+**Audited source commit:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`  
+**Latest source CI:** GitHub Actions run #123 — Python 3.10: **175/175 PASS**; Python 3.12: **175/175 PASS**
+
+## Current truthful status
+
+- The active synthesis runtime is **NONE**. There is no trained checkpoint and no genuine CHITRA speech WAV has been generated.
+- DEC-019 selects a local VITS-from-random-initialization training recipe for a Hindi-female-neutral baseline. This is a training recipe, not a trained model; a local Coqui VITS adapter now exists as software infrastructure, but the active synthesis runtime remains NONE until a permitted ASSET-007 model pack is supplied.
+- The gated AI4Bharat Rasa Hindi female-neutral audio has not been imported. The owner must accept the access conditions in their own Hugging Face account and authenticate locally before import.
+- A new fail-closed Rasa integrity validator now checks the pinned dataset revision/licence/filter summary, split metadata, Devanagari transcripts, safe WAV paths, mono PCM-16 format and audio SHA-256 before trainer initialization. CI uses temporary test WAV fixtures; no Rasa data was imported by those tests.
+- The private R5 ASSET-007 package passed ZIP integrity and all 23 listed file checksums. Four VAD phrases have phrase-level review recorded; 101 word timestamps are estimates, not forced alignment. Its 34.29-second one-session pilot is not training-ready.
+- The Rasa studio speaker is not ASSET-007. The first baseline will not be represented as an ASSET-007 voice match.
+- Hindi normalization and G2P are text/IPA foundations only. G2P remains partial and needs native-speaker and held-out review.
+- Natural voice rate/pitch/loudness/emotion/pauses/breath features are metadata contracts/plans only. Audible quality and natural breath/emotion output are not verified.
+- The former AI4Bharat IndicF5 backend, downloader, integrity loader, Windows synthesis GUI and candidate-specific setup are retired. Maya 2 Native is research-only; no download or integration.
+- Android remains planned: no Kotlin source, APK, emulator or POCO M6 5G inference evidence exists.
+- Private recordings, transcripts, generated samples, embeddings, keys, credentials and model weights remain outside public Git.
+- Hindi text normalization, spoken-Hindi training-text normalization, Devanagari training inventory, diagnostic G2P, VoiceKit contracts, inference orchestration, prosody metadata, WAV diagnostics and private dataset helpers are implemented and covered by dependency-free tests.
 - The first baseline training recipe is Hindi-female-neutral VITS from random initialization using gated AI4Bharat Rasa Hindi female-neutral data. The importer and trainer exist; Rasa access has not been accepted/imported and no training job or checkpoint exists.
 - A local Coqui TTS 0.22.0 VITS adapter, model-pack manifest creator and Hindi synthesis CLI now exist for a **separate ASSET-007 checkpoint**. They use local files only, enforce identity/config/permission declarations and verify SHA-256 manifests. This is adapter software, not a trained model.
 - **No ASSET-007 checkpoint/model pack is present. No Coqui model has been loaded and no genuine CHITRA speech WAV has been generated.** Adapter tests use a fake synthesizer and test-only checkpoint bytes.
@@ -64,3 +81,23 @@ MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recor
 ## EthioDeploy status-only deployment
 
 A tiny Python-standard-library service is prepared for EthioDeploy at the repository root. It exposes only `/healthz` and `/v1/status`; it has no speech-generation, audio-upload, transcript or user-content endpoint, and it always reports synthesis unavailable. CHITRA's speech path remains local/offline. See [the deployment guide](deployment/ethiodeploy/README.md) and [DEC-021](docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md). Connecting the owner's EthioDeploy account and creating the hosted project still require the owner to authorize GitHub access.
+The adapter is backend software, not a trained model. The available private pilot has only 34.29 seconds across four segments and unverified transcript drafts from one session; it is not training-ready. The separate gated Rasa baseline speaker is not ASSET-007. No target-speaker checkpoint or real CHITRA-generated sample currently exists.
+
+
+### Local command-line entry point
+
+After an approved ASSET-007 model pack is installed locally, the CLI can create a WAV using Devanagari text or a UTF-8 text file. It never overwrites an existing output and never uses a hosted TTS service. Usage and model requirements are documented in docs/VOICE/LOCAL_VITS_BACKEND.md.
+- Native Kotlin + Jetpack Compose.
+- Liquid Glass only.
+- Local/offline model and audio path; no hosted speech runtime, Gemini runtime dependency, telemetry or online fallback.
+- Android follows desktop model/training and inference acceptance; no app is claimed today.
+
+## Local ASSET-007 VITS backend (software only)
+
+A local Coqui TTS 0.22.0 VITS adapter is available behind CHITRA's inference engine. It accepts only a checksum-verified, Devanagari Hindi hi-IN model pack explicitly attested for ASSET-007. It never downloads a model or calls hosted inference. The adapter is not a trained checkpoint: real speech generation remains blocked until the owner provides the permitted ASSET-007 model and a compatible local runtime. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
+
+
+## EthioDeploy status-only deployment
+
+A tiny Python-standard-library service is prepared for EthioDeploy at the repository root. It exposes only `/healthz` and `/v1/status`; it has no speech-generation, audio-upload, transcript or user-content endpoint, and it always reports synthesis unavailable. CHITRA's speech path remains local/offline. See [the deployment guide](deployment/ethiodeploy/README.md) and [DEC-021](docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md). Connecting the owner's EthioDeploy account and creating the hosted project still require the owner to authorize GitHub access.
+MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recordings, transcripts, model weights, dependencies, runtime services, private assets and logs must remain separate.

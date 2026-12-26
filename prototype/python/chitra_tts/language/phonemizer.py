@@ -1,5 +1,8 @@
 """Hindi-only Devanagari grapheme-to-IPA approximation.
 
+The lexicon handles reviewed word-level exceptions. The fallback maps Hindi
+graphemes and drops only word-final inherent schwa; medial schwa decisions
+remain provisional and require a larger reviewed Hindi pronunciation lexicon.
 The lexicon handles common reviewed words. Fallback grapheme rules are
 conservative; medial schwa and regional readings need native-speaker review.
 """
@@ -8,8 +11,6 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
-
-from .languages import LANGUAGE_PACKS
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,6 +92,10 @@ _HI_IPA = {
     "ध्यान": "d̪ʱjaːn",
     "स्वाभाविक": "sʋaː.bʱaː.ʋɪk",
     "प्राकृतिक": "pɾə.kɾɪ.t̪ɪk",
+
+    "नमक": "nə.mək",
+    "लगभग": "ləɡ.bʱəɡ",
+    "प्रश्न": "pɾəʃ.nə",
     "प्रश्न": "pɾəʃ.nə",
     "ज़मीन": "zə.miːn",
     "लड़का": "ləɽ.kaː",
@@ -134,12 +139,41 @@ _HI_IPA = {
     "चाहिए": "t͡ʃaː.ɦɪ.eː",
     "दोस्त": "d̪oːst̪",
     "बनाओ": "bə.naː.oː",
+    "समझो": "sə.məd͡ʒʱ.oː",
     "देखो": "d̪eː.kʰoː",
     "लिखो": "lɪ.kʰoː",
     "पढ़ो": "pə.ɽʱoː",
     "जल्दी": "d͡ʒəl.d̪iː",
     "धीरे": "d̪ʱiː.ɾeː",
     "और": "ɔːɾ",
+    "ज़मीन": "zə.miːn",
+    "फ़ाइल": "faː.ɪl",
+}
+_VOWELS = {
+    "अ": "ə", "आ": "aː", "इ": "ɪ", "ई": "iː", "उ": "ʊ", "ऊ": "uː",
+    "ऋ": "ɾɪ", "ए": "eː", "ऐ": "ɛː", "ओ": "oː", "औ": "ɔː",
+}
+_MATRAS = {
+    "ा": "aː", "ि": "ɪ", "ी": "iː", "ु": "ʊ", "ू": "uː",
+    "ृ": "ɾɪ", "े": "eː", "ै": "ɛː", "ो": "oː", "ौ": "ɔː",
+}
+_CONSONANTS = {
+    "क": "k", "ख": "kʰ", "ग": "ɡ", "घ": "ɡʱ", "ङ": "ŋ",
+    "च": "t͡ʃ", "छ": "t͡ʃʰ", "ज": "d͡ʒ", "झ": "d͡ʒʱ", "ञ": "ɲ",
+    "ट": "ʈ", "ठ": "ʈʰ", "ड": "ɖ", "ढ": "ɖʱ", "ण": "ɳ",
+    "त": "t̪", "थ": "t̪ʰ", "द": "d̪", "ध": "d̪ʱ", "न": "n",
+    "प": "p", "फ": "pʰ", "ब": "b", "भ": "bʱ", "म": "m",
+    "य": "j", "र": "ɾ", "ल": "l", "व": "ʋ", "श": "ʃ",
+    "ष": "ʂ", "स": "s", "ह": "ɦ",
+    "क़": "q", "ख़": "x", "ग़": "ɣ", "ज़": "z", "फ़": "f",
+    "ड़": "ɽ", "ढ़": "ɽʱ",
+    "क़": "q", "ख़": "x", "ग़": "ɣ", "ज़": "z", "फ़": "f",
+    "ड़": "ɽ", "ढ़": "ɽʱ",
+}
+_NUKTA = "़"
+_VIRAMA = "्"
+_NASAL_MARKS = {"ं", "ँ"}
+_WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[\u0900-\u097f]+")
 }
 
 
@@ -171,6 +205,25 @@ def _orthographic_units(word: str) -> tuple[str, ...]:
         units.append(cluster)
     return tuple(units)
 
+
+def _homorganic_nasal(next_char: str) -> str:
+    if next_char in "कखगघङ":
+        return "ŋ"
+    if next_char in "चछजझञ":
+        return "ɲ"
+    if next_char in "टठडढण":
+        return "ɳ"
+    if next_char in "तथदधन":
+        return "n̪"
+    if next_char in "पफबभम":
+        return "m"
+    return ""
+
+
+def _hindi_ipa(word: str) -> str:
+    word = unicodedata.normalize("NFC", word)
+    if word in _HI_OVERRIDES:
+        return _HI_OVERRIDES[word]
 
 def _rule_ipa(word: str) -> str:
     output: list[str] = []
@@ -227,6 +280,7 @@ class PhonemeGenerator:
         if not isinstance(entries, dict) or not entries:
             raise ValueError("गैर-खाली हिन्दी उच्चारण शब्दकोश आवश्यक है।")
         for word, ipa in entries.items():
+            if not isinstance(word, str) or not word.strip() or not re.fullmatch(r"[\\u0900-\\u097f]+", word.strip()):
             if (
                 not isinstance(word, str)
                 or not word.strip()
@@ -247,13 +301,46 @@ class PhonemeGenerator:
             raise ValueError("हिन्दी पाठ खाली नहीं हो सकता।")
         if language != "hi-IN":
             return PhonemeResult(
-                language, (), False, (text,),
+                language,
+                (),
+                False,
+                (text,),
                 ("Only Hindi (hi-IN) pronunciation is active; other languages are not guessed.",),
             )
 
         words: list[PhonemeWord] = []
         unsupported: list[str] = []
+        used_rules = False
+        for token in _WORDS.findall(text):
+            normalized_token = unicodedata.normalize("NFC", token)
+            if not any("\u0900" <= char <= "\u097f" for char in normalized_token):
+                words.append(PhonemeWord(token, "hi-IN", "", "unsupported", ()))
+                unsupported.append(token)
+                continue
+
+            ipa = self._lexicon.get(normalized_token)
+            if ipa:
+                status = "lexicon"
+            else:
+                ipa = _hindi_ipa(normalized_token)
+                status = "rule_based_conservative"
+                used_rules = True
+
+            if ipa:
+                words.append(
+                    PhonemeWord(token, "hi-IN", ipa, status, _orthographic_units(token))
+                )
+            else:
+                words.append(
+                    PhonemeWord(token, "hi-IN", "", "unsupported", _orthographic_units(token))
+                )
+                unsupported.append(token)
+                language, (), False, (text,),
+                ("Only Hindi (hi-IN) pronunciation is active; other languages are not guessed.",),
+            )
+
         warnings: list[str] = []
+        if used_rules:
         for token in _WORDS.findall(text):
             normalized = unicodedata.normalize("NFC", token)
             if not any("\u0900" <= char <= "\u097f" for char in normalized):
@@ -276,9 +363,19 @@ class PhonemeGenerator:
 
         if unsupported:
             warnings.append(
-                "Latin-script tokens were not guessed. Enter Hindi in Devanagari or add a separately reviewed Hindi lexicon entry."
+                "Hindi IPA uses conservative grapheme rules; medial schwa and regional readings need a reviewed lexicon."
             )
+        if unsupported:
+            if any(not any("\u0900" <= char <= "\u097f" for char in token) for token in unsupported):
+                warnings.append("Latin-script tokens were not guessed; enter Hindi in Devanagari.")
+            warnings.append("Some Hindi words could not be converted to IPA and need review.")
+
         return PhonemeResult(
+            "hi-IN",
+            tuple(words),
+            not unsupported,
+            tuple(dict.fromkeys(unsupported)),
+            tuple(dict.fromkeys(warnings)),
             "hi-IN", tuple(words), not unsupported,
             tuple(dict.fromkeys(unsupported)), tuple(dict.fromkeys(warnings)),
         )

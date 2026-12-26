@@ -19,6 +19,10 @@ Rasa card reports 27.05 hours / 15,107 Hindi-female utterances across the Hindi 
 
 Raw audio download is gated. Public metadata is visible, but audio files require owner login, acceptance of conditions and a local HF_TOKEN. Import is not complete until authenticated download succeeds.
 
+## Hindi-only training text
+
+The private importer normalizes each Hindi transcript into its spoken form before it writes metadata. Devanagari and ASCII numerals, dates, times, currency and percentages are expanded into Hindi words. Latin-script words and other writing systems are rejected. The VITS character alphabet excludes English letters and ASCII digits; model input uses the normalized Devanagari transcript.
+
 ## Hindi writing-system coverage
 
 hindi_inventory.py covers core vowels/consonants, matras, nukta forms, nasal/breath marks, Devanagari digits and common conjuncts. Extended Sanskrit vowels are code-point coverage only. The recording-script utility creates a barakhadi matrix. Tokenizer coverage does not prove acoustic learning; difficult letters require recorded examples and held-out pronunciation tests.

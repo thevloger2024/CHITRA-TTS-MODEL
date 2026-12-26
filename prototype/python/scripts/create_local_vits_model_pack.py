@@ -15,6 +15,7 @@ RUNTIME_VERSION = "0.22.0"
 
 
 def safe_file(root: Path, value: str) -> Path:
+    """Resolve a regular model-pack file without following links or escaping root."""
     """Resolve one regular model-pack file without traversal or symlink escape."""
     if not isinstance(value, str) or not value or "\\" in value:
         raise SystemExit("Model file paths must be safe POSIX relative paths.")

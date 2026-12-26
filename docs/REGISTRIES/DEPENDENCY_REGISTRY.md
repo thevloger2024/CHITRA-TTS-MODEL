@@ -95,6 +95,13 @@ No dependency adds a hosted API, model-hub download, telemetry or online fallbac
 
 | Component | Version / role | State |
 |---|---|---|
+| requirements-training-tools.txt | Minimal NumPy, SoundFile, PyYAML, tqdm and psutil profile | OPTIONAL PREPARATION PROFILE; isolated venv |
+| requirements-training-audio.txt | SciPy and librosa for additional signal/audio analysis | OPTIONAL; separate install so compiled wheels do not block base setup |
+| requirements-training-monitoring.txt | TensorBoard for local experiment metrics | OPTIONAL; separate install |
+| PyTorch | Tensor/autograd and model training | NOT PINNED; select a compatible build only after model approval and hardware inspection |
+| TorchAudio | Optional audio operations if required by the selected backend | NOT PINNED; choose the matching supported release/build with PyTorch |
+| CUDA runtime / NVIDIA driver | GPU compute path | NOT VERIFIED on owner host; choose through the official PyTorch platform selector after GPU/driver inventory |
+| training_preflight.py | Read-only host/GPU/CUDA inventory | IMPLEMENTED; 62 tests pass on Python 3.10/3.12; owner host still unverified |
 | Coqui TTS | TTS==0.22.0; local VITS checkpoint loader and waveform output | Optional isolated runtime profile; base tests do not install/import it |
 | PyTorch / TorchAudio | Matching CPU or CUDA runtime | Owner-managed local installation; exact compatible versions must be recorded on the target host |
 
