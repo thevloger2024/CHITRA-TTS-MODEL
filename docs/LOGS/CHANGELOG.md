@@ -430,3 +430,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - The repository's recent 100 commit records show two GitHub accounts; the third human contributor handle remains unconfirmed and is not guessed.
 - During the audit, the documentation path-filter change was found already merged to main by `kgsvideo2025-star` in commit `6e4501d1ff8297e118eef31769a649f491de2515`; no duplicate workflow edit was made.
 - No model, training, inference, dataset, private voice asset or other MARK repository was changed.
+
+## 2026-12-27 — CHI-085 strict no-pull / branch-push policy
+
+- Added the owner's requested team rule: no `git pull` or `git pull --rebase` for CHITRA.
+- Contributors must push only their own isolated branches; direct push to `main`, force-push and destructive history rewrites remain prohibited.
+- Latest-main/PR/path checks are read-only GitHub coordination checks, not pulls. If main moves, contributors pause and coordinate instead of overwriting.
+- Shared issue #94 is the acknowledgement and handoff thread.
+- This policy is compatible with branch-only pushes and reviewed PR merges; it does not authorize bypassing review or owner approval.
