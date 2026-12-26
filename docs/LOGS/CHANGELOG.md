@@ -213,3 +213,11 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Added fail-closed checks for ASSET-007 identity, Hindi character-input config, local permission declaration, model file hashes and offline-only inference.
 - Added fake-synthesizer tests for local WAV packaging, checksum/permission rejection and supported control boundaries.
 - No ASSET-007 checkpoint, private recordings, permission evidence or generated speech is included. Real model inference remains blocked.
+
+## 2026-12-26 — Hindi-only VITS training transcript normalization
+
+- Added a dependency-free training-text normalizer so the Rasa importer writes spoken-form Hindi, not raw numeric notation, into VITS metadata.
+- Expanded Devanagari/ASCII numerals, supported dates, times, currency and percentages into Hindi words before character validation.
+- Removed Latin letters and ASCII digits from the VITS character inventory; the training alphabet is now Devanagari Hindi plus approved punctuation.
+- Added regression coverage for Hindi-only rejection, numeric expansion, currency/date normalization and alphabet boundaries.
+- No dataset was downloaded, no model was trained, no checkpoint/audio was created, and no MARK 38 VAANI project content was touched.
