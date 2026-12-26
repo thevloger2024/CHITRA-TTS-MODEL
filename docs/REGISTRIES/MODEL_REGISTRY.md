@@ -47,3 +47,13 @@ The Rasa speaker is not ASSET-007. Never conflate the baseline voice with the ta
 ## Inference façade note — 2026-12-26
 
 The new `InferenceEngine` is model-neutral orchestration code only. It is **not** a selected model, checkpoint, runtime or synthesis backend and does not change the active model selection above (None). An injected provider must pass the separate owner approval, licence/provenance, ASSET-007 rights, full local artifact verification and offline-runtime gates before it can be used. Test doubles are confined to unit tests.
+
+## External research candidate — DEC-018 (2026-12-26)
+
+| Candidate | Scope | Current state |
+|---|---|---|
+| Maya 2 Native (`maya-research/maya2-native`) | Owner-approved public-source evaluation as a Hindi reference-conditioning comparison only | **EVALUATION ONLY; NOT SELECTED.** No weights, source, dependencies or adapter downloaded/imported. Not a fallback and not the CHITRA product model. |
+
+Reviewed inference source revision: `MayaResearch/maya2-native` main at `c6b376868e268551d065c4206193e96257bef4a1`. Checkpoint release is listed as 1.0; its immutable Hugging Face revision and per-file hashes are not yet recorded. The model card declares Apache-2.0 for weights/code and lists Qwen3 (Apache-2.0), Mimi (CC-BY-4.0) and SpeechBrain ECAPA (Apache-2.0); full dependency/license and training-data provenance review remains open.
+
+The external candidate screen does not change the active synthesis runtime (**None**), the owner-approved in-house Hindi-only VITS training direction, DEC-015's prohibition on importing third-party checkpoints, or CHITRA's Hindi-only input/voice contract. See [Maya 2 Native evaluation](../RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md) and DEC-018. No acquisition or inference may begin before a separate written adoption decision.

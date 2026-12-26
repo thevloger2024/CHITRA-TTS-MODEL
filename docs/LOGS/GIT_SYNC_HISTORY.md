@@ -259,3 +259,11 @@ GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce
 - Added official PyPI index diagnostics; no TLS-verification bypass, secret or credential handling was introduced.
 - No model install, dataset transfer, training run or MARK 38 change occurred.
 
+## 2026-12-26 — Maya 2 Native research-only evaluation branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Branch: `research/maya2-native-evaluation-20261226`.
+- Base: main commit `e65c1f82ae6de10c72ff173d55f14aadef03f18c`.
+- Scope: DEC-018 and documentation/registry/roadmap/requirements/log updates for candidate evaluation only.
+- Main was not modified directly. PR and final branch commit will be recorded after the review branch is published.
+- No model source/weights/dependencies, private audio/transcript, generated speech or other MARK project material was added.

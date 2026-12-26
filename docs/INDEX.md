@@ -10,6 +10,7 @@
 
 ## Historical upstream research and provenance
 - RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md — ARCHIVED candidate research; superseded by DEC-011/DEC-012 and not active implementation guidance
+- RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md — DEC-018; owner-approved external candidate screen only; no download or integration
 - RESEARCH/UPSTREAM_SOURCE_INDEX.md — provenance and mapping of imported TTS-only material
 - RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md — original MARK 37 research-pack source snapshot
 - RESEARCH/JARVIS_TTS_RESEARCH_2026/01_RESEARCH_SUMMARY.md through 07_REFERENCES.md — preserved historical research

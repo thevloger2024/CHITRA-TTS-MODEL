@@ -65,3 +65,9 @@ State: source implemented; CI pending. M1's new tests must pass on Python 3.10 a
 ## 2026-12-26 — Inference engine contract CI result
 
 GitHub Actions run #59 passed compilation and the full dependency-free test suite for Python 3.10 and 3.12. The model-neutral inference contract is TESTED. M2 model selection and M3 real local inference remain BLOCKED; no speech-generation, Android, speaker-identity or hardware latency claims are made.
+
+## 2026-12-26 — DEC-018 Maya 2 Native research-only screen
+
+The owner approved a public-source evaluation only. The report confirms Hindi support and a reference-audio + exact-transcript cloning interface, while identifying blockers around Linux/CUDA hardware, artifact pinning, training-data provenance, ASSET-007 permission re-check and several Natural Voice controls not exposed by the documented API.
+
+Maya is not selected or integrated. The in-house Hindi-female VITS training direction remains unchanged; no third-party weights/source/dependencies were acquired. Acquisition, actual reference conditioning and offline inference require a separate written approval and all acceptance gates in the evaluation report.

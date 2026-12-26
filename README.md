@@ -39,6 +39,7 @@ An independent, local-first **Hindi-only** text-to-speech research and model-eng
 - [Roadmap](docs/ROADMAP.md)
 - [Documentation index](docs/INDEX.md)
 - [Model registry](docs/REGISTRIES/MODEL_REGISTRY.md)
+- [Maya 2 Native evaluation — DEC-018, research-only; no integration/download](docs/RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md)
 - [Historical model-candidate reassessment — archived](docs/RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md)
 - [Frozen Hindi evaluation corpus](prototype/python/evaluation/hindi_baseline_corpus.json)
 - [Imported JARVIS research snapshot](docs/RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md)
