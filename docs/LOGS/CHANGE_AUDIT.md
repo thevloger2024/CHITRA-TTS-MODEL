@@ -107,3 +107,19 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - CI run 51915616345 passed compile and all 44 tests on each Python version (3.10 and 3.12).
 - Recursive main tree scan found no audio files and no model/checkpoint files.
 - All generated sample WAVs, private transcripts, speaker data, embeddings and access credentials remain outside public Git.
+
+
+## 2026-12-26 — Reference integrity and pinned model verification
+
+### Added / changed
+- Added local source fingerprinting (resolved path, size, mtime, SHA-256, crop start and duration) to the reference preparation helper.
+- Updated the GUI to invalidate both prepared reference state and transcript whenever the source path or crop changes; both single-sample and full-corpus actions revalidate the fingerprint before inference.
+- Added `chitra_tts/model_integrity.py` to create/validate a pinned local manifest and verify SHA-256 hashes for `config.json`, `model.py` and `model.safetensors`.
+- Updated the IndicF5 backend to require a valid manifest and hash-check model files before calling Transformers.
+- Updated the Windows model downloader to enforce the expected model weight byte size, create the manifest after download, verify hashes and refuse a corrupted previously-manifested model.
+- Added preflight checks for Python 3.10 x64, Git, FFmpeg, FFprobe and minimum free space; setup also records a package freeze in the ignored virtual environment.
+- Added focused tests for reference fingerprinting, model manifest integrity and Windows setup contracts.
+
+### Privacy / safety
+- Only hashes and local model file metadata are recorded in the local ignored model folder. No audio or transcript content is hashed into public records.
+- No model weights, voice sample or private recording was uploaded to GitHub.
