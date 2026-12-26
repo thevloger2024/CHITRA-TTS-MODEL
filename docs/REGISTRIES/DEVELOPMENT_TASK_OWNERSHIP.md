@@ -19,3 +19,14 @@ This register assigns bounded implementation work and records final PR/CI eviden
 2. Avoid editing paths owned by another active PR; synchronize using normal merge commits, never force-push.
 3. Update canonical requirements, ownership and append-only logs with final PR and CI evidence.
 4. Distinguish source/contract tests from real model load, checkpoint training, speaker identity and audio quality.
+
+## Active coordination and reservation register — 2026-12-27
+
+| Task | Contributor | Branch | Scope / exclusive paths | Status |
+|---|---|---|---|---|
+| CHI-085 (branch name indicates CPU smoke-only guard; exact scope not verified) | Creator unknown | `fix/chi085-cpu-smoke-only-guard-20261227` | No path list confirmed; branch currently equals inspected main SHA | RESERVED — creator must register in issue #92; no duplicate work |
+| CHI-086 — three-contributor coordination | C3 — ChatGPT coordinator | `coordination/three-contributor-control-20261227` | `docs/COORDINATION/**` plus the documentation integration files in this PR | IN PROGRESS — coordination-only; awaiting review |
+| OWNER-GATE-001 — gated Rasa access/import | C1 — repository owner | Owner private local environment; no Git path reservation | Owner accepts dataset terms, keeps HF_TOKEN local, imports and validates privately | BLOCKED / owner action |
+| C2 registration | `kgsvideo2025-star` historical PR login | Not assigned | No paths reserved | Awaiting identity, tool and next-task confirmation in issue #92 |
+
+The workstream board in [COORDINATION/WORKSTREAM_BOARD.md](../COORDINATION/WORKSTREAM_BOARD.md) is authoritative for current claims. These active entries do not change or supersede completed CHI-079–CHI-084 records.
