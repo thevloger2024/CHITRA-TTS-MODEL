@@ -348,3 +348,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #44: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/44.
 - GitHub Actions run #51972375172 passed compile and the full dependency-free test matrix on Python 3.10 and 3.12.
 - No gated Rasa audio, private speaker recordings, HF token, model weights, checkpoint or generated speech were used. MARK 38 VAANI was not touched.
+
+## 2026-12-26 — Rasa byte-identical audio deduplication
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Branch: `fix/rasa-duplicate-audio-content-20261226`, created from main after PR #44 merged.
+- Added actual WAV SHA-256 deduplication in importer and preflight across all splits; added a regression for exact same bytes at distinct paths across train/test.
+- PR #48: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/48.
+- CI was pending when this sync entry was written. No dataset import, training, checkpoint or generated audio; MARK 38 VAANI was not touched.
