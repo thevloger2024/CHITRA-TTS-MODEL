@@ -167,7 +167,11 @@ class PhonemeGenerator:
         warnings: list[str] = []
         for token in _WORDS.findall(text):
             if any("\u0900" <= char <= "\u097f" for char in token):
-                ipa, status = _hindi_ipa(token)
+                custom_ipa = self._lexicons["hi-IN"].get(token)
+                if custom_ipa:
+                    ipa, status = custom_ipa, "custom_lexicon"
+                else:
+                    ipa, status = _hindi_ipa(token)
                 words.append(PhonemeWord(token, "hi-IN", ipa, status))
                 if status == "rule_based_conservative":
                     warnings.append(
