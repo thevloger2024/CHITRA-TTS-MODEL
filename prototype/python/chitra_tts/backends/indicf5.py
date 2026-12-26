@@ -10,6 +10,7 @@ import io
 import threading
 from pathlib import Path
 
+from ..model_integrity import verify_model_manifest
 from ..contracts import (
     DEFAULT_VOICE_ASSET_ID,
     VoiceAudio,
@@ -57,6 +58,7 @@ class IndicF5Backend:
         self.device = device
         self.max_audio_bytes = max_audio_bytes
         self._model = None
+        self._integrity_verified = False
         self._lock = threading.RLock()
 
     @staticmethod
@@ -72,9 +74,12 @@ class IndicF5Backend:
             return False
         if not (self.model_dir / "config.json").is_file():
             return False
-        has_weights = any(self.model_dir.glob("*.safetensors"))
-        has_weights = has_weights or any(self.model_dir.glob("pytorch_model*.bin"))
-        return has_weights
+        if not (self.model_dir / "model.py").is_file():
+            return False
+        if not (self.model_dir / "model.safetensors").is_file():
+            return False
+        valid, _message = verify_model_manifest(self.model_dir, verify_hashes=False)
+        return valid
 
     def status(self) -> VoiceStatus:
         rights_ok = self.speaker_permission_verified and self.model_license_accepted
@@ -133,6 +138,13 @@ class IndicF5Backend:
     def _load_model(self):
         if self._model is None:
             try:
+                if not self._integrity_verified:
+                    valid, message = verify_model_manifest(self.model_dir, verify_hashes=True)
+                    if not valid:
+                        raise VoiceUnavailableError(
+                            f"Local IndicF5 integrity verification failed: {message}"
+                        )
+                    self._integrity_verified = True
                 from transformers import AutoModel
 
                 model = AutoModel.from_pretrained(
@@ -221,3 +233,4 @@ class IndicF5Backend:
     def close(self) -> None:
         with self._lock:
             self._model = None
+            self._integrity_verified = False
