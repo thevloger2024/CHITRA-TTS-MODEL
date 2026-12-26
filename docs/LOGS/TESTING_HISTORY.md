@@ -202,3 +202,12 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Both jobs and the complete workflow concluded SUCCESS.
 - The first run #41 found two incorrect expectations in newly added tests; the tests were corrected. The final #42 run includes those corrected cases.
 - These are frontend/contract tests only. Native-speaker pronunciation accuracy, held-out G2P performance, complete multilingual coverage, real TTS inference, speaker similarity and Android remain unverified/BLOCKED.
+
+
+## 2026-12-26 — Hindi-only scope correction: fresh verification pending
+
+- Replaced multilingual frontend tests with Hindi-only tests for Devanagari routing, Hindi numbers/dates/currency, lexical schwa cases, conjunct/nukta/nasalization and explicit unsupported-token handling.
+- Removed the active Romanized-Hindi module and non-Hindi runtime packs.
+- The previous GitHub Actions run #42 (70/70 tests on Python 3.10 and 3.12) applies to the earlier v2 multilingual commit only; it is not evidence for the current Hindi-only head.
+- Current Hindi-only compile/unit-test CI: PENDING.
+- Native Hindi speaker/phonetics review, held-out pronunciation accuracy, any TTS inference and Android tests: NOT RUN / BLOCKED.
