@@ -464,3 +464,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Source correction PR #72 remains at source commit `66f3126f98bfef346f8310c0d40fbbf12894285f`; post-merge source CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
 - Current status docs distinguish the source commit/run from the later documentation-only main commit.
 - Only MARK 39 CHITRA documentation was updated. MARK 38 VAANI S2S was not accessed or modified.
+
+
+## 2026-12-26 — ASSET-007 R5 archive preflight branch
+
+- Repository: thevloger2024/CHITRA-TTS-MODEL (MARK 39) only.
+- Branch: feat/asset007-r5-integrity-preflight-20261226.
+- Added local-only ZIP integrity/inventory/readiness validation, sanitized CLI output and synthetic fixtures. Latest main source was merged into the feature branch without force-push before publishing the PR.
+- Private R5 ZIP and its audio/transcripts were read from the Library only and were not copied to Git. The sanitized aggregate audit reports the archive inventory mismatch and keeps training blocked.
+- CI evidence and merge status will be recorded after the PR matrix completes. MARK 38 VAANI and MARK 37 JARVIS were not accessed or modified.
