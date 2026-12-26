@@ -50,17 +50,11 @@ A minimal GUI is available for the first owner listening test:
 
 The GUI uses the existing `IndicF5Backend` and `VoiceKit`; it does not substitute another voice. The first setup needs a one-time model download. The GUI has not yet completed an actual synthesis run; a successful file write and a good ASSET-007 voice match remain unverified.
 
-## Basic Windows test GUI
+## Generated WAV diagnostics and Hindi evaluation corpus
 
-A minimal GUI is available for the first owner listening test:
+The GUI includes **Analyze generated WAV**. It checks that the output is 24 kHz, mono, uncompressed 16-bit PCM and reports duration, peak/RMS level, clipping, near-silence and DC offset. These checks detect file-level issues only; they do not score pronunciation, intelligibility, naturalness or ASSET-007 speaker similarity.
 
-1. Run `scripts/setup_indicf5_windows.ps1` and then `scripts/download_indicf5_model.ps1` once.
-2. Keep the source recording and exact transcript inside the private local `private_voice/` folder (never in Git). Prepare a short 3–14 second mono 24 kHz WAV reference clip; a helper exists at `reference_audio.py`.
-3. From this directory, run `scripts/run_chitra_tts_tester.ps1`.
-4. Listen to the prepared prompt, enter the **exact words spoken in that prompt**, enter new Devanagari Hindi text, confirm permitted use/model terms, then press Generate.
-5. The generated WAV is saved to `output/CHITRA-ASSET-007-basic-test.wav`.
-
-The GUI uses the existing `IndicF5Backend` and `VoiceKit`; it does not substitute another voice. The first setup needs a one-time model download. The GUI has not yet completed an actual synthesis run; a successful file write and a good ASSET-007 voice match remain unverified.
+A frozen 12-case Hindi text-only corpus is stored at `evaluation/hindi_baseline_corpus.json` for future repeatable listening and regression tests. It contains no voice recordings or generated WAVs and has not yet been run through a real model.
 
 ## Offline verification
 After model installation, disable networking and run the inference path. The model must load from local storage only. Record the network-denial method, model hash, environment, command, output metadata and result in the testing history. A model download is not a hosted TTS API call; synthesis itself must make no network request.
