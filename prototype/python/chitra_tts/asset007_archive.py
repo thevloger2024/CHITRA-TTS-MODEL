@@ -332,27 +332,69 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
                 word_stats = _word_alignment_info(zf.read(word_name), manifest)
 
         disagreement_count = 0
+        disagreement_review_error = False
         disagreement_name = root + "review/transcript_disagreement_review.csv"
-        if disagreement_name in files:
+        if disagreement_name not in files:
+            disagreement_review_error = True
+        else:
             try:
                 disagreement_count = len(list(csv.DictReader(io.StringIO(zf.read(disagreement_name).decode("utf-8-sig")))))
             except (UnicodeDecodeError, csv.Error):
-                disagreement_count = 0
+                disagreement_review_error = True
 
         latin_token_count = 0
+        transcript_error = False
+        transcript_empty = False
         transcript_file = transcript.get("file")
-        if isinstance(transcript_file, str):
+        if not isinstance(transcript_file, str):
+            transcript_error = True
+        else:
             transcript_name = root + _safe_path(transcript_file).as_posix()
-            if transcript_name in files:
+            if transcript_name not in files:
+                transcript_error = True
+            else:
                 try:
-                    latin_token_count = len(_LATIN_TOKEN.findall(zf.read(transcript_name).decode("utf-8-sig")))
+                    transcript_text = zf.read(transcript_name).decode("utf-8-sig")
+                    transcript_empty = not bool(transcript_text.strip())
+                    latin_token_count = len(_LATIN_TOKEN.findall(transcript_text))
                 except UnicodeDecodeError:
-                    latin_token_count = 0
+                    transcript_error = True
 
-        segments = manifest.get("segments") if isinstance(manifest.get("segments"), list) else []
-        segment_seconds = round(sum(float(item.get("duration_seconds", 0.0)) for item in segments if isinstance(item, dict)), 3)
-        phrase_reviewed = sum(1 for item in segments if isinstance(item, dict) and item.get("phrase_level_text_reviewed") is True)
-        segment_word_verified = sum(1 for item in segments if isinstance(item, dict) and item.get("word_level_alignment_verified") is True)
+        segment_items = manifest.get("segments")
+        segments = segment_items if isinstance(segment_items, list) else []
+        segment_metadata_error = not isinstance(segment_items, list) or not segments
+        segment_seconds = 0.0
+        phrase_reviewed = 0
+        segment_word_verified = 0
+        seen_segment_ids: set[str] = set()
+        for item in segments:
+            if not isinstance(item, dict):
+                segment_metadata_error = True
+                continue
+            segment_id = item.get("segment_id")
+            if not isinstance(segment_id, str) or not segment_id.strip() or segment_id.strip() in seen_segment_ids:
+                segment_metadata_error = True
+            else:
+                seen_segment_ids.add(segment_id.strip())
+            try:
+                duration = float(item.get("duration_seconds"))
+                start_value = float(item.get("start_seconds"))
+                end_value = float(item.get("end_seconds"))
+                if (
+                    not (math.isfinite(duration) and math.isfinite(start_value) and math.isfinite(end_value))
+                    or duration <= 0
+                    or start_value < 0
+                    or end_value <= start_value
+                    or abs((end_value - start_value) - duration) > 0.10
+                ):
+                    segment_metadata_error = True
+                else:
+                    segment_seconds += duration
+            except (TypeError, ValueError, OverflowError):
+                segment_metadata_error = True
+            phrase_reviewed += int(item.get("phrase_level_text_reviewed") is True)
+            segment_word_verified += int(item.get("word_level_alignment_verified") is True)
+        segment_seconds = round(segment_seconds, 3)
 
         wav_errors: list[str] = []
         wav_checked = 0
