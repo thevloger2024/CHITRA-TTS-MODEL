@@ -1,7 +1,8 @@
 # Authoritative status — 2026-12-26
 
-**Latest main verification:** commit `c53ae533357fba3dcb1f58119644bcf371412d00`; main CI run #158 passed editable package installation, compile and 210 tests on each of Python 3.10 and 3.12. CHI-079's Coqui tokenizer preflight is merged (PR #62 / `e0e7e0a`) and checks approved Hindi vocabulary, OOVs, blank IDs and token bounds before model construction. Unit tests use a fake tokenizer; actual Coqui 0.22.0 validation against the gated owner's corpus has not yet run. No Rasa import, neural training, checkpoint or genuine speech output exists.
+**Latest main verification:** documentation-only main commit `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` follows source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63). The latest source workflow is [CI run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567): editable package install, compile and **214 tests on each of Python 3.10 and 3.12** passed. PR #63 improves Hindi INR rupees/paise, leading-zero identifier and zero-padded date/time normalization without rounding away precision. CHI-079's Coqui 0.22.0 tokenizer preflight remains merged (PR #62); unit tests use a fake tokenizer. The pinned real Coqui tokenizer has not yet been run against the gated owner's corpus. No Rasa import, neural training, checkpoint or genuine speech output exists.
 
+### Historical verification notes
 
 - Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and 191 on Python 3.12. These are source/contract tests; no neural model weights are loaded in CI.
 - Hindi-only Devanagari frontend, spoken-Hindi training normalizer, Rasa integrity importer, duplicate source/sample/audio guards, single-pass PreparedHindiRequest inference orchestration, local I/O, VITS baseline training script and local Coqui VITS adapter/model-pack/CLI source exist.
