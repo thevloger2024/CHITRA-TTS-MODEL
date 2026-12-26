@@ -78,3 +78,8 @@ The gated Rasa female-neutral baseline remains a separate speaker and must never
 | Rasa Hindi-female-neutral VITS | Separate baseline only | Different speaker; not accepted or substituted as ASSET-007 |
 | Local model metadata + SHA-256 manifest | Implemented | Verifies checkpoint, config, metadata and permission declaration before loading |
 | Real voice generation | Blocked | Requires a valid local ASSET-007 checkpoint, verified permission evidence and installed compatible runtime |
+
+
+## EthioDeploy status surface — no model selection
+
+DEC-021 adds a status-only deployment process. It does not load or select a TTS model, does not move ASSET-007 assets off-device, and must report `synthesis_available=false`. The active real-synthesis model/checkpoint status is unchanged: no verified ASSET-007 checkpoint is available; speech generation remains local/offline and blocked pending the required private model pack and runtime evidence.
