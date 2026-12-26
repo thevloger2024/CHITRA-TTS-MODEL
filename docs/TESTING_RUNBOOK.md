@@ -2,13 +2,13 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main source verification:** GitHub Actions run #160 — Python 3.10 and 3.12 both PASS; 214 tests on each, including editable package installation and compile.
+**Latest main source verification:** GitHub Actions [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10 and 3.12 both PASS; 216 tests on each, including editable package installation and compile.
 
 ## What CI verifies
 
 The dependency-free test matrix covers:
 - Hindi-only normalization, language/phoneme metadata and text contracts;
-- INR rupees/paise wording, precision-preserving decimals, zero-padded identifiers, and zero-padded date/time normalization;
+- INR rupees/paise wording, precision-preserving decimals, exactly one negative marker for negative high-precision INR, zero-padded identifiers, and zero-padded date/time normalization;
 - VoiceKit, inference request/lifecycle, WAV and streaming contracts;
 - prosody planning and unsupported-control rejection;
 - audio/reference/private-dataset helpers and Rasa dataset integrity checks;
