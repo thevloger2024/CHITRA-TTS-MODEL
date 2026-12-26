@@ -6,7 +6,7 @@
 
 ## Latest authoritative snapshot — current main after PR #63 (2026-12-26)
 
-- **Latest main commit:** `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` — documentation-only sync adding the CHI-079 requirement record and regenerating the tracked repository tree after PR #63.
+- **Main baseline audited for this update:** `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` — the documentation-only sync that added the CHI-079 requirement record and refreshed the tracked repository tree after PR #63. The present branch changes documentation only.
 - **Latest source commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` — PR #63 merged Hindi INR/identifier pronunciation improvements.
 - **Latest source CI:** [GitHub Actions run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567), on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`: editable package installation PASS, compile PASS, and **214/214 dependency-free tests PASS** on each of Python 3.10 and 3.12. The later docs-only main commit did not change Python source and did not trigger this workflow.
 - **PR #63 changes:** leading-zero numeric identifiers are read digit-by-digit; INR values up to two decimal places are spoken as rupees/paise; higher precision is preserved without rounding; zero-padded times/dates remain natural. This is deterministic text normalization, not proof of acoustic quality.
@@ -17,16 +17,16 @@
 - **Next external gates:** owner accepts Rasa dataset terms and authenticates privately; complete data/rights/transcript checks; install and validate pinned Coqui in a separate compatible environment. A validation pass alone is not authorization to train.
 - **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
 
+### Historical CI snapshots and earlier source audits
+
+The records below are retained as historical milestones; use the current-main snapshot above as authoritative.
+
 **Source commit audited:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896` (main)  
 **CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
 **Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
 **CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
 **Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
 **CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
-
-### Historical CI snapshots and earlier source audits
-
-The records below are retained as historical milestones; use the current-main snapshot above as authoritative.
 
 ## Verified implementation
 
