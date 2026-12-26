@@ -234,3 +234,20 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - CI run #42 verified the expanded source: compileall PASS and 70/70 unit tests on Python 3.10 and 3.12.
 - The two initial v2 test expectation errors were corrected; corrected assertions cover nasal consonant vs vowel nasalization and exercise the Roman fallback separately from a lexicon entry.
 - No real TTS/audio test, native-speaker evaluation, held-out G2P accuracy measurement or model integration was performed.
+
+
+## 2026-12-26 — Owner-requested Hindi-only language scope
+
+### Scope
+- Active language is Hindi (hi-IN), Devanagari input only.
+- Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred from the active runtime.
+- The reason is quality: the prior English dictionary was limited and Romanized-Hindi fallback was approximate. The owner requested Hindi as the sole required language, so incomplete optional packs were removed rather than advertised.
+### Source changes
+- Restricted normalization and language routing to Hindi.
+- Kept Hindi G2P lexicon/rule fallback; Latin-script tokens in mixed text are explicit unsupported tokens.
+- Removed Romanized-Hindi code/export and removed non-Hindi language registry entries.
+- Replaced multilingual test seeds with Hindi-only regression tests/corpus.
+### Verification boundary
+- Earlier v2 CI run #42 (70 tests) tested the previous multilingual branch state and does not verify this new Hindi-only change.
+- Fresh CI is PENDING. Native Hindi pronunciation review and held-out accuracy measurement remain pending.
+- No model/backend, API, audio or private voice material was added.
