@@ -413,3 +413,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - PR #89 merged at `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`. Post-merge main CI run #181 passed 255/255 tests on Python 3.10 and 255/255 on Python 3.12; package installation and compile passed.
 - A documentation-only cleanup branch consolidates README/current status/roadmap, one canonical row per CHI-001–CHI-084, the ownership register and the tracked-file tree. Dated history stays append-only.
 - No Rasa data import, model training, checkpoint creation, real Coqui inference or genuine speech WAV was performed.
+
+
+## 2026-12-26 — CHI-082 report privacy and authorization clarification
+- Clarified that the merged R5 archive validator emits aggregate counts and blocker identifiers only, never archive/member paths, raw transcript/audio content or arbitrary metadata labels.
+- Documented that every report keeps `training_authorized=false` and `rights_human_review_required=true`, even on a mechanical pass.
+- Recorded that current main CI #181 passed 255 tests on Python 3.10/3.12 using synthetic ZIP fixtures; the hardened validator has not been rerun on the real private Library ZIP.
+- Actual R5 remains blocked; no import/training/checkpoint/genuine speech output.
+
