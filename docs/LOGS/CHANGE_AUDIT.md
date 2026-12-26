@@ -222,3 +222,9 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - IPA is diagnostic metadata only and is not passed to any model.
 - No hosted API, runtime network call, third-party package, model weight, private recording or transcript was added.
 - This is PARTIAL IMPLEMENTATION pending CI and language-quality review, not VERIFIED multilingual speech synthesis.
+
+## 2026-12-26 — Provisional transcript handling and training gate
+- PR #9 follow-up retains owner-supplied Hindi/Hinglish transcript wording only as unverified draft metadata in the private dataset; public Git contains no transcript text or private audio.
+- Updated `private_dataset.py` to store `transcript_draft` separately, reserving `text` for entries explicitly human-verified. Added a unit test for this fail-closed behaviour.
+- Training remains BLOCKED: one 34.29-second session, four VAD windows, transcript acoustic verification pending, no session-safe split, no training-specific rights review and no active approved model candidate.
+- No ASR, TTS inference, training/fine-tuning, embeddings or speaker-similarity testing performed.
