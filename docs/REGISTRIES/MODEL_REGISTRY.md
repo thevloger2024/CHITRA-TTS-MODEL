@@ -85,3 +85,11 @@ Model code, weights, training dataset and target-speaker recording each have sep
 | Duplicate source-audio protection | Implemented in private Rasa importer | Tracks source split/filename and sample ID; prevents duplicate source samples and WAV overwrite |
 
 These are dataset preparation/integrity safeguards only. Gated Rasa import, VITS training, checkpoint creation and real speech generation remain blocked/not performed.
+
+## Rasa audio-content deduplication — 2026-12-26
+
+| Component | State | Boundary |
+|---|---|---|
+| Exact audio SHA-256 deduplication | Implemented in importer and dataset preflight | Blocks byte-identical WAV copies across different names/paths/splits; does not detect near-duplicates or semantic overlap |
+
+Training remains blocked pending owner-controlled gated corpus access/import and required rights/compute approvals.
