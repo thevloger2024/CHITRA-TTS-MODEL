@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main commit at this snapshot:** 3faa75155e56763763ddb2fc9373e45d8de9fcdf
+**Latest main commit at this snapshot:** 66f3126f98bfef346f8310c0d40fbbf12894285f
 
 ## Status definitions
 
@@ -166,7 +166,7 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 | CHI-005 | Keep recordings, transcripts, permissions, embeddings, tokens, checkpoints and generated speech out of public Git | POLICY IMPLEMENTED |
 | CHI-006 | Verify speaker rights and model/data/code terms before use | BLOCKED; owner-attested evidence is not independent review |
 | CHI-007 | Preserve source research, provenance and audit history | IMPLEMENTED |
-| CHI-008 | Compile and test dependency-free Python source | TESTED: run #123, 175/175 on Python 3.10 and 175/175 on Python 3.12 |
+| CHI-008 | Compile and test dependency-free Python source | TESTED: main run #163, 216/216 on Python 3.10 and 216/216 on Python 3.12 |
 | CHI-009 | Generate real Hindi speech from an approved local model | BLOCKED; no trained ASSET-007 checkpoint/model pack |
 | CHI-010 | Evaluate intelligibility, pronunciation, naturalness, prosody and speaker identity separately | PLANNED / BLOCKED until genuine WAV exists |
 | CHI-011 | Normalize Hindi Unicode, supported numbers, dates, time, currency and punctuation | TESTED for regression cases |
@@ -241,10 +241,10 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 
 ## Current engineering truth
 
-- Latest main snapshot at this register update: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`. GitHub Actions push run #160 (`51978455567`) passed editable package metadata installation, compile and 214/214 dependency-free tests on Python 3.10 and 214/214 on Python 3.12.
+- Latest main snapshot at this register update: `66f3126f98bfef346f8310c0d40fbbf12894285f`. GitHub Actions main run #163 (`51979725755`) passed editable package installation, compile and 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12. PR #72 added regression coverage for negative high-precision INR sign handling.
 
 - The Hindi-only frontend, training-text normalizer, G2P metadata, VoiceKit, prosody planner, local audio helpers, Rasa importer/integrity gate, VITS baseline trainer, local Coqui VITS adapter, model-pack creator and CLI source exist.
-- Main CI run #123 passed compile and 175 unit/contract tests on Python 3.10 and 175 on Python 3.12. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
+- Historical source CI run #123 passed compile and 175 unit/contract tests on Python 3.10 and 175 on Python 3.12. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
 - The Rasa import path now normalizes numbers/punctuation into spoken Devanagari Hindi before writing metadata, rejects Latin/Hinglish/other scripts, and uses a Devanagari-only training alphabet.
 - DEC-019's VITS training recipe uses gated AI4Bharat Rasa Hindi female-neutral data as a separate baseline speaker. The corpus has not been imported and training has not run.
 - The local ASSET-007 adapter accepts a separate owner-attested, checksum-verified local Hindi VITS pack. No real ASSET-007 checkpoint or approved pack is available. The Rasa baseline must never be passed off as ASSET-007.
