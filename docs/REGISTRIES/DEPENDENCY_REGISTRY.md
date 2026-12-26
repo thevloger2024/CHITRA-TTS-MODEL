@@ -49,7 +49,9 @@ No cloud language API, hosted pronunciation endpoint, online dictionary or runti
 - The language packs are partial frontend code; they do not imply model-level language support.
 
 ## Candidate-neutral training utility profile
-- `prototype/python/requirements-training-tools.txt` is a minimal optional profile for NumPy, SoundFile, PyYAML, tqdm and psutil.\n- `prototype/python/requirements-training-audio.txt` holds optional SciPy/librosa signal-analysis tools.\n- `prototype/python/requirements-training-monitoring.txt` holds optional TensorBoard metrics.
+- `prototype/python/requirements-training-tools.txt` is a minimal optional profile for NumPy, SoundFile, PyYAML, tqdm and psutil.
+- `prototype/python/requirements-training-audio.txt` holds optional SciPy/librosa signal-analysis tools.
+- `prototype/python/requirements-training-monitoring.txt` holds optional TensorBoard metrics.
 - The base package dependencies remain empty.
 - PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until a model candidate is approved and the host is inspected.
 
