@@ -4,6 +4,17 @@
 **Audit date:** 2026-12-26  
 
 
+## Latest authoritative snapshot — after PR #63 (2026-12-26)
+
+- **Main commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` — PR #63 merged the Hindi INR/identifier pronunciation improvement.
+- **Latest source CI:** [GitHub Actions run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) passed on both Python 3.10 and 3.12: editable package installation PASS, compile PASS, **214/214 dependency-free tests PASS** on each interpreter.
+- **PR #63 changes:** leading-zero numeric identifiers are read digit-by-digit; INR values up to two decimal places are spoken as rupees/paise; higher precision is preserved without rounding; zero-padded times/dates remain natural. This is deterministic text normalization, not proof of acoustic quality.
+- **CHI-079 remains complete:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank token and token-ID bounds, suppresses third-party transcript output, and validates train/validation/test metadata plus fixed smoke sentences before model construction. Unit tests use a fake tokenizer.
+- **Inference consistency:** VoiceKit runs canonical Hindi normalization/G2P once and passes a prepared request to providers. The current Coqui VITS adapter is complete-WAV only; it does not implement streaming.
+- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa is not imported; training has not run; no trained checkpoint, loaded model or genuine CHITRA speech WAV exists.
+- **Last recorded owner-PC inventory:** Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free storage; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA reported in the tools environment. A separate Python 3.10/3.11 Coqui environment remains unverified.
+- **Next external gates:** owner accepts Rasa dataset terms and authenticates privately; complete data/rights/transcript checks; install and validate pinned Coqui in a separate compatible environment. A validation pass alone is not authorization to train.
+- **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
 ## Latest authoritative snapshot — post CHI-079 (2026-12-26)
 
 - **Latest main commit at this snapshot:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
@@ -19,6 +30,10 @@
 **CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
 **Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
 **CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
+
+### Historical CI snapshots and earlier source audits
+
+The records below are retained as historical milestones; use the post-PR #63 snapshot above as current.
 
 ## Verified implementation
 

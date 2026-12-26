@@ -423,6 +423,13 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 
 
 
+## 2026-12-26 — PR #63 Hindi normalization update
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39) only.
+- PR #63: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/63 — merged into `main` at `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Main CI run #160 passed 214/214 tests on Python 3.10 and 214/214 on Python 3.12, with editable installation and compile steps passing.
+- Updated documentation records the current main commit and run. Historical CI figures remain in their dated entries.
+- No private data/model files were added. MARK 38 VAANI S2S was not accessed or modified.
 ## 2026-12-26 — PR #67 documentation reconciliation
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 only).
