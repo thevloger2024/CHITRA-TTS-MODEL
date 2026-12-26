@@ -27,13 +27,16 @@ def wav_bytes() -> bytes:
 def build_archive(
     path: Path, *, inventory_mismatch: bool = False, checksum_mismatch: bool = False,
     split_overlap: bool = False, rights_ok: bool = True, word_boundary_valid: bool = True,
+    readiness_status: str = "READY", splits_assigned: bool = True,
+    empty_word_label: bool = False, bad_segment_duration: bool = False,
+    missing_review_file: bool = False,
 ) -> None:
     files: dict[str, bytes] = {
         "audio/processed/segments/seg1.wav": wav_bytes(),
         "transcripts/transcript.txt": "नमस्ते दुनिया।\n".encode("utf-8"),
         "transcripts/words.csv": (
             "segment_id,word_index_in_segment,word,start_seconds_est,end_seconds_est,verified_word_boundary\n"
-            "segment-1,1,नमस्ते,0,0.5," + ("true" if word_boundary_valid else "false") + "\n"
+            "segment-1,1," + ("" if empty_word_label else "नमस्ते") + ",0,0.5," + ("true" if word_boundary_valid else "false") + "\n"
         ).encode("utf-8"),
         "review/transcript_disagreement_review.csv": b"segment_id,status\n",
         "reports/audio_quality_R5.json": json.dumps({
@@ -68,19 +71,26 @@ def build_archive(
             "word_level_timestamps": "CREATED_AND_VERIFIED",
             "word_alignment": {"file": "transcripts/words.csv"},
         },
-        "dataset_split": {"training": "ASSIGNED", "validation": "ASSIGNED", "test": "ASSIGNED"},
+        "dataset_split": {
+            "training": "ASSIGNED" if splits_assigned else "EXCLUDED",
+            "validation": "ASSIGNED" if splits_assigned else "EXCLUDED",
+            "test": "ASSIGNED" if splits_assigned else "EXCLUDED",
+        },
         "session_splits": {
             "train": ["session-001"],
             "validation": ["session-001" if split_overlap else "session-002"],
             "test": ["session-003"],
         },
-        "training_readiness": {"status": "READY"},
+        "training_readiness": {"status": readiness_status},
         "segments": [{
             "segment_id": "segment-1", "start_seconds": 0.0, "end_seconds": 1.0,
-            "audio_file": "audio/processed/segments/seg1.wav", "duration_seconds": 1.0,
+            "audio_file": "audio/processed/segments/seg1.wav",
+            "duration_seconds": "bad-duration" if bad_segment_duration else 1.0,
             "phrase_level_text_reviewed": True, "word_level_alignment_verified": word_boundary_valid,
         }],
     }
+    if missing_review_file:
+        files.pop("review/transcript_disagreement_review.csv")
     files["metadata/dataset_manifest_R5.json"] = json.dumps(manifest, ensure_ascii=False).encode()
     checksum_lines = []
     for name, raw in sorted(files.items()):
@@ -153,6 +163,70 @@ class Asset007ArchiveTests(unittest.TestCase):
             build_archive(archive, word_boundary_valid=False)
             result = validate_asset007_r5_archive(str(archive))
             self.assertIn("true_word_level_alignment_missing", result["training_readiness"]["blockers"])
+
+    def test_manifest_readiness_must_be_explicitly_ready(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, readiness_status="BLOCKED")
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertIn("manifest_training_readiness_not_explicitly_ready", result["training_readiness"]["blockers"])
+            self.assertFalse(result["training_readiness"]["ready"])
+
+    def test_all_three_dataset_splits_must_be_assigned(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, splits_assigned=False)
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertIn("train_validation_test_splits_not_explicitly_assigned", result["training_readiness"]["blockers"])
+
+    def test_empty_word_label_blocks_even_when_boundary_flag_is_true(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, empty_word_label=True, word_boundary_valid=True)
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertGreater(result["transcript"]["empty_word_labels"], 0)
+            self.assertIn("word_timestamp_structure_invalid", result["training_readiness"]["blockers"])
+
+    def test_missing_transcript_disagreement_review_file_blocks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, missing_review_file=True)
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertIn("transcript_disagreement_review_missing_or_unreadable", result["training_readiness"]["blockers"])
+
+    def test_malformed_segment_duration_is_a_sanitized_blocker(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, bad_segment_duration=True)
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertIn("segment_manifest_metadata_missing_or_invalid", result["training_readiness"]["blockers"])
+            self.assertIn("segment_duration_metadata_invalid", result["audio"]["segment_wav_errors"])
+
+    def test_case_insensitive_duplicate_zip_paths_are_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "case-duplicate.zip"
+            with zipfile.ZipFile(archive, "w") as writer:
+                writer.writestr(ROOT + "metadata/Readme.txt", b"a")
+                writer.writestr(ROOT + "metadata/README.TXT", b"b")
+            with self.assertRaises(Asset007ArchiveError):
+                validate_asset007_r5_archive(str(archive))
+
+    def test_traversal_directory_entry_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "unsafe-dir.zip"
+            with zipfile.ZipFile(archive, "w") as writer:
+                writer.writestr(ROOT + "../outside/", b"")
+            with self.assertRaises(Asset007ArchiveError):
+                validate_asset007_r5_archive(str(archive))
+
+    def test_preflight_never_authorizes_training(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive)
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertTrue(result["training_readiness"]["ready"])
+            self.assertFalse(result["training_authorized"])
+            self.assertTrue(result["rights_human_review_required"])
 
     def test_report_never_returns_private_transcript_content(self):
         with tempfile.TemporaryDirectory() as folder:
