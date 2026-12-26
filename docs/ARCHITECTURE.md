@@ -2,7 +2,7 @@
 
 ## Current implementation boundary
 
-CHITRA currently contains dependency-free provider contracts, a fail-closed `VoiceKit`, local reference-audio utilities, WAV diagnostics and a Hindi text evaluation corpus. **No active synthesis backend or model candidate is selected.** The former IndicF5 integration has been removed from active source. No real CHITRA synthesis or Android inference is currently possible.
+CHITRA contains dependency-free provider contracts, a fail-closed `VoiceKit`, local reference-audio utilities, WAV diagnostics and a Hindi text evaluation corpus. DEC-014 selects an optional local VITS-from-scratch training path for Hindi female neutral speech. **No trained checkpoint or active synthesis backend exists yet.** The former IndicF5 integration remains retired. No real CHITRA synthesis or Android inference is currently possible.
 
 ## Target processing path
 
@@ -201,6 +201,13 @@ Dataset preparation is not a TTS backend or model-selection decision. Training r
 ## Language frontend foundation (2026-12-26)
 
 A reusable, dependency-free language frontend now sits before the provider boundary as an optional preparation component. It returns normalized text and IPA metadata separately. It must not rewrite the TTS request automatically or pass IPA to a future model unless that model explicitly documents and passes tests for phoneme input. The current frontend implements basic Hindi/English normalization, script-based mixed-token routing and partial G2P; see LANGUAGE_FRONTEND.md for exact support and limitations. No TTS backend is currently approved, so synthesis remains unavailable.
+## Hindi-only input integration update — 2026-12-26
+
+The active CHITRA text boundary accepts only Devanagari Hindi (hi-IN). The previous English, Hinglish, Romanized-Hindi and automatic language-routing paths are retired from the active request contract. Numeric digits and a limited symbol set are expanded into Hindi words. The existing optional language frontend is now strict Hindi-only.
+
+Every VoiceKit.synthesize(VoiceRequest) call runs HindiOnlyFrontend first. VoiceKit then passes a PreparedHindiRequest containing normalized Devanagari text, word-level Hindi phoneme strings, rate, pitch, locale and output format to the provider contract. The phoneme sequence is now part of the model boundary, but its accuracy remains partial and needs a larger reviewed lexicon and medial-schwa work.
+
+The owner-approved future model path is a CHITRA-owned monolingual Hindi phone encoder, duration/prosody module, acoustic decoder and Hindi vocoder. This remains a design direction only: no neural model, vocoder, checkpoint, training loop or synthesis backend has been implemented. Training remains blocked by insufficient verified data and speaker-rights prerequisites. See docs/HINDI_ONLY_TTS_BLUEPRINT.md.
 
 
 ## Language frontend v2 — implementation boundary
@@ -212,6 +219,18 @@ The active optional Python frontend now includes Hindi lexical G2P regressions, 
 The candidate-neutral host preflight is read-only. It reports host facts but never installs dependencies, downloads models, accesses private voice data, or launches training. Optional training tools remain separate from the base dependency-free package. Model-specific PyTorch/CUDA pins, training loops and checkpoints remain blocked until a separately approved candidate and permission-cleared corpus exist.
 
 
+## Hindi-female dataset and training path (DEC-014)
+
+The offline training preparation path is separate from the runtime VoiceKit boundary:
+
+1. Authenticated acquisition of the pinned AI4Bharat Rasa Hindi dataset revision (CC-BY-4.0), after the owner accepts the Hugging Face access conditions.
+2. Filter Hindi + female + neutral rows only; resample to mono 22.05 kHz PCM-16; keep exact text and source metadata.
+3. Use an official training split with deterministic validation carved from train; preserve the official test split separately.
+4. Check transcript characters against the Hindi Devanagari inventory; never silently drop unsupported graphemes.
+5. Train VITS locally from random initialization with Coqui TTS 0.22.0. No checkpoint or hosted inference is silently loaded.
+6. Evaluate the test split and human-reviewed pronunciation before enabling any inference backend.
+
+Rasa uses a different studio female speaker from ASSET-007. It produces a Hindi-female baseline, not an owner voice clone. Target-speaker adaptation is separate and requires a larger, accurately transcribed ASSET-007 corpus. Audio, manifests, tokens and weights remain private and outside Git.
 ## Active language scope correction — Hindi only (2026-12-26)
 
 The current active language frontend is Hindi (India, hi-IN) with Devanagari input only. Previous v2 Romanized-Hindi, Hinglish, English, Marathi, Bengali and Tamil starter paths are historical/deferred, not active support. Their partial pronunciation coverage could produce unreliable readings, so they are not exposed in the current registry. Latin-script words embedded in Devanagari Hindi text are reported as unsupported instead of guessed. Devanagari is also used by languages such as Marathi, so script detection alone cannot prove that every Devanagari input is Hindi. The IPA output remains diagnostic metadata and is not fed into VoiceKit. No active TTS backend exists.

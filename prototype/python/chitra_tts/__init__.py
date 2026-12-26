@@ -3,6 +3,17 @@
 from .contracts import (
     DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend,
     VoiceRequest, VoiceStatus, VoiceUnavailableError,
+"""CHITRA Hindi-only TTS contracts and local utilities; no backend is bundled."""
+
+from .contracts import (
+    DEFAULT_VOICE_ASSET_ID,
+    SUPPORTED_LANGUAGES,
+    PreparedHindiRequest,
+    VoiceAudio,
+    VoiceBackend,
+    VoiceRequest,
+    VoiceStatus,
+    VoiceUnavailableError,
 )
 from .kit import VoiceKit
 from .prosody import (
@@ -26,4 +37,13 @@ __all__ = [
     "InferenceStatus", "LocalInferenceProvider", "LocalRuntimeInfo",
     "StreamingLocalInferenceProvider", "AsyncStreamingLocalInferenceProvider",
     "VoiceAudioChunk",
+    "DEFAULT_VOICE_ASSET_ID",
+    "SUPPORTED_LANGUAGES",
+    "PreparedHindiRequest",
+    "VoiceAudio",
+    "VoiceBackend",
+    "VoiceKit",
+    "VoiceRequest",
+    "VoiceStatus",
+    "VoiceUnavailableError",
 ]

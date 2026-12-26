@@ -161,6 +161,25 @@
 - The four private transcript drafts remain in the owner's private package only; no exact transcript text or recording was added to Git.
 - Updated code preserves draft text independently of verified label text. Training remains blocked and no model was selected or trained.
 - GitHub Actions must be checked against the latest PR head before merge.
+## 2026-12-26 — Hindi-only CHITRA pipeline feature branch
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Base main commit: a7825f4562c461e682b79dd721c62076c3b05d4d.
+- Feature branch: feat/hindi-only-tts-pipeline-20261226.
+- Source commits: 1df79509a939bb1053f71e602b569fad5a1fa899; 6b450af9ab3fdc8ae13c9a5d7da7f1a216fc3163; e01e969bee523084e01981599070fdbbbd011ffd.
+- Documentation/blueprint commit: bc82329aece7bac2d35e7455c096d9ea3bd4e889.
+- Scope: strict Devanagari Hindi-only input, Hindi normalization and G2P, VoiceKit integration via PreparedHindiRequest, and in-house Hindi acoustic-model/vocoder blueprint.
+- No third-party checkpoint, model weights, training data, private voice material, hosted service or multilingual fallback added.
+- No main-branch write or force update. CI and PR review are pending.
+
+## 2026-12-26 — Hindi-only CHITRA pipeline PR #13
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Feature branch: feat/hindi-only-tts-pipeline-20261226.
+- Base main at sync: 9ecf07cdaa9ba307aff4e0c69482310703fd12c3.
+- Feature history was preserved in a normal two-parent merge commit: 7840308da34ddb8316361d206e186fea465c851f; no force-push or direct main update was used.
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/13 (OPEN, not merged).
+- GitHub Actions run #49 passed compile and dependency-free tests on Python 3.10 and 3.12.
+- Repository tree audit found no audio files or private_voice dataset media paths. No private transcript, weights, checkpoints, keys or generated voice samples were committed.
+- No MARK 37 JARVIS or MARK 38 VAANI files/repositories were modified.
 
 
 ## 2026-12-26 — Combined language v2 and training-preflight integration
@@ -170,6 +189,14 @@
 - Private voice data remains excluded from Git. The separate local v0.4 correction archive was not uploaded.
 
 
+## 2026-12-26 — Hindi-female VITS training preparation branch
+
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Branch: feat/hindi-female-vits-from-scratch-20261226.
+- Source commit: 56b04541e23bb75add1b5a753899f81ca6704f9b.
+- Follow-up documentation, governance and CI changes are on the same feature branch.
+- No main-branch write or force-push. No private audio, transcript, Hugging Face token, dataset media or model checkpoint committed.
+- Rasa file import and VITS training are blocked/pending gated data acceptance; no inference or release claimed.
 ## 2026-12-26 — Hindi-only language scope PR
 
 - Built on current main commit bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b to preserve the latest private-dataset and training-preflight work.

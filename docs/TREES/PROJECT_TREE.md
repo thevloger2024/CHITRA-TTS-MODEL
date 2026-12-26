@@ -91,8 +91,21 @@ Private runtime data is deliberately not part of this tree. `prototype/python/pr
     docs/LANGUAGE_FRONTEND.md
 
 This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
+## Hindi-only model blueprint addition
+- docs/HINDI_ONLY_TTS_BLUEPRINT.md — owner-approved monolingual Hindi model plan, data requirements and training gates.
+
+The existing prototype/python/chitra_tts/language/ package is now Hindi-only. Its VoiceKit integration constructs PreparedHindiRequest with normalized Hindi text and word-level Hindi phoneme strings. No acoustic model/vocoder files or weights are present.
 
 
+## Language frontend v2
+- `prototype/python/chitra_tts/language/romanized.py`
+- updated `language/__init__.py`, `languages.py`, `normalization.py` and `phonemizer.py`
+- `prototype/python/evaluation/language_pronunciation_corpus.json` (text-only development seeds)
+- `prototype/python/tests/test_language_extended.py`
+
+## Training host preflight
+- `prototype/python/chitra_tts/training_preflight.py`
+- `prototype/python/requirements-training-tools.txt` (optional isolated profile)
 ## Active Hindi-only language frontend
 - prototype/python/chitra_tts/language/__init__.py
 - prototype/python/chitra_tts/language/languages.py (hi-IN only)
@@ -116,6 +129,19 @@ Romanized-Hindi and other-language runtime packs are not present in the active t
 These additions are local/offline utilities only. They do not add a synthesizer or training loop.
 
 
+## Hindi-female training additions (2026-12-26)
+
+    prototype/python/chitra_tts/language/hindi_inventory.py
+    prototype/python/tests/test_hindi_inventory.py
+    prototype/python/scripts/generate_hindi_female_recording_script.py
+    prototype/python/scripts/import_rasa_hindi_female.py
+    prototype/python/scripts/train_hindi_female_vits.py
+    prototype/python/training/requirements-data.txt
+    prototype/python/training/requirements-training.txt
+    prototype/python/training/README.md
+    docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md
+
+All private audio, local manifests, dataset copies, HF tokens and checkpoints remain ignored and outside Git.
 ## Inference orchestration additions (2026-12-26)
 
     prototype/python/chitra_tts/

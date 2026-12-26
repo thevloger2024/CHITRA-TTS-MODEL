@@ -49,3 +49,9 @@ prototype/python/output/*
 *.log
 .DS_Store
 Thumbs.db
+
+# Optional local training artifacts and downloaded corpora
+prototype/python/training/output/
+prototype/python/training/cache/
+prototype/python/training/runs/
+prototype/python/private_voice/rasa_hindi_female/

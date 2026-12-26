@@ -194,6 +194,19 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Local verification against the working patch: 6 focused private-dataset unit tests PASS; compileall PASS; local FFmpeg conversion generated four valid 24 kHz mono PCM-16 WAVs and retained all four draft entries as unverified.
 - GitHub Actions for the new PR head: pending at the time of this log entry. The CI result must be checked before marking the branch fully tested.
 - No acoustic transcript verification, real TTS inference, training/fine-tuning, speaker similarity or Android tests were performed.
+## 2026-12-26 — Hindi-only pipeline source tests (pending CI)
+- Added tests for strict rejection of English/Hinglish/other scripts, Hindi number/date/time/currency/unit normalization, Hindi G2P/akshara mapping and VoiceKit integration.
+- The fake backend test double checks that the prepared backend request carries normalized Devanagari Hindi and a non-empty Hindi phone sequence.
+- Local execution and GitHub Actions for this new head: PENDING. Do not mark TESTED until both Python 3.10 and 3.12 jobs pass.
+- No neural model, vocoder, real inference, training, speaker similarity or Android build was run.
+
+## 2026-12-26 — Strict Hindi-only pipeline CI verification
+- Pull request #13 source head: 7840308da34ddb8316361d206e186fea465c851f.
+- GitHub Actions run #49: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51963149931.
+- Python 3.10: compile step PASS; dependency-free contract/unit-test step PASS.
+- Python 3.12: compile step PASS; dependency-free contract/unit-test step PASS.
+- The tests cover strict Hindi-only script/locale rejection, normalization, Hindi phoneme metadata and VoiceKit preparation through a fake backend.
+- These checks establish source and contract behaviour only. They do not establish complete Hindi pronunciation accuracy, a trained acoustic model/vocoder, real speech generation, speaker similarity, training readiness or Android inference.
 
 
 ## 2026-12-26 — Language frontend v2 feature checks
@@ -219,6 +232,13 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - No real model inference, generated WAV, speaker-similarity, Android, or training result is claimed.
 
 
+## 2026-12-26 — Hindi-female training preparation source verification
+
+- Added focused Hindi inventory tests and local importer/trainer scripts.
+- Static API reference checked against Coqui TTS v0.22.0 VITS recipe/config/data-loader source.
+- GitHub Actions for this feature commit: pending; update only with actual CI results.
+- Dataset import was not executed because the Hugging Face dataset files are gated and owner acceptance/token are not available in this session.
+- VITS training, generated audio, WER/CER, human pronunciation review, ASSET-007 similarity and Android offline inference: NOT RUN.
 ## 2026-12-26 — Hindi-only scope correction: fresh verification pending
 
 - Replaced multilingual frontend tests with Hindi-only tests for Devanagari routing, Hindi numbers/dates/currency, lexical schwa cases, conjunct/nukta/nasalization and explicit unsupported-token handling.

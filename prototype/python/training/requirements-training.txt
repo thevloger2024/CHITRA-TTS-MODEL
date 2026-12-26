@@ -1,0 +1,3 @@
+-r requirements-data.txt
+# Python 3.10/3.11 only. Install matching local PyTorch/torchaudio CUDA wheels first.
+TTS==0.22.0

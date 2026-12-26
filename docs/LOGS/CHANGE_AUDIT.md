@@ -228,6 +228,19 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Updated `private_dataset.py` to store `transcript_draft` separately, reserving `text` for entries explicitly human-verified. Added a unit test for this fail-closed behaviour.
 - Training remains BLOCKED: one 34.29-second session, four VAD windows, transcript acoustic verification pending, no session-safe split, no training-specific rights review and no active approved model candidate.
 - No ASR, TTS inference, training/fine-tuning, embeddings or speaker-similarity testing performed.
+## 2026-12-26 — Hindi-only CHITRA pipeline
+- Target: thevloger2024/CHITRA-TTS-MODEL, branch feat/hindi-only-tts-pipeline-20261226.
+- Added strict Hindi script/language validation, Hindi-only text normalization, G2P/akshara metadata and a prepared model request contract.
+- Connected the processing path to VoiceKit; no backend is installed, so no real synthesis is claimed.
+- Added an in-house Hindi-only acoustic-model/vocoder blueprint under owner direction. No third-party model code/checkpoint/weights, multilingual runtime or external API was added.
+- Private audio/transcripts/embeddings/weights remain outside Git. MARK 38 VAANI and MARK 37 JARVIS were not modified.
+- Unit tests and GitHub Actions are pending verification for this branch head. Pronunciation quality remains PARTIAL; no acoustic model, vocoder, training or inference exists.
+
+## 2026-12-26 — Hindi-only pipeline CI verification
+- Target: MARK 39 CHITRA only, PR #13, source head 7840308da34ddb8316361d206e186fea465c851f.
+- GitHub Actions run #49 passed compile and dependency-free unit tests on Python 3.10 and Python 3.12.
+- Tree audit: no WAV/OGG/MP3/FLAC media files and no private_voice dataset-media paths are tracked.
+- The implementation remains a Hindi-only frontend/model-boundary change. No approved acoustic model, vocoder, real inference, speaker similarity, training or Android build was delivered.
 
 
 ## 2026-12-26 — Language v2 and training preflight feature integration
@@ -239,6 +252,21 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - CI source evidence is from the tested feature commits noted in TESTING_HISTORY; current combined main commit will receive its own CI run.
 
 
+## 2026-12-26 — Hindi-female VITS training preparation
+
+### Added
+- Hindi grapheme inventory, barakhadi coverage tests and ASSET-007 recording prompt generator.
+- Pinned authenticated importer for Rasa Hindi female neutral subset; train/validation/test separation and per-WAV hashes.
+- VITS from-scratch trainer and local-only optional dependencies.
+
+### Guardrails
+- Owner-approved scope is Hindi female neutral only; English/multilingual work deferred.
+- Rasa is gated and third-party; importer will not bypass Hugging Face conditions.
+- Rasa speaker is not ASSET-007; future adaptation must use separate, verified target-speaker audio.
+- Private data, transcripts, tokens and checkpoints are excluded from Git.
+
+### Not completed
+- No Rasa audio downloaded; no dataset import verified; no training run or checkpoint; no synthesis or listening evaluation.
 ## 2026-12-26 — Owner-requested Hindi-only language scope
 
 ### Scope

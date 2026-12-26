@@ -43,6 +43,11 @@ Owner request authorizes preparation of the supplied recording as a private loca
 ## DEC-013 — Keep v1 language frontend dependency-free and model-agnostic (2026-12-26)
 
 Implement text normalization and pronunciation metadata as an optional local Python component, with no hosted service, runtime download or mandatory third-party package. Return normalized grapheme text separately from IPA. Do not feed phones into a future model until its accepted input contract is explicitly verified. Use conservative script routing; use a limited reviewed English lexicon and report unknown words rather than guessing. Do not label Romanized Hindi or any additional language as supported until a locale-specific implementation and tests exist. APPROVED as the incremental M5 foundation.
+## DEC-014 — Strict Hindi-only CHITRA product scope (2026-12-26)
+The owner explicitly requires CHITRA to support only Hindi. The active product contract is Devanagari Hindi (hi-IN); English, Hinglish, Romanized Hindi, automatic language routing and other language packs are out of scope. ASCII/Devanagari digits and documented punctuation/symbols may be expanded into spoken Hindi. Borrowed words are permitted only when written in Devanagari and represented by the Hindi pronunciation layer. APPROVED by owner instruction.
+
+## DEC-015 — CHITRA-owned Hindi-only model direction (2026-12-26)
+The owner asks to build CHITRA's own Hindi-only TTS rather than use a multilingual/third-party voice model. APPROVED for in-house Hindi frontend, model-boundary and acoustic-model/vocoder design. No external checkpoint, pretrained weights, source implementation or hosted service is approved by this decision. Actual neural model implementation, training, export and speaker-likeness release remain gated on sufficient verified Hindi data, training-specific ASSET-007 rights/provenance, model architecture review, hardware feasibility and a separate recorded training authorization. IndicF5 remains retired; no other model is silently substituted.
 
 
 ## DEC-015 — Partial Romanized-Hindi and Indic frontend expansion (2026-12-26)
@@ -54,6 +59,15 @@ Add optional, dependency-free text/IPA starter paths for Romanized Hindi, Hingli
 Provide a read-only host inventory and an optional isolated audio/data utility profile without selecting a model or installing model-specific dependencies. Do not pin PyTorch/TorchAudio/CUDA, download weights or start training until a replacement local candidate is separately approved and speaker/data permission, provenance, licence, hardware and evaluation gates pass. A successful host preflight is not model, dataset, training or release approval. APPROVED as infrastructure preparation only.
 
 
+## DEC-014 — First model is Hindi-only female VITS from scratch (2026-12-26)
+
+**Owner direction:** first deliverable is one Hindi female model; defer English and other languages. The owner identifies the supplied ASSET-007 recording as female.
+
+**Training choice:** VITS from random initialization using Coqui TTS 0.22.0 locally. Start with AI4Bharat Rasa Hindi female neutral speech only, pinned to revision 632f55c7ac590219d41cd7adffce5b440e4604f5, CC-BY-4.0. Hugging Face access is gated; the owner must accept the dataset conditions and authenticate locally. This does not authorize bypassing the gate.
+
+**Speaker boundary:** the Rasa studio speaker is not ASSET-007. A baseline trained on Rasa must not be called the owner's voice. Adapt ASSET-007 only later, using sufficient clean, verified same-speaker recordings and separate held-out evaluation.
+
+**Runtime boundary:** this decision authorizes the training recipe only. It does not enable hosted TTS, select a cloud service, or approve runtime inference. Training has not yet run and no checkpoint exists. Local/offline inference remains mandatory.
 ## DEC-017 — Keep CHITRA's active language scope Hindi-only (2026-12-26)
 
 The active CHITRA language frontend must expose Hindi (India, hi-IN) only, using Devanagari input. Romanized-Hindi, Hinglish, English, Marathi, Bengali and Tamil packs are deferred from the active runtime because the previous starter implementations had incomplete pronunciation coverage or approximate transliteration. Do not include them merely to increase the language count. Latin-script tokens embedded in Devanagari Hindi text must be explicitly reported as unsupported, never silently guessed. Devanagari is shared by multiple languages and is not sufficient for reliable language identification by itself. Reconsider an additional language only after the Hindi baseline has native-speaker review and a separate owner-approved quality gate. This decision supersedes DEC-015's broader optional language-pack scope; historical implementation and CI records remain append-only. APPROVED by owner instruction.

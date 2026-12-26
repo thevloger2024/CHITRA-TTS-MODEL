@@ -55,6 +55,8 @@ Run its regression suite from this directory:
     python -m compileall -q chitra_tts tests
     python -m unittest discover -s tests -v
 
+The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
+
 The frontend prepares normalized Hindi text and diagnostic IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P remains partial: common words use lexical overrides, uncovered words use conservative grapheme rules, and native-speaker pronunciation review is still required. Latin-script tokens inside Hindi text are reported as unsupported rather than guessed.
 
 Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are intentionally deferred. No partial English or multilingual pack is advertised as supported.
@@ -74,6 +76,11 @@ python -m chitra_tts.training_preflight --workspace . --json
 The optional `requirements-training-tools.txt` profile belongs in a separate virtual environment. It does not install PyTorch, TorchAudio, a TTS model, or a provider. Training remains blocked until candidate, rights, data and actual hardware gates pass. See `../../docs/TRAINING_INFRASTRUCTURE.md`.
 
 
+## Hindi-female VITS training (DEC-014)
+
+The optional first training path is Hindi-only, female and neutral. See prototype/python/training/README.md. The importer requires gated AI4Bharat Rasa access accepted by the owner and a local HF_TOKEN; it filters female-neutral Hindi, pins the source revision and stores all media outside Git. The trainer initializes VITS from random weights and refuses partial imports. It does not enable VoiceKit inference.
+
+Rasa's studio speaker is not ASSET-007. A later ASSET-007 adaptation requires substantially more clean same-speaker recordings with exact verified transcripts.
 ## Model-neutral inference orchestration
 
 `chitra_tts/inference.py` adds `InferenceEngine`, `InferenceRequest` and two explicit output modes:
