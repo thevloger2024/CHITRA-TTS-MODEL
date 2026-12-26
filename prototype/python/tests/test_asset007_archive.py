@@ -151,6 +151,40 @@ class Asset007ArchiveTests(unittest.TestCase):
             result = validate_asset007_r5_archive(str(archive))
             self.assertIn("session_disjoint_split_evidence_missing_or_invalid", result["training_readiness"]["blockers"])
 
+    def test_unrecognized_consent_status_never_passes_rights_gate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, consent_status="UNRECOGNIZED")
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertIn("speaker_identity_or_signed_rights_evidence_missing", result["training_readiness"]["blockers"])
+            self.assertEqual(result["speaker"]["permission_status"], "UNRECOGNIZED")
+            self.assertFalse(result["training_readiness"]["ready"])
+
+    def test_segment_without_word_rows_blocks_alignment(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive)
+            with zipfile.ZipFile(archive, "r") as source:
+                entries = {name: source.read(name) for name in source.namelist()}
+            words_name = ROOT + "transcripts/words.csv"
+            entries[words_name] = (
+                "segment_id,word_index_in_segment,word,start_seconds_est,end_seconds_est,verified_word_boundary\n"
+                "unknown-segment,1,शब्द,0,0.5,true\n"
+            ).encode()
+            checksum_name = ROOT + "SHA256SUMS_R5.txt"
+            lines = []
+            for name, raw in sorted(entries.items()):
+                if name == checksum_name:
+                    continue
+                lines.append(f"{hashlib.sha256(raw).hexdigest()} *{name[len(ROOT):]}\\n")
+            entries[checksum_name] = "".join(lines).encode()
+            with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as writer:
+                for name, raw in entries.items():
+                    writer.writestr(name, raw)
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertGreater(result["transcript"]["segments_without_word_rows"], 0)
+            self.assertIn("word_timestamp_structure_invalid", result["training_readiness"]["blockers"])
+
     def test_user_attested_rights_do_not_pass_independent_rights_gate(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / "r5.zip"
