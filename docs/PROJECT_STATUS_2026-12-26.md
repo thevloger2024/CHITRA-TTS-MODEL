@@ -4,45 +4,32 @@
 **Audit date:** 2026-12-26  
 
 
-## Latest authoritative snapshot — after PR #63 (2026-12-26)
+## Latest authoritative snapshot — after PR #72 (2026-12-26)
 
-- **Main commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` — PR #63 merged the Hindi INR/identifier pronunciation improvement.
-- **Latest source CI:** [GitHub Actions run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) passed on both Python 3.10 and 3.12: editable package installation PASS, compile PASS, **214/214 dependency-free tests PASS** on each interpreter.
-- **PR #63 changes:** leading-zero numeric identifiers are read digit-by-digit; INR values up to two decimal places are spoken as rupees/paise; higher precision is preserved without rounding; zero-padded times/dates remain natural. This is deterministic text normalization, not proof of acoustic quality.
-- **CHI-079 remains complete:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank token and token-ID bounds, suppresses third-party transcript output, and validates train/validation/test metadata plus fixed smoke sentences before model construction. Unit tests use a fake tokenizer.
-- **Inference consistency:** VoiceKit runs canonical Hindi normalization/G2P once and passes a prepared request to providers. The current Coqui VITS adapter is complete-WAV only; it does not implement streaming.
-- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa is not imported; training has not run; no trained checkpoint, loaded model or genuine CHITRA speech WAV exists.
+- **Latest main/source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` — PR #72 merged the negative high-precision INR sign correction.
+- **Latest source CI:** [GitHub Actions run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) passed on the main merge commit: editable package installation PASS, compile PASS, and **216/216 dependency-free tests PASS** on Python 3.10 and Python 3.12.
+- **PR #72 change:** negative INR values with more than two fractional digits apply the negative marker exactly once. Regression tests cover `₹-1.234` and `₹-0.005`, retaining every fractional digit without producing a double-negative phrase.
+- **PR #63 changes remain:** leading-zero identifiers are read digit-by-digit; INR amounts up to two fractional places are spoken as rupees/paise; greater precision is preserved without rounding; zero-padded dates/times remain natural.
+- **CHI-079:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank token and token-ID bounds, suppresses third-party transcript output, and validates train/validation/test metadata plus fixed smoke sentences before model construction. Unit tests use a fake tokenizer.
+- **Inference consistency:** VoiceKit performs the canonical Hindi normalization/G2P pass once and passes a prepared request to providers. The current Coqui VITS adapter is complete-WAV only; it does not implement streaming.
+- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa has not been imported; training has not run; no trained checkpoint, loaded model or genuine CHITRA speech WAV exists.
 - **Last recorded owner-PC inventory:** Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free storage; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA reported in the tools environment. A separate Python 3.10/3.11 Coqui environment remains unverified.
 - **Next external gates:** owner accepts Rasa dataset terms and authenticates privately; complete data/rights/transcript checks; install and validate pinned Coqui in a separate compatible environment. A validation pass alone is not authorization to train.
 - **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
-## Latest authoritative snapshot — post CHI-079 (2026-12-26)
-
-- **Latest main commit at this snapshot:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
-- **Latest post-merge source CI for CHI-079:** GitHub Actions run #158 — Python 3.10 and 3.12 both PASS; compile and editable package install passed; 210 tests on each interpreter. **Latest main CI snapshot:** run #160 — Python 3.10 and 3.12 both PASS; editable package install, compile and 214 tests on each interpreter.
-- **Inference consistency:** VoiceKit performs the canonical Hindi normalization/G2P pass once and passes `PreparedHindiRequest` to complete and optional stream providers. The Coqui VITS adapter itself remains complete-WAV only and does not implement streaming.
-- **CHI-079 complete:** Coqui 0.22.0 tokenizer preflight rejects OOV/missing/extra/duplicate vocabulary symbols, checks blank-token and token-ID bounds, suppresses third-party transcript output, and validates all three split metadata sets plus fixed smoke sentences before VITS construction. PR #62 merged as `e0e7e0a`; CI #157 and main CI #158 each passed 210 tests on Python 3.10/3.12.
-- **Evidence boundary:** tokenizer unit tests use a Coqui-compatible fake; the pinned Coqui tokenizer has not yet been run against the owner's gated local corpus. The Rasa corpus is not imported, training has not run, and no trained checkpoint or genuine CHITRA WAV exists.
-- **Next external gate:** owner accepts the Rasa dataset terms and authenticates locally, completes the private corpus import and rights checks, then runs the documented `--validate-tokenizer-only` command inside the separate Python 3.10/3.11 Coqui environment. This is a prerequisite, not authorization to train.
-
-**Source commit audited:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896` (main)  
-**CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
-**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
-**CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
-**Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
-**CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
 
 ### Historical CI snapshots and earlier source audits
 
-The records below are retained as historical milestones; use the post-PR #63 snapshot above as current.
+- Run #160 on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`: 214/214 tests passed on Python 3.10 and 3.12.
+- Run #158: 210/210 tests on Python 3.10 and 3.12.
+- Runs #147, #123 and #119 are older historical milestones.
 
 ## Verified implementation
 
-| Coqui tokenizer preflight | IMPLEMENTED / TESTED (fake-tokenizer contract) | CHI-079; validates exact Hindi vocabulary, OOV handling, blank token/ID, token bounds and all three text splits plus fixed prompts before model construction. Real Coqui/corpus execution remains pending. |
-
 | Area | State | Evidence boundary |
 |---|---|---|
+| Coqui tokenizer preflight | IMPLEMENTED / TESTED (fake-tokenizer contract) | CHI-079; exact Hindi vocabulary/OOV handling, blank token/ID, token bounds and train/validation/test plus fixed prompts are checked before VITS construction. Real Coqui/corpus execution remains pending. |
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
-| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #147 passed package install, compile and 184 tests on Python 3.10 and Python 3.12 |
+| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Main CI run #163 passed editable install, compile and 216 tests on Python 3.10 and Python 3.12 |
 | Hindi frontend | Hindi-only normalization, supported numbers/dates/times/currency, punctuation and strict Devanagari input checks | Text/IPA processing only |
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
 | VoiceKit/inference | Fail-closed provider, prepared-request, WAV, lifecycle and metrics contracts | Fake provider tests only; no trained checkpoint or real model execution |
