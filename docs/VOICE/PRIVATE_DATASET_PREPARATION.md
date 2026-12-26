@@ -57,3 +57,21 @@ Keep the complete dataset folder under `prototype/python/private_voice/` or anot
 - Sample peak range: -4.77 to -1.15 dBFS; no samples at the digital clipping threshold in the generated clips.
 - Unit tests cover manifest validation, path traversal rejection, duplicate IDs, unknown transcript IDs and the human-verification gate.
 - These checks validate preparation and file integrity only. They do not establish transcript accuracy, speaker similarity, data sufficiency, model quality or inference readiness.
+
+## Transcript update — 2026-12-26
+
+A provisional Hindi/Hinglish transcript draft has been attached to the four clip records in the owner's private v0.3 package. Source: wording previously supplied by the owner in conversation. It has **not** been independently verified against the exact waveforms or forced-aligned, so every entry is marked `verified: false`. Draft wording is stored in `transcript_draft`; the training `text` field remains null.
+
+The dataset helper now preserves unverified draft wording separately from verified labels. This keeps annotation work without falsely claiming transcript verification.
+
+## Why training is still blocked
+
+- Only 34.29 seconds of VAD speech were prepared from one source session.
+- Four VAD regions are not sentence-aligned; boundaries may contain multiple sentences or partial phrases.
+- The transcript draft needs word-for-word review against each exact clip.
+- There are no independent recording sessions or sufficiently broad pronunciation/prosody/style coverage.
+- No session-aware train/validation/test split or predeclared acceptance thresholds exist.
+- Speaker permission/provenance must be re-reviewed for the specific training/adaptation use.
+- No current model candidate is approved; IndicF5 remains retired by prior owner decision.
+
+No real TTS training/fine-tuning has been started. Starting one now would produce an untrustworthy result and conflict with the repository's no-automatic-model-selection and evidence rules.
