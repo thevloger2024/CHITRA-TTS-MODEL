@@ -20,6 +20,7 @@
 | R5 permission | Consent record says user-attested permission was recorded | Not independent verification or a blanket distribution licence |
 | Dataset status | 34.29 seconds of VAD speech from one source session | All train/validation/test splits excluded; not training-ready |
 | First training path | DEC-019 selects local VITS from random initialization for Hindi-female-neutral baseline | Rasa import gated; no import/training/checkpoint |
+| Local inference adapter | Local Coqui VITS 0.22.0 provider and Hindi WAV CLI merged | Software source and fake-provider contracts only; no loaded ASSET-007 checkpoint or real voice output |
 | New integrity gate | Pinned Rasa provenance/licence/filter/split/text/path/WAV/hash validator added and fixture-tested | Does not import or validate the real gated corpus until owner access is accepted |
 | Host preflight | Read-only host inventory tool and tests exist | Owner's PC/GPU/driver/RAM/storage not inspected |
 | Android design | Kotlin + Jetpack Compose and Liquid Glass documented | No Android source, APK or device inference |
@@ -48,7 +49,7 @@ Permission is marked user-attested only; identity and rights are not independent
 4. Re-review speaker rights for the precise training/adaptation use.
 5. Capture actual owner-PC hardware/OS/driver/storage and then pin compatible training dependencies.
 6. Run VITS training and produce checkpoint, training logs and held-out metrics.
-7. Implement an approved offline inference backend and generate a genuine Hindi WAV.
+7. Supply an approved ASSET-007 checkpoint/permission pack, load it through the local adapter and generate a genuine Hindi WAV.
 8. Conduct human listening for pronunciation, naturalness, prosody and target-speaker similarity separately.
 9. Build Android only after desktop acceptance; then verify the complete model graph, APK, airplane-mode inference and POCO M6 5G.
 10. Keep release blocked until licence, privacy, security, reproducibility and owner approvals pass.
@@ -60,3 +61,12 @@ The private R5 TTS execution pack contains historical WAV gates, a 55-case text 
 ## Separation from MARK 38
 
 CHITRA is MARK 39 and VAANI is MARK 38. Current repository trees show no CHITRA code import/runtime dependency in VAANI and no identical tracked Git blobs. The VAANI speech-generation subsystem is maintained inside MARK 38 and is not supplied by CHITRA.
+
+
+## Local backend status after PR #25 / PR #33 / PR #34 — 2026-12-26
+
+The local Coqui TTS 0.22.0 VITS adapter and offline Hindi WAV CLI are now merged into main. The adapter checks the ASSET-007 identity, hi-IN Devanagari character-input config, local permission declaration and model-file SHA-256 manifest before loading. It has no hosted API, model downloader or alternate-speaker fallback.
+
+This completes the backend software layer only. The active synthesis runtime remains **NONE** because no trained ASSET-007 checkpoint, completed local permission-evidence pack or installed compatible Coqui/PyTorch runtime was supplied. The Rasa female-neutral baseline remains a different speaker and may not be represented as ASSET-007. The private pilot is still four VAD segments / 34.29 seconds from one session with unverified word-level alignment; it is not suitable for target-voice training. No real CHITRA WAV or speaker-similarity result is claimed.
+
+GitHub Actions run #115 passed Python 3.10 and 3.12 compile plus 162/162 dependency-free contract tests. Backend adapter tests use an injected fake synthesizer; they do not load the real Coqui runtime or neural checkpoint. The next blocked gates are verified ASSET-007 audio/transcripts/rights, training, checkpoint creation, real local WAV generation and human listening review.
