@@ -12,7 +12,7 @@ CONSONANT_ROWS = {
 }
 CONSONANTS = tuple(c for row in CONSONANT_ROWS.values() for c in row)
 NUKTA = ("क़", "ख़", "ग़", "ज़", "ड़", "ढ़", "फ़", "य़", "ऱ")
-NUKTA_PRECOMPOSED = tuple("क़ख़ग़ज़ड़ढ़फ़य़")
+NUKTA_PRECOMPOSED = tuple("क़ख़ग़ज़ड़ढ़फ़य़ऱ")
 VOWEL_SIGNS = ("", "ा", "ि", "ी", "ु", "ू", "ृ", "े", "ै", "ो", "ौ")
 MATRA_SIGNS = tuple("ािीुूृेैोौ") + tuple("ॄॢॣ")
 NASAL_MARKS = tuple("ंँः")
