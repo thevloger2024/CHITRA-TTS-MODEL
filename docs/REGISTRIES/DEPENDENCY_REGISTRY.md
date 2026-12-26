@@ -18,3 +18,16 @@
 Indic-Speak requires a different modern Transformers stack and multi-GB weights, but is not selected because its current model card explicitly says it does not support voice cloning. No dependency for it is being added.
 
 Keep setup isolated from existing machine Python. Do not upgrade/delete unrelated global Python installations. The setup script records `pip freeze` inside the ignored virtual environment; it does not upload environment data. Before release, review the resolved dependency freeze/SBOM and model-code compatibility.
+
+## Android dependencies — planned, not yet selected
+| Component | Intended purpose | Approval state |
+|---|---|---|
+| Kotlin + Android Gradle Plugin | Native Android source/build | PLANNED; pin compatible stable versions during implementation |
+| Jetpack Compose | Native UI with mandatory Liquid Glass presentation | PLANNED |
+| ONNX Runtime Mobile | Candidate local inference runtime, only if the complete pinned model exports correctly | NOT SELECTED / NOT VERIFIED |
+| LiteRT | Alternative local inference runtime candidate | NOT SELECTED / NOT VERIFIED |
+| ExecuTorch | Alternative local inference runtime candidate | NOT SELECTED / NOT VERIFIED |
+| Android AudioTrack / Media3 | Local playback and lifecycle-safe audio | PLANNED; choose the smallest suitable component |
+| Android Storage Access Framework | Explicit local reference/model-pack import and export | PLANNED |
+
+No online model fetcher, Gemini API, hosted TTS, Firebase or analytics dependency is permitted in the app runtime. Do not add all candidate runtimes by default; select one only after complete graph compatibility is demonstrated.
