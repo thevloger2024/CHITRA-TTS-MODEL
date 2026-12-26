@@ -40,7 +40,7 @@ foreach ($ToolName in @("ffmpeg", "ffprobe")) {
     }
 }
 $DriveRoot = [System.IO.Path]::GetPathRoot($ProjectRoot)
-$DriveInfo = New-Object System.IO.DriveInfo($DriveRoot)
+$DriveInfo = New-Object -TypeName System.IO.DriveInfo -ArgumentList $DriveRoot
 $MinimumFreeBytes = 8GB
 if ($DriveInfo.AvailableFreeSpace -lt $MinimumFreeBytes) {
     $FreeGiB = [math]::Round($DriveInfo.AvailableFreeSpace / 1GB, 2)
