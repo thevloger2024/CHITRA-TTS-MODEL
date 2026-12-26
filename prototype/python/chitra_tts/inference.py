@@ -409,6 +409,7 @@ class InferenceEngine:
             self.stop()
             raise
         if emitted == 0:
+            self.stop()
             raise VoiceUnavailableError("Async streaming backend ended without producing audio.")
 
     def stop(self) -> None:
