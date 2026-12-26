@@ -955,4 +955,11 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Draft PR #105 contains only the six paths reserved by CHI-092; the changed-file list was checked against active C2 PR #103 and #104 and found no source/test overlap.
 - PR #105 has no Python workflow checks scheduled for the docs-only diff at the time of this record.
 - It remains draft and unmerged because current main's CHI-090 regression tests are red; C2's production follow-up PR #103 passed its own 269/269 Python 3.10/3.12 run but still needs owner merge. The docs PR must not be merged until the base is repaired and the full suite is green.
+## 2026-12-27 — CHI-092 ten-file current-state reconciliation
+
+- Extended the docs-only allowlist with `README.md`, `docs/PROJECT_STATUS_2026-12-26.md`, `docs/ROADMAP.md` and `docs/REQUIREMENTS.md` after issue #92 scope addendum.
+- Each file now begins with a dated current execution snapshot and explicitly labels run #181 as historical pre-CHI-090 baseline.
+- Snapshot distinguishes: main run #220 (eight CHI-090 failures); PR #103 run #221 (269/269 on Python 3.10/3.12, unmerged); PR #104 run #224 (install/compile + focused privacy tests pass, full suite inherits CHI-090 failures).
+- Reiterates that the acoustic model/vocoder are not implemented and no gated corpus, training, checkpoint, runtime or genuine WAV exists.
+- PR #105 changed scope is now ten documentation files only; it does not intersect C2 source/test workstreams.
 
