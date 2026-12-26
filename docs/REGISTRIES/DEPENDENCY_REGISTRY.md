@@ -43,7 +43,9 @@ No cloud language API, hosted pronunciation endpoint, online dictionary or runti
 
 | Component | Constraint / purpose | Approval state |
 |---|---|---|
-| prototype/python/requirements-training-tools.txt | Optional NumPy, SciPy, SoundFile, librosa, PyYAML, TensorBoard, tqdm and psutil utilities in a separate virtual environment | PREPARATION PROFILE ONLY; not installed into the base package |
+| requirements-training-tools.txt | Minimal NumPy, SoundFile, PyYAML, tqdm and psutil profile | OPTIONAL PREPARATION PROFILE; isolated venv |
+| requirements-training-audio.txt | SciPy and librosa for additional signal/audio analysis | OPTIONAL; separate install so compiled wheels do not block base setup |
+| requirements-training-monitoring.txt | TensorBoard for local experiment metrics | OPTIONAL; separate install |
 | PyTorch | Tensor/autograd and model training | NOT PINNED; select a compatible build only after model approval and hardware inspection |
 | TorchAudio | Optional audio operations if required by the selected backend | NOT PINNED; choose the matching supported release/build with PyTorch |
 | CUDA runtime / NVIDIA driver | GPU compute path | NOT VERIFIED on owner host; choose through the official PyTorch platform selector after GPU/driver inventory |
