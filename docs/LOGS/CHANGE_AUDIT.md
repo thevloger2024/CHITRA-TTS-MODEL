@@ -388,3 +388,11 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - No CUDA device/driver was added; no PyTorch was installed into the user's existing venv. CPU training is unbenchmarked.
 - No Rasa import, ASSET-007 adaptation, training run, checkpoint, inference backend, Android build or speech synthesis was performed.
 - MARK 38 VAANI S2S files/data/weights/configs were not touched.
+
+## 2026-12-26 — Local VITS adapter audit
+
+- Adapter accepts only a local ASSET-007 hi-IN Devanagari character-input VITS pack.
+- Local configuration, permission declaration, and model artifact manifest are required before model load; artifact checksums are verified before the runtime factory is invoked.
+- No model download, network inference, fallback voice or Rasa/ASSET-007 identity substitution is implemented.
+- Tests use a fake synthesizer and generated test-only checkpoint bytes. The Coqui runtime, a trained model, audio naturalness and speaker similarity have not been verified.
+- Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.

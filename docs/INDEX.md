@@ -170,3 +170,8 @@
 - RESEARCH/UPSTREAM_SOURCE_INDEX.md — imported research provenance
 - RESEARCH/JARVIS_TTS_RESEARCH_2026/ — original upstream TTS research snapshot
 - RESEARCH/JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md — upstream specification snapshot
+
+## Local VITS backend
+- VOICE/LOCAL_VITS_BACKEND.md — local Coqui adapter, model-pack layout, permissions and current real-inference blockers
+- ../prototype/python/chitra_tts/backends/coqui_vits.py — ASSET-007-only local VITS adapter
+- ../prototype/python/tests/test_local_vits_backend.py — fake-synthesizer contract tests; no real model weights

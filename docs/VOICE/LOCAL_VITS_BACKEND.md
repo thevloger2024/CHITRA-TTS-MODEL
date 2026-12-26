@@ -101,6 +101,11 @@ The optional runtime is pinned to Coqui TTS 0.22.0. Use an isolated compatible P
 Backend software is not a trained model. The system must continue to return unavailable until a complete, permitted ASSET-007 pack is installed locally and successfully loaded.
 
 
+## Explicit limitations and verification boundary
+
+The adapter's contract tests use a generated in-memory waveform and test-only files. They verify orchestration, manifest rejection and PCM WAV packaging; they do **not** execute the Coqui runtime or prove the trained voice sounds natural or matches ASSET-007. Real inference remains blocked until the owner supplies a complete ASSET-007 model pack and local Coqui TTS 0.22.0/PyTorch environment.
+
+The VITS adapter uses Coqui's documented model duration scale for speed control and rejects pitch shift, non-neutral emotion and breathing markers rather than silently claiming those controls work.
 ## CI verification update — 2026-12-26
 
 GitHub Actions run #88 compiled the package and tests on Python 3.10 and 3.12. All 9 tests in test_local_vits_backend.py passed in both matrix jobs, using a test-only fake synthesizer. The full suite ran 149 tests; 147 passed and two Rasa dataset-validator assertions failed on case-sensitive error-message wording. Overall CI is therefore FAIL pending that separate validation-message/test fix. This run does not import Coqui TTS, load real checkpoint weights or demonstrate natural speech.

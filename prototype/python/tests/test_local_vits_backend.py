@@ -12,6 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from chitra_tts import InferenceEngine, InferenceRequest, ProsodySettings, VoiceUnavailableError
+from chitra_tts.backends.coqui_vits import CoquiVitsBackend, MODEL_ID, _safe_relative_path
 from chitra_tts.backends.coqui_vits import CoquiVitsBackend, MODEL_ID
 
 
@@ -165,6 +166,11 @@ class CoquiVitsBackendTests(unittest.TestCase):
         runtime = self.backend.runtime_info()
         self.assertFalse(runtime.network_required)
         self.assertEqual(runtime.device, "cpu")
+
+    def test_single_windows_separator_is_rejected(self):
+        windows_path = "folder" + chr(92) + "checkpoint.pth"
+        with self.assertRaises(VoiceUnavailableError):
+            _safe_relative_path(windows_path, "checkpoint_file")
 
 
 if __name__ == "__main__":

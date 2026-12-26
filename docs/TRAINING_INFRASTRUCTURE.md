@@ -18,6 +18,11 @@ The owner's latest local preflight reported:
 | CUDA visible to PyTorch | No |
 - Host preflight utility: IMPLEMENTED; read-only inventory of Python, CPU, RAM, workspace storage, NVIDIA GPU and PyTorch/CUDA visibility.
 - Optional candidate-neutral audio/data utilities: DOCUMENTED in prototype/python/requirements-training-tools.txt; not installed into the base package.
+- Hindi-female VITS-from-scratch recipe: IMPLEMENTED as `prototype/python/scripts/train_hindi_female_vits.py` using the pinned Coqui TTS 0.22.0 toolkit; no training run has started.
+- VITS training runtime: NOT INSTALLED in the owner's `.venv-training`; the current Python 3.12.10 environment is for contracts and preparation tools, not this pinned trainer.
+- NVIDIA/CUDA: BLOCKED on the latest owner-PC probe (`nvidia-smi` absent; PyTorch absent; CUDA unavailable).
+- CPU-only training: the trainer exposes an explicit `--allow-cpu` option, but CPU training speed has not been benchmarked and data/rights/run gates remain open.
+- No dataset, private recording, transcript, checkpoint or model weight is included.
 - PyTorch/CUDA training runtime: BLOCKED pending the owner's actual host inventory and a compatible isolated training environment.
 - Hindi-female-neutral VITS training recipe, gated Rasa importer and dataset-integrity validator: IMPLEMENTED as scripts; the corpus has not been imported and the trainer has not been run.
 - Actual GPU availability on the owner's computer: NOT VERIFIED by this repository change.
@@ -44,6 +49,7 @@ A working host-preflight utility and passing code tests do not mean the dataset 
 
 The active CHITRA contract tests support Python 3.10+. Keep the user's current Python 3.12 `.venv-training` for contract tests and preparation tools.
 
+The existing CHITRA contracts and tests support Python 3.10+. The new training environment must be isolated from the default dependency-free prototype environment. Use Python 3.10 or 3.11 for the current VITS recipe because it pins `TTS==0.22.0` (the upstream package declares Python >=3.9 and <3.12). Keep the Python 3.12 `.venv-training` environment for contract tests and candidate-neutral preparation utilities. Do not upgrade or replace that environment to install VITS dependencies.
 The selected legacy training pin `TTS==0.22.0` declares Python `>=3.9,<3.12` (see [PyPI package metadata](https://pypi.org/project/TTS/0.22.0/)). Therefore create a separate Python 3.10 or 3.11 environment named `.venv-vits`. The VITS entrypoint now rejects unsupported Python versions before loading training dependencies. Native Windows installation of the pinned legacy Coqui TTS 0.22.0 stack has not been verified by CHITRA CI; upstream documentation describes Ubuntu testing and package classifiers list POSIX/Linux. Treat install compatibility as an open gate. Perform an isolated install-only smoke test before importing data. WSL2 Ubuntu may be evaluated separately if native Windows installation fails.
 
 PowerShell, from `prototype/python`:
@@ -74,6 +80,7 @@ The importer and validator keep the Rasa studio speaker distinct from ASSET-007.
 
 ## Mandatory order before training
 
+Do not guess a CUDA wheel from the GPU name alone. First record the GPU and driver with nvidia-smi, then select the operating system, package manager, Python and compute platform in the official PyTorch installer. On the latest owner-PC probe, no NVIDIA GPU/driver was reported and PyTorch is absent, so a CUDA build is not appropriate. A CPU PyTorch/TorchAudio build can be evaluated in the separate Python 3.10/3.11 VITS environment, but it will not satisfy CUDA readiness and has not been performance-tested.
 1. Accept Rasa dataset terms and authenticate locally.
 2. Complete the pinned import; reject partial imports.
 3. Verify transcript correctness, Hindi-only text, WAV format, source provenance and license attribution.
@@ -126,6 +133,21 @@ No Transformers, model hub downloader, hosted inference SDK, remote dataset serv
 - [x] Read-only host preflight and parser unit tests added.
 - [x] Minimal training-tools profile separated from optional audio-analysis and monitoring packages.
 - [ ] Run preflight on the owner's actual training computer and attach the resulting non-sensitive hardware summary.
+- [x] Select the Hindi-female VITS-from-random-initialization training recipe (DEC-019); this does not select an inference backend or approve a training run.
+- [ ] Accept the gated Rasa dataset terms, authenticate locally and complete a full pinned import.
+- [ ] Confirm training-specific source-speaker rights, exact dataset provenance and human-reviewed data acceptance.
+- [ ] Use Python 3.10/3.11 and install a matched PyTorch/TorchAudio CPU or CUDA build in a new isolated `.venv-vits`.
+- [ ] Benchmark a short CPU smoke run if CPU-only is being considered; do not infer practical training feasibility from PyTorch import success.
+- [ ] If using CUDA, confirm `torch.cuda.is_available()` and GPU VRAM on the actual target workstation.
+- [ ] Freeze candidate-specific dependency versions and reproducibility config.
+- [ ] Obtain explicit run approval and only then execute the complete training pipeline.
+
+A host probe cannot verify the remaining owner, model, data or runtime gates.
+
+
+## Owner-PC probe (2026-12-26)
+
+The owner's local preflight reported Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM (15.79 GiB available), 169.99 GiB free workspace storage, no `nvidia-smi`, and no PyTorch in `.venv-training`. Python contract readiness is PASS; PyTorch runtime and CUDA training are BLOCKED. These figures are a host inventory only and do not establish dataset, rights, model, training, or release readiness.
 - [x] Select the first training recipe: Hindi-female-neutral VITS from random initialization (DEC-019). This is not a deployable inference backend.
 - [ ] Separately approve/verify a deployable inference runtime and complete offline model graph.
 - [ ] Confirm speaker/data permissions and prepare a separately permission-cleared, transcript-verified dataset.
