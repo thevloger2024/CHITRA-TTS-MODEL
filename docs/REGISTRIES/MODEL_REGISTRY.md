@@ -21,3 +21,8 @@ Before any model is added, record:
 - explicit owner approval and rollback strategy.
 
 Model weights and local manifests must never be stored in normal Git history. Never infer speaker rights from a model licence.
+
+
+## Inference façade note — 2026-12-26
+
+The new `InferenceEngine` is model-neutral orchestration code only. It is **not** a selected model, checkpoint, runtime or synthesis backend and does not change the active model selection above (None). An injected provider must pass the separate owner approval, licence/provenance, ASSET-007 rights, full local artifact verification and offline-runtime gates before it can be used. Test doubles are confined to unit tests.

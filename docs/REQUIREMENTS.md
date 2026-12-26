@@ -63,3 +63,16 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 - CHI-042 language routing/custom lexicon extension: basic routing tests pass. Additional language packs are not implemented or claimed.
 - CHI-043 model/voice independence: IMPLEMENTED in the optional frontend API; IPA is not implicitly passed to a TTS backend.
 - Evidence: GitHub Actions run #28, 54/54 tests passed on Python 3.10 and 3.12. See LOGS/TESTING_HISTORY.md.
+
+
+## Inference engine requirements added 2026-12-26
+
+| ID | Requirement | Initial state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-044 | Accept text synthesis requests with request ID, locale, rate, pitch, output mode and strict input validation | IMPLEMENTED in provider-neutral contract | Unit tests for both complete and streaming request validation; CI pending |
+| CHI-045 | Produce a complete PCM-16 WAV and structurally validate framing, duration, sample rate and channels before returning it | IMPLEMENTED as an orchestration contract; real output BLOCKED | Deterministic malformed-WAV and metadata-mismatch tests; real model artifact and listening review still required |
+| CHI-046 | Offer optional ordered PCM-16LE streaming with bounded chunks, stable format checks, stop-on-error and no silent complete-mode fallback | IMPLEMENTED as an optional provider contract | Sequence, chunk-format, partial-frame, cancellation and no-fallback tests; no real streaming provider exists |
+| CHI-047 | Measure complete synthesis time, audio duration, real-time factor and first-audio latency | IMPLEMENTED as measurement fields | Measurements must be collected on an approved real runtime before setting or claiming latency targets |
+| CHI-048 | Permit local execution only when a pinned runtime reports loaded state, verified artifact manifest SHA-256 and no network dependency | IMPLEMENTED as a fail-closed attestation contract; real local inference BLOCKED | Adapter must verify every artifact hash and pass cold-start/airplane-mode tests; no current model/provider is selected |
+
+These requirements describe a model-neutral interface. They do not change CHI-038's owner-approval gate, authorize a model, or establish that speech has been generated.

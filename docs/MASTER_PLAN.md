@@ -85,3 +85,12 @@ State: IMPLEMENTED in source; automated CI verification pending. This is a parti
 ## M5 frontend CI verification — 2026-12-26
 
 The first language frontend source batch passed GitHub Actions run #28: compile checks plus 54 unit tests on each of Python 3.10 and 3.12. This confirms the current dependency-free frontend and existing contract tests. M5 remains PARTIAL: full Hindi G2P, reviewed English pronunciation coverage, Romanized Hindi, additional locale packs and native-speaker evaluation are not complete. The repository still has no approved TTS backend, so no speech inference is claimed.
+
+
+## 2026-12-26 — Model-neutral inference orchestration foundation
+
+Added a provider-neutral Python inference façade for request validation, complete WAV structural checks, synthesis/real-time-factor metrics, optional ordered PCM streaming, first-audio timing, local runtime attestation and load/unload/stop lifecycle hooks. Streaming is pull-based and opt-in; it never falls back to complete generation.
+
+The façade has no default provider and no model-specific dependency. It requires the existing ASSET-007 identity, offline-only status and rights-verification contract, plus a loaded runtime whose artifact manifest has a SHA-256 and whose adapter attests that all files were checked offline. The adapter—not the façade—must compute and verify those actual file hashes.
+
+State: source foundation IMPLEMENTED; CI verification pending. This is not a real TTS model and does not generate audio without an approved provider. M2 remains BLOCKED pending a separate written owner-approved model decision; M3 real local WAV inference remains BLOCKED until M2 passes.

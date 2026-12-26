@@ -56,3 +56,8 @@
 - LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
 - ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
 - ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests
+
+
+## Inference engine foundation
+- ../prototype/python/chitra_tts/inference.py — model-neutral complete-WAV and optional streaming orchestration, local runtime attestation and latency metrics; no model bundled
+- ../prototype/python/tests/test_inference_engine.py — fail-closed, WAV validation, streaming and lifecycle contract tests using test doubles only

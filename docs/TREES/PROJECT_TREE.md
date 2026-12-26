@@ -81,3 +81,13 @@ The Hindi corpus is text-only. The remaining evaluation runner accepts an inject
     docs/LANGUAGE_FRONTEND.md
 
 This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
+
+
+## Inference orchestration additions (2026-12-26)
+
+    prototype/python/chitra_tts/
+        inference.py                         # model-neutral complete/stream orchestration contract
+    prototype/python/tests/
+        test_inference_engine.py              # deterministic provider-contract tests only
+
+No model adapter, model weights, private voice data or generated audio is included by these additions.

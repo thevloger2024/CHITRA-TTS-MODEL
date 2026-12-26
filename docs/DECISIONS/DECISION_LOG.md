@@ -41,3 +41,10 @@ Do not replace IndicF5 with Indic-Speak, Piper, Android system TTS, a hosted pro
 ## DEC-013 — Keep v1 language frontend dependency-free and model-agnostic (2026-12-26)
 
 Implement text normalization and pronunciation metadata as an optional local Python component, with no hosted service, runtime download or mandatory third-party package. Return normalized grapheme text separately from IPA. Do not feed phones into a future model until its accepted input contract is explicitly verified. Use conservative script routing; use a limited reviewed English lexicon and report unknown words rather than guessing. Do not label Romanized Hindi or any additional language as supported until a locale-specific implementation and tests exist. APPROVED as the incremental M5 foundation.
+
+
+## DEC-014 — Add model-neutral inference orchestration without selecting a model (2026-12-26)
+
+Add a dependency-free inference façade above the existing `VoiceKit` contract. Support complete PCM-16 WAV validation and metrics, optional pull-based PCM streaming with strict chunk checks and first-audio timing, and load/unload hooks for an explicitly injected local provider. Require ASSET-007 identity, rights and offline status plus a loaded runtime attestation carrying a verified artifact-manifest SHA-256 and no network requirement. Streaming must not fall back silently to complete generation.
+
+This decision does **not** approve or select a TTS model/runtime, add a provider implementation, download weights, or claim real synthesis. M2 stays BLOCKED pending separate written owner approval; the provider adapter must perform actual per-file hash verification and pass local/offline inference gates. APPROVED for the model-neutral interface scope only.

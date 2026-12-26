@@ -52,3 +52,15 @@ Run its regression suite with the existing command:
     PYTHONPATH=. python -m unittest discover -s tests -v
 
 The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
+
+
+## Model-neutral inference orchestration
+
+`chitra_tts/inference.py` adds `InferenceEngine`, `InferenceRequest` and two explicit output modes:
+
+- `InferenceMode.COMPLETE`: returns one structurally validated PCM-16 WAV with synthesis time, audio duration and real-time-factor metrics.
+- `InferenceMode.LOW_LATENCY_STREAM`: yields ordered raw PCM-16LE chunks from a provider that explicitly implements streaming. The first chunk reports elapsed time from request start. Chunk size, sequence, frame alignment and format consistency are checked.
+
+A provider must be injected; the module does not choose or download a model. Before use, the existing ASSET-007/offline/rights checks and a local runtime attestation are required. The provider adapter must pin its model revision and actually verify its local artifact files before reporting the manifest SHA-256 as verified. No network-dependent runtime is accepted. Streaming is opt-in and does not fall back to complete generation after a stream failure.
+
+This is an orchestration interface, **not an active TTS backend**. Test doubles in `tests/test_inference_engine.py` do not generate speech. No real local model, generated WAV, streaming provider or latency result is currently available; M2 model approval and M3 real inference remain BLOCKED.

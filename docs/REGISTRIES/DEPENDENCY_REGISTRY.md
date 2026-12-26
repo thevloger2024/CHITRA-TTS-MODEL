@@ -38,3 +38,8 @@ Do not add all candidate Android runtimes by default. Select one only after a fu
 | CHITRA language frontend | prototype/python/chitra_tts/language | Hindi Devanagari starter G2P, explicit English IPA lexicon, custom local lexicon registration | IMPLEMENTED as partial M5; native-language review and broader coverage pending |
 
 No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.
+
+
+## Inference orchestration dependencies added 2026-12-26
+
+The provider-neutral inference layer uses only the existing Python standard library: `io`, `math`, `re`, `time`, `uuid`, `wave`, `dataclasses`, `enum` and `typing`. No new package, model runtime, download client, hosted API or network dependency was added. A future approved model adapter must be proposed and reviewed separately; do not pin PyTorch/CUDA or add model packages before M2 approval.
