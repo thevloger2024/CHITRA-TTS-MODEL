@@ -149,3 +149,12 @@ GitHub Actions run #59 passed the compile and dependency-free contract-test jobs
 The owner approved a documentation/source evaluation of Maya 2 Native only. The research report identifies a Hindi and reference-audio/exact-transcript conditioning path, but also records its Linux/CUDA requirement, approximate voice-clone similarity, undisclosed training dataset identities, incomplete natural-voice controls and the lack of a human naturalness study.
 
 This screening does not supersede the CHITRA-owned Hindi-only VITS direction or authorize a third-party checkpoint, code import, download, dependency installation, runtime adapter, ASSET-007 conditioning, training or inference. CHITRA's active runtime remains None. The next gate is a separate written adoption decision after owner-PC hardware, exact artifact revisions/hashes, licences/data provenance, ASSET-007 rights/reference transcript and offline inference feasibility are verified. See DEC-018 and docs/RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md.
+
+
+## 2026-12-26 — Local backend and model readiness reconciliation
+
+DEC-019 now authorizes a Hindi-female VITS-from-random-initialization baseline training recipe using the gated Rasa Hindi female-neutral corpus and local Coqui TTS 0.22.0. The Rasa speaker is separate and is not ASSET-007. The owner must accept Hugging Face access conditions and authenticate locally; no Rasa audio import or training completion is claimed.
+
+DEC-020 authorizes a local-only Coqui VITS inference adapter for a separately prepared, rights-cleared ASSET-007 hi-IN checkpoint. Backend source, local model-pack manifest helper and permission declaration template are now implemented on the feature branch / PR #25. The adapter does not load a Rasa baseline speaker as the target voice.
+
+Current execution status: local backend contract tests pass in the Python 3.10/3.12 CI matrix, but the full run #88 has two unrelated Rasa dataset-validator assertion failures. No Coqui runtime/model pack was available, no ASSET-007 acoustic checkpoint exists, and no real WAV was generated. The existing 34.29-second ASSET-007 pilot with unverified transcript drafts is not training-ready. Do not start training or report model quality until the required larger verified dataset, session-safe split, permission evidence and local compute are available.

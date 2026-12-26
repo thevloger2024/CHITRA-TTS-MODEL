@@ -319,3 +319,14 @@ The current-main commit e65c1f82ae6de10c72ff173d55f14aadef03f18c previously fail
 Added tests with an injected fake Coqui synthesizer and a temporary test-only pack. Coverage includes local bundle metadata, SHA-256 verification before loader invocation, ASSET-007-only identity, permission fail-closed behavior, VITS character-input config, rate duration scaling, WAV assembly and explicit rejection of unsupported pitch/emotion/breathing. These tests do not install or execute Coqui, do not use trained weights and do not demonstrate acoustic quality or speaker similarity.
 
 Fresh GitHub Actions results for the final feature-branch head must be checked before marking CI passed. Real Coqui runtime integration, actual ASSET-007 model inference and offline performance are still untested.
+
+
+## GitHub Actions run #88 — 2026-12-26 — backend integration result
+
+Run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51968060367  
+Checked commit: ce77eb53b71726c761a97cc69bf8a422104eb473  
+Python matrix: 3.10 and 3.12.
+
+Both jobs passed the compile step. The 9 tests in test_local_vits_backend.py passed, including pack metadata/load, local runtime attestation, generated PCM-16 WAV from a test-only fake synthesizer, rate scaling, ASSET-007 permission gate, checkpoint tamper detection, wrong-speaker rejection and unsupported phoneme config rejection. These tests do not execute Coqui or real model weights.
+
+The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed and 2 Rasa dataset validation assertions failed because expected English phrases are case-sensitive and do not match the raised error wording. The two failing assertions are test_held_out_test_cannot_be_marked_as_training_data (expected "held-out test"; message starts "Held-out test") and test_path_traversal_is_rejected (expected "safe wavs"; message uses the Hindi phrase "सुरक्षित wavs"). Compile and backend-specific tests are therefore PASS; overall CI remains FAIL until those validator message/test expectations are reconciled and the suite reruns.

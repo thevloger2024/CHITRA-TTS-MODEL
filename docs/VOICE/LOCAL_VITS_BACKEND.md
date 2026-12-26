@@ -99,3 +99,8 @@ The optional runtime is pinned to Coqui TTS 0.22.0. Use an isolated compatible P
 | Training readiness | Blocked; current private pilot is four segments / 34.29 seconds with unverified transcript drafts from one session |
 
 Backend software is not a trained model. The system must continue to return unavailable until a complete, permitted ASSET-007 pack is installed locally and successfully loaded.
+
+
+## CI verification update — 2026-12-26
+
+GitHub Actions run #88 compiled the package and tests on Python 3.10 and 3.12. All 9 tests in test_local_vits_backend.py passed in both matrix jobs, using a test-only fake synthesizer. The full suite ran 149 tests; 147 passed and two Rasa dataset-validator assertions failed on case-sensitive error-message wording. Overall CI is therefore FAIL pending that separate validation-message/test fix. This run does not import Coqui TTS, load real checkpoint weights or demonstrate natural speech.
