@@ -106,10 +106,7 @@ class RasaBaselineSynthesisTests(unittest.TestCase):
                 synthesize_rasa_baseline(root, "Hello", root / "out.wav", synthesizer_factory=FakeSynthesizer)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-def test_synthesizer_diagnostics_do_not_print_private_text(self):
+    def test_synthesizer_diagnostics_do_not_print_private_text(self):
         import contextlib
         import io
         import sys
@@ -136,3 +133,6 @@ def test_synthesizer_diagnostics_do_not_print_private_text(self):
             self.assertNotIn("निजी मूल्यांकन वाक्य", stdout.getvalue())
             self.assertNotIn("निजी मूल्यांकन वाक्य", stderr.getvalue())
             self.assertNotIn("model diagnostic", stderr.getvalue())
+
+if __name__ == "__main__":
+    unittest.main()
