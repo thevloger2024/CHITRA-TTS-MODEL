@@ -4,8 +4,7 @@
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
 **Latest source CI:** run #160 — Python 3.10: 214/214 PASS; Python 3.12: 214/214 PASS. Editable package install and compile steps also passed.
-**Latest source CI:** run #119 — 168/168 tests on Python 3.10 and 168/168 on Python 3.12.
-**Latest source CI:** run #123 — 175/175 tests on Python 3.10 and 175/175 on Python 3.12.
+Earlier source CI runs #119 and #123 are retained as historical milestones; the current evidence is run #160 above.
 
 | Milestone | Scope | Current state | Remaining acceptance gate |
 |---|---|---|---|
