@@ -99,3 +99,11 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - GitHub Actions run 51915406620: compile PASS; unittest PASS, 44 tests on both Python 3.10 and 3.12.
 - Added owner-facing testing runbook and blank listening scorecard; private completed notes must remain in ignored local output.
 - Actual Windows setup, model download, local inference, offline network-denial, exact reference transcript validation and target-speaker listening remain NOT TESTED.
+
+
+
+## PR #4 merge verification — 2026-12-26
+- PR #4 squash-merged to main as f677965506e1434fd7b5c45ab52b17c6e18278b9.
+- CI run 51915616345 passed compile and all 44 tests on each Python version (3.10 and 3.12).
+- Recursive main tree scan found no audio files and no model/checkpoint files.
+- All generated sample WAVs, private transcripts, speaker data, embeddings and access credentials remain outside public Git.
