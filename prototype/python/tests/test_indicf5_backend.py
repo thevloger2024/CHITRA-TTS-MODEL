@@ -3,7 +3,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from chitra_tts import IndicF5Backend, VoiceRequest
+from chitra_tts import IndicF5Backend, VoiceRequest, VoiceUnavailableError
+from chitra_tts.model_integrity import create_model_manifest, verify_model_manifest
 
 
 class IndicF5BackendTests(unittest.TestCase):
@@ -12,7 +13,9 @@ class IndicF5BackendTests(unittest.TestCase):
         model_dir = root / "model"
         model_dir.mkdir(exist_ok=True)
         (model_dir / "config.json").write_text("{}", encoding="utf-8")
+        (model_dir / "model.py").write_text("# fake model for unit tests", encoding="utf-8")
         (model_dir / "model.safetensors").write_bytes(b"fake-model")
+        create_model_manifest(model_dir)
         reference = root / "reference.wav"
         reference.write_bytes(b"placeholder-wav")
         return IndicF5Backend(
@@ -64,6 +67,22 @@ class IndicF5BackendTests(unittest.TestCase):
             status = backend.status()
             self.assertFalse(status.ready)
             self.assertTrue(status.offline_only)
+
+    def test_model_integrity_manifest_is_required(self):
+        with tempfile.TemporaryDirectory() as directory:
+            backend = self.make_backend(directory, permission=True, license_ok=True)
+            (backend.model_dir / "CHITRA-MODEL-MANIFEST.json").unlink()
+            status = backend.status()
+            self.assertFalse(status.ready)
+            self.assertIn("manifest", status.message.lower())
+
+    def test_modified_model_weights_are_detected_before_loading(self):
+        with tempfile.TemporaryDirectory() as directory:
+            backend = self.make_backend(directory, permission=True, license_ok=True)
+            weight_path = backend.model_dir / "model.safetensors"
+            weight_path.write_bytes(b"evil-model")
+            with self.assertRaisesRegex(VoiceUnavailableError, "SHA-256"):
+                backend._load_model()
 
     def test_english_request_is_rejected_without_voice_substitution(self):
         with tempfile.TemporaryDirectory() as directory:

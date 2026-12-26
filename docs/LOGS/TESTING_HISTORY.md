@@ -102,3 +102,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compile PASS; unittest PASS, 44 tests.
 - Both main-branch jobs completed successfully.
 - These automated tests use fake/test backends and synthetic PCM fixtures; no real IndicF5 weights were downloaded by CI, and no ASSET-007 sample, speaker-similarity or offline network-blocking result is claimed.
+
+
+## 2026-12-26 — Reference integrity and pinned model verification batch
+- Added three reference-selection fingerprint tests (crop changes, source content changes and invalid/missing input).
+- Added six model-integrity tests (pinned manifest, same-size tampering, file-size changes, wrong revision, missing custom model code and absent manifest).
+- Added two backend tests for manifest-required fail-closed state and modified-weight rejection before model load.
+- Added four Windows contract tests for x64/tool/disk preflight, model revision/size/hash manifest, environment freeze and GUI transcript invalidation.
+- CI result: pending; no real IndicF5 download or inference was performed in CI.

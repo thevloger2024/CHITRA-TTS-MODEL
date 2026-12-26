@@ -1,13 +1,53 @@
 """Prepare a short, unaltered PCM prompt clip for local CHITRA testing."""
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import subprocess
 from pathlib import Path
 
 MAX_REFERENCE_SECONDS = 14.0
 MIN_REFERENCE_SECONDS = 3.0
 OUTPUT_SAMPLE_RATE = 24_000
+
+
+def reference_selection_signature(
+    source: str | Path,
+    *,
+    start_seconds: float,
+    clip_seconds: float,
+) -> tuple[str, int, int, str, int, int]:
+    """Fingerprint a source recording and crop so its transcript cannot be reused after changes."""
+    source_path = Path(source).expanduser().resolve()
+    if not source_path.is_file():
+        raise ReferenceAudioError(f"Reference file नहीं मिली: {source_path}")
+    try:
+        start = float(start_seconds)
+        duration = float(clip_seconds)
+    except (TypeError, ValueError) as exc:
+        raise ReferenceAudioError("Reference clip का start और duration number होना चाहिए।") from exc
+    if not math.isfinite(start) or not math.isfinite(duration):
+        raise ReferenceAudioError("Reference clip का start और duration finite number होना चाहिए।")
+    if start < 0:
+        raise ReferenceAudioError("Start time negative नहीं हो सकता।")
+    if not MIN_REFERENCE_SECONDS <= duration <= MAX_REFERENCE_SECONDS:
+        raise ReferenceAudioError(
+            f"Reference clip {MIN_REFERENCE_SECONDS:g} से {MAX_REFERENCE_SECONDS:g} सेकंड के बीच रखें।"
+        )
+    stat = source_path.stat()
+    digest = hashlib.sha256()
+    with source_path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return (
+        str(source_path),
+        stat.st_size,
+        stat.st_mtime_ns,
+        digest.hexdigest(),
+        round(start * 1000),
+        round(duration * 1000),
+    )
 
 
 class ReferenceAudioError(RuntimeError):
@@ -82,13 +122,18 @@ def prepare_reference_clip(
             f"Prepared WAV पहले से मौजूद है: {output_path}\nइसे हटाएँ या नया output चुनें।"
         )
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    _run([
+    command = [
         "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
         "-ss", f"{start_seconds:.3f}", "-i", str(source_path),
         "-af", "apad=pad_dur=0.25", "-t", f"{clip_seconds + 0.25:.3f}",
         "-vn", "-ac", "1", "-ar", str(OUTPUT_SAMPLE_RATE),
         "-c:a", "pcm_s16le", "-f", "wav", str(output_path),
-    ])
+    ]
+    try:
+        _run(command)
+    except Exception:
+        output_path.unlink(missing_ok=True)
+        raise
     if not output_path.is_file() or output_path.stat().st_size < 44:
         output_path.unlink(missing_ok=True)
         raise ReferenceAudioError("Prepared WAV सही तरह नहीं बनी।")

@@ -53,3 +53,10 @@
 - Post-merge main push run 51915616345: compile PASS and 44/44 tests PASS on Python 3.10 and Python 3.12.
 - Main tree scan found no audio media or model/checkpoint artifacts; private voice material remains outside public Git.
 - Only CHITRA-TTS-MODEL was modified. No other MARK repository was touched.
+
+
+## 2026-12-26 — Reference integrity and pinned model verification branch
+- Branch: fix/reference-integrity-and-model-verification-20261226; base: main after PR #4 and its documentation sync.
+- Added local reference fingerprinting and transcript invalidation, a pinned model SHA-256 manifest/verifier, hash verification before inference, stronger Windows preflight, and focused tests.
+- No private audio, transcript, output, model weights, token or credentials were committed.
+- PR and CI evidence will be recorded after final source checks.

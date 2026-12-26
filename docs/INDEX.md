@@ -46,7 +46,8 @@
 ## Prototype
 - ../prototype/python/README.md — isolated desktop prototype setup and test commands
 - ../prototype/python/tester_app.py — minimal Windows ASSET-007 test GUI
-- ../prototype/python/reference_audio.py — private reference clip trim/resample helper
+- ../prototype/python/reference_audio.py — private reference clip trim/resample helper with source/crop fingerprinting
+- ../prototype/python/chitra_tts/model_integrity.py — pinned local model manifest and SHA-256 validation
 - ../prototype/python/chitra_tts/audio_diagnostics.py — local objective PCM WAV checks only
 - ../prototype/python/chitra_tts/ — provider contract, fail-closed facade and IndicF5 adapter
 - ../.github/workflows/python-tests.yml — dependency-free CI contract tests

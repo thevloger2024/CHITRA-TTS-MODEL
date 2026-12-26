@@ -44,3 +44,13 @@
 
 
 - PR #4 merged to main at f677965506e1434fd7b5c45ab52b17c6e18278b9; post-merge main CI run 51915616345 passed compile and 44 tests on both Python 3.10 and 3.12.
+
+
+## 2026-12-26 — Reference integrity and pinned model verification
+- Bound the prepared ASSET-007 reference transcript to a fingerprint of the selected source path, source size, modification time, SHA-256, start offset and clip duration.
+- The GUI clears the old transcript and prepared state when the recording/crop selection changes and refuses generation/evaluation until the exact new clip is prepared and transcribed.
+- Added a pinned local model integrity manifest covering IndicF5 config, custom model code and weights.
+- The downloader checks the exact 1,402,789,408-byte weight file, then records local SHA-256 values. Backend verifies all required file hashes before the first model load and fails closed on mismatch.
+- Added Windows setup preflight for Python 3.10 x64, Git, FFmpeg/FFprobe and at least 8 GiB free space; setup also records the resolved package freeze inside the ignored virtual environment.
+- Added focused reference-selection, model-integrity, backend and Windows-setup tests. CI pending.
+- No private voice audio, transcript, generated WAV, model weights or credentials were added to Git.

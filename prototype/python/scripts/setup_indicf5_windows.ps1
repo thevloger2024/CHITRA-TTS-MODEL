@@ -14,6 +14,10 @@ $PythonMinor = & $PyLauncher.Source -3.10 -c "import sys; print(f'{sys.version_i
 if ($LASTEXITCODE -ne 0 -or $PythonMinor.Trim() -ne "3.10") {
     throw "Python 3.10 was not found. IndicF5's official installation guide uses Python 3.10. Your existing Python 3.12 can remain installed."
 }
+$PythonBits = & $PyLauncher.Source -3.10 -c "import struct; print(struct.calcsize('P') * 8)"
+if ($LASTEXITCODE -ne 0 -or $PythonBits.Trim() -ne "64") {
+    throw "CHITRA requires 64-bit Python 3.10. Install Python 3.10 x64 alongside existing versions; do not replace them."
+}
 
 if (-not (Get-Command "git" -ErrorAction SilentlyContinue)) {
     throw "Git was not found. The official IndicF5 install command retrieves its package from the upstream Git repository."
@@ -46,9 +50,17 @@ if (-not (Test-Path (Join-Path $VenvRoot "Scripts\hf.exe"))) {
     throw "The hf CLI executable is missing after installing huggingface_hub. Review the pip installation output."
 }
 
-& $VenvPython -c "import numpy, soundfile, torch, torchaudio, transformers; print('IndicF5 runtime imports: OK'); print('torch', torch.__version__); print('transformers', transformers.__version__)"
+& $VenvPython -c "import numpy, soundfile, torch, torchaudio, transformers; print('IndicF5 runtime imports: OK'); print('Python 3.10 x64'); print('torch', torch.__version__); print('torchaudio', torchaudio.__version__); print('transformers', transformers.__version__); print('CUDA available:', torch.cuda.is_available())"
 if ($LASTEXITCODE -ne 0) { throw "One or more IndicF5 runtime imports failed." }
 
+$FreezePath = Join-Path $VenvRoot "CHITRA-runtime-freeze.txt"
+$FreezeOutput = & $VenvPython -m pip freeze
+if ($LASTEXITCODE -ne 0) { throw "Could not capture the resolved local Python dependency versions." }
+$FreezeOutput | Set-Content -LiteralPath $FreezePath -Encoding UTF8
+if (-not (Test-Path -LiteralPath $FreezePath -PathType Leaf)) {
+    throw "The local dependency freeze file was not created."
+}
+
 Write-Host ""
-Write-Host "SETUP COMPLETE. Model weights have NOT been downloaded yet."
+Write-Host "SETUP COMPLETE. Resolved packages recorded in the isolated environment. Model weights have NOT been downloaded yet."
 Write-Host "Next: .\scripts\download_indicf5_model.ps1"

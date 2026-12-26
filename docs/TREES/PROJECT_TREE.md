@@ -45,6 +45,7 @@
     ├── chitra_tts/
     │   ├── audio_diagnostics.py
     │   ├── evaluation.py
+    │   ├── model_integrity.py
     │   ├── backends/indicf5.py
     │   ├── contracts.py
     │   ├── demo.py
@@ -67,10 +68,11 @@
     │   ├── test_voice_kit.py
     │   ├── test_windows_entrypoints.py
     │   ├── test_audio_diagnostics.py
-    │   └── test_hindi_evaluation.py
+    │   ├── test_hindi_evaluation.py
+    │   └── test_model_integrity.py
     ├── models/README.md
     ├── private_voice/README.md
     └── output/README.md
 ~~~
 
-This is the current source tree. Model weights, private voice files, transcripts, embeddings and generated WAVs are intentionally absent from GitHub. Update this document in the same change whenever a directory or subsystem is added, removed or renamed.
+This is the current source tree. Model weights, model integrity manifest, private voice files, transcripts, embeddings and generated WAVs are intentionally absent from GitHub. The manifest is created only in the local ignored model directory after the pinned download.
