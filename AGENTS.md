@@ -16,7 +16,7 @@ Read README.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, docs/INDEX.md, docs/
 - Keep one coherent PR for a logically complete batch; avoid unnecessary tiny PRs. Never bypass review or force-push.
 
 ## Model, voice and network rules
-- **No active synthesis backend or model candidate is currently selected.**
+- **No trained checkpoint or active synthesis runtime is currently available.** A local Coqui VITS adapter has been merged as software infrastructure only; it cannot synthesize until an approved ASSET-007 model pack passes permission, checksum and local runtime-loading checks.
 - IndicF5 was retired from active CHITRA use on 2026-12-26. Do not restore its source adapter, setup/download scripts, pinned dependencies, model-integrity workflow or Android integration.
 - Do not select or add a replacement model, voice or runtime automatically. A new candidate requires a separate written owner-approved decision after technical, licence, dataset, speaker-rights, offline and device-feasibility review.
 - A future inference implementation must be local/offline after explicit, checksum-verified artifact acquisition. No hosted TTS API, remote inference endpoint, cloud fallback, silent telemetry or hidden runtime download.
@@ -42,7 +42,7 @@ Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED, plus BLOCK
 - Liquid Glass is the sole approved UI direction: calm translucent glass surfaces, subtle blur, fine borders and restrained highlights. No futuristic, cyberpunk, HUD, holographic, neon or sci-fi styling.
 - Runtime speech synthesis, when a backend is eventually approved, must remain entirely local/offline. Google AI Studio is a code-generation/build environment only; do not add Gemini API, hosted TTS, Firebase, cloud inference, telemetry or remote model downloads to the app.
 - ASSET-007 is the only target voice path. Never add a voice selector, Android system TTS, sample voices, Piper, Indic-Speak or another-speaker fallback.
-- Until a new backend is explicitly approved and validated, keep Generate unavailable and do not create fake/silent audio.
+- Keep Generate unavailable until a complete ASSET-007 model pack, its permission declaration, manifest checks, local runtime and real offline WAV validation all pass; never produce fake or silent audio.
 - Do not claim Android inference until the complete selected model graph executes locally on a physical Android device in airplane mode and produces a reviewed sample.
 - Keep large upstream model weights and private voice material outside Git. A future app may consume an explicit checksum-verified local model pack only after approval.
 - Do not commit an APK or mark the app complete unless the APK was actually built, installed and tested. Record binary size; use a Release/Actions artifact if GitHub normal file limits prevent storage.
