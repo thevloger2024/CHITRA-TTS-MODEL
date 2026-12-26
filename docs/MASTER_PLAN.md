@@ -1,6 +1,6 @@
 # Authoritative status — 2026-12-26
 
-**Latest main verification:** commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged). Main CI [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) passed editable package installation, compile and **214 tests on each of Python 3.10 and 3.12**. PR #63 improves Hindi INR rupees/paise and leading-zero identifier normalization without rounding away precision. CHI-079's Coqui 0.22.0 tokenizer preflight remains merged (PR #62); its unit tests use a fake tokenizer. The pinned real Coqui tokenizer has not yet been run against the gated owner's corpus. No Rasa import, neural training, checkpoint or genuine speech output exists.
+**Latest main verification:** main commit `66f3126f98bfef346f8310c0d40fbbf12894285f` includes PR #72's negative high-precision INR sign correction. Main CI [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) passed editable package installation, compile and **216 dependency-free tests on each of Python 3.10 and 3.12**. PR #72 ensures negative INR amounts with more than two decimal places receive exactly one negative marker (regressions: `₹-1.234`, `₹-0.005`). PR #63 introduced rupees/paise and leading-zero identifier normalization. CHI-079's Coqui TTS 0.22.0 tokenizer preflight remains tested with a fake tokenizer; real gated corpus/Coqui execution has not run. No Rasa import, VITS training, checkpoint or genuine speech output exists.
 
 ### Historical verification notes
 
@@ -232,7 +232,7 @@ State: PLANNED. Verify code/model/data licences, speaker rights, privacy, proven
 
 ## Testing and acceptance policy
 
-Main CI run #119 passed 168 dependency-free tests on Python 3.10 and 168 on Python 3.12. These tests verify source contracts, fake-synthesizer behavior, model-pack/path/hash gates and synthetic fixture handling. They do not install Coqui/PyTorch, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
+Main source CI run #163 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. These tests verify source contracts, fake-synthesizer behavior, text normalization, model-pack/path/hash gates and synthetic fixture handling. They do not install/load Coqui model weights, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
 
 The project is complete only when real Hindi audio is generated offline from a permitted target checkpoint, passes held-out and human review, and clears speaker/data/privacy/release checks.
 
@@ -325,7 +325,7 @@ The active synthesis runtime remains NONE. No ASSET-007 checkpoint or complete p
 
 ## Latest CI and runtime state — 2026-12-26
 
-Main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` adds local VITS pack/manifest hardening. Actions run #119 passed compile and 168/168 dependency-free contract tests on Python 3.10 and 3.12. The local Coqui VITS adapter/CLI remain software-only until an approved ASSET-007 pack and compatible local runtime are supplied. No trained target checkpoint or genuine generated WAV is available; the active synthesis runtime remains NONE.
+Main commit `66f3126f98bfef346f8310c0d40fbbf12894285f` includes PR #72's negative INR precision-sign correction. Source CI run #163 passed compile and 216/216 dependency-free contract tests on Python 3.10 and 3.12. The local Coqui VITS adapter/CLI remain software-only until an approved ASSET-007 pack and compatible local runtime are supplied. No trained target checkpoint or genuine generated WAV is available; the active synthesis runtime remains NONE.
 ## Testing and acceptance policy
 
 Main CI run #119 passed 168 dependency-free tests on Python 3.10 and 168 on Python 3.12. These tests verify source contracts, fake-synthesizer behavior, model-pack/path/hash gates and synthetic fixture handling. They do not install Coqui/PyTorch, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
