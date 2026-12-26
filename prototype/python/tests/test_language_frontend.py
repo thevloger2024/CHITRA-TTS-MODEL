@@ -197,3 +197,37 @@ class HindiPhonemizerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class HindiNormalizationReviewRegressionTests(unittest.TestCase):
+    def setUp(self):
+        self.normalizer = TextNormalizer()
+
+    def test_scaled_inr_amount_uses_indian_magnitude(self):
+        result = self.normalizer.normalize("कुल राशि ₹1.5 लाख है।")
+        self.assertIn("डेढ़ लाख रुपये", result.normalized_text)
+        self.assertNotIn("दशमलव", result.normalized_text)
+
+    def test_scaled_inr_with_written_currency_unit_does_not_duplicate_it(self):
+        result = self.normalizer.normalize("कुल राशि ₹1.5 लाख रुपये है।")
+        self.assertEqual(result.normalized_text.count("रुपये"), 1)
+
+    def test_zero_minute_time_does_not_say_zero_minutes_or_repeat_baje(self):
+        result = self.normalizer.normalize("बैठक 10:00 बजे शुरू होगी।")
+        self.assertIn("दस बजे", result.normalized_text)
+        self.assertNotIn("शून्य मिनट", result.normalized_text)
+        self.assertNotIn("बजे बजे", result.normalized_text)
+
+    def test_day_month_year_slash_date_is_recognized(self):
+        result = self.normalizer.normalize("तारीख 25/12/2026 है।")
+        self.assertIn("पच्चीस दिसंबर दो हज़ार छब्बीस", result.normalized_text)
+        self.assertNotIn("भाग", result.normalized_text)
+
+    def test_numeric_ordinal_is_spoken(self):
+        result = self.normalizer.normalize("वह 5वीं कक्षा में पढ़ती है।")
+        self.assertIn("पाँचवीं", result.normalized_text)
+        self.assertNotIn("5वीं", result.normalized_text)
+
+    def test_attached_number_unit_is_spoken(self):
+        result = self.normalizer.normalize("इसका वजन 100ग्रा है।")
+        self.assertIn("एक सौ ग्राम", result.normalized_text)
+        self.assertNotIn("100ग्रा", result.normalized_text)

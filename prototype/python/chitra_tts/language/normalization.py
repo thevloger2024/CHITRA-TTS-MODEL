@@ -5,6 +5,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal, InvalidOperation
 
 SUPPORTED_LANGUAGES = frozenset({"hi-IN"})
 
@@ -30,9 +31,13 @@ MONTHS_HI = (
 )
 ALLOWED_SYMBOLS = set(",.;:!?।॥-—–()[]{}'’\"/%₹+=&@#_*°")
 
+_DATE_DMY = re.compile(r"(?<!\d)(\d{1,2})/(\d{1,2})/(\d{4})(?!\d)")
 _DATE = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
-_TIME = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d)(?:\s*(पूर्वाह्न|अपराह्न))?(?!\d)")
+_TIME = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d)(?:\s*(पूर्वाह्न|अपराह्न))?(?:\s*बजे)?(?!\d)")
+_CURRENCY_SCALED = re.compile(r"₹\s*(-?\d[\d,]*(?:\.\d+)?)[ \t]*(करोड़|लाख|हज़ार|हजार)(?:[ \t]*(?:रुपया|रुपये))?(?![\w])")
 _CURRENCY = re.compile(r"₹\s*(-?\d[\d,]*(?:\.\d+)?)(?!\w)")
+_ORDINAL = re.compile(r"(?<![\w])(\d[\d,]*)(वीं|वाँ|वां|रा|री|था|थी|ठा|ठी)(?![\w])")
+_QUANTITY = re.compile(r"(?<![\w])(-?\d[\d,]*(?:\.\d+)?)(किमी|किग्रा|सेमी|मिमी|ग्रा|मिलीली)(?![\w])")
 _NUMBER = re.compile(r"(?<![\w])(-?\d[\d,]*(?:\.\d+)?)(%?)(?![\w])")
 
 
@@ -159,24 +164,68 @@ def _currency_words(raw: str) -> str:
     return ("ऋण " if negative else "") + phrase
 
 
+
+def _scaled_currency_words(raw: str, scale_word: str) -> str:
+    """Speak rupee magnitudes such as ₹1.5 लाख without leaving decimal digits."""
+    negative = raw.startswith("-")
+    value = (raw[1:] if negative else raw).replace(",", "")
+    scales = {"हज़ार": 1_000, "हजार": 1_000, "लाख": 100_000, "करोड़": 10_000_000}
+    try:
+        multiplier = Decimal(value)
+        total = multiplier * scales[scale_word]
+    except (InvalidOperation, KeyError) as exc:
+        raise HindiTextError("रुपये की मात्रा सही रूप में लिखें।") from exc
+
+    if total == total.to_integral_value():
+        if multiplier == Decimal("1.5"):
+            phrase = f"डेढ़ {scale_word} रुपये"
+        elif multiplier == Decimal("2.5"):
+            phrase = f"ढाई {scale_word} रुपये"
+        else:
+            phrase = f"{_integer_words(int(total))} रुपये"
+    else:
+        phrase = f"{_number_words(value)} {scale_word} रुपये"
+    return ("ऋण " if negative else "") + phrase
+
+
+def _ordinal_words(raw: str, suffix: str) -> str:
+    """Expand common numeric Hindi ordinals before the generic number matcher."""
+    value = raw.replace(",", "")
+    special = {
+        ("1", "वीं"): "पहली", ("2", "वीं"): "दूसरी",
+        ("3", "वीं"): "तीसरी", ("4", "वीं"): "चौथी",
+        ("1", "वाँ"): "पहला", ("2", "वाँ"): "दूसरा",
+        ("3", "वाँ"): "तीसरा", ("4", "वाँ"): "चौथा",
+        ("1", "वां"): "पहला", ("2", "वां"): "दूसरा",
+        ("3", "वां"): "तीसरा", ("4", "वां"): "चौथा",
+        ("1", "रा"): "पहला", ("2", "रा"): "दूसरा",
+        ("3", "रा"): "तीसरा", ("1", "री"): "पहली",
+        ("2", "री"): "दूसरी", ("3", "री"): "तीसरी",
+        ("4", "था"): "चौथा", ("4", "थी"): "चौथी",
+        ("4", "ठा"): "चौथा", ("4", "ठी"): "चौथी",
+    }
+    if (value, suffix) in special:
+        return special[(value, suffix)]
+    return _number_words(raw) + suffix
+
+
+_UNIT_EXPANSIONS = {
+    "किमी": "किलोमीटर", "किग्रा": "किलोग्राम", "सेमी": "सेंटीमीटर",
+    "मिमी": "मिलीमीटर", "ग्रा": "ग्राम", "मिलीली": "मिलीलीटर",
+}
+
+
 def _sentence_segments(text: str) -> tuple[str, ...]:
     parts = re.findall(r"[^.!?।॥]+[.!?।॥]*", text)
     return tuple(part.strip() for part in parts if part.strip())
 
 
 def _expand_units(text: str) -> str:
-    expansions = {
-        "किमी": "किलोमीटर",
-        "किग्रा": "किलोग्राम",
-        "सेमी": "सेंटीमीटर",
-        "मिमी": "मिलीमीटर",
-        "ग्रा": "ग्राम",
-        "मिलीली": "मिलीलीटर",
-    }
-    for short, long_form in expansions.items():
-        text = re.sub(rf"(?<!\w){re.escape(short)}(?!\w)", long_form, text)
+    # Digits may touch a unit abbreviation (100ग्रा); letters may not.
+    for short, long_form in _UNIT_EXPANSIONS.items():
+        pattern = rf"(?<![A-Za-z\u0900-\u097F]){re.escape(short)}(?![A-Za-z\u0900-\u097F])"
+        text = re.sub(pattern, long_form, text)
     return text
-
 
 class TextNormalizer:
     """Normalize Hindi numbers, dates, time, currency, symbols and punctuation."""
@@ -206,22 +255,53 @@ class TextNormalizer:
                 warnings.append(f"अमान्य ISO तारीख {match.group(0)!r} को अंकों के हिन्दी उच्चारण में बदला गया।")
                 return " ".join(_number_words(part) for part in (year_s, month_s, day_s))
 
+        def expand_dmy_date(match: re.Match[str]) -> str:
+            day_s, month_s, year_s = match.groups()
+            day, month, year = int(day_s), int(month_s), int(year_s)
+            try:
+                date(year, month, day)
+                return f"{_number_words(str(day))} {MONTHS_HI[month]} {_number_words(str(year))}"
+            except ValueError:
+                warnings.append("अमान्य दिन/माह/वर्ष वाली तारीख मिली; अंकों को हिन्दी में पढ़ा गया।")
+                return " ".join(_number_words(part) for part in (day_s, month_s, year_s))
+
+        text = _DATE_DMY.sub(expand_dmy_date, text)
         text = _DATE.sub(expand_date, text)
 
         def expand_time(match: re.Match[str]) -> str:
             hour_s, minute_s, period = match.groups()
             hour, minute = int(hour_s), int(minute_s)
             if hour > 23:
-                warnings.append(f"अमान्य समय {match.group(0)!r} मिला।")
-            result = f"{_number_words(str(hour))} बजकर {_number_words(str(minute))} मिनट"
+                warnings.append("अमान्य समय मिला।")
+            if minute == 0:
+                result = f"{_number_words(str(hour))} बजे"
+            else:
+                result = f"{_number_words(str(hour))} बजकर {_number_words(str(minute))} मिनट"
             return result + (f" {period}" if period else "")
 
         text = _TIME.sub(expand_time, text)
+
+        def expand_scaled_currency(match: re.Match[str]) -> str:
+            return _scaled_currency_words(match.group(1), match.group(2))
+
+        text = _CURRENCY_SCALED.sub(expand_scaled_currency, text)
 
         def expand_currency(match: re.Match[str]) -> str:
             return _currency_words(match.group(1))
 
         text = _CURRENCY.sub(expand_currency, text)
+
+        def expand_quantity(match: re.Match[str]) -> str:
+            number, unit = match.groups()
+            return f"{_number_words(number)} {_UNIT_EXPANSIONS[unit]}"
+
+        text = _QUANTITY.sub(expand_quantity, text)
+
+        def expand_ordinal(match: re.Match[str]) -> str:
+            number, suffix = match.groups()
+            return _ordinal_words(number, suffix)
+
+        text = _ORDINAL.sub(expand_ordinal, text)
 
         def expand_number(match: re.Match[str]) -> str:
             number, percent = match.groups()
