@@ -497,6 +497,13 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - GitHub Actions run #161 (`51979544922`): Python 3.10 — editable install PASS, compile PASS, 216/216 dependency-free tests PASS; Python 3.12 — editable install PASS, compile PASS, 216/216 tests PASS.
 - The tests cover deterministic text normalization only. No real Coqui runtime, checkpoint, genuine WAV, speaker identity or acoustic quality was tested.
 
+## 2026-12-26 — CHI-080 negative INR precision regression
+- PR #72 head: `ca053d68c04f5350e50682a48bc580c22329679c`; CI run #161 passed Python 3.10 and 3.12.
+- Post-merge main: `66f3126f98bfef346f8310c0d40fbbf12894285f`; CI run #163 passed Python 3.10 and 3.12.
+- Both matrix jobs passed editable package installation, compile and 216/216 dependency-free tests.
+- Added assertions for exactly one `ऋण` marker in `₹-1.234` and `₹-0.005`, while preserving fractional digits.
+- No Coqui runtime, gated dataset, VITS training, checkpoint, genuine WAV or speaker-quality test was performed.
+
 ## 2026-12-26 — PR #72 / CHI-081 main CI verification
 
 - Tested PR source head: `ca053d68c04f5350e50682a48bc580c22329679c`; main merge/source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.

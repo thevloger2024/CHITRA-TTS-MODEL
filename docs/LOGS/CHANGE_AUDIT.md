@@ -672,6 +672,26 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No new dependency, network inference path or hosted TTS service was added.
 - Only MARK 39 CHITRA was changed; MARK 37 JARVIS and MARK 38 VAANI were not modified.
 
+## 2026-12-26 — CHI-080 negative INR precision fix
+
+### Before
+- `_currency_words()` passed the negative raw amount to `_number_words()`, which added `ऋण`; the currency formatter then added another negative marker.
+- The high-precision negative branch therefore emitted duplicate negative wording for values such as `₹-1.234`.
+
+### Changed
+- Pass the sign-stripped numeric text to the generic decimal formatter and apply the negative marker exactly once at the INR formatter boundary.
+- Add regressions for `₹-1.234` and `₹-0.005`; keep every fractional digit unchanged.
+
+### Verification
+- PR #72 merged as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- CI #161 passed the PR on Python 3.10 and 3.12; post-merge main CI #163 passed 216 tests on both versions.
+- Editable package installation and source compilation passed.
+
+### Safety / project boundaries
+- Text-normalization fix only. No training, model load, real speech, speaker match or acoustic-quality claim.
+- No private recordings/transcripts, credentials, weights or generated audio were committed.
+- Only MARK 39 CHITRA was changed; MARK 38 VAANI was untouched.
+
 ## 2026-12-26 — PR #72 / CHI-081 negative INR precision correction
 
 ### Before

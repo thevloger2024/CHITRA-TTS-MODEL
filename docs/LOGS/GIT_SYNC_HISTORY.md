@@ -456,6 +456,13 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #68 is retained as documentation/traceability follow-up; its branch has been synchronized to the latest main and no longer proposes a duplicate source change.
 - No force-push, direct main write or private asset upload was used. MARK 37 and MARK 38 were not modified.
 
+## 2026-12-26 — PR #72 negative INR precision fix
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA).
+- PR #72: `fix/negative-inr-decimal-sign-20261226`; merged to main as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- PR CI run #161 passed on Python 3.10 and 3.12; post-merge main run #163 passed 216 tests on both versions.
+- Stale duplicate PR #68 was closed unmerged; it contained the same source correction on an older base. Stale/duplicate PR #70 and #74 were reconciled; no open PR remained when this log was prepared.
+- No force-push, private asset upload or unrelated MARK-repository write was used. MARK 38 VAANI was not modified.
+
 ## 2026-12-26 — PR #72 and CHI-081 source merge
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39) only.

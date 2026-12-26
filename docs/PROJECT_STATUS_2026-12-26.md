@@ -4,6 +4,19 @@
 **Audit date:** 2026-12-26  
 
 
+## Latest authoritative snapshot — after PR #72 (2026-12-26)
+
+- **Current main:** `93a886b750fd1a38ee825a5b397be1ade4563f58`.
+- **Latest post-merge source CI:** GitHub Actions [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**; editable package install and compile passed.
+- **Hindi normalization:** PR #63 added INR rupees/paise, precision-preserving decimals, leading-zero numeric identifiers and natural zero-padded date/time wording. PR #72 corrected negative INR values with more than two fractional digits so the negative marker appears exactly once; regression cases cover `₹-1.234` and `₹-0.005`.
+- **CHI-079 complete:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank-token and token-ID bounds, suppresses transcript output, and validates train/validation/test metadata plus fixed smoke sentences before VITS construction. Unit tests use a fake tokenizer.
+- **Inference consistency:** VoiceKit runs canonical Hindi normalization/G2P once and passes a prepared request to providers. The current Coqui VITS adapter is complete-WAV only; it does not stream.
+- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa is not imported; training has not run; no trained checkpoint, loaded model or genuine CHITRA speech WAV exists.
+- **Owner-PC inventory:** Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free storage; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA reported in the tools environment. A separate Python 3.10/3.11 Coqui environment remains unverified.
+- **Next external gates:** owner accepts Rasa dataset terms and authenticates privately; completes data/rights/transcript checks; installs and validates pinned Coqui in a separate compatible environment. A validation pass alone is not authorization to train.
+- **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
+
+## Historical source and CI snapshots
 ## Latest authoritative snapshot — post PR #63 (2026-12-26)
 ## Latest authoritative snapshot — after PR #63 (2026-12-26)
 
@@ -78,6 +91,10 @@
 
 |---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
+| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #163 passed package install, compile and 216 tests on Python 3.10 and Python 3.12 |
+| Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |
+| Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
+| Hindi numeric/currency normalization | INR rupees/paise, preserved long decimal precision, single negative marker, leading-zero identifiers and padded date/time wording | Text regression tests pass; native-speaker evaluation and acoustic quality remain pending |
 | Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #160 passed package install, compile and 214 tests on Python 3.10 and Python 3.12 |
 | Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
