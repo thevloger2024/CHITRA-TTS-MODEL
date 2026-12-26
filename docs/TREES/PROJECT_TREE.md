@@ -83,7 +83,11 @@ The Hindi corpus is text-only. The remaining evaluation runner accepts an inject
 This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
 
 prototype/python/chitra_tts/language/
-        romanized.py
-        languages.py
+        languages.py (hi-IN only)
     prototype/python/tests/test_language_extended.py
-    prototype/python/evaluation/language_pronunciation_corpus.json
+    prototype/python/evaluation/language_pronunciation_corpus.json (Hindi only)
+
+  
+## Active language scope correction — 2026-12-26
+
+The current language package contains only the Hindi frontend, the hi-IN pack registry, and the Hindi phoneme generator. The former romanized.py module is deleted. No active en-IN/en-US, Hinglish, hi-Latn-IN, mr-IN, bn-IN or ta-IN pack is present.
