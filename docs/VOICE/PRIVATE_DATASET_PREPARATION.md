@@ -4,6 +4,20 @@ Date: 2026-12-26
 Project: MARK 39 — CHITRA TTS MODEL  
 Status: **IMPLEMENTED for local preparation; BLOCKED for training use**
 
+## Authoritative R5 status — supersedes earlier v0.3/v0.4 snapshots
+
+The newest private R5 manifest and archive were inspected locally:
+
+- ZIP integrity PASS; all 23 listed SHA-256 checksums PASS.
+- One source recording; four VAD segments of 7.89, 3.24, 9.72 and 13.44 seconds (34.29 seconds total).
+- The R5 manifest records phrase-level transcript review for all four segments.
+- The 101-word timing index is duration-weighted and explicitly marked estimated/not-for-training. It is not forced alignment and has no exact word-boundary accuracy claim.
+- Train, validation and test all remain excluded pending permission and word-level QA.
+- Permission is user-attested only, not independent identity/rights verification.
+- The cleaned full master is 36.614 seconds, mono 24 kHz PCM-16, peak -1.15 dBFS and zero full-scale samples. The original source master has full-scale peaks. Four VAD WAVs are mono 24 kHz PCM-16 and have no full-scale samples.
+
+The previous v0.3/v0.4 annotation notes below are historical snapshots. R5 phrase review supersedes the older "phrase assignment pending" state, but does not convert estimated word times into verified training labels.
+
 ## Scope and result
 
 A single owner-supplied voice recording was processed as a local-only dataset intake. The audio preparation stage produced a cleaned master WAV and four voice-activity-detection (VAD) segments. The four segments were converted to mono 24 kHz signed PCM-16 WAV files to match the format used by CHITRA's current local reference-audio helper.
@@ -12,7 +26,7 @@ The resulting private pilot dataset contains four VAD segments totaling 34.29 se
 
 ## Annotation state
 
-No verified transcript was supplied with this intake, and no local ASR model was available or invoked. The dataset therefore deliberately records `text: null`, `transcript_status: pending_human_transcription`, and `language: und`. VAD windows are not sentence boundaries; the four files must not be represented as sentence-aligned training examples.
+In the earlier v0.3 intake snapshot, no verified transcript had been supplied and no local ASR model had been invoked. That package therefore recorded `text: null`, `transcript_status: pending_human_transcription`, and `language: und`. VAD windows are not sentence boundaries; the four files must not be represented as sentence-aligned training examples.
 
 Fill `transcript_template.json` only after listening to each exact clip. Enter the complete words actually spoken, including code-switching, and set `verified` to `true` only after a human has checked the text against the audio. The preparation utility imports only entries explicitly marked `verified: true`.
 
@@ -42,7 +56,7 @@ The current dataset is **not training-ready**:
 2. More permission-cleared recordings across varied text, phonetic coverage, speaking styles and recording sessions are required. One 34-second session is only a smoke-test intake, not a useful TTS training corpus.
 3. A leakage-safe session-aware train/validation/test design is missing; no split is assigned to this one-session dataset.
 4. Speaker permission and provenance must be re-reviewed for the specific proposed conditioning/training use. Existing repository notes record an owner attestation, not independent identity or rights verification.
-5. A separately owner-approved model candidate, model/code/data licence review and offline feasibility decision are still required. No active CHITRA model or synthesis backend is selected.
+5. A separately owner-approved model candidate, model/code/data licence review and offline feasibility decision are still required. A Hindi-female-neutral VITS training recipe is selected (DEC-019), but no deployable inference backend is selected.
 
 Until those gates are cleared, `training_ready` and `training_authorized` remain `false`. This intake does not authorize cloning, fine-tuning, training, exporting or distributing a speaker likeness.
 
@@ -68,11 +82,11 @@ The dataset helper now preserves unverified draft wording separately from verifi
 
 - Only 34.29 seconds of VAD speech were prepared from one source session.
 - Four VAD regions are not sentence-aligned; boundaries may contain multiple sentences or partial phrases.
-- The transcript draft needs word-for-word review against each exact clip.
+- R5 phrase-level review is recorded, but the 101 estimated word timestamps still need exact word-level review or forced alignment.
 - There are no independent recording sessions or sufficiently broad pronunciation/prosody/style coverage.
 - No session-aware train/validation/test split or predeclared acceptance thresholds exist.
 - Speaker permission/provenance must be re-reviewed for the specific training/adaptation use.
-- No current model candidate is approved; IndicF5 remains retired by prior owner decision.
+- The VITS training recipe is selected; a deployable inference backend remains unselected and IndicF5 remains retired.
 
 No real TTS training/fine-tuning has been started. Starting one now would produce an untrustworthy result and conflict with the repository's no-automatic-model-selection and evidence rules.
 
@@ -80,3 +94,8 @@ No real TTS training/fine-tuning has been started. Starting one now would produc
 ## v0.4 phrase-mapping correction — 2026-12-26
 
 The owner-controlled local package was corrected to align the four draft texts with the existing R4 phrase-level mapping to VAD segments. This addresses the earlier segment-to-text mismatch but does **not** establish verified labels: all four remain `verified=false`, manifest `text=null`, and the split remains unassigned. The mapping is phrase/segment-level; there are no word timestamps or independent forced-alignment results. The corrected v0.4 package remains outside Git and is not training-authorized.
+
+
+## R5 alignment and permission gate — authoritative
+
+R5 phrase-level review for each of the four VAD segments is recorded in the private manifest. Word-level timestamp values remain estimates and must not be used as training supervision. The current permission record is an owner/user attestation only. Keep all splits excluded until exact labels, sufficient multi-session data and purpose-specific rights evidence are complete.

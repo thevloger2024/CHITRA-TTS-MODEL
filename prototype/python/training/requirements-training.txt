@@ -1,3 +1,6 @@
 -r requirements-data.txt
-# Python 3.10/3.11 only. Install matching local PyTorch/torchaudio CUDA wheels first.
+# Python 3.10/3.11 only. Install a matching PyTorch/TorchAudio CPU or CUDA build first.
+# CPU builds are only for explicit --allow-cpu experiments; no speed guarantee is made.
+# Python 3.10/3.11 only. Install matching local PyTorch/TorchAudio CPU or CUDA wheels first.
+# Use CPU only for an explicit, unbenchmarked smoke experiment; CUDA requires a compatible NVIDIA GPU.
 TTS==0.22.0

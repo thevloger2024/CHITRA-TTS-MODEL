@@ -1,5 +1,4 @@
-"""Backend namespace intentionally contains no active provider.
+"""Explicitly selected local CHITRA synthesis backends."""
+from .coqui_vits import CoquiVitsBackend
 
-A future provider may be added only after a separate owner-approved model decision.
-"""
-__all__: list[str] = []
+__all__ = ["CoquiVitsBackend"]

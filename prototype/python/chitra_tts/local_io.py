@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 import tempfile
 from pathlib import Path
-from typing import Callable
+from typing import BinaryIO, Callable
 
 MAX_REFERENCE_TRANSCRIPT_CHARS = 4_000
 DEFAULT_MAX_AUDIO_BYTES = 20 * 1024 * 1024
@@ -80,5 +80,31 @@ def write_wav_atomically(
     except Exception:
         if temporary_path is not None:
             temporary_path.unlink(missing_ok=True)
+        raise
+    return destination
+
+ 
+def write_file_exclusively(
+    output_path: str | Path,
+    writer: Callable[[BinaryIO], None],
+) -> Path:
+    """Create a new file only; never truncate an existing file.
+
+    On writer failure, cleanup removes only the file created by this call.
+    """
+    destination = Path(output_path).expanduser()
+    created = False
+    try:
+        with destination.open("xb") as stream:
+            created = True
+            writer(stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except Exception:
+        if created:
+            try:
+                destination.unlink(missing_ok=True)
+            except OSError:
+                pass
         raise
     return destination

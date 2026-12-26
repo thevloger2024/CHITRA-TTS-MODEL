@@ -2,17 +2,19 @@
 from __future__ import annotations
 
 import asyncio
+import gc
 import hashlib
 import io
 import json
 import tempfile
 import unittest
 import wave
+import weakref
 from array import array
 from dataclasses import replace
 from pathlib import Path
 
-from chitra_tts import ProsodySettings
+from chitra_tts import PreparedHindiRequest, ProsodySettings
 from chitra_tts.contracts import VoiceAudio, VoiceStatus, VoiceUnavailableError
 from chitra_tts.inference import (
     InferenceEngine, InferenceMode, InferenceRequest, LocalRuntimeInfo,
@@ -36,6 +38,11 @@ class FakeBackend:
 
     def __init__(self, *, stream_enabled=True, chunks=None, audio=None, network_required=False):
         self._temporary = tempfile.TemporaryDirectory()
+        # Tie explicit temporary-directory cleanup to the fake backend lifetime.
+        # TemporaryDirectory's own finalizer warns when cleanup is only implicit.
+        # Ensure TemporaryDirectory.cleanup() runs before its own finalizer can
+        # emit ResourceWarning when a test backend is garbage-collected.
+        self._temporary_cleanup = weakref.finalize(self, self._temporary.cleanup)
         root = Path(self._temporary.name)
         weights = b"deterministic test-only model bytes"
         config = b'{"language":"hi-IN","test_only":true}'
@@ -79,6 +86,9 @@ class FakeBackend:
         self.close_calls = 0
         self.load_calls = 0
         self.unload_calls = 0
+        self.last_synthesis_request = None
+        self.last_stream_request = None
+        self.last_async_stream_request = None
 
     def status(self):
         return VoiceStatus(True, "ASSET-007", True, True, "test double only")
@@ -97,12 +107,14 @@ class FakeBackend:
 
     def synthesize(self, request):
         self.synthesis_calls += 1
+        self.last_synthesis_request = request
         return VoiceAudio(self.audio, "audio/wav", 24_000, 1)
 
     def stream(self, request):
         if not self.stream_enabled:
             raise AssertionError("stream called on a non-streaming test backend")
         self.stream_calls += 1
+        self.last_stream_request = request
         yield from self.chunks
 
     def stop(self):
@@ -110,11 +122,13 @@ class FakeBackend:
 
     def close(self):
         self.close_calls += 1
+        self._temporary_cleanup()
 
 
 class AsyncFakeBackend(FakeBackend):
     async def astream(self, request):
         self.async_stream_calls += 1
+        self.last_async_stream_request = request
         for chunk in self.chunks:
             await asyncio.sleep(0)
             yield chunk
@@ -198,11 +212,29 @@ class InferenceEngineTests(unittest.TestCase):
         self.assertGreaterEqual(result.metrics.synthesis_ms, 0.0)
         self.assertGreaterEqual(result.metrics.real_time_factor, 0.0)
         self.assertEqual(backend.synthesis_calls, 1)
+        self.assertIsInstance(backend.last_synthesis_request, PreparedHindiRequest)
+        self.assertIn("पच्चीस", backend.last_synthesis_request.text)
+        self.assertTrue(backend.last_synthesis_request.phoneme_words)
+
+    def test_inference_runs_the_canonical_hindi_frontend_once(self):
+        engine, backend = ready_engine()
+        original = engine._voice._frontend.process
+        calls = []
+
+        def counted_process(text, language="hi-IN"):
+            calls.append((text, language))
+            return original(text, language)
+
+        engine._voice._frontend.process = counted_process
+        engine.generate(InferenceRequest("मेरे पास २५ किताबें हैं।"))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][1], "hi-IN")
+        self.assertIsInstance(backend.last_synthesis_request, PreparedHindiRequest)
 
     def test_latin_and_romanized_hindi_tokens_are_rejected(self):
         engine, backend = ready_engine()
         for text in ("hello", "नमस्ते phone", "Namaste aap kaise hain"):
-            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "Hindi-only"):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "(?i)Hindi-only|देवनागरी हिन्दी"):
                 engine.generate(InferenceRequest(text))
         self.assertEqual(backend.synthesis_calls, 0)
 
@@ -248,7 +280,9 @@ class InferenceEngineTests(unittest.TestCase):
     def test_sync_stream_yields_ordered_pcm_and_first_audio_time(self):
         engine, backend = ready_engine()
         request = InferenceRequest(
-            "नमस्ते।", mode=InferenceMode.LOW_LATENCY_STREAM, request_id="stream-1"
+            "मेरे पास २५ किताबें हैं।",
+            mode=InferenceMode.LOW_LATENCY_STREAM,
+            request_id="stream-1",
         )
         chunks = list(engine.stream(request))
         self.assertEqual([chunk.sequence_index for chunk in chunks], [0, 1])
@@ -257,6 +291,9 @@ class InferenceEngineTests(unittest.TestCase):
         self.assertGreaterEqual(chunks[0].elapsed_ms, 0.0)
         self.assertEqual(backend.stream_calls, 1)
         self.assertEqual(backend.synthesis_calls, 0)
+        self.assertIsInstance(backend.last_stream_request, PreparedHindiRequest)
+        self.assertIn("पच्चीस", backend.last_stream_request.text)
+        self.assertTrue(backend.last_stream_request.phoneme_words)
 
     def test_stream_never_falls_back_to_complete_audio(self):
         backend = NoStreamingBackend()
@@ -304,6 +341,8 @@ class InferenceEngineTests(unittest.TestCase):
         self.assertGreaterEqual(chunks[0].elapsed_ms, 0.0)
         self.assertEqual(backend.async_stream_calls, 1)
         self.assertEqual(backend.synthesis_calls, 0)
+        self.assertIsInstance(backend.last_async_stream_request, PreparedHindiRequest)
+        self.assertTrue(backend.last_async_stream_request.phoneme_words)
 
     def test_async_stream_close_stops_provider(self):
         backend = AsyncFakeBackend()
@@ -328,6 +367,22 @@ class InferenceEngineTests(unittest.TestCase):
         self.assertFalse(engine.status().ready)
         self.assertEqual(backend.load_calls, 1)
         self.assertEqual(backend.unload_calls, 1)
+
+    def test_fake_backend_close_removes_temporary_artifacts(self):
+        backend = FakeBackend()
+        root = Path(backend.runtime.artifact_root)
+        self.assertTrue(root.is_dir())
+        backend.close()
+        self.assertFalse(root.exists())
+        self.assertEqual(backend.close_calls, 1)
+
+    def test_fake_backend_release_removes_temporary_artifacts(self):
+        backend = FakeBackend()
+        root = Path(backend.runtime.artifact_root)
+        self.assertTrue(root.is_dir())
+        del backend
+        gc.collect()
+        self.assertFalse(root.exists())
 
     def test_prosody_planning_does_not_require_backend_or_generate_audio(self):
         engine = InferenceEngine()

@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import math
-from dataclasses import replace
 
 from .contracts import (
     DEFAULT_VOICE_ASSET_ID,
@@ -20,6 +19,7 @@ from .prosody import ProsodyPlan, ProsodySettings, plan_prosody
 
 class VoiceKit:
     """Validate Hindi text, prepare it locally, and never select a fallback voice."""
+    """Validate Hindi text and pass normalized Hindi to an injected backend."""
 
     def __init__(
         self,
@@ -37,10 +37,11 @@ class VoiceKit:
             raise ValueError("max_audio_bytes must be a positive integer")
 
         self._backend = backend
+        self._backend = backend
+        self._frontend = HindiOnlyFrontend()
         self.voice_asset_id = voice_asset_id
         self.max_text_chars = max_text_chars
         self.max_audio_bytes = max_audio_bytes
-        self._hindi_frontend = HindiOnlyFrontend()
 
     def status(self) -> VoiceStatus:
         if self._backend is None:
@@ -71,13 +72,22 @@ class VoiceKit:
         if not isinstance(text, str) or not text.strip() or len(text) > self.max_text_chars:
             raise ValueError("Hindi text is empty, invalid or exceeds the configured limit.")
         result = self._hindi_frontend.process(text, "hi-IN")
+        """Run the same strict Hindi frontend used before every synthesis request."""
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("हिन्दी पाठ खाली नहीं हो सकता।")
+        if len(text) > self.max_text_chars:
+            raise ValueError("text exceeds the configured character limit")
+        result = self._frontend.process(text, "hi-IN")
+        if result.phonemes.unsupported_tokens:
+            tokens = ", ".join(result.phonemes.unsupported_tokens[:8])
+            raise ValueError("Hindi-only CHITRA केवल देवनागरी हिन्दी स्वीकार करता है: " + tokens)
         if not result.phonemes.complete:
-            unknown = ", ".join(result.phonemes.unsupported_tokens)
-            raise ValueError("हिन्दी उच्चारण तैयार नहीं हुआ: " + unknown)
+            raise ValueError("हिन्दी उच्चारण तैयार नहीं हुआ।")
         return result
 
     def plan_prosody(self, request: VoiceRequest) -> ProsodyPlan:
         """Plan pause/intonation/emotion metadata; this does not synthesize audio."""
+        """Plan pause, intonation and delivery metadata without generating audio."""
         self._validate(request)
         prepared = self.prepare_hindi_text(request.text)
         return plan_prosody(
@@ -88,17 +98,55 @@ class VoiceKit:
         )
 
     def synthesize(self, request: VoiceRequest) -> VoiceAudio:
+    def prepare_request(self, request: VoiceRequest) -> tuple[FrontendResult, PreparedHindiRequest]:
+        """Validate and prepare text exactly once for any local backend operation."""
         self._validate(request)
-        prepared = self.prepare_hindi_text(request.text)
+        frontend = self.prepare_hindi_text(request.text)
         model_request = PreparedHindiRequest(
-            text=prepared.normalized.normalized_text,
-            phoneme_words=tuple(word.ipa for word in prepared.phonemes.words),
+            text=frontend.normalized.normalized_text,
+            phoneme_words=tuple(word.ipa for word in frontend.phonemes.words),
             language="hi-IN",
             rate=request.rate,
             pitch=request.pitch,
             output_format=request.output_format,
             prosody=request.prosody,
         )
+            output_format="wav",
+            prosody=request.prosody,
+        )
+        return frontend, model_request
+
+    def synthesize(self, request: VoiceRequest) -> VoiceAudio:
+        """Prepare Hindi once, then pass only the stable model request to the provider."""
+        _, model_request = self.prepare_request(request)
+        return self._synthesize_prepared(model_request)
+
+    def _synthesize_prepared(self, model_request: PreparedHindiRequest) -> VoiceAudio:
+        """Synthesize a request produced by prepare_request without re-running G2P."""
+        if not isinstance(model_request, PreparedHindiRequest):
+            raise TypeError("model_request must be a PreparedHindiRequest")
+        if (
+            not isinstance(model_request.text, str)
+            or not model_request.text.strip()
+            or len(model_request.text) > self.max_text_chars
+            or model_request.language != "hi-IN"
+            or model_request.output_format != "wav"
+            or isinstance(model_request.rate, bool)
+            or not isinstance(model_request.rate, (int, float))
+            or not math.isfinite(model_request.rate)
+            or not 0.6 <= model_request.rate <= 1.6
+            or isinstance(model_request.pitch, bool)
+            or not isinstance(model_request.pitch, (int, float))
+            or not math.isfinite(model_request.pitch)
+            or not 0.7 <= model_request.pitch <= 1.4
+            or not isinstance(model_request.prosody, ProsodySettings)
+        ):
+            raise ValueError("Prepared Hindi model request is invalid")
+        if (
+            not isinstance(model_request.phoneme_words, tuple)
+            or any(not isinstance(word, str) or not word for word in model_request.phoneme_words)
+        ):
+            raise ValueError("Prepared Hindi phoneme metadata is invalid")
 
         status = self.status()
         if not status.ready:
@@ -111,7 +159,12 @@ class VoiceKit:
             raise VoiceUnavailableError("Provider audio output exceeds the size limit.")
         if audio.mime_type != "audio/wav":
             raise VoiceUnavailableError("Provider returned an unsupported audio format.")
-        if not 8_000 <= audio.sample_rate_hz <= 48_000 or audio.channels not in (1, 2):
+        if (
+            isinstance(audio.sample_rate_hz, bool)
+            or not isinstance(audio.sample_rate_hz, int)
+            or not 8_000 <= audio.sample_rate_hz <= 48_000
+            or audio.channels not in (1, 2)
+        ):
             raise VoiceUnavailableError("Provider returned invalid audio metadata.")
         return audio
 
@@ -130,7 +183,7 @@ class VoiceKit:
             raise ValueError("हिन्दी पाठ खाली नहीं हो सकता।")
         if len(request.text) > self.max_text_chars:
             raise ValueError("text exceeds the configured character limit")
-        if request.language not in SUPPORTED_LANGUAGES:
+        if not isinstance(request.language, str) or request.language not in SUPPORTED_LANGUAGES:
             raise ValueError("CHITRA केवल hi-IN हिन्दी इनपुट स्वीकार करता है।")
         if request.output_format != "wav":
             raise ValueError("version 1 supports WAV output only")
@@ -140,6 +193,11 @@ class VoiceKit:
             raise ValueError("rate must be finite and between 0.6 and 1.6")
         if isinstance(request.pitch, bool) or not isinstance(request.pitch, (int, float)):
             raise TypeError("pitch must be a number")
+            raise ValueError("rate must be a finite number")
+        if not math.isfinite(request.rate) or not 0.6 <= request.rate <= 1.6:
+            raise ValueError("rate must be finite and between 0.6 and 1.6")
+        if isinstance(request.pitch, bool) or not isinstance(request.pitch, (int, float)):
+            raise ValueError("pitch must be a finite number")
         if not math.isfinite(request.pitch) or not 0.7 <= request.pitch <= 1.4:
             raise ValueError("pitch must be finite and between 0.7 and 1.4")
         if not isinstance(request.prosody, ProsodySettings):

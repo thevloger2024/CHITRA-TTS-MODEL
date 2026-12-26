@@ -1,7 +1,8 @@
 # MARK 39 — CHITRA TTS MODEL Master Plan
 
 Snapshot: 2026-12-26  
-Status: Hindi-female VITS from-scratch training path approved and implemented as scripts; gated corpus import and actual training have not run; no checkpoint or synthesis backend exists.
+Status: the Hindi-female VITS-from-random-initialization training recipe is approved and its scripts exist; gated corpus import and actual training have not run; no checkpoint, inference adapter or speech-generation backend exists. Main CI run #85 passed; the owner's local Python 3.12.10 run passed 133/133 tests.
+Status: Hindi-female VITS-from-random-initialization recipe and scripts are present; gated corpus import and training have not run; no checkpoint or inference provider exists. The owner's PC has no reported NVIDIA GPU and no PyTorch in the Python 3.12 tools environment.
 
 ## 1. Mission
 Build a maintainable Hindi-first TTS engine that can run locally without hosted inference, has measurable speech quality, preserves the selected speaker identity only with required permission, and can later be evaluated for offline Android deployment. CHITRA is independent from MARK 37 JARVIS; JARVIS may consume a verified release later but is not the development workspace.
@@ -11,7 +12,9 @@ In scope: research, model/runtime comparison after owner approval, local text no
 
 Out of scope: hosted TTS, cloud inference, online speech-generation services, silent system-TTS fallback, unreviewed speaker cloning, private voice media in Git, Android app features unrelated to speech synthesis, and claims of a custom-trained model before one exists.
 
-**Current backend state:** No active model candidate, adapter, model downloader or inference runtime exists in active CHITRA source. IndicF5 was retired by owner decision on 2026-12-26. No alternative is selected.
+**Current model/runtime state:** DEC-019 selects a Hindi-female VITS-from-random-initialization training recipe using Coqui TTS 0.22.0 as the training toolkit and gated AI4Bharat Rasa Hindi-female neutral speech as a baseline corpus. This is not a pretrained checkpoint. No model has been trained, and a local Coqui VITS adapter exists as software infrastructure, but no trained checkpoint or active speech-generation runtime exists. Maya 2 Native remains research-only under DEC-018; IndicF5 remains retired.
+**Current model/runtime state:** DEC-019 selects a Hindi-female VITS-from-random-initialization training recipe using Coqui TTS 0.22.0 and the gated Rasa Hindi-female neutral corpus. This is not a pretrained checkpoint and no model has been trained. No concrete inference provider or speech-generation backend exists. Maya 2 Native remains research-only under DEC-018; IndicF5 remains retired under DEC-011.
+**Current inference-backend state:** No active model candidate, adapter, model downloader or inference runtime exists in active CHITRA source. IndicF5 was retired by owner decision on 2026-12-26. DEC-019 selects a VITS training recipe only; no checkpoint exists.
 
 ## 3. Development sequence
 
@@ -23,20 +26,30 @@ Exit: file tree and provenance are complete; no private media or model weights a
 Compile the CHITRA Python package. Run unit tests for the voice contract, fail-closed provider facade, reference-audio helper, WAV diagnostics and generic evaluation runner. Fake backends must remain labelled as test doubles, not synthesizers.
 Exit: CI passes on the supported Python matrix; tests do not require model weights or network access.
 
-### M2 — Select a future local model candidate
-This milestone is **BLOCKED pending a separate owner-approved decision**. Compare potential candidates against Hindi quality, reference-conditioning capability, complete local/offline inference, model/code/dataset terms, speaker rights, dependency closure, artifact size, desktop feasibility and Android feasibility. Do not restore IndicF5 or automatically substitute another provider.
+### M2 — Approve the first Hindi-female training recipe
+The VITS-from-random-initialization recipe is selected by DEC-019. Coqui TTS 0.22.0 is a training toolkit, not a pretrained voice checkpoint; AI4Bharat Rasa is a gated Hindi-female neutral baseline corpus, not ASSET-007. This approval does not approve third-party pretrained weights or a training run; DEC-020 separately approves only local adapter software, not a trained ASSET-007 model. Maya 2 Native remains a research-only comparison. Do not restore IndicF5 or silently add a fallback.
+Exit: training prerequisites, package compatibility, dataset access/rights, hardware plan, and a separately recorded run authorization are satisfied.
+
+### M3 — Gated dataset import and VITS training
+Use the pinned Rasa importer only after the owner accepts Hugging Face dataset terms and authenticates locally. Reject partial imports; verify source revision, metadata, audio hashes, licence, split integrity, transcript quality and training-use rights. Keep audio, transcripts and checkpoints private. The trainer pins Coqui TTS 0.22.0 and requires a separate Python 3.10/3.11 environment; the Python 3.12 contract-test environment must remain untouched. CPU mode is explicit and unbenchmarked; CUDA is unavailable on the latest owner-PC probe.
+Exit: a reproducible, provenance-recorded checkpoint from a fully accepted training corpus. This does not by itself create a usable inference backend or prove ASSET-007 similarity.
+The VITS-from-random-initialization recipe is selected by DEC-019. Coqui TTS 0.22.0 is the training toolkit, not a pretrained voice checkpoint; gated AI4Bharat Rasa Hindi-female neutral speech is the baseline corpus, not ASSET-007. This does not approve a training run or third-party pretrained weights; DEC-020 separately approves local adapter software only. Maya 2 Native remains a research-only comparison. Do not restore IndicF5 or add an automatic fallback.
+Exit: access, source-data rights, corpus validation, compatible isolated environment, hardware plan and separately authorized experiment are satisfied.
+### M2 — Select a deployable local inference backend
+The VITS training recipe selected by DEC-019 does not satisfy this inference-runtime milestone. This milestone remains **BLOCKED pending a separate owner-approved decision**. Compare potential candidates against Hindi quality, reference-conditioning capability, complete local/offline inference, model/code/dataset terms, speaker rights, dependency closure, artifact size, desktop feasibility and Android feasibility. Do not restore IndicF5 or automatically substitute another provider.
 Exit: a written decision names one candidate, source revision, licence/provenance gates, exact requirements and explicit owner approval. No downloads before this gate.
 
-### M3 — Controlled artifact acquisition and first offline inference
-Begin only after M2 approval. Verify source, access terms, model/code/data permissions, dependency closure, exact artifact revisions and SHA-256. Acquire artifacts deliberately, then demonstrate cold-start and synthesis with network disabled. Keep reference media/transcripts/outputs private.
-Exit: repeatable valid Hindi WAV generation in offline mode. This proves candidate inference only, not speaker similarity or release quality.
+### M3 — Gated dataset import and VITS training
+Import the pinned Rasa corpus only after the owner accepts Hugging Face access terms and authenticates locally. Reject partial imports; verify revision, licence, filters, transcripts, audio hashes, safe paths and train/validation/test splits. The trainer validates the complete local dataset before loading Coqui/Torch. Coqui TTS 0.22.0 requires Python >=3.9,<3.12, so use a separate Python 3.10/3.11 environment and retain Python 3.12 for contract tests. CPU execution is explicit and unbenchmarked; CUDA is blocked on the latest owner-PC probe.
+Exit: reproducible, provenance-recorded checkpoint from a rights-cleared accepted corpus. A checkpoint alone does not create an inference backend or prove ASSET-007 identity.
 
 ### M4 — Voice identity and speech-quality review
 Run the frozen Hindi corpus, blind listening and supporting objective diagnostics. Evaluate speaker identity separately from intelligibility, pronunciation and naturalness. Reject the candidate if identity or quality thresholds are not met.
 Exit: reviewed comparison report with fixed criteria and owner acceptance.
 
-### M5 — Hindi text front end
-Implement Unicode normalization, number/date/time expansion, punctuation segmentation, pronunciation dictionary and G2P. Build regression tests for conjuncts, schwa deletion, nukta, nasalization and mixed Hindi-English text.
+### M5 — Hindi-only text front end
+Implement and evaluate Devanagari Hindi (hi-IN) Unicode normalization, Hindi number/date/time expansion, punctuation segmentation, pronunciation lexicon and Hindi G2P. English, Hinglish, Romanized Hindi and other Indic language packs are outside the active product contract. Build regression tests for conjuncts, schwa deletion, nukta and nasalization.
+Implement and evaluate Devanagari Hindi (hi-IN) normalization, number/date/time expansion, punctuation segmentation, pronunciation lexicon and G2P. Romanized Hindi, Hinglish, English and other Indic language packs are outside the active product contract. Build regression tests for conjuncts, schwa deletion, nukta and nasalization.
 Exit: frozen Hindi pronunciation corpus passes.
 
 ### M6 — Robustness and prosody
@@ -47,9 +60,12 @@ Exit: metadata contracts pass; after backend approval, real-audio robustness and
 Profile target hardware and Android version before selecting ONNX or another runtime. Check the complete selected model graph, operators, ABI, packaging, memory, latency, thermal and offline startup. Quantize only after measuring quality changes.
 Exit: real target-device offline tests pass. Desktop tests do not satisfy this gate.
 
-### M8 — Optional speaker adaptation or custom training
-Consider only when a separately approved pretrained baseline demonstrably fails agreed thresholds. Obtain sufficient permission-cleared, transcribed and correctly split data. Preserve train/validation/held-out sets, checkpoint provenance and rollback.
-Exit: held-out tests show improvement without identity drift or reduced intelligibility. Training is never assumed or automatic.
+### M8 — ASSET-007 speaker adaptation
+After the distinct Rasa baseline exists and is evaluated, consider adaptation to ASSET-007 only when substantially more clean same-speaker recordings are permission-cleared, sentence-aligned and human-verified. Split by recording session; preserve held-out identity data and checkpoint rollback. The current short one-session pilot is not sufficient.
+Exit: independent held-out listening and objective evaluation show acceptable Hindi intelligibility, naturalness and speaker identity without leakage.
+### M8 — Adaptation to ASSET-007
+Consider only after the distinct Rasa baseline has been trained/evaluated and substantially more clean same-speaker ASSET-007 recordings are permission-cleared, sentence-aligned and human-verified. Split by recording session, preserve held-out identity data and retain checkpoint rollback. The current short one-session pilot is insufficient.
+Exit: independent held-out listening/evaluation confirms acceptable Hindi intelligibility, naturalness and speaker identity without leakage.
 
 ### M9 — Release and downstream integration
 Complete licences, privacy/security checks, provenance, reproducibility, benchmarks and rollback. Publish approved CHITRA model artifacts only after every release gate passes. Integrate into JARVIS only through its documented provider boundary and a separate reviewed change.
@@ -119,27 +135,97 @@ Final combined-branch verification: GitHub Actions run #56 passed the Python 3.1
 
 ## M2.1 — Owner-approved Hindi-female baseline training path (2026-12-26)
 
-The owner directed that the first model be Hindi-only and female; English and other languages are deferred. DEC-014 records this scope. The chosen first training route is VITS from random initialization, using only female Hindi neutral rows from AI4Bharat Rasa (CC-BY-4.0) and Coqui TTS 0.22.0 as an optional local training toolkit.
+The owner directed that the first model be Hindi-only and female; English and other languages are deferred. DEC-019 records this scope. The chosen first training route is VITS from random initialization, using only female Hindi neutral rows from AI4Bharat Rasa (CC-BY-4.0) and Coqui TTS 0.22.0 as an optional local training toolkit.
 
 The source repository is gated on Hugging Face. The owner must accept its access conditions and provide a local read token before audio can be imported. The importer pins a source revision, filters language/gender/style, creates a deterministic validation subset from train, preserves official test separately, and records SHA-256 hashes. Partial imports are rejected by the trainer.
+**Snapshot:** 2026-12-26  
+**Product:** Hindi (hi-IN), Devanagari only, local/offline synthesis.  
+**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**Source CI:** run #119 — Python 3.10 168/168 PASS; Python 3.12 168/168 PASS.
 
-The Rasa speaker is a separate studio female voice, not ASSET-007. It is suitable for a Hindi-female baseline, not for claiming owner voice identity. ASSET-007 adaptation requires additional clean, verified recordings from the same female speaker and separate session-disjoint evaluation.
+## Mission and current truth
 
-State: training path IMPLEMENTED in a feature branch; source import BLOCKED pending gated access; checkpoint NOT TRAINED; real inference NOT AVAILABLE. No hosted TTS API is used.
-## 2026-12-26 — Owner scope correction: Hindi only
+Build a genuine Hindi TTS model and private local inference path without hosted speech APIs or fallback voices. Preserve ASSET-007 identity and source rights. Do not claim completion from contracts, fake backends, metadata, or test WAVs.
 
-The active CHITRA language frontend is **Hindi (hi-IN) only**, accepting Devanagari input. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred. The earlier English dictionary was limited and the Romanized-Hindi fallback was approximate; exposing them would risk unreliable pronunciation. The current source reports Latin-script tokens in Hindi text as unsupported rather than guessing. Devanagari is shared across languages, so script detection alone does not prove the language is Hindi.
+Current facts:
+- Hindi-only text frontend, diagnostic G2P, VoiceKit/inference contracts, prosody metadata, WAV diagnostics, private VAD helper, Rasa integrity gate, VITS training entrypoint and local Coqui VITS adapter/CLI are in source.
+- DEC-019 selects VITS from random initialization for a Hindi-female-neutral **Rasa baseline**. Its gated data have not been imported; training has not run; no baseline checkpoint exists.
+- DEC-020 provides optional local Coqui TTS 0.22.0 adapter software for a **separate ASSET-007 checkpoint**. The adapter, private model-pack helper and synthesis CLI exist; no target checkpoint or model pack is present.
+- No genuine CHITRA WAV has been generated. Current adapter tests inject a fake synthesizer and test-only checkpoint bytes.
+- ASSET-007's private R5 pilot has four phrase-level reviews but 101 estimated word times, one session and only 34.29 seconds of VAD speech. It is not training-ready.
+- The owner's latest preflight reports Windows 11, Python 3.12.10 tools venv, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free storage, no NVIDIA GPU/`nvidia-smi`, no PyTorch in the current venv and no CUDA.
+- Coqui TTS 0.22.0 requires a separate Python 3.10/3.11 environment; native Windows installation remains unverified and CPU training unbenchmarked.
 
-M5 now focuses on Hindi normalization, lexicon coverage, schwa behavior, conjuncts, nukta, nasalization, native-speaker review and held-out pronunciation evaluation. Fresh CI is required for this Hindi-only source state; previous multilingual v2 CI is historical and does not validate these changes.
-## 2026-12-26 — Model-neutral inference orchestration foundation
+## Non-negotiable rules
 
-Added a provider-neutral Python inference façade for request validation, complete WAV structural checks, synthesis/real-time-factor metrics, optional ordered PCM streaming, first-audio timing, local runtime attestation and load/unload/stop lifecycle hooks. Streaming is pull-based and opt-in; it never falls back to complete generation.
+1. No hosted TTS API, cloud inference or silent Android/system-voice fallback.
+2. Do not download or add unapproved model weights/source/dependencies. No automatic model acquisition.
+3. Never present the Rasa female-neutral baseline as ASSET-007.
+4. Owner permission flags and evidence hashes are software gates only; they do not independently prove consent, legal rights or biometric identity.
+5. Keep recordings, exact transcripts, embeddings, permission evidence, tokens, checkpoints and generated private speech outside Git.
+6. Hindi-only product means Devanagari hi-IN. English, Hinglish and Romanized Hindi remain deferred.
+7. Only claim features supported by the selected model; the current VITS adapter rejects pitch, non-neutral emotion, breathing audio and streaming.
+8. Preserve completed source/history; maintain current requirements, registries, tree, changelog, audit and testing evidence.
+9. MARK 38 VAANI S2S and MARK 39 CHITRA TTS must never share code, data, weights, dependencies, private media or runtime services.
 
-The façade has no default provider and no model-specific dependency. It requires the existing ASSET-007 identity, offline-only status and rights-verification contract, plus a loaded runtime whose artifact manifest has a SHA-256 and whose adapter attests that all files were checked offline. The adapter—not the façade—must compute and verify those actual file hashes.
+## Milestones and gates
 
-State: source foundation IMPLEMENTED; CI verification pending. This is not a real TTS model and does not generate audio without an approved provider. M2 remains BLOCKED pending a separate written owner-approved model decision; M3 real local WAV inference remains BLOCKED until M2 passes.
+### M0 — Repository and evidence foundation
+State: IMPLEMENTED / TESTED. Maintain provenance, requirements, project rules, private-asset exclusions, branch/test history and repository separation.
+
+### M1 — Hindi frontend and provider contracts
+State: TESTED / PARTIAL. Maintain the dependency-free Hindi normalizer, G2P, fail-closed VoiceKit, inference contracts, WAV diagnostics, prosody metadata and fake-provider tests. Exit requires native-speaker G2P review and held-out pronunciation coverage.
+
+### M1.5 — ASSET-007 private intake
+State: PARTIAL. Keep the R5 source private. Complete human word-level alignment/forced alignment, record additional clean sessions, verify exact transcripts and review training/adaptation-specific permission. The present pilot cannot be split session-safely or used for training.
+
+### M2 — Rasa Hindi-female-neutral baseline data
+State: BLOCKED. Owner accepts gated AI4Bharat Rasa terms in their own Hugging Face account and authenticates locally. Import the pinned revision, reject partial imports and verify manifest, source hashes, transcript, license and train/validation/test isolation.
+
+### M3 — VITS baseline training
+State: RECIPE/SCRIPT IMPLEMENTED; NOT RUN. Install-test isolated Python 3.10/3.11 Coqui TTS 0.22.0 + matching PyTorch/TorchAudio. Keep Python 3.12 tools venv unchanged. Confirm hardware/runtime compatibility, rights and explicit experiment authorization before training. Save logs/checkpoints privately. Rasa output is a baseline speaker only.
+
+### M4 — ASSET-007 target-speaker training/adaptation
+State: BLOCKED. Define and implement a separate target-speaker adaptation/training workflow only after rights-cleared multi-session ASSET-007 recordings and exact labels exist. Preserve held-out sessions and evaluate identity separately from intelligibility/naturalness.
+
+### M5 — Local inference and model pack
+State: ADAPTER SOFTWARE IMPLEMENTED; REAL PACK BLOCKED. The Coqui adapter loads only a local ASSET-007 hi-IN Devanagari VITS pack with permission declaration and SHA-256 manifest. Create metadata/manifest only after a genuine authorized checkpoint exists. Validate metadata/manifest revision match, hashes, sample rate and runtime version before load.
+
+### M6 — Real speech and offline acceptance
+State: BLOCKED. Run real Coqui inference locally, generate non-empty PCM-16 WAV, verify network-disabled cold start, run Hindi corpus tests and owner listening. Current fake synthesizer tests are not evidence of real speech.
+
+### M7 — Natural voice controls
+State: PARTIAL. Rate scaling, pause insertion and loudness gain are implemented in the adapter. Pitch shift, emotion conditioning, breath synthesis and streaming are currently rejected/unsupported. Add only after model support and objective/listening validation.
+
+### M8 — Native Android tester
+State: BLOCKED / PLANNED. Native Kotlin + Jetpack Compose; Liquid Glass only. Start after desktop model/inference passes. Prove complete graph portability, artifact integrity, airplane-mode cold start, memory/latency/thermal performance and physical POCO M6 5G playback. No fake audio.
+
+### M9 — Security and model release
+State: PLANNED. Verify code/model/data licences, speaker rights, privacy, provenance, reproducibility, model hashes, human quality, rollback and owner approval before any artifact release or JARVIS integration.
+
+DEC-020 authorizes a local-only Coqui VITS inference adapter for a separately prepared, rights-cleared ASSET-007 hi-IN checkpoint. Backend source, local model-pack manifest helper and permission declaration template are merged in main through PR #25. The adapter does not load a Rasa baseline speaker as the target voice.
+
+Current execution status: main CI run #115 passes 162/162 dependency-free tests on Python 3.10 and 3.12. Backend tests use a fake synthesizer; the Coqui runtime/model pack was not executed. No ASSET-007 acoustic checkpoint exists and no real WAV has been generated. The existing 34.29-second ASSET-007 pilot with unverified transcript drafts is not training-ready. Do not start training or report model quality until the required larger verified dataset, session-safe split, permission evidence and local compute are available.
+## Current-state reconciliation — 2026-12-26
+
+The authoritative milestone snapshot is [ROADMAP.md](ROADMAP.md); current host facts and commands are in [TRAINING_INFRASTRUCTURE.md](TRAINING_INFRASTRUCTURE.md). Historical appended notes below are retained for audit and may describe superseded intermediate states. The active language contract is Devanagari Hindi (hi-IN) only. DEC-019's VITS recipe is approved, but Rasa import/training have not run. The owner's Python 3.12 `.venv-training` is for contracts/tools; the pinned TTS 0.22.0 recipe requires a separate Python 3.10/3.11 venv. The owner PC reports no NVIDIA GPU and no PyTorch in the current venv. No checkpoint, real WAV synthesis or inference provider exists.
 
 
-## Inference orchestration CI result — 2026-12-26
+## EthioDeploy status-only control surface — DEC-021
 
-GitHub Actions run #59 passed the compile and dependency-free contract-test jobs on Python 3.10 and Python 3.12 for PR #14. The model-neutral orchestration source is now TESTED. Actual speech generation, stream latency, provider artifact verification, ASSET-007 review and local-device inference remain BLOCKED until an approved real provider is implemented.
+EthioDeploy is used only for a small health/status process, not the TTS backend. The repository-root `main.py` starts a Python-standard-library server on `0.0.0.0:$PORT`; it exposes only `/healthz` and `/v1/status`, rejects write methods, and never accepts text/audio or model artifacts. The status response permanently reports synthesis unavailable. This gives the owner a deployable service-health endpoint without changing CHITRA's local/offline inference rule. The owner must connect the GitHub account and create the EthioDeploy project; deployment is not yet claimed.
+## Current local backend status — 2026-12-26
+
+PR #25 merged the local Coqui TTS 0.22.0 VITS adapter and offline Hindi WAV CLI. The implementation is software infrastructure only: it loads a locally supplied ASSET-007 checkpoint after the Hindi-only model config, permission declaration and model artifact SHA-256 manifest pass. No cloud API, model downloader or speaker fallback exists.
+
+The active synthesis runtime remains NONE. No ASSET-007 checkpoint or complete permission-evidence pack is available in this repository session, and the private pilot still contains 34.29 seconds from one session with word-level alignment not yet verified. The Rasa Hindi-female-neutral baseline is a separate speaker, not the target voice. No actual neural inference or generated sample has been tested.
+
+
+## Latest CI and runtime state — 2026-12-26
+
+Main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` adds local VITS pack/manifest hardening. Actions run #119 passed compile and 168/168 dependency-free contract tests on Python 3.10 and 3.12. The local Coqui VITS adapter/CLI remain software-only until an approved ASSET-007 pack and compatible local runtime are supplied. No trained target checkpoint or genuine generated WAV is available; the active synthesis runtime remains NONE.
+## Testing and acceptance policy
+
+Main CI run #119 passed 168 dependency-free tests on Python 3.10 and 168 on Python 3.12. These tests verify source contracts, fake-synthesizer behavior, model-pack/path/hash gates and synthetic fixture handling. They do not install Coqui/PyTorch, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
+
+The project is complete only when real Hindi audio is generated offline from a permitted target checkpoint, passes held-out and human review, and clears speaker/data/privacy/release checks.

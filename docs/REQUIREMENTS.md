@@ -1,159 +1,22 @@
-# CHITRA Requirements Register
+# CHITRA Requirements Register — Canonical Current State
 
-State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exists; TESTED = named tests passed; VERIFIED = end-to-end evidence reviewed; BLOCKED = a prerequisite is absent; RETIRED = intentionally removed by owner decision.
+**Project:** MARK 39 — CHITRA TTS MODEL  
+**Current main head:** `ac77047f2be369d1363f38a878aaba808fecb52f` (documentation update follows source commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`)  
+**Latest source CI:** GitHub Actions run #123 — Python 3.10: **175/175 PASS**; Python 3.12: **175/175 PASS**; compile passed on both.
 
-| ID | Requirement | Current state | Evidence / acceptance |
-|---|---|---|---|
-| CHI-001 | Maintain an independent MARK 39 repository and preserve source provenance | IMPLEMENTED | Project registry, source index and change audit |
-| CHI-002 | Future runtime TTS must operate locally without hosted inference | PLANNED | Airplane-mode cold-start and network-denial test after a backend is approved |
-| CHI-003 | No hosted TTS API or silent cloud/system-voice fallback | TESTED (contract) | VoiceKit rejects a provider that is not offline-only; future provider still requires network-trace evidence |
-| CHI-004 | Preserve ASSET-007 identity; reject a mismatched provider | TESTED | Generic provider contract tests pass; real provider verification remains blocked |
-| CHI-005 | Keep private source audio, transcript, keys and generated private speech out of public Git | IMPLEMENTED as repository policy | Ignore rules and repository/artifact scan still required |
-| CHI-006 | Require explicit speaker permission and candidate licence acknowledgement | BLOCKED | No backend is active; keep rights gates mandatory for any future model |
-| CHI-007 | Evaluate IndicF5 as first Hindi reference-conditioning candidate | RETIRED | Owner instruction 2026-12-26; model-specific adapter, runtime, downloads and integration removed from active source |
-| CHI-008 | Preserve research, architecture, risk, roadmap and test evidence | IMPLEMENTED | Imported JARVIS TTS research snapshot and append-only historical logs |
-| CHI-009 | Maintain reproducible Python contracts and dependency-free tests | TESTED (prior baseline) | Prior main CI run 51915616345 passed 44 tests on Python 3.10 and 3.12; this removal change requires fresh CI |
-| CHI-010 | Produce valid Hindi WAV from an approved local candidate | BLOCKED | No active synthesis backend; future end-to-end WAV and listening evidence required |
-| CHI-011 | Measure Hindi intelligibility, pronunciation, naturalness and speaker similarity separately | PLANNED | Frozen corpus and predeclared listening protocol; no real samples exist |
-| CHI-012 | Add Hindi normalization, G2P and pronunciation dictionary | PLANNED | Unit and regression corpus |
-| CHI-013 | Test long-form, chunk seams, cancellation, malformed audio and reliability | PLANNED | Stress and soak report after backend selection |
-| CHI-014 | Prove inference with network disabled | BLOCKED | No inference backend is currently selected |
-| CHI-015 | Evaluate Android runtime only after desktop candidate passes | BLOCKED | No active model candidate; ABI/operator/build/device evidence must follow model approval |
-| CHI-016 | Publish approved model artifacts only after release gates pass | PLANNED | Provenance, licence, privacy, tests and owner release approval |
-| CHI-017 | Consider fine-tuning/custom training only if measurable baseline failure justifies it | PLANNED | Permission-cleared dataset, held-out comparison and rollback |
-| CHI-018 | Update plan, registries, tree, changelog, audit and test history with changes | IMPLEMENTED as governance | Same-change-set review |
-| CHI-019 | Provide the former IndicF5-bound Windows synthesis GUI | RETIRED | GUI and candidate-bound workflow removed; no synthesis GUI currently exists |
-| CHI-020 | Prepare a short local speaker-reference clip without timbre-altering filters and require its exact transcript | IMPLEMENTED | Reference helper and local FFmpeg script remain; owner checks transcript correctness |
-| CHI-021 | Provide former root-level Windows model setup/start entrypoints | RETIRED | Root setup/start scripts and candidate-specific launch scripts removed |
-| CHI-022 | Provide local objective diagnostics for PCM WAV files without claiming speaker similarity | TESTED | Standard-library diagnostics and six synthetic-signal tests retained |
-| CHI-023 | Maintain a frozen Hindi text-only evaluation corpus | IMPLEMENTED | 12 Hindi cases; text inputs only, no generated audio |
-| CHI-024 | Select future model candidates against ASSET-007 requirements | BLOCKED | Historical assessment is archived; no active candidate is selected |
-| CHI-025 | Run a Hindi evaluation corpus through an injected permitted offline backend | TESTED (fake-backend CI only) | Generic runner creates temporary WAV/report fixtures with a fake backend; no real synthesis is claimed |
-| CHI-026 | Provide a truthful owner testing procedure | IMPLEMENTED | TESTING_RUNBOOK.md now covers contracts/helpers and states that real synthesis is unavailable |
-| CHI-027 | Bind the ASSET-007 transcript to the exact selected source recording and crop | IMPLEMENTED | Local SHA-256/source-stat/path/crop fingerprint invalidates stale preparation state |
-| CHI-028 | Verify the retired pinned IndicF5 model files before inference | RETIRED | Candidate-specific model-integrity module and downloader removed |
-| CHI-029 | Deliver native Android tester in Kotlin + Jetpack Compose | PLANNED | Gradle source, successful APK build, emulator and physical-device install |
-| CHI-030 | Enforce Liquid Glass as the only UI style | PLANNED | Screen-by-screen review against docs/ARCHITECTURE.md |
-| CHI-031 | Keep future inference/model loading/audio processing local/offline | PLANNED | Manifest/dependency audit plus cold start and repeated synthesis under airplane mode |
-| CHI-032 | Preserve ASSET-007 as sole target identity with no fallback | PLANNED | Locked identity path; missing prerequisites block synthesis |
-| CHI-033 | Integrate a complete future approved model graph into an Android-capable runtime | BLOCKED | No approved model candidate; complete graph and reference conditioning must later run locally |
-| CHI-034 | Import/package a future approved versioned model pack with checksum verification | PLANNED | Exact source, revision, files, sizes and SHA-256 manifest defined after candidate approval |
-| CHI-035 | Provide local Hindi text input, generation, playback, private WAV history and diagnostics | PLANNED | Native UI/instrumented tests and real local synthesis; fake-backend tests are not acceptance |
-| CHI-036 | Build and deliver a test APK without committing large/private model assets | PLANNED | Successful APK, size report and install evidence |
-| CHI-037 | Validate on POCO M6 5G and retain broad Android compatibility | PLANNED | Actual device/API/build/runtime, latency/RAM/storage/thermal and offline evidence |
-| CHI-038 | Select and approve a replacement local TTS candidate before adding implementation | BLOCKED pending owner decision | Written decision must review Hindi fit, speaker conditioning, licence/provenance, offline/runtime feasibility and resource needs |
+## Status definitions
 
-## Canonical extension requirements (unique IDs; 2026-12-26)
+- **IMPLEMENTED:** source or documented policy exists.
+- **TESTED:** the named compile/unit/contract/helper tests passed. This does not mean neural inference works.
+- **PARTIAL:** source exists but an acceptance criterion is incomplete.
+- **PLANNED:** not implemented.
+- **BLOCKED:** a prerequisite is absent.
+- **RETIRED:** intentionally removed by owner decision.
+- **VERIFIED:** reserved for real end-to-end evidence on target hardware with genuine model weights. No neural CHITRA model is currently VERIFIED.
 
-| ID | Requirement | Current state | Evidence / acceptance |
-|---|---|---|---|
-| CHI-039 | Provide deterministic Unicode text normalization and punctuation-preserving sentence segmentation without external runtime services | TESTED | Hindi/English and script-routing unit tests in the Python 3.10/3.12 CI matrix |
-| CHI-040 | Expand supported-locale common numbers, decimals, percentages, dates, times, currency markers and symbols | TESTED (documented formats only) | Regression cases; ambiguous formats and locale-specific gaps are explicit |
-| CHI-041 | Provide Hindi Devanagari G2P starter rules and curated pronunciation overrides | PARTIAL / TESTED | Lexicon and grapheme regression tests; full schwa/phonology and native-speaker review remain pending |
-| CHI-042 | Provide explicit starter English pronunciation lookup and report unknown words | PARTIAL / TESTED | Limited dictionary and unsupported-token cases; not full English G2P |
-| CHI-043 | Provide locale routing and custom lexicon extension without claiming unimplemented speech languages | TESTED (frontend only) | Locale-specific routing/normalization tests; no TTS synthesis claim |
-| CHI-040 | Expand Hindi common numbers, decimals, percentages, dates, times, currency markers and symbols | TESTED (documented formats only) | Regression cases for hi-IN; ambiguous formats remain explicit |
-| CHI-041 | Provide Hindi Devanagari G2P starter rules and curated pronunciation overrides | PARTIAL / TESTED | Lexicon and grapheme regression tests; full schwa/phonology and native-speaker review remain pending |
-| CHI-042 | Provide explicit starter English pronunciation lookup and report unknown words | DEFERRED (Hindi-only scope) | English starter dictionary removed from active runtime due incomplete pronunciation coverage |
-| CHI-043 | Provide Hindi-only routing and custom Hindi lexicon extension | TESTED (frontend only; fresh CI pending) | Active registry exposes hi-IN only; other locales are not runtime-supported |
-| CHI-044 | Keep language preparation independent from selected voice/model and never pass IPA without an approved input contract | IMPLEMENTED / TESTED | VoiceKit request contract remains unchanged; IPA is diagnostic metadata |
-| CHI-045 | Prepare a private local voice dataset from VAD segments with safe paths, hashes and transcript-verification gate | TESTED (local helper) | `chitra_tts/private_dataset.py`; focused unit suite and FFmpeg local smoke test |
-| CHI-046 | Bind exact human-verified transcript text to each clip; never promote an unverified draft | BLOCKED for verified labels | Four draft entries remain unverified; phrase-level mapping is not word-level forced alignment |
-| CHI-047 | Keep the one-session pilot out of training until sufficient data, leakage-safe splits, permission and model gates pass | BLOCKED | 34.29 seconds from one session; no split, no training authorization, no active backend |
-| CHI-048 | Improve Hindi G2P regressions for schwa, conjuncts, nukta and nasalization | PARTIAL / TESTED | Lexical and rule regression tests pass; native-speaker and held-out gold review pending |
-| CHI-049 | Convert common Romanized Hindi conservatively and preserve ambiguous/unsupported tokens | PARTIAL / TESTED | Common-form lexicon and fallback tests; spellings remain ambiguous and approximate |
-| CHI-050 | Provide starter Marathi, Bengali and Tamil text-to-IPA packs with explicit partial status | PARTIAL / TESTED | Basic script/G2P regression tests; locale phonology, lexicons and native-speaker review incomplete |
-| CHI-051 | Prevent Hindi/English number verbalization from being borrowed for Marathi/Bengali/Tamil without locale rules | TESTED | Regression tests confirm unsupported locales preserve numeric forms and warn |
-| CHI-049 | Convert common Romanized Hindi conservatively and preserve ambiguous/unsupported tokens | DEFERRED (Hindi-only scope) | Romanized-Hindi transliterator removed from active runtime because fallback spellings were approximate |
-| CHI-050 | Provide starter Marathi, Bengali and Tamil text-to-IPA packs with explicit partial status | DEFERRED (Hindi-only scope) | No Marathi, Bengali or Tamil pack is exposed by the active runtime registry |
-| CHI-051 | Prevent Hindi/English number verbalization from being borrowed for Marathi/Bengali/Tamil without locale rules | DEFERRED (Hindi-only scope) | No non-Hindi locale is active in this milestone |
-| CHI-052 | Keep all frontend processing dependency-free/offline and IPA separate from provider requests | TESTED (source contract) | Standard-library-only modules; no hosted API, model or download added |
-| CHI-053 | Provide a read-only candidate-neutral host inventory for Python, CPU, RAM, storage, NVIDIA GPU and PyTorch/CUDA | IMPLEMENTED / TESTED | `training_preflight.py` and Python 3.10/3.12 CI tests |
-| CHI-054 | Keep optional audio/data/training utilities isolated from the dependency-free TTS contract package | IMPLEMENTED | Separate `requirements-training-tools.txt`; base `pyproject.toml` dependencies remain empty |
-| CHI-055 | Pin a compatible PyTorch/CUDA/TorchAudio stack only after model/runtime approval and host inspection | BLOCKED | Requires named candidate, OS/interpreter/driver compatibility and official version pairing |
-| CHI-056 | Verify permission-cleared dataset, data sufficiency, storage, reproducible splits and held-out evaluation before training | BLOCKED | Private owner-controlled multi-session corpus and explicit training rights/evaluation record required |
+## Canonical requirements
 
-## Verification and scope notes
-
-- The v2 language feature revision passed its Python 3.10 and 3.12 CI checks. This is code/unit-test evidence only; native-speaker quality, complete language coverage and generated speech are not verified.
-- The training-preflight feature revision passed its Python 3.10 and 3.12 CI checks. The owner's actual host/GPU was not inspected by this CI job.
-- No model candidate, synthesis backend, checkpoint, real TTS inference, speaker-similarity result, Android build or training run is claimed.
-
-## Natural voice and prosody requirements added 2026-12-26
-
-| ID | Requirement | Initial state | Evidence / acceptance |
-|---|---|---|---|
-| CHI-057 | Carry validated loudness and emotion controls in the model-independent voice request while preserving existing rate/pitch controls | TESTED | ProsodySettings validation and VoiceRequest backward-compatible defaults |
-| CHI-058 | Produce deterministic sentence-level prosody metadata with exact source-text preservation and punctuation-aware intonation | TESTED | 12 focused unit tests; Python 3.10/3.12 repository CI |
-| CHI-059 | Plan adjustable natural pauses at commas, clauses, sentences, lines and paragraph breaks | TESTED as metadata | Pause-position/duration and scaling tests; actual silence insertion remains backend-dependent |
-| CHI-060 | Provide opt-in breath-placement metadata without synthesizing or claiming natural breath audio | TESTED as metadata | Disabled-by-default markers and long-segment/paragraph tests; actual breath audio remains BLOCKED |
-| CHI-061 | Verify human-like acoustic quality and audible pitch/speed/loudness/emotion control with an approved local backend and human review | BLOCKED | Approved backend, real offline Hindi WAV, listening review and reproducible quality evidence required |
-
-## Natural voice verification update — 2026-12-26
-
-- CHI-057 through CHI-060 are tested at the request/metadata-contract level.
-- GitHub Actions run #48 verified the earlier 11-test version on Python 3.10 and 3.12; the 12-test CRLF-corrected version is verified separately in TESTING_HISTORY after run #54.
-- CHI-061 remains BLOCKED. Source CI does not synthesize speech or verify audible naturalness, real breathing, ASSET-007 similarity, or acoustic emotion/pitch/loudness effects.
-
-## Combined-branch verification update — 2026-12-26
-
-- After synchronizing with current main, GitHub Actions run #56 on merge commit d68ae4d3fc6641fe2ddcc1e8d8d2beef8e440188 passed both Python 3.10 and 3.12 compile/unit-test jobs.
-- CHI-057 through CHI-060 remain TESTED at source/metadata-contract level; CHI-061 remains BLOCKED until approved local inference and human listening validation.
-
-## Hindi-female first-model requirements — 2026-12-26
-
-| ID | Requirement | Current state | Evidence / acceptance |
-|---|---|---|---|
-| CHI-042 | First deliverable is Hindi-only female neutral-speech model; defer English and other languages | IMPLEMENTED as owner scope | DEC-014 and Hindi-female training document |
-| CHI-043 | Acquire only licence-cleared Hindi female neutral speech from pinned Rasa revision | BLOCKED | Importer exists; owner must accept gated Hugging Face conditions and authenticate |
-| CHI-044 | Keep train, validation and held-out test splits separate; record audio hashes and provenance | IMPLEMENTED in importer; execution pending | Local manifest and separate metadata files after full import |
-| CHI-045 | Train VITS from random initialization with grapheme coverage for Hindi script | IMPLEMENTED as training script; NOT RUN | Local Coqui recipe; checkpoint and held-out tests required |
-| CHI-046 | Cover vowels, consonants, matras, nukta forms, nasal marks, conjuncts and barakhadi prompts | IMPLEMENTED as inventory/script | Unit tests and real acoustic coverage still require verification |
-| CHI-047 | Keep Rasa baseline speaker separate from ASSET-007 and never claim identity equivalence | IMPLEMENTED as pipeline guard/documented gate | Separate speaker provenance and later target-speaker adaptation |
-| CHI-048 | Keep dataset files, transcripts, tokens, checkpoints and logs outside public Git | IMPLEMENTED as repository policy | Ignore rules plus repository/artifact scan |
-
-## Verification and scope notes
-
-- The v2 language feature revision passed its Python 3.10 and 3.12 CI checks. This is code/unit-test evidence only; native-speaker quality, complete language coverage and generated speech are not verified.
-- The training-preflight feature revision passed its Python 3.10 and 3.12 CI checks. The owner's actual host/GPU was not inspected by this CI job.
-- No model candidate, synthesis backend, checkpoint, real TTS inference, speaker-similarity result, Android build or training run is claimed.
-
-
-## Owner language scope correction — 2026-12-26
-
-DEC-017 supersedes the active multilingual direction recorded in DEC-015. Only Hindi (hi-IN) in Devanagari is active. English, Romanized Hindi, Hinglish, Marathi, Bengali and Tamil are deferred rather than presented as working languages. Latin tokens embedded in Hindi text must be reported as unsupported. Fresh Python 3.10/3.12 CI is required for this reduced source state; earlier v2 CI is not evidence for the current Hindi-only code.
-## Inference engine requirements added 2026-12-26
-
-| ID | Requirement | Initial state | Evidence / acceptance |
-|---|---|---|---|
-| CHI-038 | Provide deterministic Unicode text normalization and punctuation-preserving sentence segmentation without external runtime services | IMPLEMENTED; CI pending | Unit tests for NFC, Devanagari digits, whitespace and sentence segments |
-| CHI-039 | Expand common Hindi/English numbers, decimals, percentages, ISO dates, clock times and currency markers using locale-aware rules | IMPLEMENTED; CI pending | Regression tests for Hindi/English and Indian grouping; ambiguous formats remain outside v1 |
-| CHI-040 | Provide Hindi Devanagari grapheme-to-IPA starter rules and reviewed common-word overrides | PARTIAL IMPLEMENTATION; CI pending | Unit tests plus future native-speaker/phonetics review; full schwa deletion and lexicon remain pending |
-| CHI-041 | Provide English pronunciation lookup without guessing unsupported words | PARTIAL IMPLEMENTATION; CI pending | Starter lexicon tests; unsupported Latin words must be returned explicitly |
-| CHI-042 | Provide an extensible locale/lexicon path for mixed and future multilingual input without claiming unimplemented language support | IMPLEMENTED; CI pending | Locale routing and custom-lexicon tests; each new locale needs its own rules and corpus |
-| CHI-043 | Keep language preparation independent from the selected voice/model and do not pass IPA to a backend without an approved input contract | IMPLEMENTED by separation | No synthesis backend exists; integration requires a separate reviewed adapter change |
-
-## Language frontend verification update — 2026-12-26
-
-- CHI-038 text normalization and sentence segmentation: TESTED by the Python 3.10/3.12 CI matrix.
-- CHI-039 common number, date/time, currency, decimal and percent expansion: TESTED by the Python 3.10/3.12 CI matrix. Coverage is limited to the documented v1 formats.
-- CHI-040 Hindi IPA: PARTIAL IMPLEMENTATION; starter mapping unit tests pass, but full Hindi phonology and native-speaker/phonetics review remain pending.
-- CHI-041 English IPA: PARTIAL IMPLEMENTATION; starter dictionary and unknown-word reporting tests pass, but complete English lexicon/G2P is not claimed.
-- CHI-042 language routing/custom lexicon extension: basic routing tests pass. Additional language packs are not implemented or claimed.
-- CHI-043 model/voice independence: IMPLEMENTED in the optional frontend API; IPA is not implicitly passed to a TTS backend.
-- Evidence: GitHub Actions run #28, 54/54 tests passed on Python 3.10 and 3.12. See LOGS/TESTING_HISTORY.md.
-
-## Transcript and training status — 2026-12-26
-
-| Requirement | Updated state | Evidence |
-|---|---|---|
-| CHI-040 — Exact transcript for each clip | BLOCKED for verified labels; provisional owner-supplied draft preserved | Private dataset stores draft separately; `text` remains null and all four `verified` flags remain false |
-| CHI-041 — Training-ready permission-cleared corpus | BLOCKED | One 34.29-second session, four coarse VAD windows, no session split, no training-specific rights re-review and no approved model candidate |
-
-No training run has been started. These states must not be changed to TESTED/VERIFIED based solely on draft text or audio-file format checks.
-## Hindi-only product requirements
-
-| ID | Requirement | Current state | Evidence / acceptance |
+| ID | Requirement | State | Evidence / remaining acceptance |
 |---|---|---|---|
 | CHI-044 | Accept Devanagari Hindi only; reject English, Hinglish, Romanized Hindi and other scripts/locales | TESTED (CI source/contracts) | HindiOnlyFrontend, strict hi-IN contract and negative-script unit tests |
 | CHI-045 | Run Hindi normalization and G2P through VoiceKit before every model-backend call | TESTED (fake-backend contract only) | VoiceKit.prepare_hindi_text and PreparedHindiRequest include normalized Hindi plus Hindi phoneme words |
@@ -172,3 +35,217 @@ These requirements describe a model-neutral interface. They do not change CHI-03
 ## Inference engine verification update — 2026-12-26
 
 CHI-044 through CHI-048 passed the model-neutral contract compile/unit-test matrix in GitHub Actions run #59 on Python 3.10 and 3.12. State: TESTED at the orchestration-contract level. This is not evidence of actual TTS synthesis, first-audio latency on hardware, streaming audio quality or offline model execution; the corresponding real-provider acceptance remains BLOCKED.
+
+## External candidate research — DEC-018
+
+| ID | Requirement | Current state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-062 | Evaluate an owner-proposed external Hindi TTS candidate as a research-only comparison without changing CHITRA's Hindi-only product or in-house model direction | PARTIAL / DOCUMENT SCREEN COMPLETE; acquisition BLOCKED | Maya 2 Native public-source assessment is recorded in `docs/RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md`; owner-PC hardware, ASSET-007 rights, immutable checkpoint pinning, full license/data review and explicit adoption decision remain pending |
+
+DEC-018 authorizes research-only screening. It does not satisfy CHI-038, select a synthesis runtime, authorize downloads or establish real inference.
+
+
+## Local VITS backend requirements — 2026-12-26
+
+- **Backend software:** Implement a local Coqui VITS provider behind InferenceEngine, with no hosted API or automatic downloads. State: IMPLEMENTED; fresh CI evidence pending.
+- **Speaker gate:** Accept only ASSET-007 with separate owner/training/inference rights declaration. State: IMPLEMENTED as a fail-closed metadata gate; independent provenance review remains required.
+- **Artifact gate:** Verify local config, checkpoint, metadata and permission-file hashes before model load. State: IMPLEMENTED; tamper tests added.
+- **Real speech:** Require an actual ASSET-007 trained checkpoint and local runtime. State: BLOCKED; no such checkpoint was available in this session.
+- **Model controls:** Rate scaling and punctuation pauses are supported by this adapter; pitch shifting, non-neutral emotion, breathing audio and streaming are explicitly not supported.
+
+
+## CLI invocation requirement — 2026-12-26
+
+A local CLI must accept Hindi Devanagari text or a UTF-8 text file, load only the approved local ASSET-007 VITS bundle, emit validated WAV and never overwrite an existing output. Source and unit tests added; end-to-end CLI execution remains blocked until the local model pack exists.
+| CHI-001 | Independent MARK 39 identity and provenance | IMPLEMENTED | Project registry and rules. |
+| CHI-002 | Local/offline future inference; no hosted TTS or silent fallback | POLICY / GATE | Real backend needs airplane-mode and network-denial evidence. |
+| CHI-003 | Fail closed on speaker identity, rights and provider readiness | TESTED (contracts) | Fake-provider tests only; no real identity verification. |
+| CHI-004 | Private voice assets never enter public Git | POLICY IMPLEMENTED | Continue tracked-file scans; keep media, transcript, keys, embeddings and checkpoints private. |
+| CHI-005 | Model/data/code terms and speaker-use permission | BLOCKED | ASSET-007 evidence is user-attested, not independently verified. |
+| CHI-006 | IndicF5 active integration | RETIRED | Backend, downloader, integrity checker and GUI removed. |
+| CHI-007 | Preserve upstream research and audit trail | IMPLEMENTED | JARVIS TTS research/provenance and append-only logs retained. |
+| CHI-008 | Dependency-free Python compile/unit test baseline | TESTED | Current main tests will be reconciled to run #91; PR run #90 passed 139 tests on 3.10 and 3.12. |
+| CHI-009 | Real Hindi WAV from an approved local model | BLOCKED | Local backend adapter source exists; no trained ASSET-007 checkpoint or genuine output. |
+| CHI-010 | Separate intelligibility, pronunciation, naturalness and speaker similarity measures | PLANNED | Needs generated samples and human listening. |
+| CHI-011 | Hindi Unicode, punctuation and numeric/date/time/currency normalization | TESTED | Hindi-only source tests pass; documented formats only. |
+| CHI-012 | Long-form, chunk-seam, cancellation and soak tests | BLOCKED | Contracts exist; real audio runtime absent. |
+| CHI-013 | Offline inference proof | BLOCKED | No model loaded or executed. |
+| CHI-014 | Android runtime/app | BLOCKED | No app source, APK or device inference. |
+| CHI-015 | Weights/checkpoint release gate | PLANNED | No artifact exists; provenance/privacy/quality/owner review required. |
+| CHI-016 | ASSET-007 custom training/adaptation | BLOCKED | Insufficient one-session pilot and no word-level labels/rights re-review. |
+| CHI-017 | Requirements, registries, tree, changelog, tests and audit upkeep | IMPLEMENTED as governance | This reconciliation updates canonical records. |
+| CHI-018 | Former IndicF5 Windows tester and setup scripts | RETIRED | Candidate-specific flow removed. |
+| CHI-019 | Private source/crop-bound reference-audio preparation | IMPLEMENTED | Local helper and SHA source/crop fingerprint; transcript still needs human exactness. |
+| CHI-020 | PCM WAV objective diagnostics | TESTED | Synthetic signal tests only; not speech-quality evaluation. |
+| CHI-021 | Frozen Hindi text evaluation corpus | IMPLEMENTED | 12 text-only prompts; not audio or generated speech. |
+| CHI-022 | Real inference candidate/runtime selection | BLOCKED | VITS training recipe is not a deployable inference runtime; Maya remains research-only. |
+| CHI-023 | Generic evaluation runner | TESTED (fake backend) | Uses test doubles and temporary audio only. |
+| CHI-024 | Owner runbook/listening scorecard | IMPLEMENTED | Explains the no-checkpoint/no-active-runtime state. |
+| CHI-025 | ASSET-007 source/crop/transcript fingerprint binding | IMPLEMENTED as utility | Fingerprint exists; content verification still pending. |
+| CHI-026 | Hindi-only Devanagari scope | IMPLEMENTED / TESTED | English, Hinglish, Romanized Hindi and other languages deferred. |
+| CHI-027 | Hindi G2P and reviewed pronunciation lexicon | PARTIAL / TESTED | Conservative rules/lexicon; schwa, broad coverage and native-speaker review remain. |
+| CHI-028 | VoiceKit Hindi frontend and fail-closed request | TESTED (fake backend) | PreparedHindiRequest contract; adapter source exists, but no approved target checkpoint or real inference. |
+| CHI-029 | Dependency-free/offline text frontend; IPA separate from model selection | TESTED | Python standard library; no external API. |
+| CHI-030 | Natural rate/pitch/loudness/emotion controls | TESTED as metadata | No audible controls verified. |
+| CHI-031 | Pause, intonation and breath markers | TESTED as metadata | Breath markers optional; no breath audio or waveform modulation. |
+| CHI-032 | Audible naturalness / target-speaker review | BLOCKED | Backend adapter code exists; no trained target checkpoint or genuine output. |
+| CHI-033 | Inference request and lifecycle contract | TESTED | Unit tests/fake provider. |
+| CHI-034 | WAV structural validation | TESTED as contract | No model-generated WAV. |
+| CHI-035 | PCM streaming/chunk/cancellation contract | TESTED as contract | No real streaming runtime. |
+| CHI-036 | Synthesis timing/RTF/first-audio metrics | FIELDS IMPLEMENTED; MEASUREMENTS BLOCKED | No real model/device metrics. |
+| CHI-037 | Offline runtime/checksum attestation | CONTRACT IMPLEMENTED; REAL ADAPTER BLOCKED | No model loader/provider. |
+| CHI-038 | First target: Hindi female neutral | IMPLEMENTED as owner scope | No other language/speaker in this first milestone. |
+| CHI-039 | Private VAD dataset preparation, manifest and audio checks | TESTED locally | R5 zip integrity/checksums pass; 4 segments total 34.29s. |
+| CHI-040 | Phrase-level transcript review against VAD clips | PARTIAL — REVIEW RECORDED | R5 manifest marks all four phrases reviewed. |
+| CHI-041 | Word-level alignment for training | BLOCKED | 101 estimated timestamps are not forced alignment or training labels. |
+| CHI-042 | Multi-session corpus and session-disjoint split | BLOCKED | One 36.6s recording; all train/val/test splits excluded. |
+| CHI-043 | VITS random-initialization Hindi-female-neutral training recipe | IMPLEMENTED as script; NOT RUN | DEC-019; no checkpoint. |
+| CHI-044 | Gated Rasa source import with female/neutral/Hindi filters | BLOCKED | Owner must accept HF conditions and authenticate locally. |
+| CHI-045 | Train/validation/test metadata and source hashes | IMPLEMENTED in importer; EXECUTION PENDING | No full corpus import. |
+| CHI-046 | Rasa dataset integrity validation | IMPLEMENTED; TESTED with fixtures | Checks pinned revision/licence/filters, manifest, splits, text, safe paths, WAV format and SHA-256; never tests private Rasa audio. |
+| CHI-047 | Rasa held-out test kept out of training | IMPLEMENTED / TESTED | Validator rejects test_split_used_for_training=true. |
+| CHI-048 | Hindi grapheme inventory/barakhadi recording prompts | IMPLEMENTED as code/script | Acoustic coverage and native-speaker review pending. |
+| CHI-049 | Rasa baseline speaker remains separate from ASSET-007 | POLICY IMPLEMENTED | No identity equivalence claimed. |
+| CHI-050 | Private audio/transcripts/keys/checkpoints kept out of Git | POLICY IMPLEMENTED | Private archives inspected locally only. |
+| CHI-051 | Read-only training host inventory | TESTED as utility | Owner PC/GPU/driver/RAM/storage not inspected. |
+| CHI-052 | Separate optional training/audio/monitoring dependencies | IMPLEMENTED | Base package stays dependency-light. |
+| CHI-053 | Pin PyTorch/TorchAudio/CUDA only after host check | BLOCKED | No target workstation report. |
+| CHI-054 | Training-specific permission/provenance acceptance | BLOCKED | User-attested permission alone is insufficient. |
+| CHI-055 | R5 cleaned master/segments WAV integrity | TECHNICAL CHECK PASS | Clean derivative 24k mono PCM16, zero full-scale samples; source master itself has full-scale peaks. |
+| CHI-056 | First VITS baseline training | BLOCKED | No gated dataset import, training run or checkpoint. |
+| CHI-057 | VITS baseline quality/held-out evaluation | PLANNED | Only after checkpoint and split verification. |
+| CHI-058 | ASSET-007 separate adaptation with more same-speaker audio | BLOCKED | Requires more sessions, exact transcripts, rights and held-out listening. |
+| CHI-059 | Android Kotlin + Jetpack Compose | PLANNED | No source/build. |
+| CHI-060 | Liquid Glass-only Android design | POLICY DOCUMENTED; UI NOT BUILT | No visual implementation. |
+| CHI-061 | Offline Android model pack and artifact verification | PLANNED | No selected export/runtime. |
+| CHI-062 | APK build/install and POCO M6 5G checks | BLOCKED | No APK or device tests. |
+| CHI-063 | Maya 2 Native external research screen | PARTIAL — DOCS ONLY | No download or inference; not adopted. |
+| CHI-064 | Private R5 TTS execution pack provenance | ARCHIVED / VERIFIED INTEGRITY | 55 text seeds and old smoke scripts are historical, not active runtime. |
+| CHI-065 | MARK 38/39 repository separation | AUDIT PASS | No direct cross-repo import/runtime link or identical tracked blob detected; see separate audits. |
+| CHI-066 | Canonical unique requirement IDs and current status | IMPLEMENTED as governance | This register is canonical; historical IDs in old logs are archival. |
+| CHI-067 | EthioDeploy deployment may expose health/status metadata only; no speech input, uploads, hosted synthesis or cloud inference | IMPLEMENTED / TESTED (local service tests) | `deployment/ethiodeploy/status_service.py`; only GET/HEAD health/status routes; write methods rejected; no text/audio storage; actual EthioDeploy deployment remains owner-authorized and pending |
+
+## Current truth
+
+- The owner's local run on commit `0e0b786` passed compileall and 133/133 tests on Python 3.12.10; it predates the later Rasa dataset validator and its new tests. It also emitted `ResourceWarning` messages from fake-backend temporary directories.
+- Latest main commit `65f07f0` compiled successfully in CI, but run #91 failed on one case-sensitive test assertion in `test_held_out_test_cannot_be_marked_as_training_data`. The validator raised the intended held-out-data error; the test regex did not match its initial capital letter. A PR branch changes the assertion to case-insensitive and adds deterministic temporary-directory cleanup tests; its CI is pending.
+- DEC-019 selects a Hindi-female-neutral VITS-from-random-initialization training recipe. The gated Rasa corpus has not been imported; the trainer has not run; no checkpoint exists.
+- The active synthesis runtime is NONE. No genuine CHITRA speech WAV, voice match, real-time streaming output, audible naturalness result, Android inference or APK has been verified.
+- The private R5 ASSET-007 package is kept outside Git. Phrase-level transcript review is recorded; word timestamps are estimates and permission is user-attested only. The pilot is not training-ready.
+
+## Historical ID note
+
+Earlier development batches reused some CHI numbers across sections and recorded multilingual experiments later superseded by the Hindi-only scope. This table is the only canonical current register. Old CHI references in append-only logs are historical, not current identifiers. IDs in this table are unique.
+
+## Project boundary
+
+MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Code, datasets, recordings, transcripts, weights, dependencies, runtime services, private assets and development logs must remain separate.
+
+
+## Local backend requirements — 2026-12-26
+
+| ID | Requirement | Current status | Evidence / blocker |
+|---|---|---|---|
+| CHI-067 | Local Hindi VITS backend adapter for ASSET-007 | IMPLEMENTED; CI tested | Coqui TTS 0.22.0 adapter behind InferenceEngine; local files only. |
+| CHI-068 | Verify ASSET-007 permission and local model-file checksums before loading | IMPLEMENTED; contract tested | Permission declaration and SHA-256 manifest checks; user attestation still needs independent rights/provenance review. |
+| CHI-069 | Offline Hindi text/text-file to WAV CLI with no-overwrite output | IMPLEMENTED; CI tested | CLI uses local adapter and exclusive output creation; actual run awaits a real model pack. |
+| CHI-070 | Generate genuine ASSET-007 Hindi speech and validate quality | BLOCKED | No trained target checkpoint or installed local inference runtime; current 34.29-second one-session pilot is insufficient and word alignment remains unverified. |
+| ID | Requirement | State |
+|---|---|---|
+| CHI-001 | Independent MARK 39 identity, provenance and repository | IMPLEMENTED |
+| CHI-002 | Local/offline inference only; no hosted TTS, telemetry, remote voice or silent fallback | POLICY / RELEASE GATE |
+| CHI-003 | Fail closed when required voice, rights, model, runtime or artifact checks fail | TESTED with contracts/fake backend |
+| CHI-004 | ASSET-007 is the sole target voice; never substitute another speaker | POLICY / CONTRACT TESTED; acoustic identity unverified |
+| CHI-005 | Keep recordings, transcripts, permissions, embeddings, tokens, checkpoints and generated speech out of public Git | POLICY IMPLEMENTED |
+| CHI-006 | Verify speaker rights and model/data/code terms before use | BLOCKED; owner-attested evidence is not independent review |
+| CHI-007 | Preserve source research, provenance and audit history | IMPLEMENTED |
+| CHI-008 | Compile and test dependency-free Python source | TESTED: run #123, 175/175 on Python 3.10 and 175/175 on Python 3.12 |
+| CHI-009 | Generate real Hindi speech from an approved local model | BLOCKED; no trained ASSET-007 checkpoint/model pack |
+| CHI-010 | Evaluate intelligibility, pronunciation, naturalness, prosody and speaker identity separately | PLANNED / BLOCKED until genuine WAV exists |
+| CHI-011 | Normalize Hindi Unicode, supported numbers, dates, time, currency and punctuation | TESTED for regression cases |
+| CHI-012 | Long-form synthesis, chunk seams, cancellation and soak tests | PARTIAL contract only; real-audio acceptance blocked |
+| CHI-013 | Prove cold-start offline inference with network disabled | BLOCKED; no model loaded |
+| CHI-014 | Build native Android Kotlin/Compose tester and offline model graph | PLANNED / BLOCKED |
+| CHI-015 | Release checkpoints only after provenance, rights, privacy, quality and owner approval | RELEASE GATE |
+| CHI-016 | Adapt/train an ASSET-007 voice with sufficient verified multi-session data | BLOCKED; present pilot insufficient |
+| CHI-017 | Maintain requirements, registries, tree, changelog, tests and audit | IMPLEMENTED as governance |
+| CHI-018 | Keep IndicF5 backend, downloader, setup and GUI retired | RETIRED by owner decision |
+| CHI-019 | Prepare a private source/crop-bound reference sample without timbre-altering filters | IMPLEMENTED as local utility; transcript review remains |
+| CHI-020 | Perform objective PCM WAV diagnostics without claiming speech quality or identity | TESTED as utility/contract |
+| CHI-021 | Maintain a frozen Hindi text evaluation corpus | IMPLEMENTED; text prompts only |
+| CHI-022 | Select the ASSET-007 inference runtime | PARTIAL: Coqui VITS 0.22.0 adapter exists; trained target pack absent |
+| CHI-023 | Run evaluation only against an injected approved backend | TESTED with fake backend only |
+| CHI-024 | Provide owner runbook and listening-review scorecard | IMPLEMENTED |
+| CHI-025 | Bind reference preparation to exact source/crop fingerprint | IMPLEMENTED as utility |
+| CHI-026 | Accept Devanagari Hindi hi-IN only; reject English, Hinglish, Romanized Hindi and other scripts | TESTED in frontend/backend contracts |
+| CHI-027 | Provide Hindi G2P for nukta, aspiration, retroflex/dental, conjuncts, nasalization and schwa | PARTIAL; native-speaker and held-out review required |
+| CHI-028 | Run Hindi frontend before backend calls | TESTED with fake backend |
+| CHI-029 | Keep normalization and IPA metadata local and distinct from model identity | IMPLEMENTED / TESTED |
+| CHI-030 | Carry rate, pitch, loudness and emotion settings through provider-neutral request | TESTED as contract; audible support is backend-specific |
+| CHI-031 | Plan punctuation pauses, intonation and optional breath markers | TESTED as metadata only |
+| CHI-032 | Verify audible naturalness, prosody, breath and speaker similarity with human listening | BLOCKED; no real output |
+| CHI-033 | Validate complete/streaming request IDs, locale, rate, pitch and output options | TESTED as contracts |
+| CHI-034 | Validate PCM-16 WAV framing, sample rate, channels and metadata | TESTED as contracts; no model WAV |
+| CHI-035 | Provide ordered PCM streaming without silent complete-WAV fallback | TESTED at orchestration layer; Coqui adapter has no streaming |
+| CHI-036 | Measure synthesis time, output duration, real-time factor and first-audio latency | FIELDS IMPLEMENTED; real measurement blocked |
+| CHI-037 | Require loaded-state, verified manifest and no-network runtime attestation | CONTRACT IMPLEMENTED; model load unverified |
+| CHI-038 | First training target is Hindi female neutral only | IMPLEMENTED as owner scope |
+| CHI-039 | Prepare private VAD dataset with manifest, safe paths, format and hashes | TESTED; R5 archive integrity checked |
+| CHI-040 | Review each VAD clip against exact transcript at phrase level | PARTIAL: all four R5 phrases marked reviewed |
+| CHI-041 | Provide exact word-level transcript alignment for training | BLOCKED: 101 R5 word times are estimates/not-for-training |
+| CHI-042 | Require sufficient multi-session data and session-disjoint splits | BLOCKED: one 36.6-second source recording |
+| CHI-043 | Provide VITS-from-random-init Hindi-female-neutral baseline training recipe | IMPLEMENTED as script; not run |
+| CHI-044 | Import pinned, gated Rasa Hindi female-neutral data after owner accepts access conditions | BLOCKED; no authenticated import |
+| CHI-045 | Create separate train/validation/test metadata and source hashes | IMPLEMENTED in importer; real run pending |
+| CHI-046 | Validate Rasa provenance, licence, filters, manifest, text, paths, WAV and SHA-256 before training | TESTED with generated fixtures |
+| CHI-047 | Keep held-out Rasa test data out of training | TESTED via negative integrity test |
+| CHI-048 | Cover Hindi graphemes, nukta, matras, conjuncts and barakhadi in training inventory | IMPLEMENTED as code; acoustic coverage not tested |
+| CHI-049 | Keep Rasa baseline speaker separate from ASSET-007 | POLICY IMPLEMENTED |
+| CHI-050 | Keep private media, transcripts, credentials and checkpoints outside Git | POLICY IMPLEMENTED |
+| CHI-051 | Provide read-only host inventory for OS, Python, CPU, RAM, storage, GPU and CUDA | TESTED; host report recorded |
+| CHI-052 | Separate optional training/audio/monitoring dependencies from base package | IMPLEMENTED |
+| CHI-053 | Use isolated Python 3.10/3.11 environment for Coqui TTS 0.22.0 | Compatibility guard TESTED; Windows install unverified |
+| CHI-054 | Review training/adaptation-specific speaker rights and provenance | BLOCKED |
+| CHI-055 | Verify R5 cleaned master and VAD segment WAV integrity | TECHNICAL CHECK PASS; not transcript/identity approval |
+| CHI-056 | Run VITS baseline training and save reproducible checkpoints | BLOCKED; gated corpus/host environment absent |
+| CHI-057 | Evaluate baseline on held-out Hindi audio and human listening | PLANNED / BLOCKED until checkpoint |
+| CHI-058 | Adapt separate ASSET-007 voice only with more clean recordings and rights | BLOCKED |
+| CHI-059 | Build native Android Kotlin + Jetpack Compose application | PLANNED |
+| CHI-060 | Use Liquid Glass as the only Android design language | POLICY DOCUMENTED; UI not built |
+| CHI-061 | Package local model artifacts with versions and verified checksums | MODEL-PACK TOOL IMPLEMENTED; no real pack |
+| CHI-062 | Build/install APK and validate POCO M6 5G airplane-mode inference | BLOCKED; no app/APK |
+| CHI-063 | Keep Maya 2 Native research-only unless a separate adoption decision is made | PARTIAL docs only; no download/integration |
+| CHI-064 | Archive R5 TTS execution pack as historical material | IMPLEMENTED as disposition |
+| CHI-065 | Keep MARK 38 VAANI and MARK 39 CHITRA fully separate | AUDIT PASS on public tracked Git trees |
+| CHI-066 | Maintain one unique canonical requirements register | IMPLEMENTED by this register |
+| CHI-067 | Implement local Coqui VITS adapter for approved ASSET-007 pack | TESTED with fake synthesizer; real model absent |
+| CHI-068 | Require owner/training/inference permission declaration for ASSET-007 pack | TESTED as metadata gate; not legal verification |
+| CHI-069 | Verify model manifest identity/revision and required file SHA-256 | TESTED with synthetic model-pack fixtures |
+| CHI-070 | Create local model metadata/manifest without downloading/uploading weights | TESTED; manifest helper only |
+| CHI-071 | Provide Hindi CLI using local ASSET-007 pack and text/text-file input | TESTED as helper; end-to-end generation blocked |
+| CHI-072 | Reject backend capabilities not implemented: pitch, emotion, breathing and streaming | TESTED with fake synthesizer |
+| CHI-073 | Write mono PCM-16 WAV and never overwrite existing output | TESTED with CLI tests |
+| CHI-074 | Install/test Coqui TTS 0.22.0 and matching PyTorch/TorchAudio on owner Windows host | BLOCKED; separate venv not installed/validated |
+| CHI-075 | Require human review of real target-speaker identity from generated audio | BLOCKED; no target checkpoint/output |
+| CHI-076 | Normalize Rasa training transcripts into spoken Hindi before metadata creation | IMPLEMENTED / TESTED by training-text regression suite |
+| CHI-077 | Restrict VITS training alphabet to Devanagari and allowed Hindi punctuation | IMPLEMENTED / TESTED; held-out acoustic coverage pending |
+| CHI-078 | Keep canonical status, requirements and latest CI evidence synchronized | IMPLEMENTED as this update |
+
+## Current engineering truth
+
+- The Hindi-only frontend, training-text normalizer, G2P metadata, VoiceKit, prosody planner, local audio helpers, Rasa importer/integrity gate, VITS baseline trainer, local Coqui VITS adapter, model-pack creator and CLI source exist.
+- Main CI run #123 passed compile and 175 unit/contract tests on Python 3.10 and 175 on Python 3.12. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
+- The Rasa import path now normalizes numbers/punctuation into spoken Devanagari Hindi before writing metadata, rejects Latin/Hinglish/other scripts, and uses a Devanagari-only training alphabet.
+- DEC-019's VITS training recipe uses gated AI4Bharat Rasa Hindi female-neutral data as a separate baseline speaker. The corpus has not been imported and training has not run.
+- The local ASSET-007 adapter accepts a separate owner-attested, checksum-verified local Hindi VITS pack. No real ASSET-007 checkpoint or approved pack is available. The Rasa baseline must never be passed off as ASSET-007.
+- The private R5 ASSET-007 archive passed ZIP integrity and all 23 listed checksums. Four VAD phrases are phrase-reviewed; 101 word times are estimates/not-for-training. One source recording and 34.29 seconds of VAD speech are insufficient for target adaptation/training.
+- The owner-PC preflight reports Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free storage, no NVIDIA GPU/`nvidia-smi`, and no PyTorch/CUDA in the current tools venv. Coqui TTS 0.22.0 needs an isolated Python 3.10/3.11 environment; Windows installation is unverified.
+- The active loaded synthesis runtime remains **NONE**. No genuine CHITRA-generated Hindi WAV, audible naturalness result, ASSET-007 speaker match, Android app or APK has been verified.
+
+## Permission and identity boundary
+
+The local permission JSON is an owner-attestation and private-evidence-hash declaration. It does not independently establish identity, consent, legal rights or model provenance. Human/source review remains mandatory. Model-pack metadata can label a checkpoint ASSET-007; only valid source records and owner listening/identity review can support that claim.
+
+## Project separation
+
+MARK 38 is VAANI S2S; MARK 39 is CHITRA TTS. Never share code, datasets, recordings, transcripts, embeddings, checkpoints, dependencies, runtimes or development logs between them.

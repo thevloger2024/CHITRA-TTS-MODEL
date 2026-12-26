@@ -3,6 +3,8 @@
 The lexicon handles reviewed word-level exceptions. The fallback maps Hindi
 graphemes and drops only word-final inherent schwa; medial schwa decisions
 remain provisional and require a larger reviewed Hindi pronunciation lexicon.
+The lexicon handles common reviewed words. Fallback grapheme rules are
+conservative; medial schwa and regional readings need native-speaker review.
 """
 from __future__ import annotations
 
@@ -33,15 +35,46 @@ class PhonemeResult:
         return " | ".join(word.ipa for word in self.words if word.ipa)
 
 
-_HI_OVERRIDES = {
+_WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[\u0900-\u097f]+")
+_VIRAMA = "्"
+_NUKTA = "़"
+_MATRAS = {
+    "ा": "aː", "ि": "ɪ", "ी": "iː", "ु": "ʊ", "ू": "uː",
+    "ृ": "ɾɪ", "े": "eː", "ै": "ɛː", "ो": "oː", "ौ": "ɔː",
+}
+_VOWELS = {
+    "अ": "ə", "आ": "aː", "इ": "ɪ", "ई": "iː", "उ": "ʊ", "ऊ": "uː",
+    "ऋ": "ɾɪ", "ॠ": "ɾiː", "ऌ": "lɪ", "ए": "eː", "ऐ": "ɛː",
+    "ओ": "oː", "औ": "ɔː",
+}
+_CONSONANTS = {
+    "क": "k", "ख": "kʰ", "ग": "ɡ", "घ": "ɡʱ", "ङ": "ŋ",
+    "च": "t͡ʃ", "छ": "t͡ʃʰ", "ज": "d͡ʒ", "झ": "d͡ʒʱ", "ञ": "ɲ",
+    "ट": "ʈ", "ठ": "ʈʰ", "ड": "ɖ", "ढ": "ɖʱ", "ण": "ɳ",
+    "त": "t̪", "थ": "t̪ʰ", "द": "d̪", "ध": "d̪ʱ", "न": "n",
+    "प": "p", "फ": "pʰ", "ब": "b", "भ": "bʱ", "म": "m",
+    "य": "j", "र": "ɾ", "ल": "l", "व": "ʋ", "श": "ʃ",
+    "ष": "ʂ", "स": "s", "ह": "ɦ", "ळ": "ɭ",
+    "क़": "q", "ख़": "x", "ग़": "ɣ", "ज़": "z", "फ़": "f",
+    "ड़": "ɽ", "ढ़": "ɽʱ", "क़": "q", "ख़": "x", "ग़": "ɣ",
+    "ज़": "z", "फ़": "f", "ड़": "ɽ", "ढ़": "ɽʱ",
+}
+
+_HI_IPA = {
     "नमस्ते": "nə.məs.t̪eː",
+    "नमस्कार": "nə.məs.kaːɾ",
     "भारत": "bʱaː.ɾət̪",
     "कमल": "kə.məl",
-    "हिंदी": "ɦɪ̃n.d̪iː",
+    "नमक": "nə.mək",
+    "लगभग": "ləɡ.bʱəɡ",
+    "हिंदी": "ɦɪn.d̪iː",
+    "हिन्दी": "ɦɪn.d̪iː",
     "पानी": "paː.niː",
     "धन्यवाद": "d̪ʱən.jə.ʋaːd̪",
     "कृपया": "kɾɪ.pə.jaː",
     "अच्छा": "ət͡ʃːʰaː",
+    "अच्छी": "ət͡ʃːʰiː",
+    "अच्छे": "ət͡ʃːʰeː",
     "शुक्रिया": "ʃʊ.kɾɪ.jaː",
     "आवाज़": "aː.ʋaːz",
     "किताब": "kɪ.t̪aːb",
@@ -63,6 +96,14 @@ _HI_OVERRIDES = {
     "नमक": "nə.mək",
     "लगभग": "ləɡ.bʱəɡ",
     "प्रश्न": "pɾəʃ.nə",
+    "प्रश्न": "pɾəʃ.nə",
+    "ज़मीन": "zə.miːn",
+    "लड़का": "ləɽ.kaː",
+    "लड़की": "ləɽ.kiː",
+    "समय": "sə.məj",
+    "विकास": "ʋɪ.kaːs",
+    "सुंदर": "sʊn.d̪əɾ",
+    "कमरा": "kəm.ɾaː",
     "शक्ति": "ʃək.t̪ɪ",
     "विद्यालय": "ʋɪd̪.jaː.ləj",
     "पुस्तक": "pʊs.t̪ək",
@@ -133,18 +174,15 @@ _NUKTA = "़"
 _VIRAMA = "्"
 _NASAL_MARKS = {"ं", "ँ"}
 _WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[\u0900-\u097f]+")
+}
 
 
 def _orthographic_units(word: str) -> tuple[str, ...]:
-    """Split a Devanagari word into orthographic akshara-like clusters."""
+    """Split Devanagari words into akshara-like clusters, retaining virama."""
     units: list[str] = []
     index = 0
     while index < len(word):
-        char = word[index]
-        if char.isspace():
-            index += 1
-            continue
-        cluster = char
+        cluster = word[index]
         index += 1
         if index < len(word) and word[index] == _NUKTA:
             cluster += word[index]
@@ -161,7 +199,7 @@ def _orthographic_units(word: str) -> tuple[str, ...]:
         if index < len(word) and word[index] in _MATRAS:
             cluster += word[index]
             index += 1
-        if index < len(word) and word[index] in _NASAL_MARKS | {"ः"}:
+        if index < len(word) and word[index] in ("ं", "ँ", "ः"):
             cluster += word[index]
             index += 1
         units.append(cluster)
@@ -187,65 +225,52 @@ def _hindi_ipa(word: str) -> str:
     if word in _HI_OVERRIDES:
         return _HI_OVERRIDES[word]
 
+def _rule_ipa(word: str) -> str:
     output: list[str] = []
     index = 0
     while index < len(word):
         char = word[index]
-        consonant_key = char
-        if index + 1 < len(word) and char + word[index + 1] in _CONSONANTS:
-            consonant_key = char + word[index + 1]
+        key = char
+        if index + 1 < len(word) and word[index + 1] == _NUKTA:
+            key += _NUKTA
             index += 1
-        if consonant_key in _CONSONANTS:
-            output.append(_CONSONANTS[consonant_key])
+        if key in _CONSONANTS:
+            syllable = _CONSONANTS[key]
             index += 1
             if index < len(word) and word[index] in _MATRAS:
-                output.append(_MATRAS[word[index]])
+                syllable += _MATRAS[word[index]]
                 index += 1
             elif index < len(word) and word[index] == _VIRAMA:
                 index += 1
             else:
-                output.append("ə")
+                syllable += "ə"
+            output.append(syllable)
             continue
         if char in _VOWELS:
             output.append(_VOWELS[char])
             index += 1
             continue
-        if char in _NASAL_MARKS:
-            next_char = word[index + 1] if index + 1 < len(word) else ""
-            nasal = _homorganic_nasal(next_char) if char == "ं" else ""
-            if nasal:
-                output.append(nasal)
-            elif output:
+        if char in ("ं", "ँ"):
+            if output:
                 output[-1] += "̃"
+            else:
+                output.append("̃")
             index += 1
             continue
         if char == "ः":
             output.append("h")
-            index += 1
-            continue
-        if char in ("\u200c", "\u200d", "ऽ"):
-            index += 1
-            continue
-        if char in _MATRAS:
-            # A free-standing matra is not a valid grapheme for this G2P path.
-            return ""
         index += 1
 
-    # Conservative general rule: delete only the final inherent schwa.
-    # Medial schwa exceptions belong in the reviewed Hindi word lexicon above.
-    if output and output[-1] == "ə":
-        output.pop()
-    return ".".join(output)
+    if output and output[-1].endswith("ə"):
+        output[-1] = output[-1][:-1]
+    return ".".join(item for item in output if item)
 
 
 class PhonemeGenerator:
-    """Hindi-only pronunciation metadata with conservative schwa handling."""
+    """Hindi-only pronunciation metadata with explicit uncertainty reporting."""
 
     def __init__(self, lexicon: dict[str, str] | None = None) -> None:
-        self._lexicon = {
-            unicodedata.normalize("NFC", word): ipa
-            for word, ipa in _HI_OVERRIDES.items()
-        }
+        self._lexicon = dict(_HI_IPA)
         for word, ipa in (lexicon or {}).items():
             self.register_lexicon("hi-IN", {word: ipa})
 
@@ -256,10 +281,18 @@ class PhonemeGenerator:
             raise ValueError("गैर-खाली हिन्दी उच्चारण शब्दकोश आवश्यक है।")
         for word, ipa in entries.items():
             if not isinstance(word, str) or not word.strip() or not re.fullmatch(r"[\\u0900-\\u097f]+", word.strip()):
+            if (
+                not isinstance(word, str)
+                or not word.strip()
+                or not re.fullmatch(r"[\u0900-\u097f]+", word.strip())
+            ):
                 raise ValueError("शब्दकोश में केवल देवनागरी हिन्दी शब्द रखें।")
             if not isinstance(ipa, str) or not ipa.strip():
                 raise ValueError("हर हिन्दी शब्द के लिए IPA मान आवश्यक है।")
             self._lexicon[unicodedata.normalize("NFC", word.strip())] = ipa.strip()
+
+    def available_languages(self) -> tuple[str, ...]:
+        return tuple(LANGUAGE_PACKS)
 
     def phonemize(self, text: str, language: str = "hi-IN") -> PhonemeResult:
         if not isinstance(text, str):
@@ -302,9 +335,33 @@ class PhonemeGenerator:
                     PhonemeWord(token, "hi-IN", "", "unsupported", _orthographic_units(token))
                 )
                 unsupported.append(token)
+                language, (), False, (text,),
+                ("Only Hindi (hi-IN) pronunciation is active; other languages are not guessed.",),
+            )
 
         warnings: list[str] = []
         if used_rules:
+        for token in _WORDS.findall(text):
+            normalized = unicodedata.normalize("NFC", token)
+            if not any("\u0900" <= char <= "\u097f" for char in normalized):
+                unsupported.append(token)
+                continue
+            ipa = self._lexicon.get(normalized)
+            if ipa:
+                status = "lexicon"
+            else:
+                ipa = _rule_ipa(normalized)
+                status = "rule_based_conservative"
+                warnings.append(
+                    "Hindi IPA used conservative grapheme rules; medial schwa or regional readings may need a reviewed lexicon entry."
+                )
+            if ipa:
+                words.append(PhonemeWord(token, "hi-IN", ipa, status, _orthographic_units(token)))
+            else:
+                unsupported.append(token)
+                words.append(PhonemeWord(token, "hi-IN", "", "unsupported", _orthographic_units(token)))
+
+        if unsupported:
             warnings.append(
                 "Hindi IPA uses conservative grapheme rules; medial schwa and regional readings need a reviewed lexicon."
             )
@@ -319,4 +376,6 @@ class PhonemeGenerator:
             not unsupported,
             tuple(dict.fromkeys(unsupported)),
             tuple(dict.fromkeys(warnings)),
+            "hi-IN", tuple(words), not unsupported,
+            tuple(dict.fromkeys(unsupported)), tuple(dict.fromkeys(warnings)),
         )

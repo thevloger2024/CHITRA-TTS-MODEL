@@ -24,4 +24,12 @@ __all__ = [
     "PhonemeGenerator",
     "PhonemeResult",
     "PhonemeWord",
+from .normalization import HindiTextError, NormalizedText, TextNormalizer, detect_language
+from .phonemizer import PhonemeGenerator, PhonemeResult, PhonemeWord
+
+__all__ = [
+    "FrontendResult", "HindiOnlyFrontend", "LanguageFrontend",
+    "LANGUAGE_PACKS", "LanguagePack", "get_language_pack",
+    "HindiTextError", "NormalizedText", "TextNormalizer", "detect_language",
+    "PhonemeGenerator", "PhonemeResult", "PhonemeWord",
 ]

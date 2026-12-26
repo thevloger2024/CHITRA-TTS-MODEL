@@ -211,6 +211,14 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 
 ## 2026-12-26 — Language frontend v2 feature checks
 
+- PR: #11 — https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/11.
+- Tested commit: 3d2430689a4f34ab07497c469797ebd2b03f6cca.
+- GitHub Actions run #44 / 51961992163: SUCCESS.
+- Python 3.10: compile PASS; unittest PASS, 62 tests.
+- Python 3.12: compile PASS; unittest PASS, 62 tests.
+- Added coverage checks Linux memory parsing, nvidia-smi parsing, host-report aggregation with mocked hardware and missing workspace failure.
+- Actual owner PC GPU, NVIDIA driver, CUDA-enabled PyTorch, model training, data access and speech inference: NOT TESTED.
+
 - Tested feature revision: `d9f86ccffab81f5857fb1a168c16dac2467f87de`.
 - GitHub Actions run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51961924144.
 - Python 3.10 and Python 3.12 jobs completed successfully.
@@ -291,6 +299,118 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 
 - Simplified requirements-training-tools.txt to minimal local preparation packages.
 - Isolated SciPy/librosa and TensorBoard into separate optional requirements files.
+- This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by the repository automation.
+- The 62/62 Python 3.10/3.12 unit-test evidence from run #44 remains valid for source code; this profile split awaits the PR's subsequent CI run.
 - This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by repository automation.
 - The earlier Python 3.10/3.12 CI evidence remains valid for unchanged source; this requirements split awaits the follow-up PR CI run.
 
+## 2026-12-26 — Maya 2 Native public-source evaluation
+
+- Reviewed the model card, source repository, engine documentation and voice-cloning example.
+- Documentation-only checks: candidate identity, Hindi support, reference conditioning inputs, runtime prerequisites, memory measurements, public license declarations, component licenses, training-data disclosure and advertised natural-voice controls.
+- No code was changed; therefore no Python unit/compile test was run for this documentation-only batch.
+- Owner PC/GPU inventory, immutable artifact pin/checksum verification, complete dependency license scan, offline cold-start, model inference, Hindi corpus audio evaluation, ASSET-007 speaker comparison and human listening review: NOT RUN / BLOCKED.
+- No model weights or private media were downloaded or used.
+
+
+## 2026-12-26 — Main Hindi pipeline repair CI verification
+
+- Tested main commit: `0e0b7867027cd87c093ec798baa5ab91010ecf71`.
+- GitHub Actions workflow run #85: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51967157882.
+- Python 3.10: compile source/tests PASS; dependency-free unit tests PASS.
+- Python 3.12: compile source/tests PASS; dependency-free unit tests PASS.
+- This verifies the current Hindi-only frontend/VoiceKit/inference contract source and its fake-backend tests. It does not download Rasa audio, run VITS training, generate speech, validate an ASSET-007 voice match, or verify Android inference.
+
+
+## 2026-12-26 — Backend adapter contract tests and CI status
+
+The current-main commit e65c1f82ae6de10c72ff173d55f14aadef03f18c previously failed the Python compile step on both Python 3.10 and 3.12 in five source files; the unit-test step was skipped. The feature branch incorporates the subsequent main-branch syntax repairs and the latest Hindi frontend/VoiceKit changes before adding the backend.
+
+Added tests with an injected fake Coqui synthesizer and a temporary test-only pack. Coverage includes local bundle metadata, SHA-256 verification before loader invocation, ASSET-007-only identity, permission fail-closed behavior, VITS character-input config, rate duration scaling, WAV assembly and explicit rejection of unsupported pitch/emotion/breathing. These tests do not install or execute Coqui, do not use trained weights and do not demonstrate acoustic quality or speaker similarity.
+
+Fresh GitHub Actions results for the final feature-branch head must be checked before marking CI passed. Real Coqui runtime integration, actual ASSET-007 model inference and offline performance are still untested.
+
+
+## GitHub Actions run #88 — 2026-12-26 — backend integration result
+
+Run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51968060367  
+Checked commit: ce77eb53b71726c761a97cc69bf8a422104eb473  
+Python matrix: 3.10 and 3.12.
+
+Both jobs passed the compile step. The 9 tests in test_local_vits_backend.py passed, including pack metadata/load, local runtime attestation, generated PCM-16 WAV from a test-only fake synthesizer, rate scaling, ASSET-007 permission gate, checkpoint tamper detection, wrong-speaker rejection and unsupported phoneme config rejection. These tests do not execute Coqui or real model weights.
+
+The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed and 2 Rasa dataset validation assertions failed because expected English phrases are case-sensitive and do not match the raised error wording. The two failing assertions are test_held_out_test_cannot_be_marked_as_training_data (expected "held-out test"; message starts "Held-out test") and test_path_traversal_is_rejected (expected "safe wavs"; message uses the Hindi phrase "सुरक्षित wavs"). Compile and backend-specific tests are therefore PASS; overall CI remains FAIL until those validator message/test expectations are reconciled and the suite reruns.
+## 2026-12-26 — Rasa corpus integrity gate tests
+
+- Added dependency-free test fixtures that create temporary mono PCM-16 WAVs at the required sample rate.
+- Added checks for valid manifest/CSV/WAV matching, SHA-256 tampering, metadata mismatch, Latin/Hinglish transcripts, path traversal and held-out test protection.
+- CI on Python 3.10 and 3.12 is pending for this change set.
+- These tests validate importer/trainer safeguards only; they are not evidence of a downloaded corpus, TTS training, speech quality or speaker similarity.
+
+
+## 2026-12-26 — Cleanup and VITS compatibility regression tests (PR branch)
+
+- Added two tests for inference fake-backend TemporaryDirectory cleanup: explicit close and garbage-collection cleanup.
+- Added three dependency-free tests for the VITS TTS 0.22.0 Python compatibility gate: Python 3.10/3.11 accepted; Python 3.12 and incomplete version tuple rejected.
+- These tests have not yet been executed in owner environment or CI at this log entry. Do not report them as passing until the new PR workflow is green.
+- The owner's previous local result remains: compileall PASS; 133/133 tests PASS on Python 3.12.10, with ResourceWarning notices from fake temporary directories; this predates the cleanup patch and latest Rasa-validator tests.
+
+
+## 2026-12-26 — Main CI #91 failure diagnosis and assertion fix
+
+- Inspected the failed Python 3.10 and 3.12 jobs on main commit `65f07f0`: compile steps passed and 139 tests ran; one Rasa-validator test failed only because the regex expected lowercase `held-out test` while the correct error begins with uppercase `Held-out test`.
+- Updated the assertion to use a case-insensitive regex. This changes no validator behavior or safety gate.
+- The same run still showed the fake-backend `TemporaryDirectory` ResourceWarnings. Deterministic close/GC cleanup is included in this PR branch.
+- Re-run CI on this branch is pending; do not mark either correction TESTED until both Python matrix jobs pass.
+
+
+## 2026-12-26 — EthioDeploy status-service tests
+
+- Environment: Python 3.13.5, isolated temporary test workspace.
+- Command: `python -m compileall -q deployment test_ethiodeploy_status_service.py` followed by `PYTHONPATH=<workspace> python -m unittest -v <status-test-module>`.
+- Result: compileall PASS; 7/7 tests PASS.
+- Covered health JSON, status-only / local-offline declaration, permanently unavailable synthesis, missing synthesis route, POST rejection, no request-body echo, HEAD response, non-echo 404 and invalid port handling.
+- The tests execute the HTTP service locally. They do not test EthioDeploy's build system, account connection or a live hosted deployment; they do not execute a TTS model.
+## Final local backend and Rasa integrity CI — 2026-12-26
+
+- PR #34 repaired the malformed nested `assertRaisesRegex` context managers in the Rasa held-out dataset validation test.
+- GitHub Actions run #114 (PR verification): https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51970698269 — Python 3.10 and 3.12 both passed compileall and the full dependency-free contract test suite.
+- GitHub Actions run #115 (main verification): https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51970767296 — Python 3.10 and 3.12 both passed compileall including the standalone scripts directory and **162/162 tests**.
+- The local backend tests use an injected fake synthesizer and test-only bytes. They verify provider contracts and WAV assembly; they do not import Coqui, load real ASSET-007 weights, or validate naturalness/speaker similarity.
+- Correction to the earlier run #88 note: the backend test file contained **10** tests at that revision, not 9. The full run #88 was still correctly recorded as 147/149 due to two Rasa validator wording assertions; later syntax/assertion fixes were covered by runs #114/#115.
+- Real local model load, offline cold-start, CPU/GPU performance, genuine ASSET-007 waveform, pronunciation, naturalness, speaker similarity and Android deployment remain unverified/blocked pending the owner-approved model pack and compatible runtime.
+
+
+## Latest hardened-main CI — run #119 — 2026-12-26
+
+- Tested main commit: `43355f65ac7599f9344353ea2009ab2893e6c93c` (local VITS model-pack identity/manifest hardening).
+- GitHub Actions run #119: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51971420912.
+- Python 3.10: compile package/tests/scripts PASS; dependency-free contract tests PASS, 168/168.
+- Python 3.12: compile package/tests/scripts PASS; dependency-free contract tests PASS, 168/168.
+- This confirms current source, model-pack validation and test contracts compile and pass. The fake synthesizer fixtures do not load Coqui runtime or ASSET-007 checkpoint and do not demonstrate genuine neural speech generation, pronunciation, naturalness or speaker similarity.
+## GitHub Actions run #51971618503 — 2026-12-26 — Hindi-only VITS training text hardening
+
+Commit tested: `2171f8662e7af315146e07a20402aa54649bcd94` (PR #37 code changes).
+Python matrix: 3.10 and 3.12; both jobs passed compileall and the full dependency-free unittest suite.
+Coverage added for the Devanagari-only VITS character inventory, spoken-form normalization of numerals/dates/currency, numeric-only Hindi, Latin/Hinglish rejection, unsupported script/symbol rejection and importer preprocessing.
+These are source/contract tests only. No gated Rasa files were imported; no Coqui training, checkpoint creation, neural inference, generated WAV or voice-quality assessment was performed.
+
+
+## 2026-12-26 — Spoken-Hindi training text and VITS character inventory
+
+- Source commit: `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`.
+- Added `normalize_hindi_training_text()` for Rasa metadata creation: supported numerals, dates, time, currency and punctuation are normalized into spoken Devanagari Hindi.
+- Latin/Hinglish, other scripts, pipe delimiters and unsupported graphemes are rejected instead of transliterated or silently dropped.
+- Tightened the VITS training inventory to the configured Devanagari alphabet and allowed punctuation.
+- GitHub Actions run #123: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51971723181.
+- Python 3.10: compile PASS; unittest PASS, 175/175.
+- Python 3.12: compile PASS; unittest PASS, 175/175.
+- No gated Rasa data import, training, checkpoint creation, Coqui weight loading, real speech generation or ASSET-007 listening review was performed.
+
+## GitHub Actions run #51972375172 — 2026-12-26 — Rasa spoken-Hindi integrity
+
+Commit tested: `1f961144356f50d93811e63862fec25cf7718e07` (PR #44 source changes). Python 3.10 and Python 3.12 both passed compileall and the complete dependency-free unittest suite. Coverage adds rejection of raw Devanagari/ASCII numerals at training preflight and duplicate source-audio rejection. These are source/data-integrity tests only; gated corpus import, Coqui installation, VITS training, checkpoint creation and genuine speech generation were not performed.
+
+## GitHub Actions run #51973097624 — 2026-12-26 — Rasa duplicate-audio post-merge verification
+
+Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Python 3.10 and Python 3.12 matrix jobs both passed compileall and the complete dependency-free unittest suite. Test coverage includes exact byte-identical WAV detection across separate audio paths/splits; fixture WAV payloads are intentionally distinct. This validates source/data-integrity contracts only, not near-duplicate speech similarity, model training, genuine synthesis or speaker identity.

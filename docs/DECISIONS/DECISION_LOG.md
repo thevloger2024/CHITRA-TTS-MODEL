@@ -59,7 +59,7 @@ Add optional, dependency-free text/IPA starter paths for Romanized Hindi, Hingli
 Provide a read-only host inventory and an optional isolated audio/data utility profile without selecting a model or installing model-specific dependencies. Do not pin PyTorch/TorchAudio/CUDA, download weights or start training until a replacement local candidate is separately approved and speaker/data permission, provenance, licence, hardware and evaluation gates pass. A successful host preflight is not model, dataset, training or release approval. APPROVED as infrastructure preparation only.
 
 
-## DEC-014 — First model is Hindi-only female VITS from scratch (2026-12-26)
+## DEC-019 — First model is Hindi-only female VITS from scratch (2026-12-26)
 
 **Owner direction:** first deliverable is one Hindi female model; defer English and other languages. The owner identifies the supplied ASSET-007 recording as female.
 
@@ -76,3 +76,41 @@ The active CHITRA language frontend must expose Hindi (India, hi-IN) only, using
 Add a dependency-free inference façade above the existing `VoiceKit` contract. Support complete PCM-16 WAV validation and metrics, optional pull-based PCM streaming with strict chunk checks and first-audio timing, and load/unload hooks for an explicitly injected local provider. Require ASSET-007 identity, rights and offline status plus a loaded runtime attestation carrying a verified artifact-manifest SHA-256 and no network requirement. Streaming must not fall back silently to complete generation.
 
 This decision does **not** approve or select a TTS model/runtime, add a provider implementation, download weights, or claim real synthesis. M2 stays BLOCKED pending separate written owner approval; the provider adapter must perform actual per-file hash verification and pass local/offline inference gates. APPROVED for the model-neutral interface scope only.
+
+## DEC-018 — Owner-approved Maya 2 Native evaluation only (2026-12-26)
+
+The owner explicitly approved starting a research/documentation evaluation of Maya 2 Native (`maya-research/maya2-native`) as an external Hindi TTS comparison candidate. This approval is **evaluation-only**. It permits public-source/model-card/source inspection and a documented fit assessment; it does not select Maya as CHITRA's synthesis model, replace the CHITRA-owned Hindi-only VITS direction, or alter the Hindi-only Devanagari product contract.
+
+No checkpoint/source acquisition, model-weight download, dependency installation, code import, provider adapter, runtime activation, voice conditioning, ASSET-007 audio use, training, fine-tuning, or publication is authorized by this evaluation-only decision. Those actions require a separate written owner-approved decision after the exact hardware, immutable model revision, model/code/component/data terms, speaker rights, offline artifact closure, reference transcript and real-audio acceptance gates are reviewed.
+
+The Maya evaluation must reject hosted inference and must not add a different speaker or fallback. The active CHITRA synthesis runtime remains **None** until a separate adoption decision and end-to-end offline verification pass. APPROVED for research-only screening; integration/acquisition remain BLOCKED.
+
+
+## DEC-020 — Current-state and legacy decision-label reconciliation (2026-12-26)
+
+The active product scope is Hindi (hi-IN), Devanagari input only, under DEC-017. The first baseline recipe is Hindi-female VITS from random initialization under DEC-019, using Coqui TTS 0.22.0 as the training toolkit and the gated AI4Bharat Rasa Hindi-female neutral corpus as its baseline data source. This does not use a pretrained checkpoint, does not claim the Rasa speaker is ASSET-007, and does not establish an inference backend. Training remains blocked until dataset access, source-speaker/training-use rights, verified data/splits, compatible isolated environment and a separately recorded run authorization are satisfied.
+
+The Python 3.12 contract/tools environment is separate from the current VITS recipe's Python 3.10/3.11 environment. CPU-only training is optional and unbenchmarked; lack of NVIDIA/CUDA is not to be reported as PASS. Maya 2 Native remains evaluation-only under DEC-018, and IndicF5 remains retired under DEC-011.
+
+Historical merge records contain repeated bare labels DEC-014 and DEC-015. Their original text is retained, but a bare duplicated number is ambiguous; cite the complete decision heading/title until a dedicated archival reindex is approved. Future decisions must use unique, monotonically increasing IDs. This reconciliation does not rewrite or silently supersede the historical decision texts.
+## DEC-020 — Local Coqui VITS backend adapter for ASSET-007 (2026-12-26)
+At the owner's direct request to build the voice-generation backend, approve implementation of a local-only adapter around the already documented VITS-from-random-initialization recipe and pinned Coqui TTS 0.22.0 runtime. This approval is limited to loading a complete, owner-approved, locally trained/adapted ASSET-007 Hindi hi-IN checkpoint with Devanagari character-input config, a separate local permission declaration and a SHA-256 artifact manifest. It does not authorize using the AI4Bharat Rasa baseline speaker as ASSET-007, importing pretrained voice weights, network inference, automatic model downloads, or starting training before the established dataset and speaker-rights gates pass. APPROVED for adapter implementation only; real model execution remains BLOCKED pending the ASSET-007 model pack.
+## DEC-020 — Reconcile current training/runtime gates and legacy decision labels (2026-12-26)
+
+The active product language scope is Hindi (hi-IN), Devanagari input only, under DEC-017. The first baseline recipe is VITS from random initialization under DEC-019, using Coqui TTS 0.22.0 and the gated Rasa Hindi-female neutral corpus. This is a training recipe, not a trained checkpoint or inference backend. Training remains blocked until local dataset access/import, source-speaker/training-use rights, transcript and split review, compatible isolated runtime and separately authorized experiment are satisfied. The Rasa studio voice is not ASSET-007.
+
+The pinned TTS 0.22.0 package declares Python >=3.9,<3.12. Keep Python 3.12 contract/tools environment separate from Python 3.10/3.11 VITS environment. CPU training is unbenchmarked and does not make the CUDA gate pass. Maya 2 Native remains research-only under DEC-018; IndicF5 remains retired under DEC-011.
+
+Historical decision text is append-only, but this log contains repeated DEC-014 and DEC-015 labels from concurrent additions. Existing text is retained; until archival re-indexing is separately performed, cite historical decisions by their full title, not by the ambiguous number alone. New decisions must use unique increasing identifiers. APPROVED as a documentation/status reconciliation.
+## Decision ID reconciliation note — 2026-12-26
+
+A review found that legacy same-day entries reused numeric headers DEC-014 and DEC-015 for different decision titles. Their historical text remains unchanged. Use the full title and the canonical [Decision Index](DECISION_INDEX.md) to disambiguate. Do not cite a bare reused number as a unique decision reference.
+
+## DEC-020 — Local Coqui VITS backend adapter for ASSET-007 (2026-12-26)
+
+Approve implementation of a local-only adapter around Coqui TTS 0.22.0 for a fully trained/adapted and permission-cleared ASSET-007 Hindi hi-IN checkpoint. Acceptance is limited to an explicitly supplied local VITS pack with Devanagari character-input config, a separate local permission declaration, and SHA-256 artifact manifest. This decision does not authorize using the Rasa baseline speaker as ASSET-007, hosted inference, model downloads, automatic fallback, or training before the separate data/speaker-rights gates pass. Adapter implementation is not a trained model or verified real speech generation.
+
+
+## DEC-021 — EthioDeploy status-only control surface (2026-12-26)
+
+Authorize a minimal EthioDeploy health/status process only. It may expose `/healthz` and `/v1/status` as GET/HEAD routes and must report synthesis unavailable. It must reject write methods and must not accept text, audio, transcripts, voice references or model artifacts. Do not add hosted TTS, cloud inference, telemetry, request-body logging, user-content storage, a database or model dependencies. Actual CHITRA speech generation remains local/offline on an owner-controlled device after the ASSET-007 permission, checkpoint and runtime gates pass. Account connection, GitHub App authorization and project creation must be completed by the owner; source-code or local-test success is not evidence of a live deployment.

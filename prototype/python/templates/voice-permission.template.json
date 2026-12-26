@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "voice_asset_id": "ASSET-007",
+  "owner_attested": false,
+  "training_use_authorized": false,
+  "inference_use_authorized": false,
+  "evidence_sha256": ""
+}
