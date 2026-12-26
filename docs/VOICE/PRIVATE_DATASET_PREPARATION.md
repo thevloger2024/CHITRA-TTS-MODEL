@@ -111,7 +111,7 @@ python scripts/validate_asset007_r5_archive.py --archive "D:\private\ASSET_007_V
 $LASTEXITCODE
 ~~~
 
-Exit code 0 means every declared archive/readiness gate passed. Exit code 2 means the archive is invalid or one or more readiness gates remain blocked. The optional JSON report contains aggregate counts, paths and gate identifiers only; it does not print transcript words or audio. It never extracts the archive, modifies the source ZIP or uploads any content. Keep the report in private owner-controlled storage.
+Exit code 0 means the archive and dataset-readiness checks passed; exit code 2 means invalid or blocked. Even exit code 0 is not owner authorization to train: `training_authorized=false` and `rights_human_review_required=true` remain explicit in the report. The optional JSON report contains aggregate counts and blocker identifiers only. It does not return archive filenames, member paths, transcript words, audio, or arbitrary consent/manifest strings. Every report sets `training_authorized=false` and `rights_human_review_required=true`, even when mechanical checks pass; the preflight is not permission to import, train, adapt, or publish a speaker model. It never extracts the archive, modifies the source ZIP or uploads any content. Keep the report in private owner-controlled storage.
 
 ### Independent R5 preflight result
 
@@ -137,7 +137,9 @@ The Library copy of ASSET_007_VOICE_DATASET_STAGING_R5.zip was checked locally u
 | Speaker/rights evidence | User-attested only; no signed consent or independent identity/rights check |
 | Train/validation/test | Excluded/quarantined; no session-disjoint split evidence |
 
-The archive's own SHA-256 list is internally valid, but that does not repair the inconsistent package inventory: the inventory explicitly says it covers all package files other than the manifest and checksum list. The report therefore returns BLOCKED and exit code 2.
+The archive's own SHA-256 list is internally valid, but that does not repair the inconsistent package inventory: the inventory explicitly says it covers all package files other than the manifest and checksum list. The actual package therefore returns BLOCKED and exit code 2. The figures below are from the initial independent archive audit; the hardened main-branch validator has not yet been rerun against the Library ZIP.
+
+The hardened validator additionally requires an exact manifest status of `READY`, three explicit `ASSIGNED` split values, an independently verified consent status and all rights flags, readable transcript/review files, non-empty word labels, word rows for every segment, finite/contiguous timing data, valid segment metadata and WAV/manifest duration agreement. It rejects unsafe paths, symlinks, non-regular members and case-insensitive duplicates. Its JSON output is aggregate-only; no private member paths or transcript/audio content is returned.
 
 The word-time CSV has estimated boundaries only. The validator checks numeric structure and containment within the VAD windows, but cannot turn estimated boundaries into human-verified alignment. It does not repair or infer the missing files, transcript words, speaker identity, or legal rights.
 
