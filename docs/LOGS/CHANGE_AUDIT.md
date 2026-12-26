@@ -604,3 +604,22 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No dataset import, training run, checkpoint or hosted inference was started.
 - Only MARK 39 CHITRA was modified; MARK 38 VAANI was not touched.
 
+
+
+## 2026-12-26 — Hindi INR and identifier normalization (PR #63)
+
+### Changed
+- Updated the Hindi number normalizer to read standalone numeric identifiers digit-by-digit when leading zeroes are significant.
+- Added rupee/paise wording for INR amounts with up to two fractional digits, preserving more precise decimals without rounding or dropping digits.
+- Retained the negative amount marker and normalized padded hours/minutes and padded valid ISO dates as natural spoken values.
+- Added focused unit tests and updated the Hindi frontend reference documentation.
+
+### Verification
+- PR #63 merged as `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- GitHub Actions PR run #159 and main run #160 passed editable installation, compile and 214 tests on Python 3.10 and Python 3.12.
+- These are text-normalization tests, not evidence of natural-sounding speech, native-speaker acceptance or a working neural TTS model.
+
+### Isolation
+- No voice recordings, transcripts, weights, credentials or generated speech entered Git.
+- Only MARK 39 CHITRA was changed; MARK 38 VAANI was not modified.
+
