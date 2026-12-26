@@ -63,3 +63,12 @@ environment. Then run the trainer's preflight as part of the training command.
 The token and private corpus must never be committed or shared. The integrity
 tests use generated temporary WAV fixtures only; they do not contain Rasa or
 ASSET-007 recordings.
+
+
+## Current source verification — 2026-12-26
+
+The Rasa importer, spoken-Hindi text normalizer, dataset integrity validator and VITS training entry point are in main. The local ASSET-007 Coqui VITS inference adapter is also merged as software infrastructure; it does not create the baseline model or train ASSET-007.
+
+GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
+
+This does not mean the gated Rasa corpus was imported or that training/inference has run. The owner must accept the dataset conditions within their own account, set `HF_TOKEN` locally, complete a full import, and verify the resulting manifest. Never paste tokens or private audio into chat or Git.

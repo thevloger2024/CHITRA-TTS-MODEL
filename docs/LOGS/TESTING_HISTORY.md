@@ -364,6 +364,13 @@ The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed an
 - Re-run CI on this branch is pending; do not mark either correction TESTED until both Python matrix jobs pass.
 
 
+## 2026-12-26 — EthioDeploy status-service tests
+
+- Environment: Python 3.13.5, isolated temporary test workspace.
+- Command: `python -m compileall -q deployment test_ethiodeploy_status_service.py` followed by `PYTHONPATH=<workspace> python -m unittest -v <status-test-module>`.
+- Result: compileall PASS; 7/7 tests PASS.
+- Covered health JSON, status-only / local-offline declaration, permanently unavailable synthesis, missing synthesis route, POST rejection, no request-body echo, HEAD response, non-echo 404 and invalid port handling.
+- The tests execute the HTTP service locally. They do not test EthioDeploy's build system, account connection or a live hosted deployment; they do not execute a TTS model.
 ## Final local backend and Rasa integrity CI — 2026-12-26
 
 - PR #34 repaired the malformed nested `assertRaisesRegex` context managers in the Rasa held-out dataset validation test.
@@ -407,3 +414,10 @@ Commit tested: `1f961144356f50d93811e63862fec25cf7718e07` (PR #44 source changes
 ## GitHub Actions run #51973097624 — 2026-12-26 — Rasa duplicate-audio post-merge verification
 
 Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Python 3.10 and Python 3.12 matrix jobs both passed compileall and the complete dependency-free unittest suite. Test coverage includes exact byte-identical WAV detection across separate audio paths/splits; fixture WAV payloads are intentionally distinct. This validates source/data-integrity contracts only, not near-duplicate speech similarity, model training, genuine synthesis or speaker identity.
+
+
+## 2026-12-26 — Main CI run #147
+
+- Python 3.10: editable package metadata install PASS, compile PASS, 184/184 dependency-free tests PASS.
+- Python 3.12: editable package metadata install PASS, compile PASS, 184/184 dependency-free tests PASS.
+- No real Coqui model, private Rasa audio, trained checkpoint, speaker similarity or Android device was exercised.

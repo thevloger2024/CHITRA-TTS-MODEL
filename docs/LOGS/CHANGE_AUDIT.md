@@ -404,6 +404,21 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.
 
 
+## 2026-12-26 — EthioDeploy status-only service audit
+
+### Added
+- Root `main.py`, the `deployment/ethiodeploy` standard-library service and its deploy guide.
+- Seven local tests covering allowed routes, status truth, no synthesis endpoint, rejected write methods, HEAD handling, non-echo behavior and port validation.
+- DEC-021 and associated requirements, architecture, status, roadmap, registry, tree and history entries.
+
+### Boundaries preserved
+- No hosted TTS, cloud inference, speech text/audio upload, transcript processing, database, telemetry, model loading or ASSET-007 asset transfer.
+- No third-party package dependency was added. The service is separate from the local CHITRA inference engine.
+- MARK 38 VAANI S2S and all other MARK repositories were not accessed or modified.
+
+### Verification boundary
+- Local Python 3.13.5 compileall and seven service tests passed.
+- EthioDeploy account authorization and live deployment were not performed; no deployment URL is claimed.
 ## 2026-12-26 — Backend integration and CI completion
 
 - PR #25 merged the local Coqui TTS 0.22.0 VITS adapter, local model-pack manifest creator, ASSET-007 permission template and Hindi WAV CLI.
@@ -476,3 +491,11 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Exact byte-level duplicate checking only; near-duplicate/similarity analysis is not implemented.
 - No Rasa gated audio, ASSET-007 media, credentials, model weights, VITS checkpoint or real speech was accessed or created.
 - MARK 38 VAANI remains separate and untouched.
+
+
+## 2026-12-26 — Current status and provenance audit
+
+- Removed current-status contradictions that said no adapter source exists, while retaining the fact that no model checkpoint or active synthesis runtime exists.
+- Recorded current ASSET-007 pilot evidence and limitations without treating estimated word timestamps as training transcripts.
+- Recorded current main CI run #147 and its evidence boundary: package/install/source/tests only.
+- No private audio, credentials, model weights or permission documents were accessed or changed.

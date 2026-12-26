@@ -357,3 +357,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Post-merge CI run #51973097624: Python 3.10 and 3.12 compile and dependency-free test suites PASS.
 - Superseded PR #48 was closed after the clean latest-main PR #52 merged.
 - No gated audio import, private media, token, model weights, checkpoint or generated speech. MARK 38 VAANI was not touched.
+
+
+## 2026-12-26 — Current status reconciliation docs
+
+- Base main: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`.
+- Branch: `docs/reconcile-current-tts-status-ci147-20261226`.
+- Updated the master plan, roadmap, current project status, ASSET-007 reconciliation, Hindi training guide and training-infrastructure note to reflect current main.
+- Recorded CI #147 as 184/184 pass on Python 3.10 and 3.12 with package install and compile checks.
+- No source model, private media, credentials, data split or training outputs were changed.

@@ -221,6 +221,13 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - No ASSET-007 checkpoint, private recordings, permission evidence or generated speech is included. Real model inference remains blocked.
 
 
+## 2026-12-26 — EthioDeploy status-only service
+
+- Added a root Python entrypoint and a standard-library HTTP service exposing only `/healthz` and `/v1/status`.
+- The service reports synthesis unavailable, rejects write methods, does not accept or log user text/audio, and adds no model/runtime dependency or database.
+- Added seven local HTTP/security tests and an owner-run deployment guide.
+- Recorded DEC-021: EthioDeploy is status-only; all speech generation remains local/offline.
+- No private voice assets, transcripts, model weights, credentials or generated audio were added. No EthioDeploy account was connected and no hosted deployment is claimed.
 ## 2026-12-26 — Backend merged and CI stabilized
 
 Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manifest helper, permission template and offline Hindi text-to-WAV CLI. Fixed post-merge duplicate validation blocks and the malformed Rasa held-out dataset test assertion; compileall now covers standalone scripts as well as package/tests. Final main CI run #115 passed on Python 3.10 and 3.12 with 162/162 tests. This verifies software contracts only; no real ASSET-007 checkpoint or genuine WAV exists yet.
@@ -257,3 +264,11 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Updated synthetic WAV fixtures to be distinct and added a regression for identical audio bytes on separate paths across splits.
 - PR #52 merged as `65e51e2855266a2917224309737ca64b44a378de`. Post-merge CI run #51973097624 passed Python 3.10 and 3.12.
 - This does not detect near-duplicates or prove speaker identity. No gated dataset import, VITS training, checkpoint or generated audio occurred.
+
+
+## 2026-12-26 — Current status reconciliation and CI #147
+
+- Reconciled the master plan, roadmap, ASSET-007 permission/runtime status and training guide with the merged local Coqui adapter and current Hindi inference contracts.
+- Explicitly distinguished adapter software from an active trained model/runtime.
+- Recorded main CI run #147: package metadata install, compile and 184 dependency-free tests passed on Python 3.10 and Python 3.12.
+- Confirmed no gated Rasa import, VITS training, ASSET-007 checkpoint, real generated speech or Android test has occurred.

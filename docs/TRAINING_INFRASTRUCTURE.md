@@ -126,7 +126,7 @@ Keep original recordings, local working WAVs, exact transcripts, tokens, embeddi
 
 ## Explicitly not complete
 
-No real training run, checkpoint, VITS inference adapter, valid model-generated Hindi WAV, ASSET-007 voice identity test, audible naturalness test, Android build or device inference has been performed.
+No real training run, checkpoint or model-generated Hindi WAV has been produced. The local VITS adapter source exists and its fake-provider contract tests pass, but no real Coqui model has been loaded. ASSET-007 identity, audible naturalness, Android build and device inference remain untested.
 The strict command must return exit code 2 when PyTorch cannot see CUDA. A GPU listed by nvidia-smi but not by torch usually indicates a driver/wheel/environment mismatch; it is not a training pass.
 
 ## Optional library roles
@@ -185,3 +185,10 @@ The owner's local preflight reported Windows 11, Python 3.12.10, 12 logical CPU 
 - [ ] Only then implement and run the approved training/evaluation pipeline.
 
 A host probe cannot verify the remaining owner, data, rights, dependency or runtime gates. The owner's actual training PC has not been inspected.
+
+
+## Updated source/software status — 2026-12-26
+
+The local Coqui VITS adapter and Hindi WAV CLI are now part of main. The adapter is not a trained checkpoint; it requires a separately prepared and permission-cleared ASSET-007 VITS pack. No actual Coqui model load, real speech generation or CPU training benchmark has been performed on the owner PC.
+
+GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
