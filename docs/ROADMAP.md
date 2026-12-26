@@ -1,73 +1,50 @@
-# CHITRA Incremental Roadmap
+# CHITRA Incremental Roadmap — current state
 
-| Milestone | Scope | Exit gate | Current state |
+Snapshot: 2026-12-26  
+Project: MARK 39 — CHITRA TTS MODEL  
+Product contract: Hindi (hi-IN), Devanagari input only, local/offline speech generation only.
+
+| Milestone | Scope | Current state | Exit gate / remaining work |
 |---|---|---|---|
-| M0 | Repository bootstrap, imported research, governance, registries and CI | Clean tree, provenance and privacy boundary | IMPLEMENTED |
-| M1 | Python contracts, local utility and fake-backend tests | Compile and unit tests pass in supported matrix | TESTED on main; GitHub Actions run #85 passed Python 3.10 and 3.12 |
-| M2 | Select a new local model candidate | Separate owner-approved decision, licences, speaker rights, Hindi fit and offline feasibility | VITS Hindi-female training path selected by DEC-019; no trained checkpoint/runtime |
-| M3 | Import gated Hindi-female Rasa audio and train VITS from scratch | Full licensed import, separate train/val/test, reproducible checkpoint | BLOCKED until owner accepts HF conditions and authenticates; trainer prepared |
-| M4 | ASSET-007 identity and Hindi speech-quality review | Frozen corpus, blind listening and separate speaker-similarity review | BLOCKED; no real synthesis samples |
-| M5 | Hindi normalization, Devanagari text processing and Hindi G2P | Frozen Hindi pronunciation corpus, native-speaker review and held-out acceptance | PARTIAL IMPLEMENTATION; frontend CI passes, phonetic coverage and human quality review remain pending |
-| M6 | Long-form robustness, cancellation, audio diagnostics and prosody | Metadata planner tests pass; after backend approval, real audio quality/error budget passes | PARTIAL IMPLEMENTATION; deterministic pause/emotion/intonation planning added; audible quality remains BLOCKED |
-| M7 | Native Kotlin/Compose Android app and on-device local model runtime | Approved complete graph synthesizes with ASSET-007 in airplane mode on POCO M6 5G | BLOCKED pending M2–M4; Android source absent |
-| M8 | Adapt the Hindi-female baseline to ASSET-007 | More same-speaker clean audio, verified transcripts, rights and held-out identity review | BLOCKED; current 36.6-second reference is insufficient |
-| M9 | Model packaging, Hugging Face publication and downstream integration | Licence/security/provenance/release approval | PLANNED |
+| M0 | Repository governance, provenance, privacy rules and CI | IMPLEMENTED | Keep source history, private media and model artifacts separated. |
+| M1 | Python contracts, Hindi frontend, utility and fake-backend tests | TESTED | Main CI run #85 passed Python 3.10 and 3.12; owner local run passed 133/133 tests on Python 3.12.10. The test-double temporary-directory warning is being fixed in the follow-up branch. |
+| M1.5 | Private local recording intake and transcript template | IMPLEMENTED / PARTIAL | The prior pilot contains four VAD windows totalling about 34.29 seconds from one session. Transcripts remain unverified; this is not a training corpus. |
+| M2 | First Hindi-female baseline recipe | APPROVED RECIPE; NOT RUN | VITS from random initialization using Coqui TTS 0.22.0 as the trainer and gated AI4Bharat Rasa Hindi-female neutral data. This is a training recipe, not an inference runtime or a trained checkpoint. |
+| M3 | Gated dataset import, integrity checks and VITS training | BLOCKED | Owner must accept the Rasa access terms, authenticate locally, complete the pinned import, verify data/source-speaker rights, obtain a session-safe split and separately authorize the run. No checkpoint exists. |
+| M4 | Real Hindi WAV generation and ASSET-007 identity/quality review | BLOCKED | No inference backend is installed or selected. A future checkpoint still needs a local inference adapter, offline cold-start test, Hindi corpus audio and human listening review. |
+| M5 | Hindi Devanagari normalization and G2P | PARTIAL / TESTED | Code tests pass; lexicon/phonology coverage, native-speaker review and held-out pronunciation acceptance remain open. English, Hinglish and Romanized Hindi are not active product features. |
+| M6 | Natural pauses, pitch/rate/loudness/emotion and long-form robustness | PARTIAL | Deterministic prosody metadata is implemented and tested. Audible modulation, real breathing sounds and quality are unverified until a real backend exists. |
+| M7 | Native Kotlin/Jetpack Compose Android tester and offline runtime | BLOCKED | Android source/build is absent; start only after a complete approved local model graph is available. Physical-device acceptance is required on POCO M6 5G. |
+| M8 | Adapt the Hindi-female baseline to ASSET-007 | BLOCKED | Requires substantially more clean same-speaker recordings, exact human-verified transcripts, separate sessions/splits and explicit training-use rights. The current short one-session intake is insufficient. |
+| M9 | Model packaging, publication and downstream integration | PLANNED | Requires licence, privacy, provenance, reproducibility, listening/quality, offline runtime and owner release approval. |
 
-Milestones are intentionally small. Do not skip a gate because a later phase is attractive. The repository must not install, download or invoke a model until M2 is approved.
+## Current owner-PC training facts
+
+The latest owner-provided preflight reported Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free workspace storage, no `nvidia-smi`, and no PyTorch in `.venv-training`. Python contracts are ready; PyTorch runtime and CUDA training are blocked.
+
+The current VITS recipe pins `TTS==0.22.0` and must use a separate Python 3.10 or 3.11 environment. Keep the Python 3.12 `.venv-training` for contract tests and preparation tools. The trainer has an explicit `--allow-cpu` switch, but CPU training speed on this computer is unbenchmarked; a CPU PyTorch runtime would not make CUDA readiness pass.
+
+## Training gates
+
+1. Accept the gated AI4Bharat Rasa dataset conditions in the owner's own Hugging Face account. Keep `HF_TOKEN` local; never share it in chat or commit it.
+2. Run the pinned importer only after access is granted. Reject partial imports. Keep the Rasa speaker separate from ASSET-007 identity claims.
+3. Verify exact human transcripts, audio integrity, source provenance and intended training-use rights. Preserve official test data outside training.
+4. Confirm non-empty train/validation/test splits and reproducible hashes. The current ASSET-007 pilot is not enough for scratch training or adaptation.
+5. Create a separate Python 3.10/3.11 VITS environment and install a matched CPU or CUDA PyTorch/TorchAudio build. Do not modify the working contract-test environment.
+6. Run only after explicit experiment authorization. Record code revision, package versions, device, seed, config, dataset manifest hash and checkpoint hashes.
+7. A trained Rasa-baseline checkpoint is not an ASSET-007 voice model. ASSET-007 adaptation and review are separate gates.
 
 ## Android delivery sub-gates
-- M7-A — Native app foundation: Kotlin + Jetpack Compose, Liquid Glass-only UI, local file picker, text entry, local history and diagnostics. No speech is claimed.
-- M7-B — Model portability: prove the complete future approved model graph, tokenizer/frontend, reference conditioning and decoder/vocoder can run under one Android runtime.
-- M7-C — Local asset lifecycle: import a future approved versioned model pack; verify revision, files, sizes and SHA-256; bind the exact transcript to the source/crop fingerprint.
-- M7-D — Real inference: run Hindi samples and the frozen corpus on device with network disabled; review the voice.
-- M7-E — Device acceptance: cold start, repeat generation, resource release, memory, latency, thermals, battery and longer utterances.
-- M7-F — Test APK: build, lint, install and capture logs/evidence. Keep weights and private voice artifacts out of Git.
 
-Passing M7-A does not imply M7-B through M7-F passed. The app must never play another voice when the engine is blocked.
+- M7-A — Native Kotlin + Jetpack Compose shell with the required Liquid Glass-only UI; no fake audio.
+- M7-B — Prove the complete approved model graph, tokenizer/frontend and vocoder are compatible with one offline Android runtime.
+- M7-C — Import a versioned local model pack and verify every artifact hash.
+- M7-D — Generate real Hindi samples with networking disabled and review the voice.
+- M7-E — Test cold start, repeat generation, memory, latency, thermals, battery and long utterances.
+- M7-F — Build, lint, install and retain APK evidence. Keep private recordings and model weights out of Git.
 
-## M1.5 — Private voice dataset preparation
-- State: IMPLEMENTED / TESTED locally for preparation; annotation and training BLOCKED.
-- Scope: convert VAD clips to 24 kHz mono PCM-16, emit a private manifest and human transcript template, and validate local files.
-- Exit gates still open: exact transcripts, broader permission-cleared recordings, session-aware split, speaker-rights review and approved offline model selection.
-## 2026-12-26 — M5 language frontend progress
+Passing M7-A does not imply model portability, inference or physical-device acceptance.
 
-M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now covers the first normalization and routing foundation plus test scaffolding. The acceptance gate is not yet passed: full Hindi schwa/lexicon coverage, English lexicon breadth, Romanized Hindi and additional locale packs still require work and reviewed evaluation data. No synthesis backend is selected or connected.
+## Research boundary
 
-## 2026-12-26 — Language frontend CI result
-
-The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Actions run #28 passed compileall and 54/54 tests on Python 3.10 and 3.12. M5 remains PARTIAL IMPLEMENTATION because complete G2P, broader lexicons, Romanized Hindi, additional languages and native-speaker review have not passed their acceptance gates.
-## Hindi-only scope change — 2026-12-26
-
-The product target is strictly Hindi (hi-IN); the previous v1 English, Hinglish, Romanized-Hindi and locale-routing experiments are no longer part of the active product contract. M5 now focuses only on Devanagari Hindi normalization, lexicon, akshara/phoneme mapping, schwa deletion and Hindi-native review.
-
-The owner approved an in-house Hindi-only model design. This does not mean the acoustic model or vocoder exists. Next gates are to expand/verify the Hindi G2P, curate a much larger permission-cleared Hindi corpus, freeze the phone inventory and design an original acoustic model/vocoder. Actual training remains BLOCKED until data sufficiency and ASSET-007 training-use rights are evidenced. No imported checkpoint or multilingual fallback is allowed.
-
-
-## 2026-12-26 — Additional foundation milestones
-
-- Language frontend v2: IMPLEMENTED and tested in the Python 3.10/3.12 CI matrix on the feature revision; pronunciation coverage remains partial and native-speaker evaluation is pending.
-- Training host preflight: IMPLEMENTED and tested in the Python 3.10/3.12 CI matrix; actual owner-computer inventory, model/runtime approval and training remain BLOCKED.
-
-## 2026-12-26 — Natural voice prosody foundation
-
-M6 now includes a dependency-free prosody settings contract and deterministic sentence-level metadata planner. Focused tests cover pauses, intonation, emotion overrides, loudness/rate/pitch metadata, Windows CRLF handling and optional breath markers. Actual audio modulation, breath sounds, model support and human-like quality remain blocked until an approved local backend is selected and evaluated.
-
-## 2026-12-26 — M5 scope correction: Hindi-only
-
-The current active M5 language target is Hindi (hi-IN), Devanagari input only. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred because their previous starter implementations did not meet a reliable pronunciation-quality bar. Earlier v2 expansion notes are historical. Next acceptance work is Hindi native-speaker review, a reviewed held-out corpus, error/coverage measurement and fresh CI for the Hindi-only code. Devanagari script alone cannot distinguish Hindi from other languages using that script. No synthesis backend is active.
-## 2026-12-26 — Inference orchestration foundation
-
-Added the model-neutral inference contract beneath M1: validated text/control requests; complete PCM-16 WAV validation; synthesis/audio-duration/real-time-factor metrics; optional ordered raw-PCM streaming with first-audio latency timing; bounded chunk validation; and local runtime load/unload/stop hooks. Streaming never falls back to complete generation, and local readiness requires a checksum-attested offline runtime.
-
-State: source implemented; CI pending. M1's new tests must pass on Python 3.10 and 3.12. M2 remains BLOCKED because no replacement model is approved; M3 remains BLOCKED because no real local inference backend or playable Hindi WAV exists. Do not report latency targets, real generation or streaming as verified from fake-provider tests.
-
-
-## 2026-12-26 — Inference engine contract CI result
-
-GitHub Actions run #59 passed compilation and the full dependency-free test suite for Python 3.10 and 3.12. The model-neutral inference contract is TESTED. M2 model selection and M3 real local inference remain BLOCKED; no speech-generation, Android, speaker-identity or hardware latency claims are made.
-
-## 2026-12-26 — DEC-018 Maya 2 Native research-only screen
-
-The owner approved a public-source evaluation only. The report confirms Hindi support and a reference-audio + exact-transcript cloning interface, while identifying blockers around Linux/CUDA hardware, artifact pinning, training-data provenance, ASSET-007 permission re-check and several Natural Voice controls not exposed by the documented API.
-
-Maya is not selected or integrated. The in-house Hindi-female VITS training direction remains unchanged; no third-party weights/source/dependencies were acquired. Acquisition, actual reference conditioning and offline inference require a separate written approval and all acceptance gates in the evaluation report.
+Maya 2 Native is a documentation/source research comparison only under DEC-018. No Maya code, weights or dependencies are approved for acquisition or integration. IndicF5 remains retired. The active CHITRA inference backend remains None until a separate approved local implementation passes offline inference and human evaluation.
