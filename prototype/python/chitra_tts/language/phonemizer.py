@@ -78,6 +78,8 @@ _CONSONANTS = {
     "ष": "ʂ", "स": "s", "ह": "ɦ",
     "क़": "q", "ख़": "x", "ग़": "ɣ", "ज़": "z", "फ़": "f",
     "ड़": "ɽ", "ढ़": "ɽʱ",
+    "क़": "q", "ख़": "x", "ग़": "ɣ", "ज़": "z", "फ़": "f",
+    "ड़": "ɽ", "ढ़": "ɽʱ",
 }
 _NUKTA = "़"
 _VIRAMA = "्"
@@ -192,7 +194,10 @@ class PhonemeGenerator:
     """Hindi-only pronunciation metadata with conservative schwa handling."""
 
     def __init__(self, lexicon: dict[str, str] | None = None) -> None:
-        self._lexicon = dict(_HI_OVERRIDES)
+        self._lexicon = {
+            unicodedata.normalize("NFC", word): ipa
+            for word, ipa in _HI_OVERRIDES.items()
+        }
         for word, ipa in (lexicon or {}).items():
             self.register_lexicon("hi-IN", {word: ipa})
 
@@ -206,7 +211,7 @@ class PhonemeGenerator:
                 raise ValueError("शब्दकोश में केवल देवनागरी हिन्दी शब्द रखें।")
             if not isinstance(ipa, str) or not ipa.strip():
                 raise ValueError("हर हिन्दी शब्द के लिए IPA मान आवश्यक है।")
-            self._lexicon[word.strip()] = ipa.strip()
+            self._lexicon[unicodedata.normalize("NFC", word.strip())] = ipa.strip()
 
     def phonemize(self, text: str, language: str = "hi-IN") -> PhonemeResult:
         if not isinstance(text, str):
@@ -218,11 +223,12 @@ class PhonemeGenerator:
         words: list[PhonemeWord] = []
         unsupported: list[str] = []
         for token in _WORDS.findall(text):
-            ipa = self._lexicon.get(token)
+            normalized_token = unicodedata.normalize("NFC", token)
+            ipa = self._lexicon.get(normalized_token)
             if ipa:
                 status = "curated_word_lexicon"
             else:
-                ipa = _hindi_ipa(token)
+                ipa = _hindi_ipa(normalized_token)
                 status = "grapheme_rule_approximation"
             if ipa:
                 words.append(PhonemeWord(token, "hi-IN", ipa, status, _orthographic_units(token)))
