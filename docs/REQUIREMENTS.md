@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main commit at this snapshot:** 2c767427d9b9cefbc2c60178574f8ebb0f7ae71f
+**Main baseline audited for this register update:** 2c767427d9b9cefbc2c60178574f8ebb0f7ae71f
 
 ## Status definitions
 
