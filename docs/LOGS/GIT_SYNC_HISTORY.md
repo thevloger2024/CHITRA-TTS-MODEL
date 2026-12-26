@@ -655,3 +655,10 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Actions run #224 passed editable install, compile and both focused privacy sentinel tests on Python 3.10 and 3.12. The full suite remains blocked by eight CHI-090 count-validation cases still present on main.
 - After CHI-090 PR #103 is merged, C2 must replay CHI-091 on a fresh main branch and rerun the full Python matrix before PR #104 can be considered fully verified.
 - No private dataset, audio, transcript or token was used.
+## 2026-12-27 — CHI-092 current-status docs extension
+
+- Added four paths to the CHI-092 docs allowlist after recording the extension in issue #92: `README.md`, `docs/PROJECT_STATUS_2026-12-26.md`, `docs/ROADMAP.md`, and `docs/REQUIREMENTS.md`.
+- Current execution snapshot is dated 2026-12-27 and marks run #181 as historical, main #220 as failing the eight CHI-090 tests, PR #103 run #221 as green but unmerged, and PR #104 run #224 as focused-test pass / inherited full-suite failure.
+- Ten-file diff remains documentation-only and disjoint from C2's PR #103 and PR #104 source/test paths.
+- Draft PR #105 must remain unmerged until CHI-090 integration and full main CI pass. No pull, force-push, reset, direct-main write or branch rewrite was used.
+
