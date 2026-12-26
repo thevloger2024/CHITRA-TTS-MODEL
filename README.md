@@ -8,8 +8,8 @@ An independent, local-first **Hindi-only** text-to-speech research and model-eng
 
 ## Current truthful status
 
-- The active synthesis runtime is **NONE**. There is no trained checkpoint and no genuine CHITRA speech WAV has been generated.
-- DEC-019 selects a local VITS-from-random-initialization training recipe for a Hindi-female-neutral baseline. This is a training recipe, not a trained model or deployable inference backend.
+- The active synthesis runtime is **NONE**: no trained checkpoint or complete local ASSET-007 model pack is present, and no genuine CHITRA speech WAV has been generated.
+- DEC-019 selects a local VITS-from-random-initialization training recipe for a Hindi-female-neutral baseline. Separately, DEC-020 permits the Coqui VITS adapter as local runtime software; it is not a checkpoint, does not select a model, and cannot synthesize until an approved ASSET-007 pack is supplied.
 - The gated AI4Bharat Rasa Hindi female-neutral audio has not been imported. The owner must accept the access conditions in their own Hugging Face account and authenticate locally before import.
 - A new fail-closed Rasa integrity validator now checks the pinned dataset revision/licence/filter summary, split metadata, Devanagari transcripts, safe WAV paths, mono PCM-16 format and audio SHA-256 before trainer initialization. CI uses temporary test WAV fixtures; no Rasa data was imported by those tests.
 - The private R5 ASSET-007 package passed ZIP integrity and all 23 listed file checksums. Four VAD phrases have phrase-level review recorded; 101 word timestamps are estimates, not forced alignment. Its 34.29-second one-session pilot is not training-ready.
@@ -71,9 +71,9 @@ Training guide: docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md.
 
 ## Local Hindi voice-generation backend
 
-CHITRA now includes an optional **local-only Coqui VITS adapter** for a future approved ASSET-007 Hindi checkpoint. It does not download a model, call a hosted TTS API or substitute another speaker. A real voice is produced only when an owner-approved ASSET-007 model pack, verified local permission declaration, checksum manifest and compatible local runtime are present. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
+CHITRA includes an optional **local-only Coqui VITS adapter** for a future approved ASSET-007 Hindi checkpoint. It does not download a model, call a hosted TTS API or substitute another speaker. A real voice is produced only when an owner-approved ASSET-007 model pack, verified local permission declaration, checksum manifest and compatible local runtime are present. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
 
-The adapter is backend software, not a trained model. The available private pilot has only 34.29 seconds across four segments and unverified transcript drafts from one session; it is not training-ready. The separate gated Rasa baseline speaker is not ASSET-007. No target-speaker checkpoint or real CHITRA-generated sample currently exists.
+The adapter is backend software, not a trained model; it provides complete WAV synthesis only and does not implement streaming. The available private pilot has only 34.29 seconds across four segments and unverified transcript drafts from one session; it is not training-ready. The separate gated Rasa baseline speaker is not ASSET-007. No target-speaker checkpoint or real CHITRA-generated sample currently exists.
 
 
 ### Local command-line entry point
@@ -86,4 +86,4 @@ After an approved ASSET-007 model pack is installed locally, the CLI can create 
 
 ## Local ASSET-007 VITS backend (software only)
 
-A local Coqui TTS 0.22.0 VITS adapter is available behind CHITRA's inference engine. It accepts only a checksum-verified, Devanagari Hindi hi-IN model pack explicitly attested for ASSET-007. It never downloads a model or calls hosted inference. The adapter is not a trained checkpoint: real speech generation remains blocked until the owner provides the permitted ASSET-007 model and a compatible local runtime. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
+A local Coqui TTS 0.22.0 VITS adapter is available behind CHITRA's inference engine. It accepts only a checksum-verified, Devanagari Hindi hi-IN model pack explicitly attested for ASSET-007. It never downloads a model or calls hosted inference. The adapter is not a trained checkpoint and currently has no streaming implementation: real speech generation remains blocked until the owner provides the permitted ASSET-007 model and a compatible local runtime. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
