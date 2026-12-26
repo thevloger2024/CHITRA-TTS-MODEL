@@ -6,9 +6,10 @@
 |---|---|---|
 | Python | >=3.10 for dependency-free contracts, utilities and tests | Active; CI matrix runs Python 3.10 and 3.12 |
 | Python standard library | dataclasses, typing, hashlib, json, pathlib, wave, array, tempfile, unittest | Active; no model runtime required |
+| Coqui TTS | `TTS==0.22.0`, isolated local runtime for DEC-020 Coqui VITS adapter | Optional runtime only; not installed by dependency-free CI, requires a compatible local Python/PyTorch environment and a supplied ASSET-007 pack; no download or hosted inference |
 | FFmpeg | Optional local reference-audio conversion to mono 24 kHz PCM WAV | Utility only; user-managed local install |
 | FFprobe | Optional local reference-source metadata/duration checks | Utility only; user-managed local install |
-| GitHub Actions | Python compile + dependency-free unit-test matrix | Active; run #90 PR validation passed Python 3.10 and 3.12, 139 tests each; main-branch assertion repair is being re-run in run #92 |
+| GitHub Actions | Python compile + dependency-free unit-test matrix | Active; run #90 PR validation passed Python 3.10 and 3.12, 139 tests each; main run #115 passed compile and 162 tests on Python 3.10 and 3.12 |
 
 ## Retired candidate-specific dependencies
 
@@ -99,3 +100,6 @@ No dependency adds a hosted API, model-hub download, telemetry or online fallbac
 | PyTorch / TorchAudio | Matching CPU or CUDA runtime | Owner-managed local installation; exact compatible versions must be recorded on the target host |
 
 The adapter imports Coqui lazily after local bundle checks. It does not call a model hub, downloader, hosted TTS API or network fallback. Model weights are never stored in Git.
+
+
+The Coqui adapter imports its runtime lazily. The dependency-free package and CI do not install Coqui, PyTorch or TorchAudio. No owner-local inference environment has been verified in this session.
