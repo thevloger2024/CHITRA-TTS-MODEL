@@ -59,7 +59,7 @@ Add optional, dependency-free text/IPA starter paths for Romanized Hindi, Hingli
 Provide a read-only host inventory and an optional isolated audio/data utility profile without selecting a model or installing model-specific dependencies. Do not pin PyTorch/TorchAudio/CUDA, download weights or start training until a replacement local candidate is separately approved and speaker/data permission, provenance, licence, hardware and evaluation gates pass. A successful host preflight is not model, dataset, training or release approval. APPROVED as infrastructure preparation only.
 
 
-## DEC-014 — First model is Hindi-only female VITS from scratch (2026-12-26)
+## DEC-019 — First model is Hindi-only female VITS from scratch (2026-12-26)
 
 **Owner direction:** first deliverable is one Hindi female model; defer English and other languages. The owner identifies the supplied ASSET-007 recording as female.
 

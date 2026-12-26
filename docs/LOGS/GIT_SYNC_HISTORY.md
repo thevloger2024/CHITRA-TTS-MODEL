@@ -269,3 +269,12 @@ GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce
 - PR #21: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/21; open for review and 1 commit ahead of main, 0 behind at creation.
 - Main was not modified directly; no merge or deployment was performed.
 - No model source/weights/dependencies, private audio/transcript, generated speech or other MARK project material was added.
+
+
+## 2026-12-26 — Hindi pipeline retry and repair reconciliation
+
+- Current main commit: `0e0b7867027cd87c093ec798baa5ab91010ecf71`.
+- Newer main-branch repairs aligned package exports, Hindi frontend validation and VoiceKit contracts.
+- GitHub Actions run #85 on main passed the Python 3.10 and 3.12 compile + unit-test matrix.
+- PR #20 (the older repair branch `fix/repair-hindi-pipeline-merge-syntax-20261226`) was closed as superseded; its stale snapshot was not merged.
+- The Hindi-female VITS training assets from merged PR #16 remain on main. No private recordings, data, tokens or checkpoint were committed. Dataset import and training remain pending gated Rasa access.

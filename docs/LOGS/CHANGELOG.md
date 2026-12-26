@@ -172,3 +172,11 @@
 - Kept the in-house Hindi-only VITS direction and Hindi-only product contract unchanged; the active synthesis runtime remains None.
 - No model weights/source/dependencies, private voice data, generated audio, provider adapter or hosted API were added.
 - Hardware, ASSET-007 permission/reference, immutable checkpoint hash, full license review and actual offline inference remain blocked pending separate adoption approval.
+
+
+## 2026-12-26 — Hindi-female training decision and CI status reconciliation
+
+- Corrected the VITS baseline training decision reference to unique DEC-019; DEC-014 remains the model-neutral inference orchestration decision and DEC-017 remains the Hindi-only product-language scope decision.
+- Renumbered the new Hindi-female training requirements to CHI-063 through CHI-069 so they do not reuse earlier IDs.
+- Reconciled the roadmap and model registry: VITS training recipe is selected, but gated corpus import, training and checkpoint creation have not run; synthesis runtime remains unavailable.
+- The older repair PR #20 was closed as superseded by newer Hindi-pipeline repairs already on main.

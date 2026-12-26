@@ -1,5 +1,7 @@
 # Hindi-only female model training
 
+Decision: DEC-019.
+
 Owner direction dated 2026-12-26: first deliverable is one Hindi-only female voice model. English and other languages are deferred. The uploaded 36.6-second clip is identified by the owner as female. Runtime synthesis must remain local/offline; no hosted speech API.
 
 ## Selected first training path

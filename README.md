@@ -8,7 +8,7 @@ An independent, local-first **Hindi-only** text-to-speech research and model-eng
 
 ## Current truthful status
 
-- CHITRA has **no trained checkpoint or active synthesis backend yet**. DEC-014 selects a Hindi-female VITS training path from random initialization; dataset import and training remain pending.
+- CHITRA has **no trained checkpoint or active synthesis backend yet**. DEC-019 selects a Hindi-female VITS training path from random initialization; dataset import and training remain pending.
 - The former AI4Bharat IndicF5 prototype/backend, model downloader, model-integrity loader, Windows synthesis GUI and candidate-specific setup flow have been removed from the active project at the owner's request.
 - VITS is selected as the first local training architecture. It is not an active inference backend, and no checkpoint exists. Do not substitute another model, voice, operating-system TTS service or hosted API.
 - The project retains dependency-free TTS contracts and the fail-closed `VoiceKit`, a frozen 12-case Hindi text corpus, local reference-audio preparation, WAV diagnostics and a generic evaluation runner. The evaluation runner has only been exercised with fake test backends; it is not a real synthesizer.

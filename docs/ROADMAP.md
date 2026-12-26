@@ -4,10 +4,10 @@
 |---|---|---|---|
 | M0 | Repository bootstrap, imported research, governance, registries and CI | Clean tree, provenance and privacy boundary | IMPLEMENTED |
 | M1 | Python contracts, local utility and fake-backend tests | Compile and unit tests pass in supported matrix | TESTED on prior main; this removal batch requires fresh CI |
-| M2 | Select a new local model candidate | Separate owner-approved decision, licences, speaker rights, Hindi fit and offline feasibility | VITS Hindi-female training path selected by DEC-014; no trained checkpoint/runtime |
+| M2 | Select a new local model candidate | Separate owner-approved decision, licences, speaker rights, Hindi fit and offline feasibility | VITS Hindi-female training path selected by DEC-019; no trained checkpoint/runtime |
 | M3 | Import gated Hindi-female Rasa audio and train VITS from scratch | Full licensed import, separate train/val/test, reproducible checkpoint | BLOCKED until owner accepts HF conditions and authenticates; trainer prepared |
 | M4 | ASSET-007 identity and Hindi speech-quality review | Frozen corpus, blind listening and separate speaker-similarity review | BLOCKED; no real synthesis samples |
-| M5 | Hindi normalization/G2P plus partial Romanized-Hindi and starter Indic packs | Unit tests plus language-specific native-speaker review and held-out acceptance | PARTIAL IMPLEMENTATION; code tests pass, human quality review pending |
+| M5 | Hindi normalization, Devanagari text processing and Hindi G2P | Frozen Hindi pronunciation corpus, native-speaker review and held-out acceptance | PARTIAL IMPLEMENTATION; frontend CI passes, phonetic coverage and human quality review remain pending |
 | M6 | Long-form robustness, cancellation, audio diagnostics and prosody | Metadata planner tests pass; after backend approval, real audio quality/error budget passes | PARTIAL IMPLEMENTATION; deterministic pause/emotion/intonation planning added; audible quality remains BLOCKED |
 | M7 | Native Kotlin/Compose Android app and on-device local model runtime | Approved complete graph synthesizes with ASSET-007 in airplane mode on POCO M6 5G | BLOCKED pending M2–M4; Android source absent |
 | M8 | Adapt the Hindi-female baseline to ASSET-007 | More same-speaker clean audio, verified transcripts, rights and held-out identity review | BLOCKED; current 36.6-second reference is insufficient |
