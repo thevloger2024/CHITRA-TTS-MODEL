@@ -137,7 +137,7 @@ These additions are local/offline utilities only. They do not add a synthesizer 
     prototype/python/tests/test_prosody.py
     docs/NATURAL_VOICE_FEATURES.md
 
-These are dependency-free request and timing/modulation metadata utilities only. No active model, backend, voice sample or synthesized audio is added.
+The orchestration contracts and test fixtures do not add model weights or genuine audio. The optional local Coqui adapter is software only; no trained ASSET-007 checkpoint is present.
 
 ## Hindi-female training additions (2026-12-26)
 
