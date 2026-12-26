@@ -202,14 +202,23 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
 
         files: dict[str, zipfile.ZipInfo] = {}
         roots: set[str] = set()
+        seen_paths: set[str] = set()
         for item in infos:
-            if item.is_dir():
+            is_directory = item.is_dir()
+            raw_name = item.filename[:-1] if is_directory and item.filename.endswith("/") else item.filename
+            safe = _safe_path(raw_name)
+            folded_path = safe.as_posix().casefold()
+            if folded_path in seen_paths:
+                raise Asset007ArchiveError("ZIP में case-insensitive duplicate path मिला।")
+            seen_paths.add(folded_path)
+            if is_directory:
                 continue
-            safe = _safe_path(item.filename)
             if item.flag_bits & 0x1:
                 raise Asset007ArchiveError("Encrypted ZIP entries स्वीकार नहीं हैं।")
-            if stat.S_ISLNK((item.external_attr >> 16) & 0xFFFF):
-                raise Asset007ArchiveError("ZIP में symbolic link स्वीकार नहीं है।")
+            mode = (item.external_attr >> 16) & 0xFFFF
+            file_type = stat.S_IFMT(mode)
+            if stat.S_ISLNK(mode) or file_type not in (0, stat.S_IFREG):
+                raise Asset007ArchiveError("ZIP में non-regular file या symbolic link स्वीकार नहीं है।")
             if item.filename in files:
                 raise Asset007ArchiveError("ZIP में duplicate file path मिला।")
             if len(safe.parts) < 2:
