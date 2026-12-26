@@ -19,6 +19,7 @@ except ImportError as exc:
     raise SystemExit("Install training/requirements-data.txt first.") from exc
 
 from chitra_tts.training_text import normalize_hindi_training_text
+from chitra_tts.local_io import write_file_exclusively
 
 DATASET = "ai4bharat/Rasa"
 CONFIG = "Hindi"
@@ -87,6 +88,7 @@ def main() -> int:
                 rejected["gender_language_or_style"] += 1
                 continue
             wav_path: Path | None = None
+            wav_created = False
             try:
                 text = clean_text(row.get("text"))
                 audio = row.get("audio")
@@ -111,9 +113,11 @@ def main() -> int:
                     rejected["duplicate_sample_id"] += 1
                     continue
                 wav_path = wav_dir / (sample_id + ".wav")
-                if wav_path.exists():
-                    raise ValueError("output audio path already exists")
-                sf.write(wav_path, samples, SAMPLE_RATE, subtype="PCM_16")
+                write_file_exclusively(
+                    wav_path,
+                    lambda output: sf.write(output, samples, SAMPLE_RATE, subtype="PCM_16"),
+                )
+                wav_created = True
                 sha = hashlib.sha256(wav_path.read_bytes()).hexdigest()
                 final_split = target_split
                 if source_split == "train":
@@ -130,7 +134,7 @@ def main() -> int:
                 seen_sample_ids.add(sample_id)
                 seen_source_audio.add(source_key)
             except (ValueError, TypeError, OSError) as exc:
-                if wav_path is not None:
+                if wav_created and wav_path is not None:
                     try:
                         wav_path.unlink(missing_ok=True)
                     except OSError:

@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from chitra_tts.local_io import read_reference_transcript, write_wav_atomically
+from chitra_tts.local_io import read_reference_transcript, write_file_exclusively, write_wav_atomically
 
 
 def fake_wav() -> bytes:
@@ -50,6 +50,41 @@ class LocalIOHelperTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(ValueError):
                 write_wav_atomically(Path(directory) / "output.mp3", fake_wav())
+
+    def test_exclusive_writer_preserves_existing_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "existing.wav"
+            output.write_bytes(b"original-private-audio")
+            called = False
+
+            def writer(stream):
+                nonlocal called
+                called = True
+                stream.write(b"replacement")
+
+            with self.assertRaises(FileExistsError):
+                write_file_exclusively(output, writer)
+            self.assertFalse(called)
+            self.assertEqual(output.read_bytes(), b"original-private-audio")
+
+    def test_exclusive_writer_removes_its_own_partial_file_on_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "new.wav"
+
+            def failing_writer(stream):
+                stream.write(b"partial")
+                raise RuntimeError("simulated write failure")
+
+            with self.assertRaisesRegex(RuntimeError, "simulated"):
+                write_file_exclusively(output, failing_writer)
+            self.assertFalse(output.exists())
+
+    def test_exclusive_writer_creates_new_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "new.wav"
+            result = write_file_exclusively(output, lambda stream: stream.write(b"new-audio"))
+            self.assertEqual(result, output)
+            self.assertEqual(output.read_bytes(), b"new-audio")
 
 
 if __name__ == "__main__":
