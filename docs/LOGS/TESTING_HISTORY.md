@@ -359,3 +359,7 @@ Commit tested: `2171f8662e7af315146e07a20402aa54649bcd94` (PR #37 code changes).
 Python matrix: 3.10 and 3.12; both jobs passed compileall and the full dependency-free unittest suite.
 Coverage added for the Devanagari-only VITS character inventory, spoken-form normalization of numerals/dates/currency, numeric-only Hindi, Latin/Hinglish rejection, unsupported script/symbol rejection and importer preprocessing.
 These are source/contract tests only. No gated Rasa files were imported; no Coqui training, checkpoint creation, neural inference, generated WAV or voice-quality assessment was performed.
+
+## GitHub Actions run #51972113491 — 2026-12-26 — Rasa spoken-Hindi integrity
+
+Commit tested: `f024464c0daf66a6ec8c45166616ad2a2c7158f7` (PR #40 code and documentation changes). Both Python 3.10 and Python 3.12 jobs passed compileall and the full dependency-free unittest suite. New regressions cover rejection of raw Devanagari/ASCII numerals in training metadata and duplicate source-audio entries. These tests do not import gated Rasa files, install Coqui/PyTorch, train VITS, create a checkpoint, generate speech or validate speaker similarity.
