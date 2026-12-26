@@ -41,6 +41,9 @@
 └── prototype/python/
     ├── README.md
     ├── pyproject.toml
+    ├── requirements-training-tools.txt
+    ├── requirements-training-audio.txt
+    ├── requirements-training-monitoring.txt
     ├── chitra_tts/
     │   ├── __init__.py
     │   ├── audio_diagnostics.py
@@ -86,6 +89,8 @@ This is an optional text-preparation foundation; it does not add a model, backen
 
     docs/TRAINING_INFRASTRUCTURE.md
     prototype/python/requirements-training-tools.txt
+    prototype/python/requirements-training-audio.txt
+    prototype/python/requirements-training-monitoring.txt
     prototype/python/chitra_tts/training_preflight.py
     prototype/python/tests/test_training_preflight.py
 
