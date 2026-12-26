@@ -16,6 +16,14 @@ The owner's latest local preflight reported:
 | NVIDIA GPU / `nvidia-smi` | Not detected |
 | PyTorch in `.venv-training` | Not installed |
 | CUDA visible to PyTorch | No |
+- Host preflight utility: IMPLEMENTED; read-only inventory of Python, CPU, RAM, workspace storage, NVIDIA GPU and PyTorch/CUDA visibility.
+- Optional candidate-neutral audio/data utilities: DOCUMENTED in prototype/python/requirements-training-tools.txt; not installed into the base package.
+- PyTorch/CUDA training runtime: BLOCKED pending the owner's actual host inventory and a compatible isolated training environment.
+- Hindi-female-neutral VITS training recipe, gated Rasa importer and dataset-integrity validator: IMPLEMENTED as scripts; the corpus has not been imported and the trainer has not been run.
+- Actual GPU availability on the owner's computer: NOT VERIFIED by this repository change.
+- No training dataset, private recording, checkpoint or model weight is included in public Git. Private R5 ASSET-007 audio remains in owner-controlled storage.
+
+This is infrastructure preparation plus a selected training recipe. A green host preflight does not mean the gated corpus is imported or CHITRA is ready to train.
 
 Python contract readiness is PASS. PyTorch runtime and CUDA training are BLOCKED in the current environment. The owner's local run compiled the source and passed 133 tests before the latest Rasa-dataset integrity work was added to main; re-run the tests after pulling the latest head.
 
@@ -85,3 +93,45 @@ Keep original recordings, local working WAVs, exact transcripts, tokens, embeddi
 ## Explicitly not complete
 
 No real training run, checkpoint, VITS inference adapter, valid model-generated Hindi WAV, ASSET-007 voice identity test, audible naturalness test, Android build or device inference has been performed.
+The strict command must return exit code 2 when PyTorch cannot see CUDA. A GPU listed by nvidia-smi but not by torch usually indicates a driver/wheel/environment mismatch; it is not a training pass.
+
+## Optional library roles
+
+| Package | Intended role | State |
+|---|---|---|
+| PyTorch | Tensor/autograd/model training and inference | Not installed/pinned by this change; candidate-specific selection required |
+| TorchAudio | Audio transforms/datasets only where the selected backend requires it | Not installed/pinned by this change; must match the chosen PyTorch release |
+| NumPy | Numeric arrays and local signal data | Minimal training-tools profile |
+| SciPy | Scientific/signal-processing utilities | Optional training-audio profile |
+| SoundFile | Local audio read/write | Minimal training-tools profile |
+| librosa | Higher-level audio feature preparation | Optional training-audio profile |
+| PyYAML | Human-readable experiment configuration | Minimal training-tools profile |
+| TensorBoard | Local training metrics and experiment curves | Optional training-monitoring profile |
+| tqdm | Progress reporting | Minimal training-tools profile |
+| psutil | Cross-platform RAM fallback for preflight | Minimal training-tools profile |
+
+No Transformers, model hub downloader, hosted inference SDK, remote dataset service, cloud TTS API, telemetry or automatic model download is added. Model-specific libraries must be justified and reviewed after M2 approval.
+
+## Data, storage and privacy gates
+
+1. Do not start speaker training or adaptation until explicit speaker permission, provenance and candidate-specific terms are verified.
+2. Keep source recordings, exact transcripts, derived features/embeddings, split manifests tied to private identity, generated samples and checkpoints in owner-controlled local storage.
+3. Use reproducible train/validation/test splits. Keep held-out evaluation recordings out of training and preprocessing-statistic fitting.
+4. Hash and record the approved local dataset manifest without publishing the private media or transcript.
+5. Record environment lock, GPU/driver, torch/torchaudio versions, random seeds, configuration, code revision and checkpoint hashes in private experiment records.
+6. Do not publish weights or speaker likeness until all rights, quality, privacy, reproducibility and owner-release gates pass.
+
+## Acceptance checklist
+
+- [x] Read-only host preflight and parser unit tests added.
+- [x] Minimal training-tools profile separated from optional audio-analysis and monitoring packages.
+- [ ] Run preflight on the owner's actual training computer and attach the resulting non-sensitive hardware summary.
+- [x] Select the first training recipe: Hindi-female-neutral VITS from random initialization (DEC-019). This is not a deployable inference backend.
+- [ ] Separately approve/verify a deployable inference runtime and complete offline model graph.
+- [ ] Confirm speaker/data permissions and prepare a separately permission-cleared, transcript-verified dataset.
+- [ ] Install a compatible PyTorch/CUDA environment in the isolated venv and record exact versions.
+- [ ] Confirm torch.cuda.is_available() and GPU VRAM on the target machine.
+- [ ] Freeze the candidate-specific dependency lock and reproducibility config.
+- [ ] Only then implement and run the approved training/evaluation pipeline.
+
+A host probe cannot verify the remaining owner, data, rights, dependency or runtime gates. The owner's actual training PC has not been inspected.

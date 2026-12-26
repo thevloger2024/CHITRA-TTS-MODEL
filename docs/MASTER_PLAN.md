@@ -1,3 +1,5 @@
+> **Authoritative status (2026-12-26):** DEC-019 selects a Hindi-female-neutral VITS-from-random-initialization training recipe. This is not a checkpoint or deployable inference backend. The Rasa source is gated; import and training have not run. A new pre-training integrity gate verifies pinned dataset provenance, splits, Devanagari text, safe WAV paths and hashes before model initialization. ASSET-007 R5 phrase review is recorded, but word times are estimated and the 34.29-second one-session pilot is not training-ready. The active synthesis runtime remains NONE. See [Current Status](PROJECT_STATUS_2026-12-26.md) and [Canonical Requirements](REQUIREMENTS.md).
+
 # MARK 39 — CHITRA TTS MODEL Master Plan
 
 Snapshot: 2026-12-26  
@@ -12,6 +14,7 @@ In scope: research, model/runtime comparison after owner approval, local text no
 Out of scope: hosted TTS, cloud inference, online speech-generation services, silent system-TTS fallback, unreviewed speaker cloning, private voice media in Git, Android app features unrelated to speech synthesis, and claims of a custom-trained model before one exists.
 
 **Current model/runtime state:** DEC-019 selects a Hindi-female VITS-from-random-initialization training recipe using Coqui TTS 0.22.0 and the gated Rasa Hindi-female neutral corpus. This is not a pretrained checkpoint and no model has been trained. No concrete inference provider or speech-generation backend exists. Maya 2 Native remains research-only under DEC-018; IndicF5 remains retired under DEC-011.
+**Current inference-backend state:** No active model candidate, adapter, model downloader or inference runtime exists in active CHITRA source. IndicF5 was retired by owner decision on 2026-12-26. DEC-019 selects a VITS training recipe only; no checkpoint exists.
 
 ## 3. Development sequence
 
@@ -26,6 +29,9 @@ Exit: CI passes on the supported Python matrix; tests do not require model weigh
 ### M2 — Approve the first Hindi-female training recipe
 The VITS-from-random-initialization recipe is selected by DEC-019. Coqui TTS 0.22.0 is the training toolkit, not a pretrained voice checkpoint; gated AI4Bharat Rasa Hindi-female neutral speech is the baseline corpus, not ASSET-007. This does not approve an inference backend or start a training run. Maya 2 Native remains a research-only comparison. Do not restore IndicF5 or add an automatic fallback.
 Exit: access, source-data rights, corpus validation, compatible isolated environment, hardware plan and separately authorized experiment are satisfied.
+### M2 — Select a deployable local inference backend
+The VITS training recipe selected by DEC-019 does not satisfy this inference-runtime milestone. This milestone remains **BLOCKED pending a separate owner-approved decision**. Compare potential candidates against Hindi quality, reference-conditioning capability, complete local/offline inference, model/code/dataset terms, speaker rights, dependency closure, artifact size, desktop feasibility and Android feasibility. Do not restore IndicF5 or automatically substitute another provider.
+Exit: a written decision names one candidate, source revision, licence/provenance gates, exact requirements and explicit owner approval. No downloads before this gate.
 
 ### M3 — Gated dataset import and VITS training
 Import the pinned Rasa corpus only after the owner accepts Hugging Face access terms and authenticates locally. Reject partial imports; verify revision, licence, filters, transcripts, audio hashes, safe paths and train/validation/test splits. The trainer validates the complete local dataset before loading Coqui/Torch. Coqui TTS 0.22.0 requires Python >=3.9,<3.12, so use a separate Python 3.10/3.11 environment and retain Python 3.12 for contract tests. CPU execution is explicit and unbenchmarked; CUDA is blocked on the latest owner-PC probe.

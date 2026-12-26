@@ -93,3 +93,6 @@ The active product language scope is Hindi (hi-IN), Devanagari input only, under
 The pinned TTS 0.22.0 package declares Python >=3.9,<3.12. Keep Python 3.12 contract/tools environment separate from Python 3.10/3.11 VITS environment. CPU training is unbenchmarked and does not make the CUDA gate pass. Maya 2 Native remains research-only under DEC-018; IndicF5 remains retired under DEC-011.
 
 Historical decision text is append-only, but this log contains repeated DEC-014 and DEC-015 labels from concurrent additions. Existing text is retained; until archival re-indexing is separately performed, cite historical decisions by their full title, not by the ambiguous number alone. New decisions must use unique increasing identifiers. APPROVED as a documentation/status reconciliation.
+## Decision ID reconciliation note — 2026-12-26
+
+A review found that legacy same-day entries reused numeric headers DEC-014 and DEC-015 for different decision titles. Their historical text remains unchanged. Use the full title and the canonical [Decision Index](DECISION_INDEX.md) to disambiguate. Do not cite a bare reused number as a unique decision reference.
