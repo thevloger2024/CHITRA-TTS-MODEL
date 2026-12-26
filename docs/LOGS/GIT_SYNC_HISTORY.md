@@ -155,3 +155,9 @@
 - GitHub Actions run #28 completed SUCCESS on Python 3.10 and 3.12; see TESTING_HISTORY.md.
 - Pull request #8 remains OPEN and unmerged. Current code change is available for review at https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
 - No direct write or merge to main was made for this task.
+
+## 2026-12-26 — PR #9 transcript draft follow-up
+- Follow-up changes stay on `feat/private-voice-dataset-prep-20261226` and the existing PR #9.
+- The four private transcript drafts remain in the owner's private package only; no exact transcript text or recording was added to Git.
+- Updated code preserves draft text independently of verified label text. Training remains blocked and no model was selected or trained.
+- GitHub Actions must be checked against the latest PR head before merge.
