@@ -6,15 +6,15 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 **Snapshot:** 2026-12-26  
 **Latest main documentation commit:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (PR #75 merged).  
 **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
-**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**. Both matrix jobs completed successfully.  
-**Hindi text fixes:** PR #63 / CHI-080 (rupees/paise, leading-zero identifiers, date/time) and PR #72 / CHI-081 (exactly one negative marker for high-precision negative INR).
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
+**Hindi text fixes:** PR #63 / CHI-080 (rupees/paise, leading-zero identifiers, date/time) and PR #72 / CHI-081 (one negative marker for high-precision negative INR).
 
 **Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
 
 ## Current truthful status
 
 - Hindi-only text normalization, diagnostic G2P, VoiceKit request preparation, inference orchestration, WAV validation, prosody metadata, private-data helpers, Rasa integrity validation and the local Coqui VITS adapter/CLI exist in source.
-- INR amounts with up to two decimals are normalized to rupees/paise; greater-than-two-decimal precision is spoken digit-by-digit without rounding. Negative INR values retain exactly one negative marker. Standalone zero-padded identifiers preserve every digit; ordinary quantities, dates and times use natural Hindi number wording.
+- INR amounts with up to two decimals are normalized to rupees/paise; greater-than-two-decimal precision is spoken digit-by-digit without rounding. Negative INR values retain exactly one negative marker. Negative INR values retain exactly one negative marker. Standalone zero-padded identifiers preserve every digit; ordinary quantities, dates and times use natural Hindi number wording.
 - CHI-079 Coqui TTS 0.22.0 tokenizer preflight is merged. It checks OOV characters, exact Hindi vocabulary, special/blank tokens, token-ID bounds, train/validation/test text and fixed prompts before VITS construction. The tokenizer's transcript-printing diagnostics are suppressed.
 - **No loaded synthesis runtime, trained checkpoint or genuine CHITRA Hindi WAV exists.** CI uses fake tokenizer/synthesizer fixtures; it does not install Coqui, import the gated corpus, train a model or establish voice quality.
 - DEC-019's Hindi-female-neutral VITS baseline uses gated AI4Bharat Rasa data. The owner must accept the dataset conditions in their own Hugging Face account and authenticate locally before import. Rasa's speaker is not ASSET-007.
