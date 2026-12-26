@@ -151,7 +151,7 @@ def _currency_words(raw: str) -> str:
         phrase = " ".join(parts)
     elif dot:
         # Preserve precision beyond paise rather than rounding or discarding digits.
-        phrase = f"{_number_words(raw)} रुपये"
+        phrase = f"{_number_words(value)} रुपये"
     else:
         unit = "रुपया" if rupees == 1 else "रुपये"
         phrase = f"{_integer_words(rupees)} {unit}"

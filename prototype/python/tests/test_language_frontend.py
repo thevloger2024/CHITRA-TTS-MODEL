@@ -59,6 +59,16 @@ class HindiTextNormalizerTests(unittest.TestCase):
         result = self.normalizer.normalize("बकाया ₹-12.50 है।")
         self.assertIn("ऋण बारह रुपये पचास पैसे", result.normalized_text)
 
+    def test_negative_inr_precision_beyond_paise_has_single_negative_marker(self):
+        result = self.normalizer.normalize("बकाया ₹-1.234 है।")
+        self.assertIn("ऋण एक दशमलव दो तीन चार रुपये", result.normalized_text)
+        self.assertNotIn("ऋण ऋण", result.normalized_text)
+
+    def test_negative_zero_inr_precision_keeps_single_sign(self):
+        result = self.normalizer.normalize("बकाया ₹-0.005 है।")
+        self.assertIn("ऋण शून्य दशमलव शून्य शून्य पाँच रुपये", result.normalized_text)
+        self.assertNotIn("ऋण ऋण", result.normalized_text)
+
     def test_leading_zeroes_are_preserved_for_numeric_identifiers(self):
         cases = {
             "007": "शून्य शून्य सात",
