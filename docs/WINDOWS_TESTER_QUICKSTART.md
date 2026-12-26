@@ -17,6 +17,17 @@ flowchart TD
 
 ## 1. 🛠️ First-time setup
 
+The setup requires Windows PowerShell, Git for Windows, the Python Launcher (`py.exe`) and Python 3.10 x64. Existing Python versions can stay installed.
+
+Check the prerequisites:
+
+~~~powershell
+py -3.10 --version
+git --version
+~~~
+
+If Python 3.10 is missing, install it side-by-side; do not uninstall or replace Python 3.12/3.13.
+
 Open PowerShell in the extracted project folder and run:
 
 ```powershell
