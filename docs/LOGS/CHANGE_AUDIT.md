@@ -621,3 +621,23 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Read-back checks confirmed the CHI-079 requirement row, tokenizer links and 130-file tree.
 - No source-code, private voice-data, dataset, checkpoint, model-weight or credential path was changed.
 - The PR was documentation-only. The Python workflow is path-filtered to `prototype/python/**` and its workflow file, so no new CI run was triggered for PR #67.
+
+
+## 2026-12-26 — PR #63 numeric and INR normalization audit
+
+### Changed
+- Leading-zero numeric identifiers preserve all digits; INR values with up to two fractional digits are spoken as rupees/paise; higher precision is retained without rounding; date/time zero padding is normalized naturally.
+
+### Verification
+- PR #63 source commit: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Main CI run #160: Python 3.10 and 3.12 each passed editable package installation, compile and 214/214 dependency-free tests.
+
+### Evidence boundary
+- Deterministic text normalization only; no neural model training, trained checkpoint, genuine speech WAV or acoustic-quality claim.
+- No private audio, transcripts, credentials, model weights or generated samples were added.
+
+## 2026-12-26 — Current-main status synchronization after PR #67
+
+- Audited base main commit `4301d925fd60c7fb445335b0db776347fbc46f78`, which followed the PR #67 docs-only CHI-079/track-tree update.
+- Synced README, current status, master plan, roadmap, requirements, repository tree and append-only logs.
+- Kept source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf` and CI run #160 separate from the later docs-only main snapshot. No source code changed in this update.
