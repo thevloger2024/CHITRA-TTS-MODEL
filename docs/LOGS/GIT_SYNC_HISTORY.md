@@ -475,3 +475,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR head tested: 934f9e85e1c0981b87434595e2a6356d322a6f84; GitHub Actions run #166 passed both Python 3.10 and 3.12 with editable package install, compile and 224 tests.
 - Private R5 archive and audio/transcripts were read from the Library only and were not copied to Git. The sanitized aggregate audit reports the inventory mismatch and keeps training blocked.
 - Merge status to be recorded after final main-head check. MARK 38 VAANI and MARK 37 JARVIS were not accessed or modified.
+
+
+## 2026-12-26 — PR #77 merge and post-merge main verification
+
+- PR #77: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/77 — merged to main at b49141f38affafb10651197fc5977f928a6d3b4a.
+- Post-merge Actions run #170: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699 — Python 3.10 and 3.12 both passed editable install, compile and 224/224 tests.
+- Added three generic R5 preflight files and updated the relevant documentation/audit records. No private voice archive, exact transcript, permission evidence, model checkpoint or generated WAV was committed.
+- Only MARK 39 CHITRA was changed. MARK 38 VAANI and MARK 37 JARVIS were not accessed or modified.

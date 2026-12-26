@@ -688,3 +688,11 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Actual R5 result: ZIP CRC PASS and all 23 listed SHA checks PASS, but manifest inventory FAIL (28 declared, 22 archive data files, 15 declared-but-missing, 9 unlisted, one present README size/SHA mismatch). Four VAD clips pass technical format checks.
 - Transcript/rights/data blockers remain: 101 estimated timestamps with zero verified boundaries, four disagreement rows, 13 Latin tokens, one source recording / 34.29 seconds, user-attested-only permission, and no session-disjoint split. Training remains BLOCKED.
 - PR #77 CI run #166 passed editable package install, compile and all 224 tests on Python 3.10 and 3.12. These use synthetic archive fixtures; the real Coqui model and private R5 data are not part of CI.
+
+
+## 2026-12-26 — PR #77 merged and post-merge CI verified
+
+- PR #77 added the local-only ASSET-007 R5 archive preflight and synthetic fixture tests; merged to main at b49141f38affafb10651197fc5977f928a6d3b4a.
+- Main Actions run #170 passed Python 3.10 and 3.12 editable package installation, source/test/script compilation and 224/224 tests on each interpreter.
+- The actual Library R5 ZIP is checksum-valid but the internal inventory fails. Transcript, word alignment, rights and session-split gates remain blocked. No private file or transcript content was committed.
+- The merge changes repository code/docs/tests only; it does not train the model, load Coqui or produce a speech sample.

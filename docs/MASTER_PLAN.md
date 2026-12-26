@@ -341,3 +341,8 @@ Implementation merged to main via PR #72 (`66f3126`). CI run #161 passed 216/216
 ## ASSET-007 R5 archive audit — 2026-12-26
 
 Implemented a local-only ZIP preflight and synthetic fixture tests. It separates the archive CRC/checksum list from the R5 internal file inventory and the downstream rights/transcript/session gates. The actual private Library R5 ZIP passed CRC and 23/23 checksum entries but failed its declared inventory (28 declared files; 22 archive data files; 15 declared paths missing; 9 unlisted files; one present README size/SHA mismatch). Four VAD WAVs passed technical format checks; 101 word-time values remain estimates with zero verified boundaries; the transcript disagreement file has four rows; 13 Latin tokens conflict with the Devanagari-only training contract; only one source recording/34.29 seconds is present; permission remains user-attested; splits remain quarantined. This source-only validator does not repair the archive or authorize training. The target-voice training milestone remains BLOCKED.
+
+
+## R5 archive preflight merge and verification — 2026-12-26
+
+PR #77 merged to main as b49141f38affafb10651197fc5977f928a6d3b4a. Post-merge CI run #170 passed package metadata installation, compile and 224/224 tests on Python 3.10 and Python 3.12. The code proves only source/contract behavior on synthetic ZIP fixtures. Actual private R5 remains quarantined with a checksum-valid ZIP but inconsistent package inventory, estimated word timestamps, unresolved transcript rows, Devanagari-only training conflict, user-attested-only rights and insufficient session count. No target-speaker model training or real TTS generation is authorized or claimed.

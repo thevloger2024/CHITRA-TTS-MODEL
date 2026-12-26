@@ -369,3 +369,8 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 ## 2026-12-26 — ASSET-007 R5 private archive preflight
 
 Added a local-only preflight that distinguishes archive CRC/SHA checks from manifest inventory completeness, segment WAV format, word-time integrity, Hindi-only transcript and permission/session-split readiness. The actual private R5 ZIP has valid CRC and 23/23 checksum entries but an inconsistent inventory: 28 declared paths, 22 archive data files, 15 missing paths, 9 unlisted files and one README size/SHA mismatch. The dataset remains blocked: only one source recording/34.29 seconds, estimated word times, transcript disagreements, Latin tokens and user-attested-only permission. PR #77 CI run #166 passed 224 tests on Python 3.10 and 3.12 using synthetic fixtures. No private media/transcripts were added and no training/speech generation was attempted.
+
+
+## 2026-12-26 — R5 preflight merged and main CI passed
+
+Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator and synthetic ZIP fixtures. Post-merge Actions run #170 passed editable installation, compile and 224 tests on Python 3.10 and Python 3.12. The real private archive still fails the package-inventory and training-readiness gates; no training or speech generation was performed.

@@ -96,3 +96,8 @@ The dated CHITRA conversation/evidence archive is indexed in [docs/CHAT_HISTORY]
 ## ASSET-007 private dataset audit
 
 CHITRA includes a local-only R5 archive preflight. It checks ZIP CRC, SHA-256 checksums, declared file inventory, WAV format and training-readiness gates without extracting or uploading private files. The current R5 archive is checksum-valid but has an inconsistent file inventory and remains training-blocked; see docs/VOICE/PRIVATE_DATASET_PREPARATION.md. This tool does not perform ASR/forced alignment, grant speaker rights, import data or train a model.
+
+
+## Latest R5 preflight verification
+
+PR #77 is merged. Main CI run #170 passed package installation, compilation and 224/224 tests on Python 3.10 and Python 3.12. The private R5 archive preflight still reports BLOCKED because its file inventory, verified word alignment, rights evidence, Hindi-only transcript and session-disjoint data gates have not passed. See docs/VOICE/PRIVATE_DATASET_PREPARATION.md.

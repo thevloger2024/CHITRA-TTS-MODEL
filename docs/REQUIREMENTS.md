@@ -269,3 +269,8 @@ The available CHITRA TTS conversation summaries and user-provided terminal evide
 
 
 | CHI-082 | Audit the private ASSET-007 R5 ZIP independently for CRC, checksum coverage, complete manifest inventory, segment WAV format, word-time structure, speaker rights and session-disjoint split readiness | IMPLEMENTED / TESTED with synthetic ZIP fixtures; actual R5 audit BLOCKED | Local validate_asset007_r5_archive.py reports CRC and 23/23 SHA256 list PASS but inventory FAIL: 28 declared, 22 archive data files, 15 missing, 9 unlisted, one size/hash mismatch. Actual R5 remains quarantined; 101 timestamps are estimated, rights are user-attested only, one source session and four transcript review rows remain. No private data committed. |
+
+
+## CHI-082 post-merge verification — 2026-12-26
+
+PR #77 merged as b49141f38affafb10651197fc5977f928a6d3b4a. GitHub Actions main run #170 passed editable package installation, compile and 224/224 dependency-free tests on Python 3.10 and Python 3.12. The tests use synthetic ZIP fixtures. The actual private R5 ZIP was separately audited locally and remains BLOCKED by its declared inventory mismatch, estimated/unverified word boundaries, transcript disagreement, Hindi-script and permission/session-split gates.
