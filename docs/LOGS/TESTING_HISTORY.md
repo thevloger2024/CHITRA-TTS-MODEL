@@ -475,3 +475,9 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.12: editable install PASS, compile PASS, 214/214 dependency-free tests PASS.
 - Covered new regressions for INR/paise, preserving numeric identifier zeroes, high-precision decimal preservation, and natural zero-padded date/time alongside prior contracts.
 - No gated corpus, real Coqui tokenizer/model, VITS training, checkpoint, genuine WAV, speaker match or Android inference was tested.
+## 2026-12-26 — PR #67 documentation reconciliation
+
+- Scope: documentation-only synchronization of canonical requirements, current status, navigation and tracked-file tree.
+- No source or test files changed in PR #67; the repository workflow does not trigger on docs-only changes because its path filters cover `prototype/python/**` and the workflow file.
+- Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
+- PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.

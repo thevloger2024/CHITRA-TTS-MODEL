@@ -15,6 +15,14 @@
 - **Last recorded owner-PC inventory:** Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free storage; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA reported in the tools environment. A separate Python 3.10/3.11 Coqui environment remains unverified.
 - **Next external gates:** owner accepts Rasa dataset terms and authenticates privately; complete data/rights/transcript checks; install and validate pinned Coqui in a separate compatible environment. A validation pass alone is not authorization to train.
 - **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
+## Latest authoritative snapshot — post CHI-079 (2026-12-26)
+
+- **Latest main commit at this snapshot:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- **Latest post-merge source CI for CHI-079:** GitHub Actions run #158 — Python 3.10 and 3.12 both PASS; compile and editable package install passed; 210 tests on each interpreter. **Latest main CI snapshot:** run #160 — Python 3.10 and 3.12 both PASS; editable package install, compile and 214 tests on each interpreter.
+- **Inference consistency:** VoiceKit performs the canonical Hindi normalization/G2P pass once and passes `PreparedHindiRequest` to complete and optional stream providers. The Coqui VITS adapter itself remains complete-WAV only and does not implement streaming.
+- **CHI-079 complete:** Coqui 0.22.0 tokenizer preflight rejects OOV/missing/extra/duplicate vocabulary symbols, checks blank-token and token-ID bounds, suppresses third-party transcript output, and validates all three split metadata sets plus fixed smoke sentences before VITS construction. PR #62 merged as `e0e7e0a`; CI #157 and main CI #158 each passed 210 tests on Python 3.10/3.12.
+- **Evidence boundary:** tokenizer unit tests use a Coqui-compatible fake; the pinned Coqui tokenizer has not yet been run against the owner's gated local corpus. The Rasa corpus is not imported, training has not run, and no trained checkpoint or genuine CHITRA WAV exists.
+- **Next external gate:** owner accepts the Rasa dataset terms and authenticates locally, completes the private corpus import and rights checks, then runs the documented `--validate-tokenizer-only` command inside the separate Python 3.10/3.11 Coqui environment. This is a prerequisite, not authorization to train.
 
 **Source commit audited:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896` (main)  
 **CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
@@ -28,6 +36,8 @@
 The records below are retained as historical milestones; use the post-PR #63 snapshot above as current.
 
 ## Verified implementation
+
+| Coqui tokenizer preflight | IMPLEMENTED / TESTED (fake-tokenizer contract) | CHI-079; validates exact Hindi vocabulary, OOV handling, blank token/ID, token bounds and all three text splits plus fixed prompts before model construction. Real Coqui/corpus execution remains pending. |
 
 | Area | State | Evidence boundary |
 |---|---|---|
