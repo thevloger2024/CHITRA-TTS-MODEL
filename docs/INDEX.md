@@ -61,5 +61,5 @@
 
 - TRAINING_INFRASTRUCTURE.md — interim CPU/RAM/GPU/storage targets, isolated Python environment, PyTorch/CUDA selection and training gates
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory
-- ../prototype/python/requirements-training-tools.txt — optional candidate-neutral audio/data utilities, separate from base dependencies
+- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools\n- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa stack\n- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard
 - ../prototype/python/tests/test_training_preflight.py — parser tests for memory and NVIDIA inventory
