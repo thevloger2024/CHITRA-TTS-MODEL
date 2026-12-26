@@ -81,6 +81,7 @@ def main() -> int:
     manifest_path = args.output_dir / "manifest.jsonl"
     seen_sample_ids: set[str] = set()
     seen_source_audio: set[tuple[str, str]] = set()
+    seen_audio_hashes: set[str] = set()
 
     def import_split(source_split: str, target_split: str, manifest) -> None:
         for index, row in enumerate(stream(source_split, token)):
@@ -119,6 +120,11 @@ def main() -> int:
                 )
                 wav_created = True
                 sha = hashlib.sha256(wav_path.read_bytes()).hexdigest()
+                if sha in seen_audio_hashes:
+                    wav_path.unlink(missing_ok=True)
+                    wav_created = False
+                    rejected["duplicate_audio_content"] += 1
+                    continue
                 final_split = target_split
                 if source_split == "train":
                     final_split = "validation" if int(uid[:4], 16) % 20 == 0 else "train"
@@ -133,6 +139,7 @@ def main() -> int:
                 counts[final_split] += 1
                 seen_sample_ids.add(sample_id)
                 seen_source_audio.add(source_key)
+                seen_audio_hashes.add(sha)
             except (ValueError, TypeError, OSError) as exc:
                 if wav_created and wav_path is not None:
                     try:
