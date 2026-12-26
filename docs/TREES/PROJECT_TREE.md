@@ -8,8 +8,6 @@
 ├── AGENTS.md
 ├── PROJECT_RULES.md
 ├── README.md
-├── SETUP-CHITRA-TEST.ps1
-├── START-CHITRA-TEST.ps1
 ├── MARK_PROJECT_REGISTRY.md
 ├── LICENSES_AND_ATTRIBUTIONS.md
 ├── SECURITY.md
@@ -25,12 +23,13 @@
 │   ├── ARCHITECTURE.md
 │   ├── REQUIREMENTS.md
 │   ├── ROADMAP.md
+│   ├── GOOGLE_AI_STUDIO_MASTER_PROMPT.md
 │   ├── DECISIONS/DECISION_LOG.md
 │   ├── REGISTRIES/
 │   ├── VOICE/ASSET-007_STATUS_RECONCILIATION.md
 │   ├── TREES/PROJECT_TREE.md
 │   ├── RESEARCH/
-│   │   ├── CURRENT_MODEL_REASSESSMENT_2026-12-26.md
+│   │   ├── CURRENT_MODEL_REASSESSMENT_2026-12-26.md (ARCHIVED)
 │   │   ├── UPSTREAM_SOURCE_INDEX.md
 │   │   ├── JARVIS_TTS_RESEARCH_2026/ (original eight-file snapshot)
 │   │   └── JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md
@@ -43,39 +42,30 @@
     ├── README.md
     ├── pyproject.toml
     ├── chitra_tts/
+    │   ├── __init__.py
     │   ├── audio_diagnostics.py
     │   ├── evaluation.py
-    │   ├── model_integrity.py
-    │   ├── backends/indicf5.py
+    │   ├── local_io.py
     │   ├── contracts.py
-    │   ├── demo.py
-    │   └── kit.py
-    ├── examples/run_indicf5_local.py
-    ├── tester_app.py
+    │   ├── kit.py
+    │   └── backends/__init__.py (no active provider)
     ├── reference_audio.py
-    ├── scripts/
-    │   ├── setup_indicf5_windows.ps1
-    │   ├── download_indicf5_model.ps1
-    │   ├── prepare_reference_audio.ps1
-    │   └── run_chitra_tts_tester.ps1
+    ├── scripts/prepare_reference_audio.ps1
     ├── evaluation/
     │   ├── README.md
     │   └── hindi_baseline_corpus.json
     ├── tests/
-    │   ├── test_indicf5_backend.py
-    │   ├── test_indicf5_demo.py
-    │   ├── test_reference_audio.py
-    │   ├── test_voice_kit.py
-    │   ├── test_windows_entrypoints.py
     │   ├── test_audio_diagnostics.py
     │   ├── test_hindi_evaluation.py
-    │   └── test_model_integrity.py
+    │   ├── test_local_io.py
+    │   ├── test_reference_audio.py
+    │   └── test_voice_kit.py
     ├── models/README.md
     ├── private_voice/README.md
     └── output/README.md
 ~~~
 
-This is the current source tree. Model weights, model integrity manifest, private voice files, transcripts, embeddings and generated WAVs are intentionally absent from GitHub. The manifest is created only in the local ignored model directory after the pinned download.
+## Retired active paths
+The IndicF5 backend, model-integrity loader, model downloader/setup scripts, model-bound synthesis example, candidate-specific Windows GUI/launchers and their tests were removed by DEC-011. They remain recoverable from Git history; no private voice media or model weights were deleted because none were present in the tracked repository tree.
 
-## New documentation file
-- docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md — single native Android app + offline IndicF5 integration instruction for AI Studio. No Android application source or APK has been added by this documentation change.
+The Hindi corpus is text-only. The remaining evaluation runner accepts an injected backend, but current CI uses fake backends only; no real synthesis is available.

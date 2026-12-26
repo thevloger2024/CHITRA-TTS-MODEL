@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "chitra-tts-prototype"
-version = "0.1.0"
-description = "Local-first Hindi TTS adapter prototype for CHITRA"
+name = "chitra-tts-core"
+version = "0.2.0"
+description = "Dependency-free CHITRA TTS contracts, Hindi evaluation and local audio utilities; no active synthesis backend"
 requires-python = ">=3.10"
 dependencies = []
 

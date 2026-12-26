@@ -1,9 +1,5 @@
-# Local IndicF5 model files
+# Local Model Artifacts
 
-The first desktop prototype expects the pinned official AI4Bharat IndicF5 files in:
+No TTS model is currently selected or downloaded for CHITRA. The previous IndicF5 model workflow has been retired.
 
-    models/IndicF5/
-
-The JARVIS research snapshot records model revision fb652a96e508091045890dae5bb99fe511facbcf and an approximate 1.4 GB weight artifact. Verify the current official model card, revision, file sizes, checksums, licence and access terms before downloading.
-
-Download with scripts/download_indicf5_model.ps1 after running the isolated setup script. Model weights are intentionally excluded from Git. Do not upload these upstream weights as CHITRA's own model. This is a pretrained candidate for local reference-conditioned inference, not a CHITRA-trained checkpoint.
+Future model weights, runtime binaries and local checksum manifests must stay outside normal Git history. Do not download or place a model here until a separate owner-approved candidate decision defines the source, revision, licences, exact files, sizes and checksums.

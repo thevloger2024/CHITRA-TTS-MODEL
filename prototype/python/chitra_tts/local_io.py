@@ -1,4 +1,4 @@
-"""Private local-demo helpers for the ASSET-007 IndicF5 prototype."""
+"""Model-independent private local I/O helpers for CHITRA."""
 from __future__ import annotations
 
 import os
@@ -10,20 +10,13 @@ MAX_REFERENCE_TRANSCRIPT_CHARS = 4_000
 DEFAULT_MAX_AUDIO_BYTES = 20 * 1024 * 1024
 
 
-def enable_local_only_mode() -> None:
-    """Force Hugging Face Transformers/Hub into offline mode for inference."""
-    os.environ["HF_HUB_OFFLINE"] = "1"
-    os.environ["TRANSFORMERS_OFFLINE"] = "1"
-    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-
-
 def read_reference_transcript(
     inline_text: str | None = None,
     transcript_file: str | Path | None = None,
     *,
     input_fn: Callable[[str], str] = input,
 ) -> str:
-    """Read the exact words in the reference clip without storing them in Git."""
+    """Read the exact words in a reference clip without storing them in Git."""
     if inline_text is not None and transcript_file is not None:
         raise ValueError("provide either inline_text or transcript_file, not both")
 

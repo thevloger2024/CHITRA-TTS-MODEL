@@ -1,3 +1,5 @@
+> **ARCHIVED — NOT CURRENT IMPLEMENTATION GUIDANCE.** This is a historical snapshot of the candidate review performed on 2026-12-26. By owner decision DEC-011, IndicF5 was retired from active CHITRA use; DEC-012 confirms that no replacement model is selected. Do not follow the historical “keep/evaluate/download” recommendations below. The file is retained only for research provenance and audit history.
+
 # CHITRA Model Candidate Reassessment — 2026-12-26
 
 ## Purpose
