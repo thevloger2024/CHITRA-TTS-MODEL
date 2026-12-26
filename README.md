@@ -4,6 +4,12 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
 **Snapshot:** 2026-12-26  
+**Audited source commit:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**Latest source CI:** GitHub Actions run #119 — Python 3.10: **168/168 PASS**; Python 3.12: **168/168 PASS**.
+
+## Current truthful status
+
+- Hindi text normalization, diagnostic G2P, VoiceKit contracts, inference orchestration, prosody metadata, WAV diagnostics and private dataset helpers are implemented and covered by dependency-free tests.
 **Audited source commit:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`  
 **Latest source CI:** GitHub Actions run #123 — Python 3.10: **175/175 PASS**; Python 3.12: **175/175 PASS**
 
@@ -70,10 +76,11 @@ The Android target is native Kotlin + Jetpack Compose with Liquid Glass only, af
 
 ## Project separation
 
-## Local Hindi voice-generation backend
+MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recordings, transcripts, model weights, dependencies, runtime services, private assets and logs must remain separate.
 
-CHITRA now includes an optional **local-only Coqui VITS adapter** for a future approved ASSET-007 Hindi checkpoint. It does not download a model, call a hosted TTS API or substitute another speaker. A real voice is produced only when an owner-approved ASSET-007 model pack, verified local permission declaration, checksum manifest and compatible local runtime are present. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
+## EthioDeploy status-only deployment
 
+A tiny Python-standard-library service is prepared for EthioDeploy at the repository root. It exposes only `/healthz` and `/v1/status`; it has no speech-generation, audio-upload, transcript or user-content endpoint, and it always reports synthesis unavailable. CHITRA's speech path remains local/offline. See [the deployment guide](deployment/ethiodeploy/README.md) and [DEC-021](docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md). Connecting the owner's EthioDeploy account and creating the hosted project still require the owner to authorize GitHub access.
 The adapter is backend software, not a trained model. The available private pilot has only 34.29 seconds across four segments and unverified transcript drafts from one session; it is not training-ready. The separate gated Rasa baseline speaker is not ASSET-007. No target-speaker checkpoint or real CHITRA-generated sample currently exists.
 
 

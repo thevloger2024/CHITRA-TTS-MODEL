@@ -239,6 +239,13 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Added regression coverage for Hindi-only rejection, numeric expansion, currency/date normalization and alphabet boundaries.
 - No dataset was downloaded, no model was trained, no checkpoint/audio was created, and no MARK 38 VAANI project content was touched.
 
+## 2026-12-26 — EthioDeploy status-only service
+
+- Added a root Python entrypoint and a standard-library HTTP service exposing only `/healthz` and `/v1/status`.
+- The service reports synthesis unavailable, rejects write methods, does not accept or log user text/audio, and adds no model/runtime dependency or database.
+- Added seven local HTTP/security tests and an owner-run deployment guide.
+- Recorded DEC-021: EthioDeploy is status-only; all speech generation remains local/offline.
+- No private voice assets, transcripts, model weights, credentials or generated audio were added. No EthioDeploy account was connected and no hosted deployment is claimed.
 
 ## 2026-12-26 — Spoken-Hindi Rasa training text and Devanagari-only inventory
 

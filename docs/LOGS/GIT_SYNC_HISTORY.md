@@ -331,6 +331,16 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - No dataset import, checkpoint training, generated audio, local token, or private speaker material was used. MARK 38 VAANI was not touched.
 - PR CI was queued at this log entry; do not mark the change tested until the Python 3.10 and 3.12 jobs finish.
 
+## 2026-12-26 — EthioDeploy status-only deployment branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 only).
+- Base: latest main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` (verified by branch comparison).
+- Branch: `deploy/ethiodeploy-status-only-current-20261226`.
+- Added a root Python entrypoint, a standard-library health/status-only service, deploy guide, status-only decision DEC-021, requirement CHI-067, tests and synchronized project records.
+- Service endpoints: GET/HEAD `/healthz` and `/v1/status` only. No synthesis, text/audio upload, transcript storage, model download or cloud inference route exists.
+- Local verification: Python 3.13.5 compileall PASS; 7/7 status-service HTTP/security tests PASS in an isolated temporary workspace.
+- No weights, private recordings, transcripts, voice embeddings, generated audio, credentials or external TTS code were added. No VAANI/MARK 38 files were accessed.
+- EthioDeploy sign-in/GitHub App authorization/project creation are owner actions. No hosted deployment or live URL is claimed.
 
 ## 2026-12-26 — Spoken-Hindi training text normalization and CI
 

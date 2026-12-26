@@ -2,6 +2,8 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Audit date:** 2026-12-26  
+**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
 **Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
 **CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
 
@@ -67,6 +69,30 @@ The cleaned master is 36.614 seconds, mono 24 kHz PCM-16, peak -1.15 dBFS and ze
 ## Local inference adapter status
 
 A separate Coqui TTS 0.22.0 VITS adapter accepts a local ASSET-007 pack with Devanagari character input, owner permission declaration and SHA-256 artifact manifest. It does not download models or use Rasa as a substitute speaker. Its fake-synthesizer tests verify software contracts only.
+
+The permission JSON is an owner-supplied declaration. Its flags and evidence-hash format are checked mechanically, but the software cannot independently verify the underlying consent evidence or biometric identity. Human review and the private evidence remain required.
+
+Supported by this adapter: VITS duration-scale speech-rate control, prosody-planned digital pauses, and loudness gain. Explicitly unsupported: pitch shifting, non-neutral emotion, breath synthesis and streaming. These requests are rejected rather than silently ignored.
+
+## Remaining work, in order
+
+1. Accept Rasa gated data terms and authenticate locally; import and verify all source/split hashes and licence attribution.
+2. Install-test a separate Python 3.10/3.11 environment for Coqui TTS 0.22.0 and matching PyTorch/TorchAudio. Do not install CUDA without compatible NVIDIA hardware/driver.
+3. Complete the Rasa baseline training run only after dataset, environment, rights and experiment authorization pass; retain the checkpoint privately.
+4. Build a separate ASSET-007 training/adaptation path after word-level transcript QA, more multi-session recordings, and training-specific rights review.
+5. Produce a permitted ASSET-007 checkpoint, create its private model pack and verify model-manifest revision/hash consistency.
+6. Load the real checkpoint with the local Coqui runtime, generate a genuine Hindi WAV and test with networking disabled.
+7. Perform human listening for intelligibility, pronunciation, naturalness, prosody and target-speaker similarity separately.
+8. Expand Hindi G2P with native-speaker review and held-out pronunciation evaluation.
+9. Build Android only after desktop acceptance; then verify model portability, APK and POCO M6 5G airplane-mode inference.
+10. Complete privacy, licensing, security, reproducibility, quality and owner release reviews.
+
+## Project boundary
+
+MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice media, transcripts, checkpoints, dependencies, runtime services, private assets or development logs.
+
+## EthioDeploy deployment status — DEC-021
+
 
 The permission JSON is an owner-supplied declaration. Its flags and evidence-hash format are checked mechanically, but the software cannot independently verify the underlying consent evidence or biometric identity. Human review and the private evidence remain required.
 

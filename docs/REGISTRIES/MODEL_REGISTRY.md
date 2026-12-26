@@ -1,5 +1,17 @@
 # CHITRA Model and Runtime Registry
 
+**Project:** MARK 39 — CHITRA TTS MODEL  
+**Snapshot:** 2026-12-26
+
+## Active product/model scope
+
+- Input: Hindi (hi-IN), Devanagari only.
+- First baseline recipe: VITS from random initialization, female-neutral Hindi, using gated Rasa data.
+- Target voice: ASSET-007, a separate future target-speaker training/adaptation path.
+- Inference software: optional local Coqui TTS 0.22.0 adapter exists for an ASSET-007 VITS pack.
+- Active loaded model/checkpoint: **NONE**.
+- Generated real CHITRA speech WAV: **NONE**.
+
 ## Current synthesis runtime
 **No active model runtime.** A local Coqui VITS adapter now exists as software infrastructure, but no trained checkpoint is available. DEC-019 approves a first training recipe only: Hindi-female neutral VITS from random initialization. Dataset access and training have not yet completed; this is not a runtime model.
 
@@ -61,6 +73,20 @@ The actual architecture and training run remain blocked until the Hindi phone in
 
 ## Separate speakers and training paths
 
+Rasa is the first Hindi-female-neutral baseline speaker. It is not ASSET-007. Do not relabel a Rasa checkpoint as ASSET-007 or use it as an automatic substitute.
+
+ASSET-007 requires its own sufficient, permission-cleared recordings, exact word-level labels and separate adaptation/training evidence. No ASSET-007 checkpoint exists.
+
+## Retired/research-only candidates
+
+- AI4Bharat IndicF5: RETIRED from active implementation by DEC-011. Do not restore its downloader/runtime/GUI.
+- Maya 2 Native: documentation research only under DEC-018; no acquisition or integration.
+- Indic-Speak, Piper, F5-TTS, XTTS and other alternatives: not selected, not fallback providers.
+- Android system TTS and hosted TTS: prohibited as fallback.
+
+
+## Separate speakers and training paths
+
 The new `InferenceEngine` is model-neutral orchestration code only; it is not a model, checkpoint or runtime. The local Coqui VITS adapter is approved software infrastructure under DEC-020, but cannot become an active runtime until an ASSET-007 checkpoint passes owner-permission, provenance, full local artifact verification and offline-runtime gates. Test doubles are confined to unit tests.
 Rasa is the first Hindi-female-neutral baseline speaker. It is not ASSET-007. Do not relabel a Rasa checkpoint as ASSET-007 or use it as an automatic substitute.
 
@@ -77,6 +103,9 @@ ASSET-007 requires its own sufficient, permission-cleared recordings, exact word
 
 Model code, weights, training dataset and target-speaker recording each have separate provenance/licence/permission requirements. The owner permission declaration is an attestation gate; the adapter cannot independently verify legal consent or biometric speaker identity. Keep private evidence and all model artifacts outside Git. Publish nothing until owner approval, quality, privacy, security and reproducibility gates pass.
 
+## EthioDeploy status surface — no model selection
+
+DEC-021 adds a status-only deployment process. It does not load or select a TTS model, does not move ASSET-007 assets off-device, and must report `synthesis_available=false`. The active real-synthesis model/checkpoint status is unchanged: no verified ASSET-007 checkpoint is available; speech generation remains local/offline and blocked pending the required private model pack and runtime evidence.
 ## Rasa spoken-Hindi corpus integrity — 2026-12-26
 
 | Component | State | Boundary |
