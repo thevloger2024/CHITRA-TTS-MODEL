@@ -496,3 +496,13 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - PR #72 merged the source/test fix at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
 - GitHub Actions run #161 (`51979544922`): Python 3.10 — editable install PASS, compile PASS, 216/216 tests PASS; Python 3.12 — editable install PASS, compile PASS, 216/216 tests PASS.
 - This validates deterministic text normalization only. No Coqui runtime, trained checkpoint, genuine WAV, speaker identity or acoustic quality was tested.
+
+
+## 2026-12-26 — PR #72 post-merge main CI run #163
+
+- Current main documentation commit: `172fe13ea4c3af66037801ce1a0066ba18de3691`; tested source merge commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #163: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755.
+- Python 3.10: **216/216 dependency-free tests PASS**; job completed successfully.
+- Python 3.12: **216/216 dependency-free tests PASS**; job completed successfully.
+- PR #72 regression tests cover `₹-1.234` and `₹-0.005`, exactly one negative marker and preservation of all fractional digits.
+- This verifies deterministic text/software contracts only; no gated Rasa data, real Coqui tokenizer/model, VITS training, target checkpoint or genuine speech was tested.

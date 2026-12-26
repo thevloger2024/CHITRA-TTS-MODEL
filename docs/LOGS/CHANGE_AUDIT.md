@@ -671,3 +671,11 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No private audio, transcript, credentials, embeddings, model weights or generated speech entered Git.
 - No new dependency, network inference path or hosted TTS service was added.
 - Only MARK 39 CHITRA was modified; MARK 37 JARVIS and MARK 38 VAANI were not modified.
+
+
+## 2026-12-26 — PR #75 post-merge source CI reconciliation
+
+- Current main documentation commit: `172fe13ea4c3af66037801ce1a0066ba18de3691`; tested source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- PR #75 documents the CHI-081 negative high-precision INR correction; this follow-up records the post-merge main result rather than only PR validation.
+- GitHub Actions run #163: Python 3.10 passed 216/216 tests; Python 3.12 passed 216/216 tests. Both jobs completed successfully.
+- No source/runtime/asset change was made by this CI documentation sync; no private asset or VAANI file was touched.

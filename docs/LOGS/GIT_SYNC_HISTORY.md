@@ -456,3 +456,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - CHI-080 remains assigned to PR #63's INR/identifier normalization milestone. The follow-up precision bug is recorded as CHI-081 to preserve unique requirement IDs.
 - PR #75 carries the documentation, registry, project-tree and audit trail only. No source/test changes, private assets or model weights are included.
 - No force-push or direct main write was used; MARK 37 JARVIS and MARK 38 VAANI were not modified.
+
+
+## 2026-12-26 — PR #75 merged and main status rechecked
+
+- CHI-081 documentation merged through PR #75 at main commit `172fe13ea4c3af66037801ce1a0066ba18de3691`.
+- Source correction PR #72 remains at source commit `66f3126f98bfef346f8310c0d40fbbf12894285f`; post-merge source CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
+- Current status docs distinguish the source commit/run from the later documentation-only main commit.
+- Only MARK 39 CHITRA documentation was updated. MARK 38 VAANI S2S was not accessed or modified.

@@ -356,3 +356,11 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Regression coverage includes `₹-1.234` and `₹-0.005`, preserves every fractional digit and verifies the negative marker occurs once.
 - Documentation, requirement and audit follow-up is PR #75 (CHI-081). PR #68 was closed after the source fix independently landed in PR #72; CHI-080 remains the existing PR #63 numeric-normalization requirement.
 - No model, checkpoint, private voice asset, generated speech or runtime dependency was added.
+
+
+## 2026-12-26 — PR #72 / CHI-081 post-merge verification
+
+- Source correction merged at `66f3126f98bfef346f8310c0d40fbbf12894285f`; current documentation main after PR #75 is `172fe13ea4c3af66037801ce1a0066ba18de3691`.
+- Main CI run #163 passed 216 tests on Python 3.10 and 216 tests on Python 3.12.
+- The fix ensures one negative marker for negative INR values with more than two fractional digits while retaining all decimal digits.
+- No model, checkpoint, private voice asset, generated audio or runtime dependency changed.
