@@ -465,3 +465,13 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Coverage includes OOV detection, private transcript output suppression, exact vocabulary checks, duplicate/unexpected/missing symbols, missing/out-of-range blank IDs, token-ID bounds, token-count checks and fail-closed train/validation/test/smoke paths.
 - Not tested: actual Coqui TTS 0.22.0 package execution against the gated local corpus, dataset import, GPU inference, VITS training, checkpoint generation, speech quality or speaker identity.
 
+
+
+## 2026-12-26 — PR #63 post-merge main verification
+
+- Main commit: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- GitHub Actions run #160: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567.
+- Python 3.10: editable install PASS, compile PASS, 214/214 dependency-free tests PASS.
+- Python 3.12: editable install PASS, compile PASS, 214/214 dependency-free tests PASS.
+- Covered new regressions for INR/paise, preserving numeric identifier zeroes, high-precision decimal preservation, and natural zero-padded date/time alongside prior contracts.
+- No gated corpus, real Coqui tokenizer/model, VITS training, checkpoint, genuine WAV, speaker match or Android inference was tested.
