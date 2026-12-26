@@ -36,10 +36,31 @@ cd prototype/python
 py -3.12 -m venv .venv-training
 .\.venv-training\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install -r requirements-training-tools.txt
+.\.venv-training\Scripts\python.exe -m pip install -r requirements-training-tools.txt
+~~~
+
+The minimal requirements file contains NumPy, SoundFile, PyYAML, tqdm and psutil. It intentionally excludes SciPy/librosa and TensorBoard, so the basic data-preparation environment does not depend on those larger optional packages.
+
+Install optional signal-processing tools only when needed:
+~~~powershell
+.\.venv-training\Scripts\python.exe -m pip install -r requirements-training-audio.txt
+~~~
+
+Install optional local metrics/dashboard tooling only when needed:
+~~~powershell
+.\.venv-training\Scripts\python.exe -m pip install -r requirements-training-monitoring.txt
 ~~~
 
 For Linux/macOS, create and activate a separate venv with the installed Python interpreter. Do not install these optional packages globally or into the contract-test environment.
+
+### Diagnosing "No matching distribution found"
+
+SciPy 1.11.2 publishes a Windows x86-64 CPython 3.12 wheel, so Python 3.12 alone does not explain an empty SciPy candidate list. Check whether the configured package index/mirror exposes SciPy and whether PyPI can be reached:
+~~~powershell
+.\.venv-training\Scripts\python.exe -m pip index versions scipy --index-url https://pypi.org/simple
+~~~
+
+If this explicit PyPI query lists compatible versions, an approved optional audio install can use `--index-url https://pypi.org/simple`. If it cannot connect, inspect the network/proxy/TLS path with `-vv`; do not disable certificate verification and do not paste package-index credentials into logs or chat. See the official PyPI troubleshooting guide for verbose pip diagnostics.
 
 ## PyTorch and CUDA installation
 
@@ -68,12 +89,12 @@ The strict command must return exit code 2 when PyTorch cannot see CUDA. A GPU l
 |---|---|---|
 | PyTorch | Tensor/autograd/model training and inference | Not installed/pinned by this change; candidate-specific selection required |
 | TorchAudio | Audio transforms/datasets only where the selected backend requires it | Not installed/pinned by this change; must match the chosen PyTorch release |
-| NumPy / SciPy | Numeric arrays and signal utilities | Optional training-tools profile |
-| SoundFile / librosa | Local audio read/write and feature preparation | Optional training-tools profile; verify codecs and formats for approved dataset |
-| PyYAML | Human-readable experiment configuration | Optional training-tools profile |
-| TensorBoard | Local training metrics and experiment curves | Optional training-tools profile |
-| tqdm | Progress reporting | Optional training-tools profile |
-| psutil | Cross-platform RAM fallback for preflight | Optional training-tools profile |
+| NumPy | Numeric arrays and local signal data | Minimal training-tools profile |\n| SciPy | Scientific/signal-processing utilities | Optional training-audio profile |
+| SoundFile | Local audio read/write | Minimal training-tools profile |\n| librosa | Higher-level audio feature preparation | Optional training-audio profile |
+| PyYAML | Human-readable experiment configuration | Minimal training-tools profile |
+| TensorBoard | Local training metrics and experiment curves | Optional training-monitoring profile |
+| tqdm | Progress reporting | Minimal training-tools profile |
+| psutil | Cross-platform RAM fallback for preflight | Minimal training-tools profile |
 
 No Transformers, model hub downloader, hosted inference SDK, remote dataset service, cloud TTS API, telemetry or automatic model download is added. Model-specific libraries must be justified and reviewed after M2 approval.
 
@@ -89,7 +110,7 @@ No Transformers, model hub downloader, hosted inference SDK, remote dataset serv
 ## Acceptance checklist
 
 - [x] Read-only host preflight and parser unit tests added.
-- [x] Optional training-tools profile separated from the dependency-free contract package.
+- [x] Minimal training-tools profile separated from optional audio-analysis and monitoring packages.
 - [ ] Run preflight on the owner's actual training computer and attach the resulting non-sensitive hardware summary.
 - [ ] Select and approve one model/runtime candidate; no candidate is selected at this snapshot.
 - [ ] Confirm speaker/data permissions and prepare a separately permission-cleared, transcript-verified dataset.
