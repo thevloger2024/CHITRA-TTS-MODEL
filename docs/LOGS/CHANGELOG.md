@@ -339,3 +339,11 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Refreshed the project status snapshot, linked the tokenizer implementation/tests from the documentation index, and regenerated the tracked project tree from main (130 tracked files).
 - PR #67 merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - This was documentation-only; no implementation, dataset, voice asset, model artifact or runtime was changed.
+
+## 2026-12-26 — CHI-080 negative INR precision correction
+
+- Fixed duplicate negative-marker output for INR values with more than two fractional digits by passing the unsigned numeric portion to the generic number formatter and applying the sign once at the currency boundary.
+- Added regression cases for `₹-1.234` and `₹-0.005`; every fractional digit remains preserved without rounding.
+- Completed CHI-080 requirement, frontend guide, plan, roadmap, architecture, status, registries, decision clarification, tracked tree, audit, testing and Git sync records.
+- No model, checkpoint, private voice asset, generated speech or runtime dependency was added.
+- PR #68 CI is pending; no PASS is claimed yet.

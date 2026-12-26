@@ -238,6 +238,7 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 | CHI-077 | Restrict VITS training alphabet to Devanagari and allowed Hindi punctuation | IMPLEMENTED / TESTED; held-out acoustic coverage pending |
 | CHI-078 | Keep canonical status, requirements and latest CI evidence synchronized | IMPLEMENTED as this update |
 | CHI-079 | Validate the pinned Coqui TTS 0.22.0 Hindi grapheme tokenizer for OOV symbols, exact vocabulary, blank configuration and token IDs across train/validation/held-out test text and fixed smoke prompts before VITS construction | TESTED (dependency-free Coqui-compatible fake-tokenizer CI); real Coqui/corpus execution BLOCKED | PR #62 merged as `e0e7e0a`; PR run #157 and post-merge run #158 each passed 210 tests on Python 3.10 and 3.12. Transcript output is suppressed/redacted; no dataset import/training/checkpoint/speech was performed. |
+| CHI-080 | Normalize negative INR values with more than two fractional digits using exactly one negative marker while preserving every fractional digit | IMPLEMENTED; regression tests added; PR #68 CI pending | `TextNormalizer._currency_words`; tests cover `₹-1.234` and `₹-0.005`. Text normalization only; no acoustic/model quality claim. |
 
 ## Current engineering truth
 

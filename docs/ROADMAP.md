@@ -107,3 +107,10 @@ Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalizati
 ## 2026-12-26 — Conversation/evidence traceability
 
 The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.
+
+## Hindi numeric normalization correction — 2026-12-26
+
+- [x] Preserve the negative marker exactly once for INR values with more than two fractional digits.
+- [x] Add regression coverage for `₹-1.234` and `₹-0.005`.
+- [ ] Complete PR CI on Python 3.10 and 3.12.
+- Scope boundary: Hindi frontend text preparation only; no TTS model, runtime, voice data or dependency changes.

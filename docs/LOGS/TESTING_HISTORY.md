@@ -481,3 +481,11 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - No source or test files changed in PR #67; the repository workflow does not trigger on docs-only changes because its path filters cover `prototype/python/**` and the workflow file.
 - Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
 - PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.
+
+## 2026-12-26 — CHI-080 negative INR precision regression
+
+- Added dependency-free regression tests for `₹-1.234` and `₹-0.005`.
+- Assertions verify that every fractional digit remains present and exactly one `ऋण` marker is emitted.
+- Latest pre-change source CI run #160 (`51978455567`): editable package install, compile and 214/214 tests passed on Python 3.10 and Python 3.12.
+- PR #68 adds one test method; expected count is 215 per interpreter, pending successful CI on the latest PR head.
+- These tests cover normalization only; no Coqui runtime, model checkpoint, genuine WAV, speaker identity or acoustic quality was tested.
