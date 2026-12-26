@@ -24,3 +24,7 @@ Milestones are intentionally small. Do not skip a gate because a later phase is 
 - M7-F — Test APK: build, lint, install and capture logs/evidence. Keep weights and private voice artifacts out of Git.
 
 Passing M7-A does not imply M7-B through M7-F passed. The app must never play another voice when the engine is blocked.
+
+## 2026-12-26 — M5 language frontend progress
+
+M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now covers the first normalization and routing foundation plus test scaffolding. The acceptance gate is not yet passed: full Hindi schwa/lexicon coverage, English lexicon breadth, Romanized Hindi and additional locale packs still require work and reviewed evaluation data. No synthesis backend is selected or connected.

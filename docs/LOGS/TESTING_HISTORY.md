@@ -161,3 +161,8 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.10: compile PASS; dependency-free unit tests PASS.
 - Python 3.12: compile PASS; dependency-free unit tests PASS.
 - These tests validate retained contracts/helpers and fake-backend evaluation paths only. They do not prove model inference, speech quality, speaker similarity, Android build or on-device TTS.
+
+## 2026-12-26 — Language frontend v1 tests added
+- Added test_language_frontend.py for script routing, Devanagari digits, Hindi/English numbers, Indian currency grouping, decimal and percent expansion, ISO date/time wording, symbol/punctuation preservation, Hindi IPA overrides/rules, English starter lexicon, custom lexicon entries and unknown-word fail-explicit behavior.
+- Local result: pending execution in the supported Python 3.10/3.12 CI matrix.
+- These are frontend unit tests only. They do not verify speech synthesis, pronunciation quality with native speakers, model compatibility, voice identity or Android support.

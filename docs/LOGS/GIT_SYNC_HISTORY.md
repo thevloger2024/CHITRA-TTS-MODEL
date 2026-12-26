@@ -126,3 +126,11 @@
 - Generic provider contracts, fail-closed VoiceKit, local I/O, reference-audio helper, WAV diagnostics, Hindi corpus and fake-backend evaluation tests were retained.
 - Historical model research/source provenance remain archived; no replacement model was selected.
 - Only CHITRA-TTS-MODEL was changed. No other MARK repository was modified.
+
+## 2026-12-26 — Language frontend v1 feature branch
+- Target: thevloger2024/CHITRA-TTS-MODEL.
+- Base commit: 8e2229a765b4f232e3abd0c7859aaf9b613cdd40.
+- Feature branch: feat/language-frontend-v1.
+- Change: dependency-free, model-agnostic language normalization and partial G2P foundation plus documentation and tests.
+- Write method: GitHub Git database objects on a new feature branch; no main-branch write or force update.
+- CI and pull-request review status: pending.

@@ -190,3 +190,7 @@ Primary first device: POCO M6 5G. Record actual Android version, available RAM/s
 - If a future model pack is needed, provide versioned checksum-verified offline import; APK must not download it automatically.
 - Build a debug APK only after real build/static checks. If the APK exceeds GitHub's ordinary single-file limit, use a Release asset or Actions artifact rather than forcing it into Git.
 - No public release until licence, provenance, privacy, security, offline and owner-acceptance gates pass.
+
+## Language frontend foundation (2026-12-26)
+
+A reusable, dependency-free language frontend now sits before the provider boundary as an optional preparation component. It returns normalized text and IPA metadata separately. It must not rewrite the TTS request automatically or pass IPA to a future model unless that model explicitly documents and passes tests for phoneme input. The current frontend implements basic Hindi/English normalization, script-based mixed-token routing and partial G2P; see LANGUAGE_FRONTEND.md for exact support and limitations. No TTS backend is currently approved, so synthesis remains unavailable.
