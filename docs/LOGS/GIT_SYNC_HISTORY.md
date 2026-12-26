@@ -348,3 +348,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #44: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/44.
 - GitHub Actions run #51972375172 passed compile and the full dependency-free test matrix on Python 3.10 and 3.12.
 - No gated Rasa audio, private speaker recordings, HF token, model weights, checkpoint or generated speech were used. MARK 38 VAANI was not touched.
+
+## 2026-12-26 — Rasa byte-identical audio deduplication merged
+
+- PR #52: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/52.
+- Merge commit: `65e51e2855266a2917224309737ca64b44a378de`.
+- Added exact audio-content SHA-256 tracking to the Rasa importer and independent duplicate-byte rejection to the trainer's dataset preflight; added cross-split regression coverage.
+- Post-merge CI run #51973097624: Python 3.10 and 3.12 compile and dependency-free test suites PASS.
+- Superseded PR #48 was closed after the clean latest-main PR #52 merged.
+- No gated audio import, private media, token, model weights, checkpoint or generated speech. MARK 38 VAANI was not touched.

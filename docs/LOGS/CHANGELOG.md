@@ -249,3 +249,11 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Hardened the private importer to skip repeated source-audio records and deterministic sample IDs, avoid overwriting existing WAVs, and remove a newly written WAV if a later import step fails.
 - Added regression tests for unnormalized numerals and duplicate source audio.
 - No gated corpus import, VITS training, checkpoint, generated audio, credentials, private speaker material or MARK 38 VAANI changes were involved.
+
+## 2026-12-26 — Rasa byte-identical audio deduplication
+
+- Added exact WAV SHA-256 duplicate detection to the private importer and fail-closed dataset validator, including across train/validation versus held-out test splits and across different filenames/paths.
+- Importer now records byte-identical source copies as rejected instead of creating a second training row; validator independently verifies the duplicate-content gate.
+- Updated synthetic WAV fixtures to be distinct and added a regression for identical audio bytes on separate paths across splits.
+- PR #52 merged as `65e51e2855266a2917224309737ca64b44a378de`. Post-merge CI run #51973097624 passed Python 3.10 and 3.12.
+- This does not detect near-duplicates or prove speaker identity. No gated dataset import, VITS training, checkpoint or generated audio occurred.
