@@ -81,3 +81,9 @@ The Hindi corpus is text-only. The remaining evaluation runner accepts an inject
     docs/LANGUAGE_FRONTEND.md
 
 This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
+
+prototype/python/chitra_tts/language/
+        romanized.py
+        languages.py
+    prototype/python/tests/test_language_extended.py
+    prototype/python/evaluation/language_pronunciation_corpus.json

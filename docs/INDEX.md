@@ -56,3 +56,8 @@
 - LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
 - ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
 - ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests
+
+- ../prototype/python/chitra_tts/language/romanized.py — offline Romanized-Hindi transliteration with ambiguity reporting
+- ../prototype/python/chitra_tts/language/languages.py — locale pack registry for Hindi, English, Hinglish, Marathi, Bengali and Tamil
+- ../prototype/python/tests/test_language_extended.py — Romanized Hindi, schwa/nukta/conjunct, and extra-language pack regressions
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — public text-only development seed, not a gold standard

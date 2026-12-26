@@ -32,3 +32,7 @@ M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now co
 ## 2026-12-26 — Language frontend CI result
 
 The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Actions run #28 passed compileall and 54/54 tests on Python 3.10 and 3.12. M5 remains PARTIAL IMPLEMENTATION because complete G2P, broader lexicons, Romanized Hindi, additional languages and native-speaker review have not passed their acceptance gates.
+
+## 2026-12-26 — M5 language frontend expansion
+
+Added code for Hindi lexicon-first pronunciation and conservative final-schwa fallback, Romanized Hindi conversion, Hinglish English-token preservation, and starter Marathi/Bengali/Tamil phoneme packs. Source/CI verification is pending. M5 remains PARTIAL until native reviewers validate pronunciation, a held-out corpus is measured and each additional pack has complete locale-specific rules.

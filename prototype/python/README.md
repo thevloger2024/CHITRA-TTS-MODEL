@@ -52,3 +52,13 @@ Run its regression suite with the existing command:
     PYTHONPATH=. python -m unittest discover -s tests -v
 
 The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
+
+## Expanded language frontend
+
+The local dependency-free frontend also exposes Romanized Hindi transliteration and starter Marathi, Bengali and Tamil G2P routes:
+
+    from chitra_tts.language import LanguageFrontend, transliterate_romanized_hindi
+    devanagari = transliterate_romanized_hindi("Namaste, aap kaise hain?")
+    result = LanguageFrontend().process("Mujhe aaj ghar jaana hai", "hi-Latn-IN")
+
+Hindi G2P uses a curated word lexicon for known schwa/conjunct/nukta cases and warns when it falls back to conservative rules. The additional Indic packs are partial script/pronunciation frontends, not complete TTS language support. See ../../docs/LANGUAGE_FRONTEND.md.

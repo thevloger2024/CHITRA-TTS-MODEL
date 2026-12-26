@@ -41,3 +41,7 @@ Do not replace IndicF5 with Indic-Speak, Piper, Android system TTS, a hosted pro
 ## DEC-013 — Keep v1 language frontend dependency-free and model-agnostic (2026-12-26)
 
 Implement text normalization and pronunciation metadata as an optional local Python component, with no hosted service, runtime download or mandatory third-party package. Return normalized grapheme text separately from IPA. Do not feed phones into a future model until its accepted input contract is explicitly verified. Use conservative script routing; use a limited reviewed English lexicon and report unknown words rather than guessing. Do not label Romanized Hindi or any additional language as supported until a locale-specific implementation and tests exist. APPROVED as the incremental M5 foundation.
+
+## DEC-014 — Expand the language frontend with conservative local Indic packs (2026-12-26)
+
+Extend the existing frontend with a common-word Hindi pronunciation lexicon, explicit Romanized-Hindi conversion, and starter Marathi, Bengali and Tamil G2P packs, using only Python standard-library code. Do not implement universal medial-schwa deletion; use lexical exceptions plus a conservative fallback and report uncertainty. Preserve unsupported or ambiguous Roman tokens instead of silently correcting them. Additional Indic packs must not reuse Hindi/English number verbalization until locale-specific rules are implemented. IPA remains diagnostic metadata and must not be sent to a backend without an approved input contract. APPROVED as the next incremental language milestone.
