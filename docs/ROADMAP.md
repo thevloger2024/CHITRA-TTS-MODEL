@@ -4,11 +4,29 @@
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
 **Latest source CI:** run #163 — Python 3.10: 216/216 PASS; Python 3.12: 216/216 PASS. Editable package install and compile steps also passed.
-Earlier source CI runs #119 and #123 are retained as historical milestones; the current evidence is run #160 above.
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**. Editable package install and compile steps also passed.
+Earlier source CI runs #119, #123 and #160 are retained as historical milestones; the current evidence is run #163 above.
 **Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — editable package installation and compile PASS; Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.
 **Latest merged text improvement:** PR #63 — INR rupees/paise, leading-zero identifiers, zero-padded date/time normalization; text-only improvement, not an acoustic model milestone.
 
 Earlier CI runs #119, #123, #147, #158 and #160 are historical milestones.
+**Latest source CI:** run #160 — Python 3.10: 214/214 PASS; Python 3.12: 214/214 PASS. Editable package install and compile steps also passed.
+Earlier source CI runs #119 and #123 are retained as historical milestones; the current evidence is run #160 above.
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — editable package installation and compile PASS; Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.
+**Latest merged text improvement:** PR #63 — INR rupees/paise, leading-zero identifiers, zero-padded date/time normalization; text-only improvement, not an acoustic model milestone.
+**Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 docs-only sync).  
+**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
+**Latest Hindi text fixes:** PR #63 (INR/paise, identifiers, dates/times) and PR #72 (one negative marker for high-precision negative INR). These are text-only improvements, not acoustic-model milestones.
+
+Earlier CI runs #119, #123, #147, #158 and #160 are historical.
+**Main baseline audited:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75).  
+**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
+**Latest Hindi text fixes:** PR #63 / CHI-080 (INR/paise, identifiers, dates/times) and PR #72 / CHI-081 (single negative marker for high-precision negative INR). These are text-only improvements, not acoustic-model milestones.
+
+Earlier CI runs #119, #123, #147, #158 and #160 are historical milestones.
+Earlier CI runs #119, #123, #147, #158, #160 and PR run #161 are historical verification records.
 
 | Milestone | Scope | Current state | Remaining acceptance gate |
 |---|---|---|---|
@@ -55,7 +73,7 @@ Android direction is native Kotlin + Jetpack Compose with Liquid Glass only. Do 
 | Milestone | Scope | Current status | Remaining acceptance gate |
 |---|---|---|---|
 | M0 | Repository governance, provenance, privacy and CI | IMPLEMENTED | Preserve source history; keep private data and weights out of Git. |
-| M1 | Python contracts, Hindi frontend, audio helpers and fake-backend tests | TESTED | Main CI run #85 passed Python 3.10/3.12; user PC passed 133 tests on Python 3.12.10 before latest Rasa-validator changes. Re-run local tests after pulling the latest main. |
+| M1 | Python contracts, Hindi frontend, audio helpers and fake-backend tests | TESTED | Main CI run #163 passed 216/216 dependency-free tests on Python 3.10 and 3.12; real model/audio acceptance remains pending. |
 | M1.5 | Private local recording intake | IMPLEMENTED / PARTIAL | Prior pilot has four VAD windows totalling about 34.29 seconds from one session; transcript drafts are unverified and do not form a training corpus. |
 | M2 | First Hindi-female baseline recipe | RECIPE APPROVED; NOT TRAINED | VITS from random initialization, Coqui TTS 0.22.0 toolkit, gated Rasa Hindi-female neutral corpus. This selects a training route, not an inference backend. |
 | M3 | Gated data import and VITS training | BLOCKED | Owner must accept Rasa access terms, authenticate locally, complete pinned import, pass dataset integrity/transcript/rights/split review, install a separate compatible environment, and authorize a run. No checkpoint exists. |
@@ -111,6 +129,25 @@ Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalizati
 
 The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.
 
+## Hindi numeric normalization correction — 2026-12-26
+
+- [x] Preserve the negative marker exactly once for INR values with more than two fractional digits.
+- [x] Add regression coverage for `₹-1.234` and `₹-0.005`.
+- [x] Pass Python 3.10 and 3.12 CI: run #161, 216/216 tests per interpreter.
+- Scope boundary: Hindi frontend text preparation only; no TTS model, runtime, voice data or dependency changes.
+
+## CHI-080 negative INR precision correctness — 2026-12-26
+
+- [x] Corrected the high-precision negative INR path so the negative marker is emitted once.
+- [x] Added regression cases for `₹-1.234` and `₹-0.005`.
+- [x] PR #72 merged as `66f3126`; main CI #163 passed 216 tests on Python 3.10 and 3.12.
+- Scope: deterministic Hindi text normalization only; native-speaker pronunciation review and real acoustic evaluation remain.
+## CHI-081 — Negative INR precision correctness
+
+- [x] Apply exactly one negative marker to INR values with more than two fractional digits.
+- [x] Preserve every fractional digit; regression cases: `₹-1.234` and `₹-0.005`.
+- [x] PR #72 merged; main CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
+- Scope: deterministic Hindi text normalization only; no acoustic-model change.
 ## CHI-081 — Negative INR precision correction (2026-12-26)
 
 - [x] Preserve the negative marker exactly once for INR values with more than two fractional digits.
@@ -119,3 +156,17 @@ The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It r
 - [x] Pass GitHub Actions run #161: 216/216 tests on Python 3.10 and 216/216 on Python 3.12.
 - Source fix merged through PR #72; project-history traceability is recorded in documentation PR #75.
 - No acoustic model, runtime dependency, voice data or checkpoint changed.
+
+
+## ASSET-007 R5 dataset integrity milestone — 2026-12-26
+
+- [x] Add a private ZIP CRC/SHA256 and declared-file-inventory preflight (no extraction/upload).
+- [x] Add WAV format, word-time structure, Latin-token, consent and session-split gates.
+- [x] Add synthetic ZIP tests for valid package, checksum tampering, inventory mismatch, unsafe paths, session overlap, rights and transcript privacy.
+- [x] Run the preflight against the private R5 archive without exposing transcript/audio content.
+- [ ] Rebuild R5 package so declared file inventory exactly matches included files and checksums.
+- [ ] Resolve four transcript disagreement rows and confirm 13 Latin-script tokens against exact speech under Hindi-only spelling.
+- [ ] Obtain human-verified word-level boundaries; current 101 estimates are not training labels.
+- [ ] Independently verify speaker identity and explicit training/inference rights.
+- [ ] Collect enough clean multi-session recordings and create a session-disjoint train/validation/test split.
+- [ ] Re-run the preflight and clear every blocker before target-speaker training/adaptation.

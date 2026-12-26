@@ -3,12 +3,17 @@
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
 **Latest source verification:** GitHub Actions [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755), testing source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` — Python 3.10 and 3.12 both PASS; 216 tests on each, including editable package installation and compile. PR #75 is documentation-only and does not trigger the Python workflow.
+**Latest main source verification:** GitHub Actions [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10 and 3.12 both PASS; 216 tests on each, including editable package installation and compile.
+**Latest main source verification:** [GitHub Actions run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10 and 3.12 both PASS; 216 tests on each. Run #163 logs confirm both jobs end with `OK`.
+**Latest main source verification:** [GitHub Actions run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10 and 3.12 both PASS; 216 tests on each. Both post-merge matrix jobs completed successfully.
 
 ## What CI verifies
 
 The dependency-free test matrix covers:
 - Hindi-only normalization, language/phoneme metadata and text contracts;
 - INR rupees/paise wording, precision-preserving decimals, exactly one negative marker for negative high-precision INR, zero-padded identifiers, and zero-padded date/time normalization;
+- INR rupees/paise wording, precision-preserving decimals, zero-padded identifiers, zero-padded date/time normalization, and exactly one negative marker on high-precision negative INR values;
+- INR rupees/paise wording, precision-preserving decimals, zero-padded identifiers, and zero-padded date/time normalization, and exactly one negative marker on high-precision negative INR values;
 - VoiceKit, inference request/lifecycle, WAV and streaming contracts;
 - prosody planning and unsupported-control rejection;
 - audio/reference/private-dataset helpers and Rasa dataset integrity checks;

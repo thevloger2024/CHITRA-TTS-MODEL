@@ -108,3 +108,29 @@ The trainer fails closed on incomplete data, incorrect scope, unsupported charac
 The Rasa studio voice is not ASSET-007. A trained Rasa baseline must not be called the owner's voice. ASSET-007 adaptation needs substantially more clean, same-speaker recordings, exact human-verified transcripts, multiple recording sessions, a leakage-safe held-out split and explicit training-use rights. The existing short one-session pilot is insufficient.
 
 All audio, manifests, transcripts, tokens and checkpoints remain in gitignored local folders. No hosted TTS API is used. Training a baseline does not automatically create a VoiceKit inference provider; that requires a separate local/offline adapter and end-to-end WAV/listening tests.
+
+## 6. Resume an interrupted training run
+
+A new run writes `chitra_training_state.json` beside the Coqui `config.json` and checkpoint files. The state file binds the run to the exact imported Rasa manifest and split metadata fingerprint, the pinned dataset revision/licence, and the original epochs/batch-size/seed.
+
+Find the exact run folder containing `config.json` and the saved `.pth` checkpoint. Resume it with:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice\rasa_hindi_female --continue-path "training\output\chitra_hi_female_vits\<exact-run-folder>" --allow-cpu
+~~~
+
+Use `--allow-cpu` only for a deliberate CPU smoke run; it does not make CPU training fast or production-ready. Omit it on a CUDA workstation. Do not change the dataset, epochs, batch size or seed when resuming. If any fingerprint or configuration check fails, start a new run after restoring the approved immutable dataset. A run that already has `training_result.json` is finalized and cannot be resumed in place. Coqui Trainer's `continue_path` restores the latest checkpoint from that same output folder; CHITRA does not claim the real restore path has been executed until a local Coqui smoke test passes.
+
+## 7. Listen to the Rasa baseline (not ASSET-007)
+
+After a training run completes and writes `training_result.json`, the separate local evaluation CLI can produce a WAV:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts/synthesize_rasa_baseline.py --run-dir "training\output\chitra_hi_female_vits\<exact-run-folder>" --text "नमस्ते, आज हम हिंदी में बात करेंगे।" --output "private_voice\rasa-baseline-sample.wav" --device cpu
+~~~
+
+Use `--text-file` instead of `--text` for a UTF-8 Hindi text file. The CLI writes a new file only and refuses to overwrite. It accepts only a verified CHITRA run manifest identifying `ai4bharat/Rasa` and the Rasa-from-scratch recipe. Its output is **Rasa baseline (not ASSET-007)**. It is a local evaluation utility only, not an ASSET-007 provider or a VoiceKit/JARVIS fallback. No WAV can be generated until a real local checkpoint and compatible Coqui Synthesizer are present.
+
+## 8. Coqui fork migration decision
+
+`TTS==0.22.0` remains the pinned legacy training/runtime profile. The `coqui-tts` fork is a different package; migration is not a package-name substitution. Test it in a separate virtual environment and verify its model, tokenizer, VITS config, Trainer resume and Synthesizer interfaces against CHITRA before changing dependencies. Never upgrade the production/owner venv in place. See [PyPI TTS 0.22.0](https://pypi.org/project/TTS/0.22.0/) and [PyPI coqui-tts](https://pypi.org/project/coqui-tts/).

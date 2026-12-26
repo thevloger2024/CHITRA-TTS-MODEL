@@ -490,6 +490,28 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
 - PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.
 
+## 2026-12-26 — CHI-080 negative INR precision regression
+
+- Added coverage for `₹-1.234` and `₹-0.005`; assertions preserve all fractional digits and require exactly one `ऋण` marker.
+- PR #72 merged the source/test fix at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #161 (`51979544922`): Python 3.10 — editable install PASS, compile PASS, 216/216 dependency-free tests PASS; Python 3.12 — editable install PASS, compile PASS, 216/216 tests PASS.
+- The tests cover deterministic text normalization only. No real Coqui runtime, checkpoint, genuine WAV, speaker identity or acoustic quality was tested.
+
+## 2026-12-26 — CHI-080 negative INR precision regression
+- PR #72 head: `ca053d68c04f5350e50682a48bc580c22329679c`; CI run #161 passed Python 3.10 and 3.12.
+- Post-merge main: `66f3126f98bfef346f8310c0d40fbbf12894285f`; CI run #163 passed Python 3.10 and 3.12.
+- Both matrix jobs passed editable package installation, compile and 216/216 dependency-free tests.
+- Added assertions for exactly one `ऋण` marker in `₹-1.234` and `₹-0.005`, while preserving fractional digits.
+- No Coqui runtime, gated dataset, VITS training, checkpoint, genuine WAV or speaker-quality test was performed.
+
+## 2026-12-26 — PR #72 / CHI-081 main CI verification
+
+- Tested PR source head: `ca053d68c04f5350e50682a48bc580c22329679c`; main merge/source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions main run #163: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755.
+- Python 3.10: **216/216 tests PASS**; job log reports `OK`.
+- Python 3.12: **216/216 tests PASS**; job log reports `OK`.
+- Regression coverage includes negative INR extended precision `₹-1.234` and `₹-0.005`, single negative marker, and preservation of all fractional digits.
+- This is text/software contract verification only; it does not exercise gated Rasa data, the real Coqui tokenizer/model, VITS training, a target checkpoint, genuine speech audio or speaker identity.
 ## 2026-12-26 — CHI-081 negative INR precision regression
 
 - Added regression coverage for `₹-1.234` and `₹-0.005`; tests verify all fractional digits remain present and exactly one `ऋण` marker is emitted.
@@ -507,3 +529,31 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Documentation-only PR #75 then merged as `172fe13ea4c3af66037801ce1a0066ba18de3691`. It did not change source code and did not require a separate Python CI run.
 - Not tested: actual Coqui install/tokenizer on gated local corpus, Rasa import, VITS training, checkpoint creation, real speech inference, speaker identity/quality, or Android device inference.
 
+## 2026-12-26 — PR #72 post-merge main CI run #163
+
+- Current main documentation commit: `172fe13ea4c3af66037801ce1a0066ba18de3691`; tested source merge commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #163: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755.
+- Python 3.10: **216/216 dependency-free tests PASS**; job completed successfully.
+- Python 3.12: **216/216 dependency-free tests PASS**; job completed successfully.
+- PR #72 regression tests cover `₹-1.234` and `₹-0.005`, exactly one negative marker and preservation of all fractional digits.
+- This verifies deterministic text/software contracts only; no gated Rasa data, real Coqui tokenizer/model, VITS training, target checkpoint or genuine speech was tested.
+
+
+## 2026-12-26 — ASSET-007 R5 archive preflight
+
+- Added chitra_tts.asset007_archive and scripts/validate_asset007_r5_archive.py. The tool opens the ZIP in place, checks CRC, SHA256 list coverage/hashes, exact package-inventory coverage, required segment WAV format, word-time structure and aggregate readiness gates. It never extracts, writes back, uploads or emits transcript/audio content.
+- Added synthetic ZIP tests for a valid package, checksum mismatch, declared-inventory mismatch, unsafe path rejection, private transcript redaction, overlapping session splits, user-attested-only permission and estimated/unverified word boundaries.
+- GitHub Actions PR run #166: Python 3.10 and 3.12 both passed editable package installation, compile, and 224/224 dependency-free tests.
+- The real private R5 audit is not a CI fixture and is not included in Git. It was checked locally using the Library archive only.
+- Actual R5 sanitized result: CRC PASS; 23/23 checksum entries PASS; inventory FAIL (28 declared, 22 archive data files, 15 missing, 9 unlisted, one present README size/SHA mismatch); four VAD WAVs technically PASS; 101 estimated word-time rows and zero verified boundaries; four transcript disagreement rows; 13 Latin tokens; one source recording/34.29 seconds; permission user-attested only; no session-disjoint split; training BLOCKED.
+- No real Coqui model, target checkpoint, training or synthesis is run by this validator.
+
+
+## 2026-12-26 — R5 archive preflight post-merge verification
+
+- PR #77 merged to main as b49141f38affafb10651197fc5977f928a6d3b4a.
+- GitHub Actions push run #170: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699.
+- Python 3.10: editable package install PASS, compile PASS, 224/224 dependency-free tests PASS.
+- Python 3.12: editable package install PASS, compile PASS, 224/224 dependency-free tests PASS.
+- The eight R5 preflight tests use generated synthetic ZIP fixtures. They do not include or open the private R5 archive; the actual archive audit is a separate local Library inspection.
+- No Coqui runtime, trained checkpoint, VITS training or speech generation was performed.

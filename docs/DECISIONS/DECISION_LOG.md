@@ -115,6 +115,13 @@ Approve implementation of a local-only adapter around Coqui TTS 0.22.0 for a ful
 
 Authorize a minimal EthioDeploy health/status process only. It may expose `/healthz` and `/v1/status` as GET/HEAD routes and must report synthesis unavailable. It must reject write methods and must not accept text, audio, transcripts, voice references or model artifacts. Do not add hosted TTS, cloud inference, telemetry, request-body logging, user-content storage, a database or model dependencies. Actual CHITRA speech generation remains local/offline on an owner-controlled device after the ASSET-007 permission, checkpoint and runtime gates pass. Account connection, GitHub App authorization and project creation must be completed by the owner; source-code or local-test success is not evidence of a live deployment.
 
+## Implementation clarification — Hindi INR negative-sign handling (2026-12-26)
+
+This is an implementation correction within the existing Hindi numeric/currency normalization contract, not a new model or architecture decision. For negative INR values with more than two fractional digits, the formatter now applies the negative marker exactly once while preserving precision. No DEC identifier is created or superseded; all existing model, speaker, rights, offline and privacy decisions remain unchanged.
+
+## Implementation clarification — Hindi INR negative-sign handling (2026-12-26)
+
+This is an implementation correction within CHI-081 and the existing Hindi numeric/currency normalization contract, not a new model or architecture decision. For negative INR values with more than two fractional digits, the formatter applies the negative marker exactly once while preserving precision. No DEC identifier is created or superseded; model, speaker, rights, offline and privacy decisions remain unchanged.
 ## Implementation clarification — CHI-081 negative INR precision (2026-12-26)
 
 This is an implementation correction within the existing Hindi numeric/currency normalization contract, not a new model or architecture decision. The INR formatter now applies the negative marker exactly once for values with more than two fractional digits while preserving precision. Source/test changes merged via PR #72; CI run #161 passed 216 tests on Python 3.10 and 3.12. No DEC identifier is created or superseded; model, speaker, rights, offline and privacy decisions remain unchanged.

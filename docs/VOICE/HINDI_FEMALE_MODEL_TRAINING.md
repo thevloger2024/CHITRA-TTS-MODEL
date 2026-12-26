@@ -72,3 +72,11 @@ The Rasa importer, spoken-Hindi text normalizer, dataset integrity validator and
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 This does not mean the gated Rasa corpus was imported or that training/inference has run. The owner must accept the dataset conditions within their own account, set `HF_TOKEN` locally, complete a full import, and verify the resulting manifest. Never paste tokens or private audio into chat or Git.
+
+## Interrupted-run recovery
+
+The trainer now records a dataset fingerprint and training configuration in `chitra_training_state.json`. To continue, pass `--continue-path` with the exact Coqui run directory containing `config.json` and a saved checkpoint. It refuses changed manifest/split metadata, changed epochs/batch-size/seed, missing checkpoints and completed runs. See [the local training runbook](../../prototype/python/training/README.md#6-resume-an-interrupted-training-run).
+
+## Baseline listening path
+
+After a Rasa baseline checkpoint exists, use `scripts/synthesize_rasa_baseline.py` to listen to it locally. It is explicitly labelled Rasa baseline, not ASSET-007, and is not routed through the target-speaker backend. The ASSET-007 training/adaptation gates remain unchanged.

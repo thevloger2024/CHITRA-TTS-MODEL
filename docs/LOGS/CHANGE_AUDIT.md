@@ -653,6 +653,61 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No source-code, private voice-data, dataset, checkpoint, model-weight or credential path was changed.
 - The PR was documentation-only. The Python workflow is path-filtered to `prototype/python/**` and its workflow file, so no new CI run was triggered for PR #67.
 
+## 2026-12-26 — CHI-080 negative INR precision correction
+
+### Before
+- `_currency_words()` passed a negative raw value to `_number_words()`, which already emitted `ऋण`; the INR formatter prefixed a second negative marker.
+
+### Changed
+- The currency formatter now passes the unsigned numeric portion into the generic decimal formatter and adds the negative marker once.
+- Regression tests cover `₹-1.234` and `₹-0.005` and verify the complete phrase, digit preservation and single marker.
+- Source/test fix merged via PR #72; PR #68 carries the corresponding plan, requirement, registry and audit documentation.
+
+### Verification
+- GitHub Actions run #161: Python 3.10 and Python 3.12 both passed editable package install, compile and 216/216 dependency-free tests.
+- This validates text normalization only. No real Coqui runtime, model load, speech generation, speaker similarity or acoustic quality was tested.
+
+### Safety and isolation
+- No private audio, transcript, credentials, embeddings, model weights or generated speech entered Git.
+- No new dependency, network inference path or hosted TTS service was added.
+- Only MARK 39 CHITRA was changed; MARK 37 JARVIS and MARK 38 VAANI were not modified.
+
+## 2026-12-26 — CHI-080 negative INR precision fix
+
+### Before
+- `_currency_words()` passed the negative raw amount to `_number_words()`, which added `ऋण`; the currency formatter then added another negative marker.
+- The high-precision negative branch therefore emitted duplicate negative wording for values such as `₹-1.234`.
+
+### Changed
+- Pass the sign-stripped numeric text to the generic decimal formatter and apply the negative marker exactly once at the INR formatter boundary.
+- Add regressions for `₹-1.234` and `₹-0.005`; keep every fractional digit unchanged.
+
+### Verification
+- PR #72 merged as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- CI #161 passed the PR on Python 3.10 and 3.12; post-merge main CI #163 passed 216 tests on both versions.
+- Editable package installation and source compilation passed.
+
+### Safety / project boundaries
+- Text-normalization fix only. No training, model load, real speech, speaker match or acoustic-quality claim.
+- No private recordings/transcripts, credentials, weights or generated audio were committed.
+- Only MARK 39 CHITRA was changed; MARK 38 VAANI was untouched.
+
+## 2026-12-26 — PR #72 / CHI-081 negative INR precision correction
+
+### Before
+- The generic number formatter already emitted `ऋण` for a negative number, then the currency formatter prefixed a second negative marker for INR values with more than two fractional digits.
+
+### Changed
+- The currency formatter passes the unsigned numeric portion to the generic formatter and applies the negative marker once at the INR boundary.
+- Regression tests cover `₹-1.234` and `₹-0.005`, retaining every fractional digit and asserting exactly one `ऋण` marker.
+
+### Verification
+- PR #72 merged at main source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR head `ca053d68c04f5350e50682a48bc580c22329679c`).
+- GitHub Actions run #163: 216/216 tests PASS on Python 3.10 and 216/216 PASS on Python 3.12; both jobs completed successfully and report `OK`.
+
+### Evidence boundary and isolation
+- Hindi text normalization only; no model load, training, checkpoint, genuine speech WAV or acoustic-quality result was produced.
+- No private audio, transcript, credentials, embedding, model weights or generated speech entered Git. MARK 38 VAANI was not modified.
 ## 2026-12-26 — CHI-081 negative INR precision correction
 
 ### Finding
@@ -681,3 +736,26 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Verification: CI #161 passed on Python 3.10/3.12; post-merge source CI #163 passed editable install, compile and 216 tests on each.
 - PR #68 was closed unmerged as a duplicate source-fix proposal. No private assets or credentials were added; MARK 38 VAANI remained untouched.
 
+## 2026-12-26 — PR #75 post-merge source CI reconciliation
+
+- Current main documentation commit: `172fe13ea4c3af66037801ce1a0066ba18de3691`; tested source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- PR #75 documents the CHI-081 negative high-precision INR correction; this follow-up records the post-merge main result rather than only PR validation.
+- GitHub Actions run #163: Python 3.10 passed 216/216 tests; Python 3.12 passed 216/216 tests. Both jobs completed successfully.
+- No source/runtime/asset change was made by this CI documentation sync; no private asset or VAANI file was touched.
+
+
+## 2026-12-26 — ASSET-007 R5 archive inventory audit
+
+- Added a standard-library private ZIP preflight with path traversal/symlink/duplicate/size checks, CRC, SHA256 coverage, dataset inventory verification, VAD WAV format and training-readiness checks.
+- The report is aggregate/sanitized; no audio bytes, transcript words, permission evidence or private archive entered Git.
+- Actual R5 result: ZIP CRC PASS and all 23 listed SHA checks PASS, but manifest inventory FAIL (28 declared, 22 archive data files, 15 declared-but-missing, 9 unlisted, one present README size/SHA mismatch). Four VAD clips pass technical format checks.
+- Transcript/rights/data blockers remain: 101 estimated timestamps with zero verified boundaries, four disagreement rows, 13 Latin tokens, one source recording / 34.29 seconds, user-attested-only permission, and no session-disjoint split. Training remains BLOCKED.
+- PR #77 CI run #166 passed editable package install, compile and all 224 tests on Python 3.10 and 3.12. These use synthetic archive fixtures; the real Coqui model and private R5 data are not part of CI.
+
+
+## 2026-12-26 — PR #77 merged and post-merge CI verified
+
+- PR #77 added the local-only ASSET-007 R5 archive preflight and synthetic fixture tests; merged to main at b49141f38affafb10651197fc5977f928a6d3b4a.
+- Main Actions run #170 passed Python 3.10 and 3.12 editable package installation, source/test/script compilation and 224/224 tests on each interpreter.
+- The actual Library R5 ZIP is checksum-valid but the internal inventory fails. Transcript, word alignment, rights and session-split gates remain blocked. No private file or transcript content was committed.
+- The merge changes repository code/docs/tests only; it does not train the model, load Coqui or produce a speech sample.

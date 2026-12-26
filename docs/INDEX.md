@@ -83,6 +83,7 @@
 - ../prototype/python/training/README.md — local data import and scratch training instructions
 - ../prototype/python/scripts/import_rasa_hindi_female.py — authenticated female/neutral/Hindi corpus importer
 - ../prototype/python/scripts/train_hindi_female_vits.py — local VITS training from random initialization
+- CHI-083 — [resumable training, Hindi text fixes and Rasa baseline evaluator](CHI-083-IMPLEMENTATION.md)
 - ../prototype/python/chitra_tts/tokenizer_validation.py — fail-closed Coqui 0.22.0 Hindi grapheme/OOV tokenizer preflight; transcript-safe diagnostics
 - ../prototype/python/tests/test_tokenizer_validation.py — Coqui-compatible regression tests; does not replace real local Coqui/corpus execution
 - ../prototype/python/scripts/generate_hindi_female_recording_script.py — vowel/consonant/matra/nukta/conjunct/barakhadi prompts
@@ -213,3 +214,14 @@
 - prototype/python/tests/test_ethiodeploy_status_service.py — local HTTP/security contract tests.
 - docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md — status-only deployment decision.
 - Latest source CI run #153: editable package install, compile and 191 tests on Python 3.10 and Python 3.12.
+
+
+- ASSET-007 R5 private archive preflight: docs/VOICE/PRIVATE_DATASET_PREPARATION.md — local ZIP/checksum/inventory/readiness validator and actual R5 blockers.
+
+## Local training resume and Rasa baseline evaluation
+
+- ../prototype/python/scripts/train_hindi_female_vits.py — local VITS-from-scratch trainer with dataset-fingerprint resume guard.
+- ../prototype/python/tests/test_vits_training_script.py — deterministic dataset/run-resume contract tests; does not run Coqui or training.
+- ../prototype/python/scripts/synthesize_rasa_baseline.py — separate local WAV evaluator for a completed Rasa run; explicitly not ASSET-007.
+- ../prototype/python/tests/test_synthesize_rasa_baseline.py — synthetic-run and fake-synthesizer tests; no real model weights or speech quality claim.
+- ../prototype/python/training/README.md — isolated environment, Rasa import, tokenizer preflight, training, resume and baseline listening commands.

@@ -448,6 +448,28 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Read-after-merge verified main points to the merge commit and the tracked tree contains 130 files, including the tokenizer module and tests.
 - No force-push or direct write to main was used.
 
+## 2026-12-26 — CHI-080 code merge and documentation reconciliation
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA) only.
+- Source/test fix merged into `main` through PR #72 as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #161 passed 216/216 tests on Python 3.10 and Python 3.12, with editable install and compile passing.
+- PR #68 is retained as documentation/traceability follow-up; its branch has been synchronized to the latest main and no longer proposes a duplicate source change.
+- No force-push, direct main write or private asset upload was used. MARK 37 and MARK 38 were not modified.
+
+## 2026-12-26 — PR #72 negative INR precision fix
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA).
+- PR #72: `fix/negative-inr-decimal-sign-20261226`; merged to main as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- PR CI run #161 passed on Python 3.10 and 3.12; post-merge main run #163 passed 216 tests on both versions.
+- Stale duplicate PR #68 was closed unmerged; it contained the same source correction on an older base. Stale/duplicate PR #70 and #74 were reconciled; no open PR remained when this log was prepared.
+- No force-push, private asset upload or unrelated MARK-repository write was used. MARK 38 VAANI was not modified.
+
+## 2026-12-26 — PR #72 and CHI-081 source merge
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39) only.
+- PR #72 merged negative high-precision INR sign handling: source head `ca053d68c04f5350e50682a48bc580c22329679c`, main merge commit `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- Main CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
+- This documentation follow-up starts from main docs merge `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74) and records source/main refs separately.
+- No private data/model assets were added. MARK 38 VAANI S2S was not accessed or modified.
 ## 2026-12-26 — CHI-081 documentation branch and PR #75
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA) only.
@@ -466,3 +488,28 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #75 was documentation-only. No separate Python CI result is claimed for that docs commit.
 - No force-push, private media upload, credential upload or unrelated MARK repository modification was used. MARK 38 VAANI remained untouched.
 
+## 2026-12-26 — PR #75 merged and main status rechecked
+
+- CHI-081 documentation merged through PR #75 at main commit `172fe13ea4c3af66037801ce1a0066ba18de3691`.
+- Source correction PR #72 remains at source commit `66f3126f98bfef346f8310c0d40fbbf12894285f`; post-merge source CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
+- Current status docs distinguish the source commit/run from the later documentation-only main commit.
+- Only MARK 39 CHITRA documentation was updated. MARK 38 VAANI S2S was not accessed or modified.
+
+
+## 2026-12-26 — ASSET-007 R5 archive preflight PR #77
+
+- Repository: thevloger2024/CHITRA-TTS-MODEL (MARK 39) only.
+- PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/77.
+- Branch: feat/asset007-r5-integrity-preflight-20261226.
+- The feature branch was synchronized with current main through a non-force merge before the final PR checks.
+- PR head tested: 934f9e85e1c0981b87434595e2a6356d322a6f84; GitHub Actions run #166 passed both Python 3.10 and 3.12 with editable package install, compile and 224 tests.
+- Private R5 archive and audio/transcripts were read from the Library only and were not copied to Git. The sanitized aggregate audit reports the inventory mismatch and keeps training blocked.
+- Merge status to be recorded after final main-head check. MARK 38 VAANI and MARK 37 JARVIS were not accessed or modified.
+
+
+## 2026-12-26 — PR #77 merge and post-merge main verification
+
+- PR #77: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/77 — merged to main at b49141f38affafb10651197fc5977f928a6d3b4a.
+- Post-merge Actions run #170: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699 — Python 3.10 and 3.12 both passed editable install, compile and 224/224 tests.
+- Added three generic R5 preflight files and updated the relevant documentation/audit records. No private voice archive, exact transcript, permission evidence, model checkpoint or generated WAV was committed.
+- Only MARK 39 CHITRA was changed. MARK 38 VAANI and MARK 37 JARVIS were not accessed or modified.

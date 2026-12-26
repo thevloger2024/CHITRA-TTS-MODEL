@@ -348,6 +348,29 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - PR #67 merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - This was documentation-only; no implementation, dataset, voice asset, model artifact or runtime was changed.
 
+## 2026-12-26 — CHI-080 negative INR precision correction
+
+- Review identified duplicate negative-marker output for negative INR values with more than two fractional digits.
+- The source fix and regression tests merged through PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #161 (`51979544922`) passed editable package install, compile and 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
+- Tests cover `₹-1.234` and `₹-0.005`, preserve every fractional digit and require one negative marker.
+- PR #68 records the project-history/registry updates only; source implementation is already in main.
+- No model, checkpoint, private voice asset, generated speech or runtime dependency was added.
+
+## 2026-12-26 — CHI-080 negative INR precision fix (PR #72)
+- Corrected the high-precision INR path so negative amounts apply the negative marker exactly once; the generic decimal formatter receives the unsigned numeric portion and the currency layer applies the sign.
+- Added regression coverage for `₹-1.234` and `₹-0.005`, preserving all fractional digits without rounding.
+- PR #72 merged to main as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- PR CI #161 and post-merge main CI #163 passed 216 dependency-free tests on Python 3.10 and 3.12, with editable package install and compile passing.
+- No acoustic model, runtime dependency, private voice data, checkpoint or generated speech was changed or added.
+
+## 2026-12-26 — PR #72 / CHI-081 negative high-precision INR sign fix
+
+- Merged source correction: PR #72, source head `ca053d68c04f5350e50682a48bc580c22329679c`, main merge commit `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- Fixed extended-precision negative INR expansion so the negative marker is emitted exactly once while every fractional digit remains spoken.
+- Added regression coverage for `₹-1.234` and `₹-0.005`.
+- Main CI run #163 passed 216 tests on Python 3.10 and 216 tests on Python 3.12.
+- No model, checkpoint, private voice asset, generated audio or runtime dependency changed.
 ## 2026-12-26 — CHI-081 negative INR precision correction
 
 - Review found duplicate negative-marker output for INR values with more than two fractional digits.
@@ -365,3 +388,19 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Source CI #161 and post-merge CI #163 passed 216 dependency-free tests on Python 3.10 and 3.12; editable install and compile passed.
 - This is text normalization only; no neural model, weights, private voice data or generated speech were added.
 
+## 2026-12-26 — PR #72 / CHI-081 post-merge verification
+
+- Source correction merged at `66f3126f98bfef346f8310c0d40fbbf12894285f`; current documentation main after PR #75 is `172fe13ea4c3af66037801ce1a0066ba18de3691`.
+- Main CI run #163 passed 216 tests on Python 3.10 and 216 tests on Python 3.12.
+- The fix ensures one negative marker for negative INR values with more than two fractional digits while retaining all decimal digits.
+- No model, checkpoint, private voice asset, generated audio or runtime dependency changed.
+
+
+## 2026-12-26 — ASSET-007 R5 private archive preflight
+
+Added a local-only preflight that distinguishes archive CRC/SHA checks from manifest inventory completeness, segment WAV format, word-time integrity, Hindi-only transcript and permission/session-split readiness. The actual private R5 ZIP has valid CRC and 23/23 checksum entries but an inconsistent inventory: 28 declared paths, 22 archive data files, 15 missing paths, 9 unlisted files and one README size/SHA mismatch. The dataset remains blocked: only one source recording/34.29 seconds, estimated word times, transcript disagreements, Latin tokens and user-attested-only permission. PR #77 CI run #166 passed 224 tests on Python 3.10 and 3.12 using synthetic fixtures. No private media/transcripts were added and no training/speech generation was attempted.
+
+
+## 2026-12-26 — R5 preflight merged and main CI passed
+
+Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator and synthetic ZIP fixtures. Post-merge Actions run #170 passed editable installation, compile and 224 tests on Python 3.10 and Python 3.12. The real private archive still fails the package-inventory and training-readiness gates; no training or speech generation was performed.
