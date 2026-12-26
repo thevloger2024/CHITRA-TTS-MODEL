@@ -354,6 +354,7 @@ class InferenceEngine:
             self.stop()
             raise
         if emitted == 0:
+            self.stop()
             raise VoiceUnavailableError("Streaming backend ended without producing audio.")
 
     async def astream(self, request: InferenceRequest) -> AsyncIterator[InferenceAudioChunk]:
