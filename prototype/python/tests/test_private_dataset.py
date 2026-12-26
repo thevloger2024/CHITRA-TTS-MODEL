@@ -8,6 +8,7 @@ from pathlib import Path
 from chitra_tts.private_dataset import (
     PrivateDatasetError,
     load_segments_manifest,
+    load_transcript_annotations,
     load_verified_transcripts,
 )
 
@@ -61,6 +62,23 @@ class PrivateDatasetManifestTests(unittest.TestCase):
             ], ensure_ascii=False), encoding="utf-8")
             result = load_verified_transcripts(path, {1, 2})
             self.assertEqual(result, {1: "नमस्ते"})
+
+    def test_unverified_transcript_draft_is_preserved_but_not_promoted(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "transcripts.json"
+            path.write_text(json.dumps([
+                {
+                    "segment": 1,
+                    "text": "यह provisional draft है",
+                    "verified": False,
+                    "transcript_source": "owner_supplied",
+                }
+            ], ensure_ascii=False), encoding="utf-8")
+            annotations = load_transcript_annotations(path, {1})
+            verified = load_verified_transcripts(path, {1})
+            self.assertEqual(annotations[1]["text"], "यह provisional draft है")
+            self.assertFalse(annotations[1]["verified"])
+            self.assertEqual(verified, {})
 
     def test_rejects_unknown_transcript_segment(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
