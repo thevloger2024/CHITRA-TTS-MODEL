@@ -62,6 +62,10 @@ def _validate_hindi_script(text: str) -> None:
             continue
         if char in _ALLOWED_SYMBOLS:
             continue
+        if "A" <= char <= "Z" or "a" <= char <= "z":
+            raise HindiTextError(
+                f"Hindi-only CHITRA requires Devanagari Hindi; Latin token {char!r} is unsupported."
+            )
         raise HindiTextError(
             f"Hindi-only CHITRA input rejected unsupported character {char!r}; हिन्दी देवनागरी में लिखें।"
         )
