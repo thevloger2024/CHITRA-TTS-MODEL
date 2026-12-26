@@ -20,13 +20,12 @@ VIRAMA = "्"
 COMMON_CONJUNCTS = ("क्ष", "त्र", "ज्ञ", "श्र", "द्व", "त्त", "द्द", "द्ध", "क्त", "ष्ट", "स्त्र", "ह्न", "द्म", "ष्ट्र")
 DEVANAGARI_DIGITS = tuple("०१२३४५६७८९")
 PUNCTUATION = tuple("।॥,.;:!?'-()[]/\"")
-LATIN = tuple("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
 TRAINING_PUNCTUATION = "".join(PUNCTUATION)
 HINDI_TRAINING_CHARACTERS = "".join(dict.fromkeys(
     " " + "".join(VOWELS) + "".join(EXTENDED_VOWELS) + "".join(CONSONANTS)
     + "".join(NUKTA_PRECOMPOSED) + "़" + "".join(MATRA_SIGNS) + VIRAMA
     + "".join(NASAL_MARKS) + "ऽ" + "\u200c\u200d"
-    + "".join(DEVANAGARI_DIGITS) + "0123456789" + "".join(LATIN)
+    + "".join(DEVANAGARI_DIGITS)
     + TRAINING_PUNCTUATION
 ))
 

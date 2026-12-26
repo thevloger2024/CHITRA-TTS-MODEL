@@ -66,6 +66,8 @@ Keep `.venv-vits` separate from `.venv-training`. Do not paste Hugging Face toke
 
 The importer pins revision `632f55c7ac590219d41cd7adffce5b440e4604f5`, filters Hindi/female/neutral records, converts audio to mono 22.05 kHz PCM-16 WAV, creates deterministic validation rows from train, preserves the official test split, and writes a manifest and per-file SHA-256 hashes. Partial imports are not trainable.
 
+Every imported transcript is normalized into spoken Hindi before metadata is written. Devanagari/ASCII numerals, dates, times, currency and percentages are expanded into Hindi words; Latin-script text and other scripts are rejected. The VITS character inventory contains Devanagari Hindi graphemes and approved punctuation only—no English letters or ASCII digit tokens.
+
 Before training, the trainer runs the dependency-free local dataset validator. It checks the pinned source/license/filter scope, manifest/metadata consistency, safe local paths, WAV properties, duplicate IDs/source files, exact audio hashes, Hindi-only text and nonempty train/validation/test splits. Do not edit imported files after validation; re-import to restore a trusted dataset if anything changes.
 
 ## 4. Train only after the gates pass

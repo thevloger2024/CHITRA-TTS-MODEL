@@ -78,3 +78,13 @@ The gated Rasa female-neutral baseline remains a separate speaker and must never
 | Rasa Hindi-female-neutral VITS | Separate baseline only | Different speaker; not accepted or substituted as ASSET-007 |
 | Local model metadata + SHA-256 manifest | Implemented | Verifies checkpoint, config, metadata and permission declaration before loading |
 | Real voice generation | Blocked | Requires a valid local ASSET-007 checkpoint, verified permission evidence and installed compatible runtime |
+
+## Hindi-only VITS training text preprocessing — 2026-12-26
+
+| Component | State | Boundary |
+|---|---|---|
+| Hindi training text normalizer | Implemented in `prototype/python/chitra_tts/training_text.py` | Normalizes numeric notation into spoken Hindi and rejects Latin/other scripts |
+| VITS character inventory | Devanagari-only | Hindi graphemes and approved punctuation; no Latin letters or ASCII digits |
+| Rasa importer integration | Implemented; tests pending CI | Normalizes transcripts before metadata/manifest write; gated audio import remains unrun |
+
+This is preprocessing code only. It does not change DEC-019 data-access, provenance, rights, experiment-approval or compute gates. No trained checkpoint or synthesis-ready model exists.
