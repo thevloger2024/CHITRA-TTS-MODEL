@@ -579,3 +579,16 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - No local `git pull`, pull-merge, reset, branch rewrite or force-push was executed. The documentation commits were created directly through the GitHub repository integration (not by running a local Git CLI `git push`).
 - Future contributor requirement: use ordinary non-force `git push`; if rejected, stop and coordinate in Issue #97 rather than pulling or overwriting remote work.
 - No private media, transcript, credentials, model artifacts or other MARK project were included.
+
+## 2026-12-27 — CHI-087 bounded CPU smoke correction (PR #100)
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Current main base inspected before the clean branch was created: `be10be07d658ffa6bb6966082330b17817b18d71`.
+- Branch: `fix/chi087-bounded-cpu-smoke-sample-main-20261227`.
+- Draft PR: [#100 — strictly bound CPU-only VITS smoke samples](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/100).
+- Task ownership was registered in issue #92. CHI-087 paths are separate from C2's CHI-088 PR #99, which is limited to `private_dataset.py` and `test_private_dataset.py`.
+- The first coordination/registry-only branch was merged by the owner in PR #98; the test-only follow-up was not force-pushed or rebased. A clean new branch was created from the resulting current main; only the test-first change was carried onto it.
+- All source/documentation edits were made through the connected GitHub repository integration as commits on the isolated branch. No local `git pull`, `git pull --rebase`, force-push, reset, direct-main write or history rewrite was run.
+- PR #100 CI RED phase: Python 3.10 and 3.12 package install and compile passed; each full suite ran 265 tests and only the four new missing-helper tests failed as expected. Post-implementation CI is pending.
+- No private voice material, tokens, model weights, checkpoints, generated speech or other MARK project files were added.
+
