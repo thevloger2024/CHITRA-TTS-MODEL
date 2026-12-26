@@ -3,6 +3,8 @@
 **Latest main:** `93a886b750fd1a38ee825a5b397be1ade4563f58`. **CI run #163** passed editable package installation, compile and **216 dependency-free tests on each of Python 3.10 and 3.12**. PR #63 added Hindi INR/paise wording, precision-preserving decimals, leading-zero identifier pronunciation and natural zero-padded time/date normalization. PR #72 corrected a duplicate negative marker for negative INR values with more than two fractional digits; tests cover `₹-1.234` and `₹-0.005`.
 
 CHI-079's Coqui 0.22.0 tokenizer preflight is merged (PR #62). Its CI uses a Coqui-compatible fake tokenizer; the pinned real Coqui tokenizer has not yet run against the gated owner's corpus. No Rasa import, neural training, checkpoint, loaded model or genuine speech output exists. The Coqui adapter is local software only and does not stream. The 34.29-second ASSET-007 pilot remains insufficient for training/adaptation.
+**Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74; documentation snapshot). **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72). Main CI [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) passed **216 dependency-free tests on each of Python 3.10 and 3.12**. PR #72 (CHI-081) fixes the negative marker for INR decimals beyond paise; regression tests cover `₹-1.234` and `₹-0.005`. PR #63 (CHI-080) adds rupees/paise, leading-zero identifier and padded date/time normalization. CHI-079's Coqui 0.22.0 tokenizer preflight is tested with a fake tokenizer; real gated Coqui/corpus validation has not run. No Rasa import, VITS training, checkpoint or genuine speech output exists.
+**Main baseline audited for this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75). **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72). Main CI [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) passed **216 dependency-free tests on each of Python 3.10 and 3.12**. PR #72 / CHI-081 fixes the negative marker for INR decimals beyond paise; regression cases cover `₹-1.234` and `₹-0.005`. PR #63 / CHI-080 adds rupees/paise, leading-zero identifier and padded date/time normalization. CHI-079's Coqui 0.22.0 tokenizer preflight is tested with a fake tokenizer; real gated Coqui/corpus validation has not run. No Rasa import, VITS training, checkpoint or genuine speech output exists.
 
 ### Historical verification notes
 
@@ -33,6 +35,7 @@ Out of scope: hosted TTS, cloud inference, online speech-generation services, si
 - Android: no native app, APK or offline-device test. Work begins after desktop model and real-inference acceptance.
 
 GitHub Actions run #163: Python 3.10 — 216/216 PASS; Python 3.12 — 216/216 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
+GitHub Actions run #163: Python 3.10 — 216/216 PASS; Python 3.12 — 216/216 PASS. Both matrix jobs completed successfully.
 
 Historical milestone notes below are retained for audit. Where an older appended note says that no adapter/provider source exists, use this current snapshot and the Model Registry as the current state.
 
@@ -217,7 +220,7 @@ State: PLANNED. Verify code/model/data licences, speaker rights, privacy, proven
 
 ## Testing and acceptance policy
 
-Main CI run #119 passed 168 dependency-free tests on Python 3.10 and 168 on Python 3.12. These tests verify source contracts, fake-synthesizer behavior, model-pack/path/hash gates and synthetic fixture handling. They do not install Coqui/PyTorch, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
+Main CI run #163 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. These tests verify source contracts, Hindi normalization, fake-synthesizer behavior and model-pack/path/hash gates. They do not install Coqui/PyTorch, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
 
 The project is complete only when real Hindi audio is generated offline from a permitted target checkpoint, passes held-out and human review, and clears speaker/data/privacy/release checks.
 
@@ -310,7 +313,7 @@ The active synthesis runtime remains NONE. No ASSET-007 checkpoint or complete p
 
 ## Latest CI and runtime state — 2026-12-26
 
-Main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` adds local VITS pack/manifest hardening. Actions run #119 passed compile and 168/168 dependency-free contract tests on Python 3.10 and 3.12. The local Coqui VITS adapter/CLI remain software-only until an approved ASSET-007 pack and compatible local runtime are supplied. No trained target checkpoint or genuine generated WAV is available; the active synthesis runtime remains NONE.
+Main source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` includes PR #72's negative high-precision INR sign correction. Actions run #163 passed 216/216 dependency-free contract tests on Python 3.10 and 3.12. The local Coqui VITS adapter/CLI remain software-only until an approved ASSET-007 pack and compatible local runtime are supplied. No trained target checkpoint or genuine generated WAV is available; the active synthesis runtime remains NONE.
 ## Testing and acceptance policy
 
 Main CI run #119 passed 168 dependency-free tests on Python 3.10 and 168 on Python 3.12. These tests verify source contracts, fake-synthesizer behavior, model-pack/path/hash gates and synthetic fixture handling. They do not install Coqui/PyTorch, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
@@ -320,3 +323,19 @@ The project is complete only when real Hindi audio is generated offline from a p
 ## 2026-12-26 — Conversation and evidence archive
 
 Added `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md` as an evidence-labelled index of available CHITRA TTS conversation summaries, dated source metadata, user-provided setup/test transcripts, existing research/decision references, source-code map and next-step plan. This is documentation only: no model, training recipe, runtime, candidate or product requirement is changed. Missing timestamps remain explicitly unavailable; MARK 38 VAANI remains outside this repository.
+
+## CHI-081 — Negative INR precision correctness (2026-12-26)
+
+A review found duplicate negative-marker output for negative INR values with more than two fractional digits. The fix passes the unsigned numeric portion to the generic number formatter, then applies the marker once at the currency layer. Regression coverage verifies `₹-1.234` and `₹-0.005` and preserves every fractional digit.
+
+Implementation merged to main via PR #72 (`66f3126`). CI run #161 passed 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12. This corrects text normalization only; no acoustic model, weights, runtime or speaker asset changed.
+
+
+## ASSET-007 R5 archive audit — 2026-12-26
+
+Implemented a local-only ZIP preflight and synthetic fixture tests. It separates the archive CRC/checksum list from the R5 internal file inventory and the downstream rights/transcript/session gates. The actual private Library R5 ZIP passed CRC and 23/23 checksum entries but failed its declared inventory (28 declared files; 22 archive data files; 15 declared paths missing; 9 unlisted files; one present README size/SHA mismatch). Four VAD WAVs passed technical format checks; 101 word-time values remain estimates with zero verified boundaries; the transcript disagreement file has four rows; 13 Latin tokens conflict with the Devanagari-only training contract; only one source recording/34.29 seconds is present; permission remains user-attested; splits remain quarantined. This source-only validator does not repair the archive or authorize training. The target-voice training milestone remains BLOCKED.
+
+
+## R5 archive preflight merge and verification — 2026-12-26
+
+PR #77 merged to main as b49141f38affafb10651197fc5977f928a6d3b4a. Post-merge CI run #170 passed package metadata installation, compile and 224/224 tests on Python 3.10 and Python 3.12. The code proves only source/contract behavior on synthetic ZIP fixtures. Actual private R5 remains quarantined with a checksum-valid ZIP but inconsistent package inventory, estimated word timestamps, unresolved transcript rows, Devanagari-only training conflict, user-attested-only rights and insufficient session count. No target-speaker model training or real TTS generation is authorized or claimed.

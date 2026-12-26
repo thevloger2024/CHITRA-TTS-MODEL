@@ -26,3 +26,11 @@ The source speaker, ASSET-007 and their transcripts must remain separate speaker
 ## R5 evidence reconciliation — 2026-12-26
 
 The newest private R5 manifest supersedes the earlier v0.3/v0.4 annotation snapshot: all four VAD phrases are marked reviewed at phrase level. The 101 word timestamps are estimated/not-for-training; all train/validation/test splits remain excluded. Permission is user-attested, not independently verified. The 34.29-second one-session intake is not training-ready. See [Private Dataset Preparation](../VOICE/PRIVATE_DATASET_PREPARATION.md).
+
+
+## CHI-081 asset review — 2026-12-26
+
+No audio, transcript, speaker reference, embedding, checkpoint, model weight or other private asset was introduced or changed by the INR normalization correction. All private voice assets remain outside Git.
+## CHI-081 asset review — 2026-12-26
+
+No audio, transcript, speaker reference, embedding, checkpoint, model weight or other private asset was introduced or changed by the negative INR precision correction. Private voice assets remain outside Git.

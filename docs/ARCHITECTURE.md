@@ -211,3 +211,13 @@ A repository-root `main.py` may run the standard-library status service in `depl
 - Start only after desktop training and real inference are accepted.
 - No fake Generate path, hosted API, internet permission for speech inference, model auto-download or system-TTS fallback.
 - The first physical target is POCO M6 5G; capture actual device OS/chipset/RAM/storage, then measure load time, first-audio latency, RTF, memory, thermal/battery behavior and airplane-mode cold start.
+
+
+## Hindi currency normalization edge case — 2026-12-26
+
+For INR values with more than two fractional digits, the generic decimal formatter receives the unsigned numeric portion; the currency layer applies the negative marker exactly once. All fractional digits remain spoken without rounding. Regression coverage includes `₹-1.234` and `₹-0.005`. This is deterministic text preprocessing, not an acoustic-model change.
+## CHI-081 — Negative INR precision sign handling (2026-12-26)
+
+For negative INR values with more than two fractional digits, the generic decimal formatter receives the unsigned numeric portion and the INR layer applies the negative marker once. All fractional digits are preserved without rounding. Regression cases cover `₹-1.234` and `₹-0.005`.
+
+Source/test fix merged via PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`. GitHub Actions run #161 passed editable package install, compile and 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12. This is text preprocessing only; no acoustic model changed.

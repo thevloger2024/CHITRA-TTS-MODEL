@@ -111,6 +111,7 @@ The adapter imports Coqui lazily after local bundle checks. It does not call a m
 ## Current main CI and runtime boundary — 2026-12-26
 
 Current main CI run #163 passed editable package installation, compile and 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. The job does not install Coqui TTS, PyTorch or TorchAudio model-runtime dependencies.
+Current main CI run #163 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. The two matrix jobs completed successfully. The job does not install Coqui TTS, PyTorch or TorchAudio model-runtime dependencies.
 
 The Coqui VITS adapter and Hindi CLI are source implementations for a local ASSET-007 checkpoint; no target checkpoint is supplied or loaded. Rasa baseline import/training is still gated. EthioDeploy is status-only and is not a hosted TTS runtime.
 
@@ -118,6 +119,7 @@ The Coqui VITS adapter and Hindi CLI are source implementations for a local ASSE
 ## Current runtime and CI boundary — 2026-12-26
  
 Main run #163 passed editable package installation, compile and 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. The job does not install Coqui TTS/PyTorch/TorchAudio model-runtime dependencies.
+Main run #163 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. The job does not install Coqui TTS/PyTorch/TorchAudio model-runtime dependencies.
  
 The Coqui VITS adapter is source software for a future ASSET-007 checkpoint; no target checkpoint is supplied or loaded. Rasa baseline import/training remains gated. EthioDeploy is health/status only and is not a hosted TTS service.
 
@@ -130,3 +132,9 @@ The Hindi frontend adds no runtime dependency for INR rupees/paise, precision-pr
 ## CHI-080 INR normalizer correction — PR #72
 
 The negative high-precision INR correction uses the existing Python standard library only. It passes the unsigned decimal portion to the generic formatter and applies the negative marker once at the currency boundary. PR CI #161 and post-merge main CI #163 passed the 216-test Python 3.10/3.12 matrix. No package, model runtime, downloader or hosted service was added.
+## CHI-081 Hindi INR sign correction — 2026-12-26
+
+The fix reuses the existing Python standard library normalization path. No new package, runtime, downloader, network client, hosted inference dependency or model component was added.
+## CHI-081 dependency review — 2026-12-26
+
+The INR correction uses existing Python code only. No package, runtime, model downloader, network client or hosted inference dependency was added. Base-package and offline boundaries remain unchanged.

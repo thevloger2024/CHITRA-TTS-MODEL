@@ -17,10 +17,49 @@
 - **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
 
 ## Historical source and CI snapshots
+## Latest authoritative snapshot — after PR #72 and PR #74 (2026-12-26)
+
+- **Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 merged; 130 tracked files remain).
+- **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 negative-INR sign correction merged).
+- **Latest source CI:** [GitHub Actions run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on `66f3126f98bfef346f8310c0d40fbbf12894285f`: Python 3.10 — **216/216 tests PASS**; Python 3.12 — **216/216 tests PASS**. Both matrix jobs completed successfully; their logs end with `OK`.
+- **PR #72 / CHI-081:** negative INR values with more than two fractional digits now apply exactly one negative marker while retaining all decimal digits. Regression tests cover `₹-1.234` and `₹-0.005`.
+- **PR #63 / CHI-080:** INR values up to two decimal places use rupees/paise; greater precision is preserved without rounding; standalone leading-zero identifiers retain every digit; padded dates/times are normalized to natural Hindi.
+- **CHI-079:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank token and token-ID bounds, suppresses third-party transcript output, and validates train/validation/test metadata plus fixed smoke prompts before VITS construction. CI coverage uses a Coqui-compatible fake tokenizer.
+- **Inference boundary:** VoiceKit performs canonical Hindi normalization/G2P once. The Coqui VITS adapter supports complete WAV only; it does not implement streaming.
+- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa has not been imported; training has not run; no trained checkpoint, loaded model or genuine CHITRA-generated speech WAV exists.
+- **Last recorded owner-PC inventory:** Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA reported in the recorded environment. A separate compatible Python 3.10/3.11 Coqui environment remains unverified.
+- **Next external gates:** owner accepts gated Rasa terms and authenticates privately; completes data/rights/transcript review; validates real Coqui in a separate compatible environment. Validation is not authorization to train.
+- **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
+
+### Historical CI snapshots
+- Run #160 on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`: 214/214 on Python 3.10 and 3.12.
+- Run #158: 210/210 on Python 3.10 and 3.12.
+- Runs #147, #123 and #119 are older historical milestones.
+## Latest verified source/runtime snapshot — post PR #72 (docs reconciled in PR #76, 2026-12-26)
+
+- **Main baseline at start of this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75; 130 tracked files).
+- **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72, negative INR precision correction).
+- **Latest main source CI:** [GitHub Actions run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on `66f3126f98bfef346f8310c0d40fbbf12894285f`: Python 3.10 — **216/216 tests PASS**; Python 3.12 — **216/216 tests PASS**. Both jobs completed successfully and their logs report `OK`.
+- **PR #72 / CHI-081:** negative INR values with more than two fractional digits apply exactly one negative marker and preserve every decimal digit. Regression tests cover `₹-1.234` and `₹-0.005`.
+- **PR #63 / CHI-080:** INR values up to two decimal places use rupees/paise; greater precision is preserved without rounding; standalone leading-zero identifiers retain every digit; padded dates/times are normalized to natural Hindi.
+- **CHI-079:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank token and token-ID bounds, suppresses third-party transcript output, and validates train/validation/test metadata plus fixed smoke prompts before VITS construction. CI uses a Coqui-compatible fake tokenizer.
+- **Inference boundary:** VoiceKit performs canonical Hindi normalization/G2P once. The current Coqui VITS adapter supports complete WAV only; it does not implement streaming.
+- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa has not been imported; VITS training has not run; no trained checkpoint, loaded model or genuine CHITRA-generated speech WAV exists.
+- **Last recorded owner-PC inventory:** Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA reported in the recorded environment. A separate compatible Python 3.10/3.11 Coqui environment remains unverified.
+- **External gates:** owner accepts gated Rasa terms and authenticates privately; completes data/rights/transcript review; validates real Coqui in a separate compatible environment. Validation alone is not authorization to train.
+- **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
+
+### Historical CI snapshots
+- Run #161 (PR #72 validation): 216/216 on Python 3.10 and 3.12.
+- Run #160 on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`: 214/214 on Python 3.10 and 3.12.
+- Run #158: 210/210 on Python 3.10 and 3.12; runs #147, #123 and #119 are older milestones.
 
 ## Verified implementation
 
 | Area | State | Evidence boundary |
+|---|---|---|
+| Coqui tokenizer preflight | IMPLEMENTED / TESTED (fake-tokenizer contract) | CHI-079; exact Hindi vocabulary/OOV, blank token/ID, token bounds and train/validation/test text plus fixed prompts are checked before VITS construction. Real Coqui/corpus execution remains pending. |
+
 |---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
 | Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #163 passed package install, compile and 216 tests on Python 3.10 and Python 3.12 |
@@ -28,6 +67,10 @@
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
 | Hindi numeric/currency normalization | INR rupees/paise, preserved long decimal precision, single negative marker, leading-zero identifiers and padded date/time wording | Text regression tests pass; native-speaker evaluation and acoustic quality remain pending |
 | Hindi numeric normalization | INR rupees/paise, precision-preserving decimals, leading-zero identifiers and padded date/time wording | Implemented and regression-tested in PR #63; native-speaker review remains |
+| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #163 passed 216 tests on Python 3.10 and Python 3.12 |
+| Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |
+| Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
+| Hindi numeric normalization | INR rupees/paise, precision-preserving decimals, leading-zero identifiers and padded date/time wording | Implemented and regression-tested in PR #63 and PR #72; native-speaker review remains |
 | VoiceKit/inference | Fail-closed provider, prepared-request, WAV, lifecycle and metrics contracts | Fake provider tests only; no trained checkpoint or real model execution |
 | Natural voice features | Rate, pitch, loudness/emotion settings and pause/intonation/breath metadata | Metadata only; no audible effects verified |
 | Audio processing | Local reference preparation, WAV diagnostics and private VAD-segment helper | Technical checks only |
@@ -174,3 +217,30 @@ Main commit audited: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`.
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 The package CI now installs the project in editable mode without runtime dependencies, compiles source/tests, then runs the complete dependency-free suite on Python 3.10 and 3.12. This verifies package metadata and software contracts only. It does not verify Coqui runtime installation, trained weights, speech naturalness, ASSET-007 identity or Android playback.
+
+## CHI-081 — Negative INR precision correction (2026-12-26)
+
+A review of the INR formatter found that negative amounts with more than two fractional digits could receive the negative marker twice. The fix passes the unsigned portion to the generic decimal formatter and applies the sign once in the INR layer. Regression tests cover `₹-1.234` and `₹-0.005`.
+
+- Source/test fix: merged via PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- CI: run #161 passed editable installation, compile and 216/216 dependency-free tests on Python 3.10 and 3.12.
+- Scope: Hindi text normalization only. No model checkpoint, real speech output or acoustic-quality result is claimed.
+
+
+## ASSET-007 R5 archive inventory audit — 2026-12-26
+
+A local-only archive preflight was added at prototype/python/chitra_tts/asset007_archive.py and prototype/python/scripts/validate_asset007_r5_archive.py, with synthetic fixture tests. It distinguishes ZIP CRC/SHA integrity from the separate dataset-manifest completeness and training-readiness gates.
+
+The private Library R5 ZIP passed CRC and all 23 entries in SHA256SUMS_R5.txt. However, its package inventory failed: 28 declared paths, 22 actual data files, 15 declared-but-missing paths, 9 unlisted archive paths, and one present README.md size/SHA mismatch. The four VAD WAVs pass 24 kHz mono PCM-16 technical checks.
+
+Other blockers from the sanitized report: one source recording / 34.29 seconds; 101 estimated word-time rows with zero verified boundaries; four transcript-disagreement rows; 13 Latin-script tokens under the Devanagari-only training contract; one-session data with no session-disjoint split evidence; user-attested permission only, with no signed consent or independent identity/rights check; and all splits excluded. The preflight returns BLOCKED (exit code 2). No private archive, transcript or audio was added to Git.
+
+The new validator does not correct the ZIP, fill missing files, rewrite transcripts, align words, infer speaker identity, grant permission, or train a model. ASSET-007 training/adaptation remains blocked.
+
+
+## Latest main verification — ASSET-007 R5 preflight PR #77
+
+- PR #77 merged to main as commit b49141f38affafb10651197fc5977f928a6d3b4a.
+- Post-merge GitHub Actions run #170: Python 3.10 and 3.12 both passed editable package installation, compile and 224/224 dependency-free tests.
+- R5 archive validation remains intentionally BLOCKED. ZIP CRC and 23/23 SHA checksums pass, but the internal inventory has 15 missing paths, 9 unlisted files and one README size/hash mismatch. Transcript, permission, one-session and session-disjoint split blockers remain.
+- The new validator is an offline preflight only. It does not fix the archive, verify speaker identity/rights independently, align speech, train a model, or generate audio.
