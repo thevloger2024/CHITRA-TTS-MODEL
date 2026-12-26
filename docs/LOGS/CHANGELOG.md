@@ -29,3 +29,13 @@
 - Added contract tests for entrypoint paths, Windows PowerShell 5.1 compatibility and no security-policy bypass.
 - No private media, transcript, generated WAV, model weights or credentials were added.
 - Actual Windows execution, model download and real inference remain unverified.
+
+
+## 2026-12-26 — Model candidate reassessment and offline WAV diagnostics
+- Rechecked the current official IndicF5 and Indic-Speak model cards and Hugging Face Hub metadata.
+- Kept IndicF5 as the first ASSET-007 reference-conditioning candidate; recorded current gating, weight size, model revision and speaker-permission requirements.
+- Rejected Indic-Speak as the ASSET-007 path because its current model card explicitly says it does not support voice cloning and uses library voices.
+- Added a frozen 12-case Hindi text-only evaluation corpus for later local listening/regression work.
+- Added standard-library WAV diagnostics and a GUI action for sample-rate/channel/PCM validation, duration, peak/RMS, clipping, near-silence and DC offset.
+- Added six dependency-free unit tests. They do not synthesize speech or prove speaker similarity.
+- No model weights, private audio, transcript, embeddings, generated WAV or credentials were added.
