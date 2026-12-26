@@ -61,3 +61,5 @@
 - LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
 - ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
 - ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests
+
+- Current local pilot update: provisional transcript is present but unverified; dataset and model training gates remain blocked.
