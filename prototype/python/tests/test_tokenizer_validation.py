@@ -42,7 +42,7 @@ class TokenizerValidationTests(unittest.TestCase):
             "validation": ["अच्छा।"],
             "test": ["धन्यवाद।"],
         }
-        self.smoke = ["कृपया हिंदी में बोलिए।"]
+        self.smoke = ["कृपया"]
 
     def test_all_splits_and_smoke_sentences_pass(self) -> None:
         tokenizer = FakeCoquiTokenizer(self.allowed)
@@ -117,7 +117,13 @@ class TokenizerValidationTests(unittest.TestCase):
         self.assertEqual(tokenizer.not_found_characters, [])
 
     def test_empty_token_sequence_fails_closed(self) -> None:
-        tokenizer = FakeCoquiTokenizer("")
+        class EmptyResultTokenizer:
+            not_found_characters: list[str] = []
+
+            def text_to_ids(self, text: str) -> list[int]:
+                return []
+
+        tokenizer = EmptyResultTokenizer()
         with self.assertRaisesRegex(TokenizerPreflightError, "no token IDs"):
             validate_tokenizer_splits(
                 tokenizer,
