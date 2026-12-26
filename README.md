@@ -3,18 +3,9 @@
 Independent, local-first **Hindi-only Text-to-Speech** project. The active product contract accepts Devanagari Hindi (`hi-IN`) only. English, Hinglish, Romanized Hindi and other languages are deferred.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
-**Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 docs sync).  
-**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
-**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**. Both jobs completed successfully.  
-**Latest merged Hindi text fixes:** PR #63 (rupees/paise, leading-zero IDs, padded dates/times) and PR #72 (single negative marker for high-precision negative INR decimals).
-**Snapshot:** 2026-12-26  
-**Latest main commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (documentation snapshot after PR #74).  
-**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.
-**Snapshot:** 2026-12-26  
-**Main baseline audited for this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75).  
-**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
-**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
-**Hindi text fixes:** PR #63 / CHI-080 (rupees/paise, leading-zero identifiers, date/time) and PR #72 / CHI-081 (one negative marker for high-precision negative INR).
+**Snapshot:** 2026-12-26. Main at branch start: `465cf6bd09f07970f2609044de61a9c4a5b5ef57` (current feature PR base).  
+**Latest source CI before this preflight hardening:** [run #170](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699), testing PR #77 merge commit `b49141f38affafb10651197fc5977f928a6d3b4a`: Python 3.10 and 3.12 each passed 224 tests, plus editable install and compile. This follow-up changes only the R5 archive validator/tests and local data-preparation documentation; its own CI is required before merge.  
+**Latest merged Hindi text fixes:** PR #63 (rupees/paise, leading-zero identifiers, padded dates/times) and PR #72 (single negative marker for high-precision negative INR decimals).
 
 **Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
 
@@ -44,6 +35,8 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 - [Natural voice/prosody features](docs/NATURAL_VOICE_FEATURES.md)
 - [Rasa VITS training path](docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md)
 - [Private ASSET-007 dataset and alignment status](docs/VOICE/PRIVATE_DATASET_PREPARATION.md)
+
+- [ASSET-007 R5 ZIP preflight](prototype/python/scripts/validate_asset007_r5_archive.py) — inspect the private package in place; no extraction/upload; sanitized aggregate report only; never authorizes training.
 - [Local ASSET-007 VITS adapter and CLI](docs/VOICE/LOCAL_VITS_BACKEND.md)
 - [Training infrastructure and owner-PC preflight](docs/TRAINING_INFRASTRUCTURE.md)
 - [Testing runbook](docs/TESTING_RUNBOOK.md)
