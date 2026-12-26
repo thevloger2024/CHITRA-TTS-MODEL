@@ -95,7 +95,7 @@ class FakeCoquiTokenizer:
 
 class TokenizerValidationTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.allowed = "नमस्तेअच्छाधन्यवादकृपयािहदी,। "
+        self.allowed = "".join(dict.fromkeys("नमस्तेअच्छाधन्यवादकृपयािहदी,। "))
         self.specials = ("_", "~", "^", "<BLNK>")
         self.valid_splits = {
             "train": ["नमस्ते।"],
