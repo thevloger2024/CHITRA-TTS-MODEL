@@ -4,7 +4,7 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main commit:** `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` (docs-only sync after PR #63)  
+**Main baseline audited for this update:** `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` (after PR #63; this branch adds documentation only)  
 **Latest source commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged)  
 **Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**. Editable package installation and compile also passed.
 
