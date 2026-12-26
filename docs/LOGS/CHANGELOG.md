@@ -293,3 +293,12 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Linked the archive from README, documentation index, master plan, requirements, decision index, model registry, project tree and roadmap.
 - The archive is explicitly scoped to records available for this repository task; unavailable times are not guessed and it is not represented as a full account-wide export.
 - Documentation-only change. No code, model weights, checkpoints, private recordings/transcripts, credentials, runtime, or MARK 38 VAANI material was added.
+
+
+## 2026-12-26 — Coqui Hindi tokenizer preflight (CHI-079)
+
+- Added exact Coqui TTS 0.22.0 grapheme-vocabulary and special/blank-token validation before VITS model construction.
+- Added per-line tokenization checks for train, validation and held-out test plus the fixed VITS smoke prompts; OOV output and exception text are redacted.
+- Added a validation-only trainer option that exits before model construction/training and sets VITS vocabulary size from the verified tokenizer.
+- Added fake-Coqui regression tests and owner instructions. Fresh branch CI is pending; these tests are not real Coqui runtime or training evidence.
+- No pretrained weights, gated corpus import, private audio/transcript, checkpoint, generated speech, network inference or other MARK project material was added.

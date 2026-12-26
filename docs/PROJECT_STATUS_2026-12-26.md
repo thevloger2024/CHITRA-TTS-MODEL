@@ -163,3 +163,10 @@ Main commit audited: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`.
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 The package CI now installs the project in editable mode without runtime dependencies, compiles source/tests, then runs the complete dependency-free suite on Python 3.10 and 3.12. This verifies package metadata and software contracts only. It does not verify Coqui runtime installation, trained weights, speech naturalness, ASSET-007 identity or Android playback.
+
+
+## Coqui VITS tokenizer preflight — CHI-079 (2026-12-26)
+
+The training entrypoint now has a fail-closed character-tokenizer gate. It checks the exact Coqui TTS 0.22.0 Hindi grapheme vocabulary, required special/blank tokens and IDs, all local train/validation/held-out test transcripts, and the fixed VITS smoke prompts. The helper captures Coqui's output and reports only split/line plus Unicode-codepoint diagnostics, not transcript contents. A validation-only CLI mode exits before model construction or training.
+
+The branch adds dependency-free fake-tokenizer regression tests. The real Coqui package is not installed in the contract-test environment; real owner-machine tokenizer execution, Rasa data import, VITS training, checkpoint creation and speech synthesis remain unverified/not performed.

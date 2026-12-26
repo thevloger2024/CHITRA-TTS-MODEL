@@ -145,3 +145,12 @@ This is exact-byte identity only; near-duplicate audio similarity and speaker id
 ## Conversation and research provenance archive — 2026-12-26
 - `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md` indexes available conversation summaries, execution evidence and historical planning files.
 - This archive does not add or select a model. DEC-011/012, DEC-018, DEC-019 and DEC-020 remain the controlling current decisions; no active replacement model or real synthesis runtime is implied.
+
+
+## Coqui Hindi character-tokenizer preflight — CHI-079
+
+| Component | Purpose | State |
+|---|---|---|
+| Coqui tokenizer preflight | Verify exact VITS grapheme vocabulary, special/blank token IDs and every train/validation/test transcript plus fixed smoke prompts before model construction | IMPLEMENTED in the CHI-079 branch; CI validation pending; real owner-environment Coqui execution not yet evidenced |
+
+The preflight is a training safeguard, not a neural model, checkpoint or speech-generation capability. It uses the existing Coqui TTS 0.22.0 optional dependency and adds no pretrained weights or network inference.

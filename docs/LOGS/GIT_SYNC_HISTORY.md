@@ -391,3 +391,13 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR head at creation: `eaf29c7feb00a07c62668fe14b2625619518525e`.
 - The PR is open and has not been merged. Review the current comparison with `main` before merging.
 - No source code, private voice media/transcripts, credentials, embeddings, model weights or MARK 38 VAANI material were added.
+
+
+## 2026-12-26 — CHI-079 tokenizer preflight review branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Current main base verified: `c368c42ba5c673c71ca8afce75a2678d1a22056d`.
+- Fresh review branch: `feat/chi079-tokenizer-preflight-final-20261226`, based on the synchronized tokenizer implementation branch.
+- Carries only the CHI-079 tokenizer validator, VITS trainer integration, fake-tokenizer tests and their documentation/registry/log updates.
+- Previous closed PR #56 did not include the later five source commits; those commits were verified as ahead of current main and carried forward for a new review PR.
+- PR/CI result will be recorded after the new review branch is published. No force-push or direct-main update is used.

@@ -94,3 +94,16 @@ The trainer fails closed on incomplete data, incorrect scope, unsupported charac
 The Rasa studio voice is not ASSET-007. A trained Rasa baseline must not be called the owner's voice. ASSET-007 adaptation needs substantially more clean, same-speaker recordings, exact human-verified transcripts, multiple recording sessions, a leakage-safe held-out split and explicit training-use rights. The existing short one-session pilot is insufficient.
 
 All audio, manifests, transcripts, tokens and checkpoints remain in gitignored local folders. No hosted TTS API is used. Training a baseline does not automatically create a VoiceKit inference provider; that requires a separate local/offline adapter and end-to-end WAV/listening tests.
+
+
+## Coqui character-tokenizer preflight (CHI-079)
+
+Before constructing a VITS model, the trainer now validates the exact `TTS==0.22.0` grapheme vocabulary and special-token IDs. It then sends every local train, validation and held-out test transcript row, plus all fixed VITS smoke prompts, through the configured Coqui tokenizer. Unknown characters, missing/duplicate/unexpected vocabulary symbols, invalid blank IDs, empty outputs or invalid token IDs stop the run before model construction. Coqui's OOV stdout/stderr is captured so the full transcript is never echoed by the preflight.
+
+After the gated Rasa corpus has been accepted, imported and locally validated, run this optional non-training check from `prototype/python`:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice/rasa_hindi_female --validate-tokenizer-only
+~~~
+
+This command requires the pinned Coqui TTS 0.22.0 package in the isolated Python 3.10/3.11 environment and the already-imported, integrity-verified local dataset. It validates the local manifest/audio metadata and transcripts, creates no model/output directory, does not load training samples into VITS, and does not start training. GitHub CI uses a Coqui-compatible fake tokenizer; it does not install Coqui, access gated audio or prove a real training run.

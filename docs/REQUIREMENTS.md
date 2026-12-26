@@ -238,7 +238,7 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 | CHI-077 | Restrict VITS training alphabet to Devanagari and allowed Hindi punctuation | IMPLEMENTED / TESTED; held-out acoustic coverage pending |
 | CHI-078 | Keep canonical status, requirements and latest CI evidence synchronized | IMPLEMENTED as this update |
 
-## Current engineering truth
+| CHI-079 | Validate the exact Coqui TTS 0.22.0 grapheme vocabulary, special/blank token IDs, all train/validation/held-out test rows and fixed VITS smoke prompts before model construction; reject OOV/invalid tokenization without logging transcript contents | IMPLEMENTED / CI PENDING | `tokenizer_validation.py`, VITS trainer integration and fake-Coqui regression tests; real owner-environment Coqui execution remains pending |\n\n## Current engineering truth
 
 - The Hindi-only frontend, training-text normalizer, G2P metadata, VoiceKit, prosody planner, local audio helpers, Rasa importer/integrity gate, VITS baseline trainer, local Coqui VITS adapter, model-pack creator and CLI source exist.
 - Main CI run #123 passed compile and 175 unit/contract tests on Python 3.10 and 175 on Python 3.12. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.

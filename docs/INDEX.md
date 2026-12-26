@@ -191,3 +191,5 @@
 - CHAT_HISTORY/INDEX.md — chronological archive index and inclusion rules.
 - CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md — available TTS conversation summaries, IST timestamps, PowerShell setup/error/test evidence, consolidated owner requirements, decisions, research links, source-code map, current status and next-step plan.
 - The archive is not a full account-wide ChatGPT export; exact timestamps absent from source metadata are marked unavailable. Private media, transcripts, credentials and weights are excluded.
+
+- ENGINEERING/CHI-079_TOKENIZER_PREFLIGHT.md — Coqui 0.22.0 vocabulary/OOV preflight, trainer integration, validation-only command and limitations.

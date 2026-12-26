@@ -106,3 +106,8 @@ No dependency adds a hosted API, model-hub download, telemetry or online fallbac
 | PyTorch / TorchAudio | Matching CPU or CUDA runtime | Owner-managed local installation; exact compatible versions must be recorded on the target host |
 
 The adapter imports Coqui lazily after local bundle checks. It does not call a model hub, downloader, hosted TTS API or network fallback. Model weights are never stored in Git.
+
+
+## Coqui tokenizer preflight — CHI-079
+
+The fail-closed tokenizer preflight reuses the already approved optional `TTS==0.22.0` package and Python standard-library helpers; it adds no new base/runtime dependency, model weights, downloader or network service. Contract CI uses a fake tokenizer. The real `--validate-tokenizer-only` check runs only in the owner's isolated Python 3.10/3.11 Coqui environment after the local gated dataset import is complete.

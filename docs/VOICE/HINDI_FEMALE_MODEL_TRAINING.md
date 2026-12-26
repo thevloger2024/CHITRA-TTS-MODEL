@@ -72,3 +72,16 @@ The Rasa importer, spoken-Hindi text normalizer, dataset integrity validator and
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 This does not mean the gated Rasa corpus was imported or that training/inference has run. The owner must accept the dataset conditions within their own account, set `HF_TOKEN` locally, complete a full import, and verify the resulting manifest. Never paste tokens or private audio into chat or Git.
+
+
+## Coqui grapheme-tokenizer gate — CHI-079
+
+The VITS entrypoint now constructs and validates the pinned Coqui TTS 0.22.0 Hindi grapheme tokenizer before model initialization. It checks the exact configured vocabulary, special/blank token mappings and token-ID bounds, then validates all train, validation and held-out test metadata rows plus the fixed smoke prompts. Coqui OOV output is captured so transcript text is not printed; failures identify only the split/line and Unicode code points.
+
+After the gated Rasa corpus has been imported and verified and the isolated Python 3.10/3.11 Coqui environment is installed, run the tokenizer-only check from `prototype/python`:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice/rasa_hindi_female --validate-tokenizer-only
+~~~
+
+This path verifies the local dataset and actual installed tokenizer but returns before VITS model creation/training. The dependency-free GitHub tests use a fake Coqui-compatible tokenizer; no real Coqui environment, gated Rasa import, training, checkpoint or generated speech is claimed by those tests.

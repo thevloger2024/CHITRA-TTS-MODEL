@@ -435,3 +435,10 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - `python -m unittest discover -s tests -v`: 133 tests ran in 0.878 seconds; result `OK`. Temporary-directory ResourceWarning messages did not fail the run.
 - This is user-provided terminal evidence, not a fresh rerun for this documentation change. It is distinct from GitHub Actions run #123 (175/175 on Python 3.10 and 175/175 on Python 3.12).
 - Preflight reported Python contracts PASS, PyTorch runtime BLOCKED and CUDA training BLOCKED. No real model inference or speech generation was established.
+
+
+## 2026-12-26 — CHI-079 tokenizer preflight tests (fresh review branch)
+
+- Added fake-Coqui regression coverage for complete train/validation/test and smoke-prompt traversal, OOV rejection, transcript redaction/stdout suppression, empty/missing inputs, exact vocabulary/special-token checks, duplicate/unexpected symbols, blank ID and token-ID bounds.
+- The tests do not install Coqui TTS, access gated Rasa audio, construct a VITS model, run training or generate speech.
+- The fresh review branch's Python 3.10/3.12 CI result is pending and must be recorded from the actual GitHub Actions run before this task is marked tested.

@@ -107,3 +107,8 @@ Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalizati
 ## 2026-12-26 — Conversation/evidence traceability
 
 The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.
+
+
+## CHI-079 — Coqui tokenizer training gate (2026-12-26)
+
+State: SOURCE IMPLEMENTED; branch CI pending at PR preparation. The VITS trainer checks the pinned Coqui 0.22.0 grapheme vocabulary and all three dataset text splits plus fixed smoke prompts before model construction. The optional `--validate-tokenizer-only` path supports a real local tokenizer check after the approved dataset import and Coqui install, without starting training. Fake-tokenizer tests do not prove a real training run or natural speech. Owner-environment Coqui execution and all model/data/rights gates remain separate.

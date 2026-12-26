@@ -544,3 +544,17 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No private voice media, exact private transcripts, credentials, embeddings, model weights or generated private samples were copied into the archive.
 - The archive is limited to records available in this task and is not claimed to be a complete account-wide export. Unknown timestamps remain marked unavailable.
 - No technical decision, model candidate, training authorization, runtime or product requirement was changed. MARK 38 VAANI and MARK 37 JARVIS repositories were not modified.
+
+
+## 2026-12-26 — CHI-079 Coqui tokenizer preflight audit
+
+### Changed
+- Added a strict Coqui 0.22.0 tokenizer validator for exact Hindi vocabulary, special/blank IDs, OOV detection, output length and token-ID bounds.
+- Integrated the validator before VITS model construction; validates train, validation, held-out test and fixed smoke prompts.
+- Suppressed Coqui stdout/stderr during tokenization and redacted transcript-bearing third-party exceptions.
+- Added `--validate-tokenizer-only` to verify the actual local tokenizer without creating a model or starting training.
+
+### Evidence and limits
+- Regression tests use a fake Coqui-compatible tokenizer; fresh PR CI is pending.
+- No real Coqui install/run, Rasa import, VITS training, checkpoint or generated speech is claimed.
+- No private media, transcripts, HF token, model weights or generated speech entered Git. MARK 37 JARVIS and MARK 38 VAANI were not modified.

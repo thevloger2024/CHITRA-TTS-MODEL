@@ -61,3 +61,16 @@ All source/working audio, transcripts, permission evidence, embeddings, model we
 ## Prepared Hindi request consistency
 
 InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exactly once. Complete generation and optional sync/async PCM stream providers receive `PreparedHindiRequest`, matching the stable `VoiceBackend` contract. Coqui VITS remains complete-WAV only; its stream capabilities are false and stream requests fail closed. This change is tested with fake providers, not a real model.
+
+
+## Coqui Hindi VITS tokenizer preflight — CHI-079
+
+The dependency-free CI suite tests the Coqui 0.22.0 tokenizer contract with a fake tokenizer, including OOV characters, held-out split coverage, smoke prompts, exact vocabulary/special-token checks, blank-ID validation, token-ID bounds and redacted diagnostics.
+
+For a real local tokenizer check, first complete the approved gated Rasa import and install only the pinned `TTS==0.22.0` training stack in the isolated Python 3.10/3.11 `.venv-vits`. From `prototype/python`, run:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice/rasa_hindi_female --validate-tokenizer-only
+~~~
+
+This mode requires an existing verified local dataset and installed Coqui package. It validates the exact configured grapheme tokenizer, all three metadata splits and fixed smoke prompts, then exits before audio loading, model construction or training. It is not evidence that VITS has trained or generated speech. Do not paste `HF_TOKEN` into chat or commit it.
