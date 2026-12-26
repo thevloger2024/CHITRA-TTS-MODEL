@@ -249,3 +249,10 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Hardened the private importer to skip repeated source-audio records and deterministic sample IDs, avoid overwriting existing WAVs, and remove a newly written WAV if a later import step fails.
 - Added regression tests for unnormalized numerals and duplicate source audio.
 - No gated corpus import, VITS training, checkpoint, generated audio, credentials, private speaker material or MARK 38 VAANI changes were involved.
+
+## 2026-12-26 — Byte-identical audio duplicate protection
+
+- Added SHA-256 content-level duplicate detection across all Rasa splits, including train/validation versus held-out test, even when source filenames and WAV paths differ.
+- The private importer now removes repeated byte-identical WAV payloads and records a `duplicate_audio_content` rejection rather than allowing the same audio into multiple metadata rows.
+- Updated generated WAV fixtures to be distinct and added a regression test for a train/test audio-content duplicate.
+- No dataset import, model training, checkpoint, generated speech, private audio or credentials were used.
