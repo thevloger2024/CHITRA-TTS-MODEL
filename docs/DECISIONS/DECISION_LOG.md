@@ -22,3 +22,7 @@ Implement and verify one small milestone at a time. Do not start fine-tuning or 
 
 ## DEC-007 — Artifact publication gate (2026-12-26)
 Do not publish CHITRA model weights/checkpoints to Hugging Face until quality tests, provenance, licensing, privacy/security review, reproducibility and owner release approval all pass. APPROVED.
+
+
+## DEC-008 — Do not select Indic-Speak for ASSET-007 (2026-12-26)
+The current Bodhan AI / AI4Bharat Indic-Speak model card states that the model does not support voice cloning and uses its own library voices. This does not satisfy CHITRA's required ASSET-007 reference-voice path. Keep IndicF5 as the first candidate for a local reference-conditioning evaluation because its current card documents reference audio plus the exact reference transcript and explicit speaker permission. Neither candidate is approved for release; this decision does not claim that IndicF5 inference or voice similarity has passed. APPROVED FOR CANDIDATE SELECTION.
