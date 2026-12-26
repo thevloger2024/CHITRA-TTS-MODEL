@@ -802,3 +802,20 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Updated current-state documentation and broadened workflow path filters to run the contract matrix when project documentation changes.
 - No private media, transcript, token, model weight, checkpoint or voice embedding was committed.
 - No other MARK project was touched.
+
+## 2026-12-27 — CHI-086 contributor coordination audit
+
+### Reviewed
+- Current `main` head `68bdb1ebc2dd34b3a1ee25f4e2f26f96424e4e30`, full tracked tree, repository instructions, current README/status/roadmap/master plan, requirements, ownership/model/asset/dependency registries, training runbook and recent append-only logs.
+- All 90 pull requests: no open PRs at review; two distinct PR-author logins were visible (`thevloger2024`, `kgsvideo2025-star`).
+- The existing `fix/chi085-cpu-smoke-only-guard-20261227` branch points to the inspected main SHA; creator and intended changed paths are not established.
+
+### Changed
+- Added `docs/COORDINATION/README.md`, `CONTRIBUTOR_ROSTER.md` and `WORKSTREAM_BOARD.md` on the isolated coordination branch.
+- Opened issue #92 for contributor self-registration, progress updates, blockers and handoffs.
+- Reserved CHI-085 pending creator confirmation; recorded CHI-086 as coordination-only. Exact file ownership and one-writer shared-log rules are documented.
+
+### Safety / limits
+- No TTS source, tests, weights, checkpoints, private audio, transcripts, tokens, embeddings, model settings or runtime dependencies were changed.
+- No Rasa import/training or ASSET-007 processing was performed. No real synthesis/quality/voice identity claim is made.
+- MARK 37 JARVIS and MARK 38 VAANI were not modified. This documentation branch has not yet run CI; merge-time Actions evidence must be recorded separately.
