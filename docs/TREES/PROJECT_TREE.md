@@ -19,6 +19,8 @@
 ├── docs/
 │   ├── INDEX.md
 │   ├── WINDOWS_TESTER_QUICKSTART.md
+│   ├── TESTING_RUNBOOK.md
+│   ├── TESTING_LISTENING_REVIEW_TEMPLATE.md
 │   ├── MASTER_PLAN.md
 │   ├── ARCHITECTURE.md
 │   ├── REQUIREMENTS.md
@@ -42,6 +44,7 @@
     ├── pyproject.toml
     ├── chitra_tts/
     │   ├── audio_diagnostics.py
+    │   ├── evaluation.py
     │   ├── backends/indicf5.py
     │   ├── contracts.py
     │   ├── demo.py
@@ -63,7 +66,8 @@
     │   ├── test_reference_audio.py
     │   ├── test_voice_kit.py
     │   ├── test_windows_entrypoints.py
-    │   └── test_audio_diagnostics.py
+    │   ├── test_audio_diagnostics.py
+    │   └── test_hindi_evaluation.py
     ├── models/README.md
     ├── private_voice/README.md
     └── output/README.md

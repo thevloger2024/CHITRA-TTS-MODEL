@@ -52,6 +52,14 @@ The GUI has a short Hindi sample paragraph prefilled. You may replace it with an
 
 The result is a candidate inference sample—not proof of voice similarity or final CHITRA quality. Listen and evaluate identity, clarity, pronunciation, pacing and naturalness separately.
 
+## 5. 🧪 Run the full Hindi test
+
+After the reference transcript, permission and terms are ready, use **Run 12-case Hindi evaluation**. The app saves each WAV and `evaluation_report.json` below `prototype/python/output/hindi-evaluation/<run-id>/`. `pass_file_checks` means only that a WAV passed file-format diagnostics; it does not mean the generated speech is correct or sounds like ASSET-007.
+
+Copy `docs/TESTING_LISTENING_REVIEW_TEMPLATE.md` to `prototype/python/output/` before recording private listening notes. Do not commit your filled scorecard or any WAV to public GitHub.
+
+For the full step-by-step process and acceptance gates, see [TESTING_RUNBOOK.md](TESTING_RUNBOOK.md).
+
 ## Current limitation
 
 The repository has not yet recorded a successful real IndicF5 inference or ASSET-007 listening approval. Unit/CI tests validate code contracts and helpers only. A failed setup or missing transcript keeps the project BLOCKED; it must not trigger a system-voice fallback.

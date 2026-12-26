@@ -157,9 +157,9 @@ def run_hindi_evaluation(
             "Listen to every WAV and review pronunciation, intelligibility, naturalness, "
             "and ASSET-007 similarity separately."
         ),
+        "report_file": "evaluation_report.json",
+        "output_directory": str(run_dir),
     }
     report_path = run_dir / "evaluation_report.json"
     _write_json_atomically(report_path, report)
-    report["report_file"] = report_path.name
-    report["output_directory"] = str(run_dir)
     return report

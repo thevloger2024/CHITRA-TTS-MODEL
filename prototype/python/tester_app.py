@@ -16,6 +16,7 @@ os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 
 from chitra_tts.audio_diagnostics import AudioDiagnosticsError, analyze_wav
+from chitra_tts.evaluation import DEFAULT_OUTPUT_ROOT, run_hindi_evaluation
 from chitra_tts import (
     DEFAULT_VOICE_ASSET_ID,
     IndicF5Backend,
@@ -140,6 +141,15 @@ class ChitraTester:
         ttk.Button(
             actions, text="Analyze generated WAV", command=self._analyze_output
         ).pack(side="left", padx=(8, 0))
+        evaluation_actions = ttk.Frame(outer)
+        evaluation_actions.pack(fill="x", pady=(4, 0))
+        self.evaluation_button = ttk.Button(
+            evaluation_actions, text="Run 12-case Hindi evaluation", command=self._run_evaluation
+        )
+        self.evaluation_button.pack(side="left")
+        ttk.Button(
+            evaluation_actions, text="Open evaluation output", command=lambda: self._open_path(DEFAULT_OUTPUT_ROOT)
+        ).pack(side="left", padx=8)
         ttk.Label(outer, textvariable=self.status_var, wraplength=790).pack(anchor="w", pady=(8, 0))
 
     def _browse_reference(self) -> None:
@@ -253,8 +263,67 @@ class ChitraTester:
             return
         self.worker_running = True
         self.generate_button.state(["disabled"])
+        self.evaluation_button.state(["disabled"])
         self.status_var.set("Local model load और Hindi speech generation चल रही है… inference OFFLINE है।")
         threading.Thread(target=self._generate_worker, args=(transcript, text), daemon=True).start()
+
+    def _run_evaluation(self) -> None:
+        if self.worker_running:
+            return
+        transcript = self.transcript_box.get("1.0", "end").strip()
+        try:
+            if not PREPARED_REFERENCE.is_file():
+                raise ValueError("पहले Prepare & Listen दबाकर reference clip तैयार करें।")
+            if not transcript:
+                raise ValueError("Reference clip में बोले गए exact words भरना जरूरी है।")
+            if not self.permission_var.get():
+                raise ValueError("Voice permission acknowledgement tick करना जरूरी है।")
+            if not self.terms_var.get():
+                raise ValueError("IndicF5 terms acknowledgement tick करना जरूरी है।")
+            if not (MODEL_DIR / "config.json").is_file() or not (MODEL_DIR / "model.safetensors").is_file():
+                raise ValueError("Local IndicF5 model नहीं मिला। पहले SETUP-CHITRA-TEST.ps1 चलाएँ।")
+        except ValueError as exc:
+            messagebox.showwarning("Cannot run evaluation yet", str(exc))
+            return
+        self.worker_running = True
+        self.generate_button.state(["disabled"])
+        self.evaluation_button.state(["disabled"])
+        self.status_var.set("12-case Hindi evaluation चल रही है… सभी WAV और report इसी PC पर रहेंगे।")
+        threading.Thread(target=self._evaluation_worker, args=(transcript,), daemon=True).start()
+
+    def _evaluation_worker(self, transcript: str) -> None:
+        voice = None
+        try:
+            import torch
+            torch.set_num_threads(4)
+            backend = IndicF5Backend(
+                model_dir=str(MODEL_DIR),
+                reference_audio_path=str(PREPARED_REFERENCE),
+                reference_text=transcript,
+                voice_asset_id=DEFAULT_VOICE_ASSET_ID,
+                speaker_permission_verified=True,
+                model_license_accepted=True,
+                device="cpu",
+            )
+            voice = VoiceKit(backend, voice_asset_id=DEFAULT_VOICE_ASSET_ID)
+            status = voice.status()
+            if not status.ready:
+                raise RuntimeError(status.message)
+            report = run_hindi_evaluation(voice)
+            message = (
+                f"File checks passed: {report['file_check_passed']}/{report['case_count']}; "
+                f"failed: {report['failed']}.\n"
+                f"Output: {report['output_directory']}"
+            )
+            self.events.put(("evaluation_success", message))
+        except Exception as exc:
+            self.events.put((
+                "evaluation_error",
+                f"{type(exc).__name__}: {exc}\n\n{traceback.format_exc(limit=4)}",
+            ))
+        finally:
+            if voice is not None:
+                voice.close()
 
     def _generate_worker(self, transcript: str, text: str) -> None:
         voice = None
@@ -289,12 +358,20 @@ class ChitraTester:
                 kind, message = self.events.get_nowait()
                 self.worker_running = False
                 self.generate_button.state(["!disabled"])
+                self.evaluation_button.state(["!disabled"])
                 self.status_var.set(message.splitlines()[0])
                 if kind == "success":
                     self._open_path(OUTPUT_WAV)
                     messagebox.showinfo("CHITRA TTS generated", message + "\n\nअब सुनकर voice-match check करें।")
+                elif kind == "evaluation_success":
+                    self._open_path(DEFAULT_OUTPUT_ROOT)
+                    messagebox.showinfo(
+                        "Hindi evaluation complete",
+                        message + "\n\nअब सभी WAV सुनकर pronunciation, naturalness और ASSET-007 voice match अलग-अलग जाँचें।",
+                    )
                 else:
-                    messagebox.showerror("TTS generation failed", message)
+                    title = "Hindi evaluation failed" if kind == "evaluation_error" else "TTS generation failed"
+                    messagebox.showerror(title, message)
         except queue.Empty:
             pass
         self._refresh_model_status()

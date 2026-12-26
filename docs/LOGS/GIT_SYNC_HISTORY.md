@@ -36,6 +36,9 @@
 ## 2026-12-26 — Candidate reassessment and offline WAV diagnostics PR preparation
 - Branch: feat/offline-audio-diagnostics-and-model-reassessment-20261226.
 - Base: main at merged PR #2 commit a87c3835dbadd09585254088903571b0ae5ade78.
-- Added current official model-candidate reassessment, DEC-008, 12-case Hindi text corpus, standard-library WAV diagnostics, GUI action and six unit tests.
-- PR and CI status will be recorded after opening and verification.
+- Added current official model-candidate reassessment, DEC-008, 12-case Hindi text corpus, standard-library WAV diagnostics, local corpus runner, GUI actions and 11 new unit tests.
+- PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/4.
+- GitHub Actions run 51915406620: both Python 3.10 and Python 3.12 jobs passed compile and all 44 tests.
+- Added owner testing runbook and human listening scorecard after the first CI result; these documentation-only additions do not change the tested Python source.
+- Merge status is recorded after the final PR merge check.
 - No other MARK repository was touched; private ASSET-007 data remained outside GitHub.
