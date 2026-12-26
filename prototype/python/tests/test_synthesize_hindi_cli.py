@@ -7,6 +7,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+from create_local_vits_model_pack import safe_file
 from synthesize_hindi import read_input_text, save_wav_exclusive
 
 
@@ -31,6 +35,12 @@ class HindiSynthesisCliTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "already exists"):
                 save_wav_exclusive(b"new", output)
             self.assertEqual(output.read_bytes(), b"RIFF-test")
+
+    def test_model_pack_rejects_windows_path_separator(self):
+        with tempfile.TemporaryDirectory() as folder:
+            unsafe_path = "subfolder" + chr(92) + "checkpoint.pth"
+            with self.assertRaises(SystemExit):
+                safe_file(Path(folder), unsafe_path)
 
     def test_rejects_non_wav_output(self):
         with tempfile.TemporaryDirectory() as folder:

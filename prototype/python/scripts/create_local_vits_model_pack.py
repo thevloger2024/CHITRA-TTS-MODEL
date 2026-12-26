@@ -26,9 +26,22 @@ def safe_file(root: Path, value: str) -> Path:
         path = path / part
         if path.is_symlink():
             raise SystemExit("Symlinked model files are not allowed: " + value)
+    if value.startswith("/") or any(part in ("", ".", "..") for part in value.split("/")):
+        raise SystemExit("Model file paths must be safe relative paths.")
+    relative = PurePosixPath(value)
+    if relative.is_absolute() or (relative.parts and ":" in relative.parts[0]):
+        raise SystemExit("Model file paths must be safe relative paths.")
     try:
+        root = root.expanduser().resolve(strict=True)
+        path = root
+        for part in relative.parts:
+            path = path / part
+            if path.is_symlink():
+                raise SystemExit("Symlinked model files are not allowed: " + value)
         resolved = path.resolve(strict=True)
-        resolved.relative_to(root.resolve(strict=True))
+        resolved.relative_to(root)
+    except SystemExit:
+        raise
     except (OSError, RuntimeError, ValueError) as exc:
         raise SystemExit("Model file is missing or escapes the private model folder: " + value) from exc
     if not resolved.is_file():

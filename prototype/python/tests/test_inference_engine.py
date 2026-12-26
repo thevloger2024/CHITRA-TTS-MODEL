@@ -38,6 +38,8 @@ class FakeBackend:
 
     def __init__(self, *, stream_enabled=True, chunks=None, audio=None, network_required=False):
         self._temporary = tempfile.TemporaryDirectory()
+        # Tie explicit temporary-directory cleanup to the fake backend lifetime.
+        # TemporaryDirectory's own finalizer warns when cleanup is only implicit.
         # Ensure TemporaryDirectory.cleanup() runs before its own finalizer can
         # emit ResourceWarning when a test backend is garbage-collected.
         self._temporary_cleanup = weakref.finalize(self, self._temporary.cleanup)
