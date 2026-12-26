@@ -648,3 +648,10 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - GitHub returned no Python check-runs for this docs-only PR head. PR stays draft until CHI-090 is merged and full main CI passes.
 - No pull, force-push, reset, direct-main write or branch rewrite was used.
 
+
+## 2026-12-27 — CHI-091 PR #104 focused-test handoff
+
+- C2 implemented fixed, content-free rejection categories through `rasa_import_safety.py`; the Rasa importer no longer serializes `str(exc)` as a rejection key.
+- Actions run #224 passed editable install, compile and both focused privacy sentinel tests on Python 3.10 and 3.12. The full suite remains blocked by eight CHI-090 count-validation cases still present on main.
+- After CHI-090 PR #103 is merged, C2 must replay CHI-091 on a fresh main branch and rerun the full Python matrix before PR #104 can be considered fully verified.
+- No private dataset, audio, transcript or token was used.

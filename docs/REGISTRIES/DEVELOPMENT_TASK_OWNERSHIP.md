@@ -40,7 +40,7 @@ This register assigns bounded implementation work and records final PR/CI eviden
 ## Contributor confirmation required
 
 - `thevloger2024`: owner/approver; confirm the exact third human contributor's GitHub handle if separate from the two accounts visible in recent commit history.
-- `kgsvideo2025-star`: current C2 owner of CHI-090 follow-up PR #103 (`rasa_dataset.py` and `test_rasa_dataset_validation.py`); do not edit those reserved paths.
+- `kgsvideo2025-star`: confirmed C2 owner of CHI-090 PR #103 (`rasa_dataset.py`, `test_rasa_dataset_validation.py`) and CHI-091 PR #104 (`import_rasa_hindi_female.py`, `rasa_import_safety.py`, `test_rasa_import_safety.py`); do not edit those reserved paths.
 - ChatGPT assistant: coordination/documentation and unowned contract/test work only; invoked on demand, not a background GitHub monitor.
 
 ## Additional ownership protocol
@@ -72,6 +72,6 @@ This register assigns bounded implementation work and records final PR/CI eviden
 | CHI-091 — Rasa importer rejection privacy | C2 — `kgsvideo2025-star` | `fix/chi091-rasa-import-rejection-redaction-20261227` / [PR #104](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/104) | `import_rasa_hindi_female.py`, `rasa_import_safety.py`, `test_rasa_import_safety.py` | IMPLEMENTED; both focused privacy tests pass on Python 3.10/3.12; full suite waits for CHI-090 PR #103 integration |
 | CHI-092 — post-merge coordination reconciliation | C3 — ChatGPT coordinator | `docs/chi092-postmerge-coordination-reconcile-20261227` / [draft PR #105](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/105) | Six documentation/registry/log paths only | DRAFT / OWNER REVIEW PENDING — keep unmerged until CHI-090 main CI is green |
 | OWNER-GATE-001 — gated Rasa access/import | C1 — repository owner | Owner private local environment; no Git path reservation | Owner accepts dataset terms, keeps HF_TOKEN local, imports and validates privately | BLOCKED / owner action |
-| C2 registration | `kgsvideo2025-star` historical PR login | Not assigned | No paths reserved | Awaiting identity, tool and next-task confirmation in issue #92 |
+| C2 contributor registration | `kgsvideo2025-star` — confirmed C2 | Active claims: CHI-090 / PR #103 and CHI-091 / PR #104 | Separate, exact source/test allowlists recorded above | REGISTERED / ACTIVE |
 
 The workstream board in [COORDINATION/WORKSTREAM_BOARD.md](../COORDINATION/WORKSTREAM_BOARD.md) is authoritative for current claims. These active entries do not change or supersede completed CHI-079–CHI-084 records.
