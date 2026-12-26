@@ -292,3 +292,15 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Branch: `feat/rasa-dataset-integrity-guard-20261226`.
 - Added the local Rasa manifest/audio/transcript verifier, connected it to the VITS training preflight, and added Hindi-only transcript enforcement.
 - New generated-WAV unit tests and Python 3.10/3.12 CI are pending. No gated audio, credentials, checkpoint or private voice samples were accessed.
+
+
+## 2026-12-26 — EthioDeploy status-only deployment branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 only).
+- Base: latest main commit `f7a786e66508078580e05afb776f206109cc5568`.
+- Branch: `deploy/ethiodeploy-status-only-current-20261226`.
+- Added a root Python entrypoint, a standard-library health/status-only service, deploy guide, status-only decision DEC-021, requirement CHI-067, tests and synchronized project records.
+- Service endpoints: GET/HEAD `/healthz` and `/v1/status` only. No synthesis, text/audio upload, transcript storage, model download or cloud inference route exists.
+- Local verification: Python 3.13.5 compileall PASS; 7/7 status-service HTTP/security tests PASS in an isolated temporary workspace.
+- No weights, private recordings, transcripts, voice embeddings, generated audio, credentials or external TTS code were added. No VAANI/MARK 38 files were accessed.
+- EthioDeploy sign-in/GitHub App authorization/project creation are owner actions. No hosted deployment or live URL is claimed.
