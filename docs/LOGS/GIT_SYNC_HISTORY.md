@@ -201,3 +201,12 @@
 ## 2026-12-26 — Main-branch post-merge CI confirmation
 
 GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce98bb37` completed successfully on Python 3.10 and Python 3.12. The inference engine remains an interface foundation only; real model inference is still blocked.
+
+## 2026-12-26 — Training package profile correction branch
+
+- Target: thevloger2024/CHITRA-TTS-MODEL only.
+- Branch: fix/training-package-profiles-20261226 from current main.
+- Split minimal preparation dependencies from optional SciPy/librosa audio analysis and TensorBoard monitoring after the owner's Windows pip report.
+- Added official PyPI index diagnostics; no TLS-verification bypass, secret or credential handling was introduced.
+- No model install, dataset transfer, training run or MARK 38 change occurred.
+
