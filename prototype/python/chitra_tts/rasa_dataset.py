@@ -10,6 +10,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from .language.hindi_inventory import missing_training_characters
+from .training_text import normalize_hindi_training_text
 
 DATASET = "ai4bharat/Rasa"
 REVISION = "632f55c7ac590219d41cd7adffce5b440e4604f5"
@@ -51,6 +52,16 @@ def _hindi_text(value: Any, sample_id: str) -> str:
     missing = missing_training_characters(value)
     if missing:
         raise RasaDatasetValidationError(f"{sample_id}: unsupported Hindi graphemes {missing!r}")
+    try:
+        spoken_form = normalize_hindi_training_text(value)
+    except ValueError as exc:
+        raise RasaDatasetValidationError(
+            f"{sample_id}: transcript is not valid normalized Hindi training text: {exc}"
+        ) from exc
+    if spoken_form != value:
+        raise RasaDatasetValidationError(
+            f"{sample_id}: transcript must be normalized to spoken Hindi before training."
+        )
     return value
 
 
@@ -64,7 +75,6 @@ def _audio_file(root: Path, value: Any, sample_id: str) -> Path:
         or relative.suffix.lower() != ".wav"
     ):
         raise RasaDatasetValidationError(f"{sample_id}: safe wavs/*.wav path अपेक्षित है; unsafe path स्वीकार नहीं है.")
-        raise RasaDatasetValidationError(f"{sample_id}: only safe wavs/*.wav paths are accepted (केवल सुरक्षित WAV path स्वीकार हैं).")
     path = root.joinpath(*relative.parts)
     if (root / "wavs").is_symlink() or path.is_symlink():
         raise RasaDatasetValidationError(f"{sample_id}: symlink audio path स्वीकार नहीं है.")
@@ -140,7 +150,6 @@ def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any
         raise RasaDatasetValidationError("Dataset import partial/incomplete है; training रोक दी गई.")
     if summary.get("test_split_used_for_training") is not False:
         raise RasaDatasetValidationError("held-out test split training में उपयोग नहीं हो सकता.")
-        raise RasaDatasetValidationError("held-out test split cannot be used for training (test split training में उपयोग नहीं हो सकता).")
 
     metadata = {split: _metadata(root / f"metadata_{split}.csv", split) for split in SPLITS}
     manifest_path = root / "manifest.jsonl"
@@ -149,6 +158,7 @@ def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any
 
     seen_ids: set[str] = set()
     seen_audio: set[Path] = set()
+    seen_audio_hashes: set[str] = set()
     seen_sources: set[tuple[str, str]] = set()
     manifest_by_split = {split: set() for split in SPLITS}
     durations: list[float] = []
@@ -203,8 +213,14 @@ def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any
             if audio in seen_audio:
                 raise RasaDatasetValidationError(f"{sample_id}: audio path duplicate है.")
             seen_audio.add(audio)
-            if _digest(audio) != digest:
+            actual_digest = _digest(audio)
+            if actual_digest != digest:
                 raise RasaDatasetValidationError(f"{sample_id}: WAV SHA-256 manifest से match नहीं करता.")
+            if actual_digest in seen_audio_hashes:
+                raise RasaDatasetValidationError(
+                    f"{sample_id}: byte-identical audio content is duplicated across dataset rows/splits."
+                )
+            seen_audio_hashes.add(actual_digest)
             durations.append(_wav_duration(audio, sample_id))
             manifest_by_split[split].add(sample_id)
 

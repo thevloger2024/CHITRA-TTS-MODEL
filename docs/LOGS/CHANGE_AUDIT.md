@@ -251,6 +251,12 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Preserved the local-only dataset boundary; no private audio, transcript, reference candidate, weights or generated speech was added to the repository.
 - CI source evidence is from the tested feature commits noted in TESTING_HISTORY; current combined main commit will receive its own CI run.
 
+The final code head for PR #11 is 3d2430689a4f34ab07497c469797ebd2b03f6cca. GitHub Actions run #44 (51961992163) passed compile and 62/62 unit tests on both Python 3.10 and 3.12. The additional tests exercise report assembly with mocked resources and invalid workspace handling. No live GPU or PyTorch CUDA hardware verification is implied.
+
+
+## 2026-12-26 — Optional dependency installability correction
+
+The owner's Windows Python 3.12 setup reported that its configured package source exposed no SciPy candidate. Official PyPI metadata confirms a Windows x86-64 CPython 3.12 wheel exists for SciPy 1.11.2; this indicates an index/network resolution issue is plausible and Python 3.12 incompatibility is not established. The minimal tools profile has therefore been separated from optional SciPy/librosa audio analysis and TensorBoard monitoring. No package source credentials were requested or exposed.
 ## 2026-12-26 — Natural voice / prosody metadata foundation
 
 ### Added
@@ -397,6 +403,35 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - Tests use a fake synthesizer and generated test-only checkpoint bytes. The Coqui runtime, a trained model, audio naturalness and speaker similarity have not been verified.
 - Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.
 
+
+## 2026-12-26 — EthioDeploy status-only service audit
+
+### Added
+- Root `main.py`, the `deployment/ethiodeploy` standard-library service and its deploy guide.
+- Seven local tests covering allowed routes, status truth, no synthesis endpoint, rejected write methods, HEAD handling, non-echo behavior and port validation.
+- DEC-021 and associated requirements, architecture, status, roadmap, registry, tree and history entries.
+
+### Boundaries preserved
+- No hosted TTS, cloud inference, speech text/audio upload, transcript processing, database, telemetry, model loading or ASSET-007 asset transfer.
+- No third-party package dependency was added. The service is separate from the local CHITRA inference engine.
+- MARK 38 VAANI S2S and all other MARK repositories were not accessed or modified.
+
+### Verification boundary
+- Local Python 3.13.5 compileall and seven service tests passed.
+- EthioDeploy account authorization and live deployment were not performed; no deployment URL is claimed.
+## 2026-12-26 — Backend integration and CI completion
+
+- PR #25 merged the local Coqui TTS 0.22.0 VITS adapter, local model-pack manifest creator, ASSET-007 permission template and Hindi WAV CLI.
+- PR #33 repaired duplicate VITS path/config/permission validation lines, removed duplicate imports, and extended compileall to include standalone scripts.
+- PR #34 restored a valid single assertion context in the Rasa held-out dataset validation test.
+- Final main GitHub Actions run #115 passed Python 3.10 and Python 3.12 compilation and 162/162 dependency-free tests.
+- Backend tests use fake synthesis and temporary test packs. The real Coqui runtime and a trained ASSET-007 checkpoint were not present or loaded; no actual CHITRA speech sample or model-quality result is claimed.
+- The active model/runtime remains NONE pending the complete ASSET-007 data, rights, checkpoint and local runtime gates.
+
+
+## 2026-12-26 — Latest model-pack hardening verification
+
+The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extra validation of local VITS pack creation and manifest model identity. GitHub Actions run #119 passed compile plus 168/168 contract tests on Python 3.10 and 3.12. This remains fake-provider/source verification only; no real ASSET-007 checkpoint was loaded or voice audio generated.
 ## 2026-12-26 — Hindi-only VITS transcript normalization audit
 
 ### Changed
@@ -451,3 +486,30 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - Only MARK 39 CHITRA-TTS-MODEL was changed. No MARK 38 VAANI or other MARK repository was modified.
 - No private recordings/transcripts, embeddings, model weights, credentials or generated personal audio were added to Git.
 - No hosted inference, model downloader, silent fallback, alternate speaker or hidden network call was added.
+## 2026-12-26 — Rasa spoken-Hindi preflight and duplicate-source audit
+
+### Changed
+- Dataset preflight re-runs the exact shared spoken-Hindi normalizer and rejects any manifest/metadata transcript that is not already in normalized form.
+- Private importer tracks source split + filename and stable sample IDs to reject duplicate audio records, avoids overwriting existing WAV files and cleans up a new file after a failed import step.
+- Removed unreachable duplicate validator raises and added regression tests for numeric normalization and repeated source audio.
+
+### Not done / gates retained
+- No Hugging Face authentication, gated Rasa data download, new speaker-rights decision, training run, checkpoint or generated speech was performed.
+- Rasa remains a separate female-source baseline and is not ASSET-007. No private media, transcript, token, weights or other MARK project material was committed.
+- MARK 38 VAANI remains untouched and separate.
+
+## 2026-12-26 — Rasa byte-identical audio deduplication
+
+### Changed
+- The importer de-duplicates audio by the SHA-256 of the completed normalized mono PCM-16 WAV file, in addition to source filename/sample ID checks.
+- The dataset validator independently rejects byte-identical audio across different rows, paths and splits, including the held-out test boundary.
+- Updated synthetic audio fixtures so valid test rows are distinct; added an exact cross-split duplicate regression.
+
+### Verification
+- PR #52 merged as `65e51e2855266a2917224309737ca64b44a378de`.
+- Post-merge GitHub Actions run #51973097624 passed compile and dependency-free tests on Python 3.10 and Python 3.12.
+
+### Limits
+- Exact byte-level duplicate checking only; near-duplicate/similarity analysis is not implemented.
+- No Rasa gated audio, ASSET-007 media, credentials, model weights, VITS checkpoint or real speech was accessed or created.
+- MARK 38 VAANI remains separate and untouched.

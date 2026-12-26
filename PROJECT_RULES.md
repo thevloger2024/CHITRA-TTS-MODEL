@@ -1,9 +1,10 @@
 # CHITRA Project Rules
 
 1. Project identity is MARK 39 — CHITRA TTS MODEL. Keep it an independent repository.
-2. The project is Hindi-first and local-first. Model research may use public documentation; inference must be local/offline if a future backend is approved.
+2. The project is Hindi-first and local-first. Model research may use public documentation; inference must remain local/offline.
 3. No hosted TTS provider, cloud inference, online speech-generation service, silent system-TTS fallback, telemetry or hidden inference request.
 4. There is no trained/approved model pack or active synthesis runtime. The DEC-020 Coqui VITS adapter is runtime software only; it must fail closed until a complete local ASSET-007 checkpoint, permission evidence, checksums and compatible runtime are supplied.
+4. There is currently no trained TTS checkpoint or active synthesis runtime. The local Coqui VITS adapter is approved software infrastructure for ASSET-007, but no valid target model pack exists; no model download workflow is permitted.
 5. IndicF5 is retired from active CHITRA use by owner decision dated 2026-12-26. Do not restore its adapter, downloads, dependency chain or Android implementation.
 6. Do not silently replace IndicF5 with Indic-Speak, Piper, Android system TTS or another model/voice. A future candidate requires a separate written owner-approved decision.
 7. ASSET-007 remains the sole target speaker-reference identity. Never substitute another voice. When a future provider is not ready, return BLOCKED/UNAVAILABLE.
@@ -19,7 +20,7 @@
 17. The CHITRA Android tester must use native Kotlin + Jetpack Compose and the owner's mandatory Liquid Glass-only visual style.
 18. Google AI Studio may generate/build source, but the delivered app must have no cloud speech path, Gemini runtime dependency, network inference, telemetry or online fallback.
 19. An APK is deliverable only after a real build, install and test. Never commit placeholders or claim a model is embedded when it is not.
-20. No Generate button may produce fake, silent, system-TTS or alternate-speaker output while a valid approved backend is absent.
+20. No Generate button may produce output unless a checksum-verified, permission-cleared local ASSET-007 model pack is loaded; never use fake, silent, system-TTS or alternate-speaker output.
 21. **Strict MARK 38 separation:** MARK 38 — VAANI S2S is a separate Speech-to-Speech project and repository: https://github.com/thevloger2024/VAANI-S2S-MODEL. Never treat VAANI and CHITRA as the same model, product, codebase, or development stream.
 22. **No cross-project mixing:** Do not copy, merge, combine, or silently reuse source code, datasets, transcripts, recordings, model weights, checkpoints, embeddings, configurations, dependencies, runtime services, build artifacts, documentation, issue history, or development logs between MARK 39 CHITRA and MARK 38 VAANI.
 23. **Repository and runtime boundary:** CHITRA work belongs in this repository only. Do not modify VAANI during CHITRA tasks or make CHITRA depend on VAANI as a runtime service. Any future cross-repository action or integration requires a separate, explicit, written owner-approved instruction and architecture decision that preserves both projects' independent identities and release gates.

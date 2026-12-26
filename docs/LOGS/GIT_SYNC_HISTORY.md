@@ -254,6 +254,27 @@ GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce
 ## 2026-12-26 — Training package profile correction branch
 
 - Target: thevloger2024/CHITRA-TTS-MODEL only.
+- Base: main at a7825f4562c461e682b79dd721c62076c3b05d4d.
+- Branch: feat/training-infrastructure-preflight-20261226.
+- Added read-only host inventory, parser tests, optional candidate-neutral tooling requirements and documentation/registry updates.
+- No main-branch update, force-push, model download, training run or cross-MARK repository change was performed in this batch. CI/PR state will be recorded after verification.
+
+## 2026-12-26 — PR #11 training infrastructure preflight verification
+
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/11 (OPEN; not merged at this record).
+- Branch: feat/training-infrastructure-preflight-20261226.
+- Final code head tested: 3d2430689a4f34ab07497c469797ebd2b03f6cca.
+- Latest GitHub Actions run #44 / 51961992163: Python 3.10 and Python 3.12 compile + 62/62 unit tests both SUCCESS.
+- No direct local host GPU/CUDA test, model download, training run or speech inference occurred.
+- Main branch was not modified; only the CHITRA feature branch was updated.
+
+
+## 2026-12-26 — PR #11 optional package profile correction
+
+- Updated feature branch feat/training-infrastructure-preflight-20261226 after the owner's Windows Python 3.12 pip output.
+- Separated minimal preparation packages from optional SciPy/librosa audio-analysis and TensorBoard monitoring dependencies.
+- Added troubleshooting instructions for verifying SciPy against official PyPI without disabling TLS verification.
+- No main-branch update, model install, data transfer, training or cross-MARK change occurred in this correction.
 - Branch: fix/training-package-profiles-20261226 from current main.
 - Split minimal preparation dependencies from optional SciPy/librosa audio analysis and TensorBoard monitoring after the owner's Windows pip report.
 - Added official PyPI index diagnostics; no TLS-verification bypass, secret or credential handling was introduced.
@@ -293,6 +314,14 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Added the local Rasa manifest/audio/transcript verifier, connected it to the VITS training preflight, and added Hindi-only transcript enforcement.
 - New generated-WAV unit tests and Python 3.10/3.12 CI are pending. No gated audio, credentials, checkpoint or private voice samples were accessed.
 
+
+## 2026-12-26 — Backend integration and follow-up CI fixes
+
+- PR #25 merged the local Coqui VITS adapter, ASSET-007 model-pack integrity/permission gates and local Hindi WAV CLI.
+- PR #33 merged syntax and duplicate-validation repairs for the backend/model-pack helper, plus compileall coverage for standalone scripts.
+- PR #34 merged the Rasa held-out test context-manager correction.
+- Latest verified main commit at documentation reconciliation start: f7a786e66508078580e05afb776f206109cc5568. Current test evidence: GitHub Actions run #115 passed 162/162 tests on Python 3.10 and 3.12.
+- No private recordings, exact transcripts, embeddings, model weights, credentials or generated speech were added to public Git. No trained ASSET-007 checkpoint was produced.
 ## 2026-12-26 — Hindi-only VITS training text hardening
 
 - Base: main commit `43355f65ac7599f9344353ea2009ab2893e6c93c`.
@@ -319,3 +348,19 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Recreated the work on `fix/inference-prepared-hindi-current-main-20261226` from the refreshed main commit, preserving latest Coqui model-pack hardening and tests.
 - Change scope: canonical one-pass Hindi preparation and PreparedHindiRequest provider consistency, plus fail-closed Coqui streaming regression coverage and documentation/log reconciliation.
 - No force-push or destructive ref update was used. CI and final PR identifiers will be recorded after verification.
+## 2026-12-26 — Rasa spoken-Hindi integrity follow-up
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only; refreshed branch `fix/rasa-spoken-text-integrity-20261226-refresh` based on latest main at creation.
+- Added idempotent spoken-Hindi preflight, duplicate source-audio/sample ID protection and new negative tests. Latest main docs were preserved rather than copied from an older branch.
+- PR #44: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/44.
+- GitHub Actions run #51972375172 passed compile and the full dependency-free test matrix on Python 3.10 and 3.12.
+- No gated Rasa audio, private speaker recordings, HF token, model weights, checkpoint or generated speech were used. MARK 38 VAANI was not touched.
+
+## 2026-12-26 — Rasa byte-identical audio deduplication merged
+
+- PR #52: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/52.
+- Merge commit: `65e51e2855266a2917224309737ca64b44a378de`.
+- Added exact audio-content SHA-256 tracking to the Rasa importer and independent duplicate-byte rejection to the trainer's dataset preflight; added cross-split regression coverage.
+- Post-merge CI run #51973097624: Python 3.10 and 3.12 compile and dependency-free test suites PASS.
+- Superseded PR #48 was closed after the clean latest-main PR #52 merged.
+- No gated audio import, private media, token, model weights, checkpoint or generated speech. MARK 38 VAANI was not touched.

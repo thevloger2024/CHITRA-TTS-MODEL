@@ -15,6 +15,7 @@
 | Model-neutral inference orchestration | Interface/contract only; no active provider. |
 | Maya 2 Native research-only evaluation | Documentation screen only; no download, integration or fallback. |
 | Local-only private voice dataset intake | Private prep only; word-level QA, multi-session data and purpose-specific rights remain gates. |
+| EthioDeploy status-only control surface | DEC-021 permits health/status hosting only; no speech input, uploads, hosted synthesis or inference. |
 
 ## Historical ID collision
 

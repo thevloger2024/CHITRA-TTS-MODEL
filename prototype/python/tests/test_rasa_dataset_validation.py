@@ -18,12 +18,13 @@ LICENSE = "CC-BY-4.0"
 RATE = 22_050
 
 
-def write_wav(path: Path) -> None:
+def write_wav(path: Path, sample_value: int = 0) -> None:
+    frame = int(sample_value).to_bytes(2, byteorder="little", signed=True)
     with wave.open(str(path), "wb") as writer:
         writer.setnchannels(1)
         writer.setsampwidth(2)
         writer.setframerate(RATE)
-        writer.writeframes(b"\x00\x00" * RATE)
+        writer.writeframes(frame * RATE)
 
 
 def sample(sample_id: str, split: str, source_split: str, source_name: str) -> dict:
@@ -53,9 +54,9 @@ class RasaDatasetIntegrityTests(unittest.TestCase):
             sample("rasa_val_001", "validation", "train", "train-002.wav"),
             sample("rasa_test_001", "test", "test", "test-001.wav"),
         ]
-        for row in rows:
+        for index, row in enumerate(rows, start=1):
             wav_path = root / row["audio_path"]
-            write_wav(wav_path)
+            write_wav(wav_path, sample_value=index * 512)
             row["audio_sha256"] = hashlib.sha256(wav_path.read_bytes()).hexdigest()
         (root / "manifest.jsonl").write_text(
             "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
@@ -133,6 +134,51 @@ class RasaDatasetIntegrityTests(unittest.TestCase):
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(RasaDatasetValidationError, "Latin/English"):
+                validate_rasa_hindi_female_dataset(root)
+
+    def test_numeric_transcripts_must_be_normalized_to_spoken_hindi(self) -> None:
+        for text in ("मेरे पास २५ किताबें हैं।", "मेरे पास 25 किताबें हैं।"):
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                rows = self.create_dataset(root)
+                rows[0]["text"] = text
+                (root / "manifest.jsonl").write_text(
+                    "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+                    encoding="utf-8",
+                )
+                (root / "metadata_train.csv").write_text(
+                    f'{rows[0]["id"]}|{text}|{text}\n', encoding="utf-8"
+                )
+                with self.assertRaisesRegex(
+                    RasaDatasetValidationError, "(?i)spoken Hindi|unsupported Hindi graphemes"
+                ):
+                    validate_rasa_hindi_female_dataset(root)
+
+    def test_byte_identical_audio_across_splits_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            rows = self.create_dataset(root)
+            first_audio = root / rows[0]["audio_path"]
+            test_audio = root / rows[2]["audio_path"]
+            test_audio.write_bytes(first_audio.read_bytes())
+            rows[2]["audio_sha256"] = hashlib.sha256(test_audio.read_bytes()).hexdigest()
+            (root / "manifest.jsonl").write_text(
+                "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RasaDatasetValidationError, "byte-identical audio content"):
+                validate_rasa_hindi_female_dataset(root)
+
+    def test_duplicate_source_audio_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            rows = self.create_dataset(root)
+            rows[1]["source_filename"] = rows[0]["source_filename"]
+            (root / "manifest.jsonl").write_text(
+                "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RasaDatasetValidationError, "source audio duplicate"):
                 validate_rasa_hindi_female_dataset(root)
 
     def test_held_out_test_cannot_be_marked_as_training_data(self) -> None:
