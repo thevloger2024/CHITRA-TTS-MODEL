@@ -40,7 +40,10 @@
 │       └── GIT_SYNC_HISTORY.md
 └── prototype/python/
     ├── README.md
-    ├── pyproject.toml\n    ├── requirements-training-tools.txt\n    ├── requirements-training-audio.txt\n    ├── requirements-training-monitoring.txt
+    ├── pyproject.toml
+    ├── requirements-training-tools.txt
+    ├── requirements-training-audio.txt
+    ├── requirements-training-monitoring.txt
     ├── chitra_tts/
     │   ├── __init__.py
     │   ├── audio_diagnostics.py
@@ -98,7 +101,9 @@ This is an optional text-preparation foundation; it does not add a model, backen
 
 ## Training host preflight
 - `prototype/python/chitra_tts/training_preflight.py`
-- `prototype/python/requirements-training-tools.txt` (minimal isolated profile)\n- `prototype/python/requirements-training-audio.txt` (optional SciPy/librosa)\n- `prototype/python/requirements-training-monitoring.txt` (optional TensorBoard)
+- `prototype/python/requirements-training-tools.txt` (minimal isolated profile)
+- `prototype/python/requirements-training-audio.txt` (optional SciPy/librosa)
+- `prototype/python/requirements-training-monitoring.txt` (optional TensorBoard)
 - `prototype/python/tests/test_training_preflight.py`
 - `docs/TRAINING_INFRASTRUCTURE.md`
 
