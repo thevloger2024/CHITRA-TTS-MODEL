@@ -189,3 +189,8 @@ DEC-018 authorizes research-only screening. It does not satisfy CHI-038, select 
 - **Artifact gate:** Verify local config, checkpoint, metadata and permission-file hashes before model load. State: IMPLEMENTED; tamper tests added.
 - **Real speech:** Require an actual ASSET-007 trained checkpoint and local runtime. State: BLOCKED; no such checkpoint was available in this session.
 - **Model controls:** Rate scaling and punctuation pauses are supported by this adapter; pitch shifting, non-neutral emotion, breathing audio and streaming are explicitly not supported.
+
+
+## CLI invocation requirement — 2026-12-26
+
+A local CLI must accept Hindi Devanagari text or a UTF-8 text file, load only the approved local ASSET-007 VITS bundle, emit validated WAV and never overwrite an existing output. Source and unit tests added; end-to-end CLI execution remains blocked until the local model pack exists.

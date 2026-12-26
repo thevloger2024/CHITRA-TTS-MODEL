@@ -351,3 +351,8 @@ The owner's Windows Python 3.12 setup reported that its configured package sourc
 - Merged the current main source changes into the feature branch before continuing, preserving the newer Hindi G2P and VoiceKit corrections.
 - Backend tests use a fake waveform generator and are contract tests only. They are not evidence of actual neural speech synthesis or ASSET-007 voice similarity.
 - Real synthesis remains blocked until the owner supplies a complete local ASSET-007 checkpoint, compatible runtime and independently evidenced permission.
+
+
+## 2026-12-26 — Offline synthesis CLI
+
+Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation after model-pack preparation. Input remains local, text is not printed in the CLI report, output is WAV-only and exclusive-create, and no remote API/download path exists. Added four tests for text-file input and output safety. This is an invocation layer; real synthesis still needs a valid local checkpoint/runtime.

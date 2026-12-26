@@ -171,3 +171,9 @@ No model adapter, model weights, private voice data or generated audio is includ
 - prototype/python/requirements-runtime-coqui-vits.txt — optional pinned runtime profile.
 - prototype/python/tests/test_local_vits_backend.py — fake-synthesizer contract tests.
 - docs/VOICE/LOCAL_VITS_BACKEND.md — backend setup, API and blocker documentation.
+
+
+## Local synthesis CLI addition — 2026-12-26
+
+- prototype/python/scripts/synthesize_hindi.py — local-only Hindi WAV generation command.
+- prototype/python/tests/test_synthesize_hindi_cli.py — text-file input and no-overwrite output tests.
