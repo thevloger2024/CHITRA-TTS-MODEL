@@ -81,7 +81,8 @@ IMPLEMENTED = source or policy exists. TESTED = named source/contract/helper tes
 
 ## Current truth
 
-- The Python source is testable, but tests prove code contracts, not speech quality or actual synthesis. PR run #90 passed 139 tests on both Python 3.10 and 3.12. The merge commit's main push run #87 exposed two assertion-message mismatches; the bilingual messages were corrected in commit 65f07f0. Main run #91 is the authoritative verification for that repair.
+- The owner's local run on commit `0e0b786` passed compileall and 133/133 tests on Python 3.12.10; it predates the later Rasa dataset validator and its new tests. It also emitted `ResourceWarning` messages from fake-backend temporary directories.
+- Latest main commit `65f07f0` compiled successfully in CI, but run #91 failed on one case-sensitive test assertion in `test_held_out_test_cannot_be_marked_as_training_data`. The validator raised the intended held-out-data error; the test regex did not match its initial capital letter. A PR branch changes the assertion to case-insensitive and adds deterministic temporary-directory cleanup tests; its CI is pending.
 - DEC-019 selects a Hindi-female-neutral VITS-from-random-initialization training recipe. The gated Rasa corpus has not been imported; the trainer has not run; no checkpoint exists.
 - The active synthesis runtime is NONE. No genuine CHITRA speech WAV, voice match, real-time streaming output, audible naturalness result, Android inference or APK has been verified.
 - The private R5 ASSET-007 package is kept outside Git. Phrase-level transcript review is recorded; word timestamps are estimates and permission is user-attested only. The pilot is not training-ready.
