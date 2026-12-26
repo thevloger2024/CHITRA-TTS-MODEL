@@ -30,14 +30,15 @@ def build_archive(
     readiness_status: str = "READY", splits_assigned: bool = True,
     empty_word_label: bool = False, bad_segment_duration: bool = False,
     missing_review_file: bool = False, private_unlisted_path: str | None = None,
-    consent_status: str | None = None,
+    consent_status: str | None = None, missing_transcript_file: bool = False,
+    word_rows_segment_id: str = "segment-1",
 ) -> None:
     files: dict[str, bytes] = {
         "audio/processed/segments/seg1.wav": wav_bytes(),
         "transcripts/transcript.txt": "नमस्ते दुनिया।\n".encode("utf-8"),
         "transcripts/words.csv": (
             "segment_id,word_index_in_segment,word,start_seconds_est,end_seconds_est,verified_word_boundary\n"
-            "segment-1,1," + ("" if empty_word_label else "नमस्ते") + ",0,0.5," + ("true" if word_boundary_valid else "false") + "\n"
+            word_rows_segment_id + ",1," + ("" if empty_word_label else "नमस्ते") + ",0,0.5," + ("true" if word_boundary_valid else "false") + "\n"
         ).encode("utf-8"),
         "review/transcript_disagreement_review.csv": b"segment_id,status\n",
         "reports/audio_quality_R5.json": json.dumps({
@@ -70,7 +71,7 @@ def build_archive(
         },
         "recording": {"dataset_recording_count": 3},
         "transcript": {
-            "file": "transcripts/transcript.txt",
+            "file": "transcripts/PRIVATE_MISSING_SENTINEL.txt" if missing_transcript_file else "transcripts/transcript.txt",
             "word_level_timestamps": "CREATED_AND_VERIFIED",
             "word_alignment": {"file": "transcripts/words.csv"},
         },
@@ -165,24 +166,7 @@ class Asset007ArchiveTests(unittest.TestCase):
     def test_segment_without_word_rows_blocks_alignment(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / "r5.zip"
-            build_archive(archive)
-            with zipfile.ZipFile(archive, "r") as source:
-                entries = {name: source.read(name) for name in source.namelist()}
-            words_name = ROOT + "transcripts/words.csv"
-            entries[words_name] = (
-                "segment_id,word_index_in_segment,word,start_seconds_est,end_seconds_est,verified_word_boundary\n"
-                "unknown-segment,1,शब्द,0,0.5,true\n"
-            ).encode()
-            checksum_name = ROOT + "SHA256SUMS_R5.txt"
-            lines = []
-            for name, raw in sorted(entries.items()):
-                if name == checksum_name:
-                    continue
-                lines.append(f"{hashlib.sha256(raw).hexdigest()} *{name[len(ROOT):]}\n")
-            entries[checksum_name] = "".join(lines).encode()
-            with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as writer:
-                for name, raw in entries.items():
-                    writer.writestr(name, raw)
+            build_archive(archive, word_rows_segment_id="unknown-segment")
             result = validate_asset007_r5_archive(str(archive))
             self.assertGreater(result["transcript"]["segments_without_word_rows"], 0)
             self.assertIn("word_timestamp_structure_invalid", result["training_readiness"]["blockers"])
@@ -302,25 +286,7 @@ class Asset007ArchiveTests(unittest.TestCase):
     def test_missing_transcript_file_blocks_and_never_echoes_archive_text(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / "r5.zip"
-            build_archive(archive)
-            # Rebuild the manifest with a non-existent transcript path while keeping the ZIP valid.
-            with zipfile.ZipFile(archive, "r") as source:
-                entries = {name: source.read(name) for name in source.namelist()}
-            manifest_name = ROOT + "metadata/dataset_manifest_R5.json"
-            manifest = json.loads(entries[manifest_name])
-            manifest["transcript"]["file"] = "transcripts/PRIVATE_MISSING_SENTINEL.txt"
-            entries[manifest_name] = json.dumps(manifest, ensure_ascii=False).encode()
-            # Update the self-referential checksum list entry set exactly as stored by the package format.
-            checksum_name = ROOT + "SHA256SUMS_R5.txt"
-            checksum_lines = []
-            for name, raw in sorted(entries.items()):
-                if name == checksum_name:
-                    continue
-                checksum_lines.append(f"{hashlib.sha256(raw).hexdigest()} *{name[len(ROOT):]}\n")
-            entries[checksum_name] = "".join(checksum_lines).encode()
-            with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as writer:
-                for name, raw in entries.items():
-                    writer.writestr(name, raw)
+            build_archive(archive, missing_transcript_file=True)
             result = validate_asset007_r5_archive(str(archive))
             rendered = json.dumps(result, ensure_ascii=False)
             self.assertIn("verified_transcript_file_missing_or_unreadable", result["training_readiness"]["blockers"])
