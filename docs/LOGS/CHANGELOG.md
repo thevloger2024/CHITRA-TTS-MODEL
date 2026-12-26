@@ -413,3 +413,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - PR #89 merged at `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`. Post-merge main CI run #181 passed 255/255 tests on Python 3.10 and 255/255 on Python 3.12; package installation and compile passed.
 - A documentation-only cleanup branch consolidates README/current status/roadmap, one canonical row per CHI-001–CHI-084, the ownership register and the tracked-file tree. Dated history stays append-only.
 - No Rasa data import, model training, checkpoint creation, real Coqui inference or genuine speech WAV was performed.
+
+
+## 2026-12-27 — direct main audit and CI trigger coverage
+
+- Audited the current CHITRA main tree, latest recorded Actions run, Rasa importer, VITS trainer, resume guards, runbook and model registry.
+- Recorded the distinction between passing software tests and unperformed acoustic model training.
+- Expanded Python CI path filters so README, governance and documentation changes on main also run the Python 3.10/3.12 contract matrix.
+- No model, dataset, private voice asset, credential, checkpoint or generated audio was added. No MARK 38 VAANI files were accessed or changed.
