@@ -180,3 +180,12 @@ CHI-044 through CHI-048 passed the model-neutral contract compile/unit-test matr
 | CHI-062 | Evaluate an owner-proposed external Hindi TTS candidate as a research-only comparison without changing CHITRA's Hindi-only product or in-house model direction | PARTIAL / DOCUMENT SCREEN COMPLETE; acquisition BLOCKED | Maya 2 Native public-source assessment is recorded in `docs/RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md`; owner-PC hardware, ASSET-007 rights, immutable checkpoint pinning, full license/data review and explicit adoption decision remain pending |
 
 DEC-018 authorizes research-only screening. It does not satisfy CHI-038, select a synthesis runtime, authorize downloads or establish real inference.
+
+
+## Local VITS backend requirements — 2026-12-26
+
+- **Backend software:** Implement a local Coqui VITS provider behind InferenceEngine, with no hosted API or automatic downloads. State: IMPLEMENTED; fresh CI evidence pending.
+- **Speaker gate:** Accept only ASSET-007 with separate owner/training/inference rights declaration. State: IMPLEMENTED as a fail-closed metadata gate; independent provenance review remains required.
+- **Artifact gate:** Verify local config, checkpoint, metadata and permission-file hashes before model load. State: IMPLEMENTED; tamper tests added.
+- **Real speech:** Require an actual ASSET-007 trained checkpoint and local runtime. State: BLOCKED; no such checkpoint was available in this session.
+- **Model controls:** Rate scaling and punctuation pauses are supported by this adapter; pitch shifting, non-neutral emotion, breathing audio and streaming are explicitly not supported.

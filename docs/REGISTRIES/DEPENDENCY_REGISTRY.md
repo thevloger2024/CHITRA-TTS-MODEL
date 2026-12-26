@@ -80,3 +80,13 @@ These packages do not add a hosted inference path or change VoiceKit. The actual
 ## Inference orchestration dependencies added 2026-12-26
 
 The provider-neutral inference layer uses only the existing Python standard library: `io`, `math`, `re`, `time`, `uuid`, `wave`, `dataclasses`, `enum` and `typing`. No new package, model runtime, download client, hosted API or network dependency was added. A future approved model adapter must be proposed and reviewed separately; do not pin PyTorch/CUDA or add model packages before M2 approval.
+
+
+## Optional local VITS runtime dependency — 2026-12-26
+
+| Component | Version / role | State |
+|---|---|---|
+| Coqui TTS | TTS==0.22.0; local VITS checkpoint loader and waveform output | Optional isolated runtime profile; base tests do not install/import it |
+| PyTorch / TorchAudio | Matching CPU or CUDA runtime | Owner-managed local installation; exact compatible versions must be recorded on the target host |
+
+The adapter imports Coqui lazily after local bundle checks. It does not call a model hub, downloader, hosted TTS API or network fallback. Model weights are never stored in Git.
