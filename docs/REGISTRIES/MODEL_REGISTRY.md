@@ -145,3 +145,8 @@ This is exact-byte identity only; near-duplicate audio similarity and speaker id
 ## Conversation and research provenance archive — 2026-12-26
 - `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md` indexes available conversation summaries, execution evidence and historical planning files.
 - This archive does not add or select a model. DEC-011/012, DEC-018, DEC-019 and DEC-020 remain the controlling current decisions; no active replacement model or real synthesis runtime is implied.
+
+
+## CHI-081 Hindi INR normalization correction — 2026-12-26
+
+This is a text-frontend correctness fix only. It does not select, train, load or change any acoustic model. Active synthesis remains blocked pending the permitted ASSET-007 checkpoint and compatible local runtime.
