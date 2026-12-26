@@ -4,7 +4,7 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main documentation commit:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (PR #75 merged).  
+**Main baseline audited for this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75).  
 **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
 **Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
 **Hindi text fixes:** PR #63 / CHI-080 (rupees/paise, leading-zero identifiers, date/time) and PR #72 / CHI-081 (one negative marker for high-precision negative INR).
