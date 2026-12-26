@@ -3,12 +3,13 @@
 Independent, local-first **Hindi-only Text-to-Speech** project. The active product contract accepts Devanagari Hindi (`hi-IN`) only. English, Hinglish, Romanized Hindi and other languages are deferred.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
-**Current main:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`  
-**Latest CI:** GitHub Actions run [#160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**; editable package install and compile passed.  
-**Latest merged feature:** PR [#63](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/63) — Hindi INR/paise wording, leading-zero identifier pronunciation and zero-padded time/date normalization.
+**Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 docs sync).  
+**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**. Both jobs completed successfully.  
+**Latest merged Hindi text fixes:** PR #63 (rupees/paise, leading-zero IDs, padded dates/times) and PR #72 (single negative marker for high-precision negative INR decimals).
 **Snapshot:** 2026-12-26  
-**Latest main commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged)  
-**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**. Editable package installation and compile also passed.
+**Latest main commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (documentation snapshot after PR #74).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.
 
 **Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
 
