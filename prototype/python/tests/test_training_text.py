@@ -39,6 +39,9 @@ class HindiTrainingTextTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid Hindi transcript"):
             normalize_hindi_training_text("नमस्ते | दूसरा पाठ")
 
+    def test_single_word_hindi_response_is_valid_for_training(self):
+        self.assertEqual(normalize_hindi_training_text("हाँ"), "हाँ")
+
 
 if __name__ == "__main__":
     unittest.main()
