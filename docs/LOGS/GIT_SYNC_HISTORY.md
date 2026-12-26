@@ -592,3 +592,9 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #100 CI RED phase: Python 3.10 and 3.12 package install and compile passed; each full suite ran 265 tests and only the four new missing-helper tests failed as expected. Post-implementation CI is pending.
 - No private voice material, tokens, model weights, checkpoints, generated speech or other MARK project files were added.
 
+## 2026-12-27 — CHI-087 PR #100 CI and review handoff
+
+- Latest PR head verified: `39891aaae35d00abc64a34d90e2143b2ffbbd6fc` on `fix/chi087-bounded-cpu-smoke-sample-main-20261227`; base remains main `be10be07d658ffa6bb6966082330b17817b18d71`.
+- GitHub Actions run #207 (`52004674636`) completed successfully: Python 3.10 — install PASS, compile PASS, 265/265 tests PASS; Python 3.12 — install PASS, compile PASS, 265/265 tests PASS.
+- PR #100 remains draft and open. Requested Codex review with `@codex review`; do not merge without owner approval.
+- No local `git pull`, force-push, reset, destructive rewrite, direct-main write, private media/token/model artifact commit, or other MARK repository action occurred.
