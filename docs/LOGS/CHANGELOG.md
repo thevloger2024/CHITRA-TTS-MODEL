@@ -348,6 +348,14 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - PR #67 merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - This was documentation-only; no implementation, dataset, voice asset, model artifact or runtime was changed.
 
+## 2026-12-26 — CHI-080 negative INR precision correction
+
+- Review identified duplicate negative-marker output for negative INR values with more than two fractional digits.
+- The source fix and regression tests merged through PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #161 (`51979544922`) passed editable package install, compile and 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
+- Tests cover `₹-1.234` and `₹-0.005`, preserve every fractional digit and require one negative marker.
+- PR #68 records the project-history/registry updates only; source implementation is already in main.
+- No model, checkpoint, private voice asset, generated speech or runtime dependency was added.
 
 ## 2026-12-26 — PR #72 / CHI-081 negative high-precision INR sign fix
 

@@ -490,6 +490,12 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
 - PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.
 
+## 2026-12-26 — CHI-080 negative INR precision regression
+
+- Added coverage for `₹-1.234` and `₹-0.005`; assertions preserve all fractional digits and require exactly one `ऋण` marker.
+- PR #72 merged the source/test fix at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #161 (`51979544922`): Python 3.10 — editable install PASS, compile PASS, 216/216 dependency-free tests PASS; Python 3.12 — editable install PASS, compile PASS, 216/216 tests PASS.
+- The tests cover deterministic text normalization only. No real Coqui runtime, checkpoint, genuine WAV, speaker identity or acoustic quality was tested.
 
 ## 2026-12-26 — PR #72 / CHI-081 main CI verification
 

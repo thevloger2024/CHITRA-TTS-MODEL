@@ -1,5 +1,9 @@
 # Authoritative status — 2026-12-26
 
+**Latest main:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`. **CI run #160** passed editable package installation, compile and 214 dependency-free tests on each of Python 3.10 and 3.12. PR #63 added Hindi INR/paise wording, leading-zero identifier pronunciation and natural zero-padded time/date normalization. CHI-079's Coqui tokenizer preflight is merged (PR #62 / `e0e7e0a`) and validates the approved Hindi vocabulary, OOVs, blank IDs and token bounds before VITS construction.
+
+The tokenizer suite uses a Coqui-compatible fake; the actual TTS 0.22.0 tokenizer has not yet run against the owner's gated corpus. No Rasa import, neural training, checkpoint, loaded model or genuine speech output exists. The Coqui adapter is local software only and does not stream. The 34.29-second ASSET-007 pilot remains insufficient for training/adaptation.
+**Latest main verification:** commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged). Main CI [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) passed editable package installation, compile and **214 tests on each of Python 3.10 and 3.12**. PR #63 improves Hindi INR rupees/paise and leading-zero identifier normalization without rounding away precision. CHI-079's Coqui 0.22.0 tokenizer preflight remains merged (PR #62); its unit tests use a fake tokenizer. The pinned real Coqui tokenizer has not yet been run against the gated owner's corpus. No Rasa import, neural training, checkpoint or genuine speech output exists.
 **Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74; documentation snapshot). **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72). Main CI [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) passed **216 dependency-free tests on each of Python 3.10 and 3.12**. PR #72 (CHI-081) fixes the negative marker for INR decimals beyond paise; regression tests cover `₹-1.234` and `₹-0.005`. PR #63 (CHI-080) adds rupees/paise, leading-zero identifier and padded date/time normalization. CHI-079's Coqui 0.22.0 tokenizer preflight is tested with a fake tokenizer; real gated Coqui/corpus validation has not run. No Rasa import, VITS training, checkpoint or genuine speech output exists.
 **Main baseline audited for this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75). **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72). Main CI [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) passed **216 dependency-free tests on each of Python 3.10 and 3.12**. PR #72 / CHI-081 fixes the negative marker for INR decimals beyond paise; regression cases cover `₹-1.234` and `₹-0.005`. PR #63 / CHI-080 adds rupees/paise, leading-zero identifier and padded date/time normalization. CHI-079's Coqui 0.22.0 tokenizer preflight is tested with a fake tokenizer; real gated Coqui/corpus validation has not run. No Rasa import, VITS training, checkpoint or genuine speech output exists.
 
@@ -43,6 +47,7 @@ Out of scope: hosted TTS, cloud inference, online speech-generation services, si
 - Supported adapter controls are limited to rate scaling, planned pauses and loudness gain. Pitch shift, non-neutral emotion, breath synthesis and streaming are rejected/unsupported.
 - Android: no native app, APK or offline-device test. Work begins after desktop model and real-inference acceptance.
 
+GitHub Actions run #160: Python 3.10 — 214/214 PASS; Python 3.12 — 214/214 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 GitHub Actions run #163: Python 3.10 — 216/216 PASS; Python 3.12 — 216/216 PASS. Both matrix jobs completed successfully.
 
 Historical milestone notes below are retained for audit. Where an older appended note says that no adapter/provider source exists, use this current snapshot and the Model Registry as the current state.
@@ -332,6 +337,11 @@ The project is complete only when real Hindi audio is generated offline from a p
 
 Added `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md` as an evidence-labelled index of available CHITRA TTS conversation summaries, dated source metadata, user-provided setup/test transcripts, existing research/decision references, source-code map and next-step plan. This is documentation only: no model, training recipe, runtime, candidate or product requirement is changed. Missing timestamps remain explicitly unavailable; MARK 38 VAANI remains outside this repository.
 
+## CHI-080 — Negative INR precision correctness (2026-12-26)
+
+A review found that negative INR values with more than two fractional digits could receive the negative marker twice. The fix passes the unsigned numeric portion to the generic number formatter, then applies the negative marker once in the currency formatter. Regression cases cover `₹-1.234` and `₹-0.005`.
+
+Implementation: merged to main via PR #72 (`66f3126`). CI run #161 passed 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12. PR #68 records the project-history and governance documentation. This is deterministic Hindi text preprocessing only; no acoustic model or speaker asset changed.
 ## CHI-081 — Negative INR precision correctness (2026-12-26)
 
 A review found duplicate negative-marker output for negative INR values with more than two fractional digits. The fix passes the unsigned numeric portion to the generic number formatter, then applies the marker once at the currency layer. Regression coverage verifies `₹-1.234` and `₹-0.005` and preserves every fractional digit.

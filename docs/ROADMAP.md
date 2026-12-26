@@ -3,6 +3,10 @@
 **Snapshot:** 2026-12-26  
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
+**Latest source CI:** run #160 — Python 3.10: 214/214 PASS; Python 3.12: 214/214 PASS. Editable package install and compile steps also passed.
+Earlier source CI runs #119 and #123 are retained as historical milestones; the current evidence is run #160 above.
+**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — editable package installation and compile PASS; Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**.
+**Latest merged text improvement:** PR #63 — INR rupees/paise, leading-zero identifiers, zero-padded date/time normalization; text-only improvement, not an acoustic model milestone.
 **Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 docs-only sync).  
 **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
 **Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
@@ -117,6 +121,12 @@ Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalizati
 
 The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.
 
+## Hindi numeric normalization correction — 2026-12-26
+
+- [x] Preserve the negative marker exactly once for INR values with more than two fractional digits.
+- [x] Add regression coverage for `₹-1.234` and `₹-0.005`.
+- [x] Pass Python 3.10 and 3.12 CI: run #161, 216/216 tests per interpreter.
+- Scope boundary: Hindi frontend text preparation only; no TTS model, runtime, voice data or dependency changes.
 
 ## CHI-081 — Negative INR precision correctness
 

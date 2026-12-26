@@ -448,6 +448,13 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Read-after-merge verified main points to the merge commit and the tracked tree contains 130 files, including the tokenizer module and tests.
 - No force-push or direct write to main was used.
 
+## 2026-12-26 — CHI-080 code merge and documentation reconciliation
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA) only.
+- Source/test fix merged into `main` through PR #72 as `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #161 passed 216/216 tests on Python 3.10 and Python 3.12, with editable install and compile passing.
+- PR #68 is retained as documentation/traceability follow-up; its branch has been synchronized to the latest main and no longer proposes a duplicate source change.
+- No force-push, direct main write or private asset upload was used. MARK 37 and MARK 38 were not modified.
 
 ## 2026-12-26 — PR #72 and CHI-081 source merge
 

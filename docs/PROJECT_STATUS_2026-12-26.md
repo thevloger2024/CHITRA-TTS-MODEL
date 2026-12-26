@@ -4,6 +4,17 @@
 **Audit date:** 2026-12-26  
 
 
+## Latest authoritative snapshot — post PR #63 (2026-12-26)
+## Latest authoritative snapshot — after PR #63 (2026-12-26)
+
+- **Main commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` — PR #63 merged the Hindi INR/identifier pronunciation improvement.
+- **Latest source CI:** [GitHub Actions run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) passed on both Python 3.10 and 3.12: editable package installation PASS, compile PASS, **214/214 dependency-free tests PASS** on each interpreter.
+- **PR #63 changes:** leading-zero numeric identifiers are read digit-by-digit; INR values up to two decimal places are spoken as rupees/paise; higher precision is preserved without rounding; zero-padded times/dates remain natural. This is deterministic text normalization, not proof of acoustic quality.
+- **CHI-079 remains complete:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank token and token-ID bounds, suppresses third-party transcript output, and validates train/validation/test metadata plus fixed smoke sentences before model construction. Unit tests use a fake tokenizer.
+- **Inference consistency:** VoiceKit runs canonical Hindi normalization/G2P once and passes a prepared request to providers. The current Coqui VITS adapter is complete-WAV only; it does not implement streaming.
+- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa is not imported; training has not run; no trained checkpoint, loaded model or genuine CHITRA speech WAV exists.
+- **Last recorded owner-PC inventory:** Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free storage; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA reported in the tools environment. A separate Python 3.10/3.11 Coqui environment remains unverified.
+- **Next external gates:** owner accepts Rasa dataset terms and authenticates privately; complete data/rights/transcript checks; install and validate pinned Coqui in a separate compatible environment. A validation pass alone is not authorization to train.
 ## Latest authoritative snapshot — after PR #72 and PR #74 (2026-12-26)
 
 - **Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 merged; 130 tracked files remain).
@@ -18,6 +29,24 @@
 - **Next external gates:** owner accepts gated Rasa terms and authenticates privately; completes data/rights/transcript review; validates real Coqui in a separate compatible environment. Validation is not authorization to train.
 - **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
 
+- **Current main:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- **Latest post-merge source CI:** GitHub Actions run [#160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**; editable package install and compile passed.
+- **Hindi numeric normalization:** PR #63 merged. INR fractions up to two digits are read as rupees/paise; higher precision is preserved without rounding. Leading zeroes in standalone identifiers are spoken individually; ordinary quantities, dates and times retain natural Hindi grouping.
+- **Inference consistency:** VoiceKit performs the canonical Hindi normalization/G2P pass once and passes `PreparedHindiRequest` to complete and optional streaming providers. The Coqui adapter itself remains complete-WAV only and does not implement streaming.
+- **CHI-079 complete:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank-token and token-ID bounds, suppresses transcript output, and validates all three split metadata sets plus fixed smoke sentences before VITS construction. PR #62 merged as `e0e7e0a`; CI #157 and main CI #158 each passed 210 tests on Python 3.10/3.12.
+- **Remaining model boundary:** tokenizer unit tests use a Coqui-compatible fake; the pinned Coqui tokenizer has not yet been run against the owner's gated local corpus. Rasa is not imported, training has not run, and no trained checkpoint or genuine CHITRA WAV exists.
+- **Next external gate:** owner accepts the Rasa dataset terms and authenticates locally, completes private corpus import and rights checks, then runs `--validate-tokenizer-only` in the isolated Python 3.10/3.11 Coqui environment. This does not authorize training by itself.
+
+## Historical source/CI snapshots
+
+**Historical source commit:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`  
+**CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
+**Historical source commit:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
+**Historical source commit:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`  
+**CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
+
+### Historical CI snapshots and earlier source audits
 ### Historical CI snapshots
 - Run #160 on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`: 214/214 on Python 3.10 and 3.12.
 - Run #158: 210/210 on Python 3.10 and 3.12.
@@ -49,6 +78,10 @@
 
 |---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
+| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #160 passed package install, compile and 214 tests on Python 3.10 and Python 3.12 |
+| Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |
+| Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
+| Hindi numeric normalization | INR rupees/paise, precision-preserving decimals, leading-zero identifiers and padded date/time wording | Implemented and regression-tested in PR #63; native-speaker review remains |
 | Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #163 passed 216 tests on Python 3.10 and Python 3.12 |
 | Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
@@ -200,6 +233,9 @@ GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 P
 
 The package CI now installs the project in editable mode without runtime dependencies, compiles source/tests, then runs the complete dependency-free suite on Python 3.10 and 3.12. This verifies package metadata and software contracts only. It does not verify Coqui runtime installation, trained weights, speech naturalness, ASSET-007 identity or Android playback.
 
+## Hindi INR normalization review follow-up — 2026-12-26
+
+CHI-080 corrects duplicate negative-marker output for INR values with more than two fractional digits. The source fix merged via PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`; CI run #161 passed 216/216 dependency-free tests on Python 3.10 and 3.12. PR #68 carries the documentation, requirement and audit trail. No neural model, trained checkpoint, local inference runtime or genuine speech output is added or claimed.
 ## CHI-081 — Negative INR precision correction (2026-12-26)
 
 A review of the INR formatter found that negative amounts with more than two fractional digits could receive the negative marker twice. The fix passes the unsigned portion to the generic decimal formatter and applies the sign once in the INR layer. Regression tests cover `₹-1.234` and `₹-0.005`.
