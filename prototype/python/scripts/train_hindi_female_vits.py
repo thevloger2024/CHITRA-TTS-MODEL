@@ -10,7 +10,7 @@ import random
 import sys
 from pathlib import Path
 
-from chitra_tts.training_compat import require_tts_022_python
+from chitra_tts.training_compat import require_cpu_smoke_settings, require_tts_022_python
 from chitra_tts.local_io import write_file_exclusively
 from chitra_tts.rasa_dataset import (
     RasaDatasetValidationError,
@@ -379,8 +379,15 @@ def main() -> int:
         raise SystemExit("Direct and VitsConfig tokenizer reports differ; training is blocked.")
     config.model_args.num_chars = configured_report["vocab_size"]
 
-    if not torch.cuda.is_available() and not args.allow_cpu:
-        raise SystemExit("CUDA GPU not found. Run on a CUDA workstation or explicitly use --allow-cpu.")
+    try:
+        require_cpu_smoke_settings(
+            cuda_available=torch.cuda.is_available(),
+            allow_cpu=args.allow_cpu,
+            epochs=training_settings["epochs"],
+            batch_size=training_settings["batch_size"],
+        )
+    except RuntimeError as exc:
+        raise SystemExit(str(exc)) from exc
 
     random.seed(training_settings["seed"])
     np.random.seed(training_settings["seed"])

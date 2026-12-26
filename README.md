@@ -66,3 +66,7 @@ Passing dependency-free CI does not mean a model has been trained or speech has 
 - Training requires an isolated Python 3.10/3.11 environment, compatible PyTorch/TorchAudio and a tested compute path. The last recorded owner-PC preflight (2026-12-26) found no NVIDIA/CUDA and no PyTorch in the contract environment.
 - ASSET-007 remains a separate target-speaker path and is not trainable from the existing one-session, 34.29-second pilot with estimated word boundaries and unresolved inventory/transcript/rights gates.
 - Passing contract CI is not evidence of model training, checkpoint creation, real inference, speaker similarity or production readiness.
+
+## CHI-085 — CPU training safety
+
+When CUDA is unavailable, the VITS trainer rejects full/default CPU training and accepts only an explicit `--allow-cpu --epochs 1 --batch-size 1` pipeline smoke test. This does not create a useful trained voice or remove the dataset/runtime/compute gates.

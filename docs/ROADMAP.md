@@ -38,3 +38,8 @@ The original `TTS==0.22.0` package remains the pinned legacy profile. The `coqui
 ## 2026-12-27 execution reconciliation
 
 The repository implementation is ready for the next owner-gated execution stage, but the acoustic model is not trained. Sequence: (1) owner accepts Rasa dataset access and keeps the read token local; (2) install-test isolated Python 3.10/3.11 Coqui with matching PyTorch/TorchAudio; (3) import the full pinned Rasa subset privately and pass dataset/tokenizer validation; (4) run a real short Coqui stop/resume smoke test; (5) train/evaluate the separate Rasa baseline; (6) only after independent data/rights remediation, pursue ASSET-007 adaptation; (7) validate real offline WAV inference and human listening before Android work. No token, private recording, transcript, checkpoint or model weight may be pushed to Git.
+
+## 2026-12-27 — CHI-085 training safety update
+
+CHI-085 adds a fail-closed CPU policy: without CUDA, only an explicit one-epoch, batch-size-one smoke test is accepted with `--allow-cpu`. Full baseline training remains dependent on a suitable compute environment, accepted/imported corpus, verified split metadata and runtime preflight. PR CI is pending.
+

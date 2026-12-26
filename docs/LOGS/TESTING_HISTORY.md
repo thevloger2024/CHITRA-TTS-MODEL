@@ -566,6 +566,12 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Regression coverage includes R5 manifest/transcript/alignment fixture checks and baseline evaluator private-text output suppression.
 - These tests do not import the private R5 archive/Rasa dataset, load real Coqui weights, train VITS or generate genuine CHITRA speech.
 
+## 2026-12-27 — CHI-085 CPU-only training policy
+
+- Added tests covering CUDA full-training allowance, CPU without opt-in, CPU rejection of default settings, CPU rejection of multi-epoch or larger-batch runs, and acceptance of exactly one epoch/batch size one.
+- Updated the trainer and runbook to enforce the CPU smoke-only rule.
+- Pull-request CI result: pending at the time this history entry was written. Do not treat the existing main run #181 (255 tests) as verification of CHI-085.
+- No training runtime, private corpus import, checkpoint or generated WAV was involved.
 
 ## 2026-12-27 — Contributor Git workflow documentation change
 
