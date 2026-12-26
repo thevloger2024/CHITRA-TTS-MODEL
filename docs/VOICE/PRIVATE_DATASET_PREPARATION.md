@@ -111,7 +111,7 @@ python scripts/validate_asset007_r5_archive.py --archive "D:\private\ASSET_007_V
 $LASTEXITCODE
 ~~~
 
-Exit code 0 means every declared archive/readiness gate passed. Exit code 2 means the archive is invalid or one or more readiness gates remain blocked. The optional JSON report contains aggregate counts, paths and gate identifiers only; it does not print transcript words or audio. It never extracts the archive, modifies the source ZIP or uploads any content. Keep the report in private owner-controlled storage.
+Exit code 0 means the archive and dataset-readiness preflight gates pass. Exit code 2 means the archive is invalid or one or more readiness gates remain blocked. Even exit code 0 never authorizes data import, model training, speaker adaptation or publication; every report sets `training_authorized=false` and retains a separate human rights-review requirement. The optional JSON report contains aggregate counts and blocker identifiers only. It does not return archive filenames, member paths, transcript words, audio or arbitrary metadata labels. It never extracts the archive, modifies the source ZIP or uploads any content. Keep the report in private owner-controlled storage.
 
 ### Independent R5 preflight result
 
@@ -127,7 +127,7 @@ The Library copy of ASSET_007_VOICE_DATASET_STAGING_R5.zip was checked locally u
 | Declared files present | 13 |
 | Declared paths missing from ZIP | 15 |
 | ZIP files absent from manifest inventory | 9 |
-| Manifest size/hash mismatch | 1 file (README.md) |
+| Manifest size/hash mismatch | 1 file |
 | Four VAD segment WAVs | Technical format PASS; 24 kHz mono PCM-16 |
 | Speech windows | 34.29 seconds across one source recording |
 | Phrase-level review | 4/4 segments |
@@ -137,7 +137,7 @@ The Library copy of ASSET_007_VOICE_DATASET_STAGING_R5.zip was checked locally u
 | Speaker/rights evidence | User-attested only; no signed consent or independent identity/rights check |
 | Train/validation/test | Excluded/quarantined; no session-disjoint split evidence |
 
-The archive's own SHA-256 list is internally valid, but that does not repair the inconsistent package inventory: the inventory explicitly says it covers all package files other than the manifest and checksum list. The report therefore returns BLOCKED and exit code 2.
+The archive's own SHA-256 list is internally valid, but that does not repair the inconsistent package inventory: the inventory explicitly says it covers all package files other than the manifest and checksum list. The initial report therefore returned BLOCKED and exit code 2. The hardened follow-up report omits all archive/member filenames and paths; the new implementation has not yet been run against the real private ZIP.
 
 The word-time CSV has estimated boundaries only. The validator checks numeric structure and containment within the VAD windows, but cannot turn estimated boundaries into human-verified alignment. It does not repair or infer the missing files, transcript words, speaker identity, or legal rights.
 
@@ -149,4 +149,11 @@ The word-time CSV has estimated boundaries only. The validator checks numeric st
 4. Obtain exact word alignment through a permitted local aligner and human verification; never promote the existing 101 estimates.
 5. Collect more permission-cleared recording sessions, independently verify intended training/inference rights, and only then prepare session-disjoint splits.
 
-Training remains blocked. The current ZIP is not a complete canonical archive, is not transcript-ready, is not rights-cleared to an independent standard, and is not sufficient multi-session training data. The validator is a preflight safeguard; it does not import data, create a model, train VITS or generate speech.
+Training remains blocked. The current ZIP is not a complete canonical archive, is not transcript-ready, is not rights-cleared to an independent standard, and is not sufficient multi-session training data. The validator is a preflight safeguard; it does not import data, create a model, train VITS or generate speech. The current hardened code also always returns `training_authorized=false` and `rights_human_review_required=true`, even when the mechanical archive/readiness checks pass.
+
+
+### Hardened report semantics — follow-up
+
+The validator is deliberately fail-closed. A manifest status other than the exact value `READY`, any dataset split other than explicitly `ASSIGNED`, a missing/unreadable transcript or disagreement-review file, empty word labels, a segment missing word-index rows, malformed/non-finite timing data, inconsistent WAV duration, invalid segment metadata, an unrecognized consent status, or an incomplete phrase review prevents readiness. ZIP directory entries are path-checked; case-insensitive duplicate paths, symlink entries and non-regular ZIP members are rejected. Reports expose aggregate counts and blocker identifiers only—not private archive/member paths or arbitrary metadata strings.
+
+The validator always reports `training_authorized=false` and `rights_human_review_required=true`, even when a synthetic/preflight archive satisfies mechanical checks. It is not a legal consent verifier and is not a training command. The hardened follow-up is covered by synthetic tests; its CI and real-archive rerun are pending.
