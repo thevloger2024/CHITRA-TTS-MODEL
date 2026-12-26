@@ -211,14 +211,18 @@ def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
             if folded_path in seen_paths:
                 raise Asset007ArchiveError("ZIP में case-insensitive duplicate path मिला।")
             seen_paths.add(folded_path)
-            if is_directory:
-                continue
             if item.flag_bits & 0x1:
                 raise Asset007ArchiveError("Encrypted ZIP entries स्वीकार नहीं हैं।")
             mode = (item.external_attr >> 16) & 0xFFFF
             file_type = stat.S_IFMT(mode)
-            if stat.S_ISLNK(mode) or file_type not in (0, stat.S_IFREG):
-                raise Asset007ArchiveError("ZIP में non-regular file या symbolic link स्वीकार नहीं है।")
+            if stat.S_ISLNK(mode):
+                raise Asset007ArchiveError("ZIP में symbolic link स्वीकार नहीं है।")
+            if is_directory:
+                if file_type not in (0, stat.S_IFDIR):
+                    raise Asset007ArchiveError("ZIP directory entry का file type गलत है।")
+                continue
+            if file_type not in (0, stat.S_IFREG):
+                raise Asset007ArchiveError("ZIP में non-regular file स्वीकार नहीं है।")
             if item.filename in files:
                 raise Asset007ArchiveError("ZIP में duplicate file path मिला।")
             if len(safe.parts) < 2:
@@ -435,6 +439,8 @@ def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
             blockers.append("dataset_manifest_inventory_mismatch")
         if wav_errors:
             blockers.append("segment_wav_validation_failed")
+        if phrase_reviewed < len(segments):
+            blockers.append("phrase_level_transcript_review_incomplete")
         if (consent.get("speaker_identity_independently_verified") is not True
                 or consent.get("signed_consent_document_present") is not True):
             blockers.append("speaker_identity_or_signed_rights_evidence_missing")
