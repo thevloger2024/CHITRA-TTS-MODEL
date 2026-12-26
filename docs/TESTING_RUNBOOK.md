@@ -8,7 +8,7 @@ Target: dependency-free Python contracts and local audio utilities.
 - Reference-audio preparation/fingerprinting and WAV diagnostics remain.
 - A frozen 12-case Hindi text-only corpus and a generic evaluation runner remain.
 - CI evaluation uses fake test backends only.
-- **No active synthesis model/backend is selected. Real TTS, ASSET-007 listening and offline model inference are unavailable.**
+- The local Coqui VITS adapter and inference orchestration are implemented, but **no trained ASSET-007 checkpoint/model pack is available**. Real TTS, ASSET-007 listening and offline model inference remain unavailable. Coqui supports complete WAV output only; streaming methods are optional contracts and are not implemented by this adapter.
 - The former IndicF5 model, setup/download workflow, Windows synthesis GUI and candidate-specific launcher were retired by DEC-011.
 
 ## Run the dependency-free tests
@@ -21,7 +21,7 @@ python -m compileall -q chitra_tts tests
 python -m unittest discover -s tests -v
 ~~~
 
-Use Python 3.10 or newer. The supported CI matrix checks Python 3.10 and 3.12. These tests do not download a model, do not call a hosted TTS service and do not produce a real voice sample.
+Use Python 3.10 or newer. The supported CI matrix checks Python 3.10 and 3.12. These tests do not download a model, call a hosted TTS service or produce a real voice sample. Test doubles and generated WAV fixtures are contract evidence only.
 
 ## Optional local reference preparation
 Use `docs/WINDOWS_TESTER_QUICKSTART.md` only for the standalone FFmpeg-based private reference conversion helper. Keep the original recording, prepared WAV and exact transcript local.
@@ -29,8 +29,8 @@ Use `docs/WINDOWS_TESTER_QUICKSTART.md` only for the standalone FFmpeg-based pri
 ## Evaluation runner
 The generic `run_hindi_evaluation(voice)` function accepts an injected VoiceKit-compatible backend. CI passes fake backends to verify corpus validation, local report writing and failure handling. Do not interpret these tests as real speech generation, Hindi pronunciation quality or ASSET-007 similarity.
 
-## Future inference gate
-Do not download or run a model until a separate candidate decision is approved and the implementation, licences, exact source revision, local runtime and rights gates are recorded. The future runbook must then specify exact commands, environment, output checks, offline verification and listening acceptance. Do not reuse the retired candidate-specific steps.
+## Local Coqui VITS inference gate
+The Coqui 0.22.0 adapter is runtime infrastructure only. It loads only a complete local ASSET-007 model pack with config, checkpoint, model metadata, permission declaration and SHA-256 manifest. It never downloads weights. The pack and permission evidence are absent, so end-to-end inference remains blocked. It does not implement sync or async streaming; stream requests fail closed without a provider method. Do not interpret fake-synthesizer tests as model execution.
 
 ## Private dataset preparation
 
