@@ -72,7 +72,9 @@
 - ../prototype/python/chitra_tts/language/languages.py — locale capability/status registry.
 - ../prototype/python/evaluation/language_pronunciation_corpus.json — text-only development seeds, not native-speaker gold labels.
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
-- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools.\n- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa signal-analysis stack.\n- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard metrics.
+- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools.
+- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa signal-analysis stack.
+- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard metrics.
 
 
 ## Inference engine foundation
