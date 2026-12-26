@@ -165,3 +165,13 @@
 - Tested code commit: 9e41489818e3b5ece938de3704816cb9d2be9e0b.
 - GitHub Actions run #42 completed SUCCESS: compileall and 70/70 tests on Python 3.10 and 3.12; see TESTING_HISTORY.md.
 - PR #10 is open and mergeable; no main-branch direct write or merge was made for v2.
+
+
+## 2026-12-26 — Owner-requested Hindi-only language frontend update
+
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Updated feature branch: feat/language-frontend-v1; existing review PR #10.
+- Active runtime scope: Hindi (hi-IN), Devanagari input only. Removed Romanized-Hindi module and disabled English, Hinglish, Marathi, Bengali and Tamil packs after identifying incomplete pronunciation/transliteration coverage.
+- Updated source, regression tests, Hindi-only pronunciation seed corpus, README, API guide, requirements, decision and history docs.
+- All writes are normal branch commits; main is not written directly and no force update or merge is performed.
+- Fresh CI and PR mergeability recheck are required before reporting completion.
