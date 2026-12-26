@@ -783,3 +783,19 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Private evaluation text is suppressed from third-party Synthesizer stdout/stderr.
 - No private recordings, exact transcripts, HF token, permission evidence, model weights/checkpoint or generated speech entered Git.
 - Only MARK 39 CHITRA was changed; MARK 37 JARVIS and MARK 38 VAANI were not modified.
+
+## 2026-12-27 — CHI-085 CPU-only VITS guard
+
+### Before
+- The trainer accepted `--allow-cpu` with its 1000-epoch/batch-size-12 defaults even though the runbook described CPU as a one-epoch, batch-size-one smoke-only path.
+- A mistaken CPU invocation could therefore start a long, unbenchmarked run.
+
+### Changed
+- Added `require_cpu_smoke_settings` to the pinned training compatibility helpers.
+- Wired the VITS trainer to reject CPU-only configurations other than exactly one epoch and batch size one.
+- Added focused regression tests and updated the runbook/current requirements.
+
+### Verification boundary
+- Source and tests are committed to the CHI-085 branch; pull-request CI is pending.
+- No Rasa data import, model training, checkpoint creation, real Coqui inference or WAV generation was performed.
+- Only MARK 39 CHITRA is changed. MARK 37 JARVIS and MARK 38 VAANI remain untouched.
