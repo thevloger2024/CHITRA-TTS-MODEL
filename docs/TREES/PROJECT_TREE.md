@@ -1,8 +1,8 @@
 # CHITRA Repository Tree — Current Main
 
-Snapshot: 2026-12-26  
-Main commit at tree capture: c277f4f749d0421dd64e350cfdd9258ee40add07  
-Tracked file blobs: 128. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
+Snapshot: 2026-12-26
+Main commit at tree capture: 3faa75155e56763763ddb2fc9373e45d8de9fcdf
+Tracked file blobs: 130. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
 
 ## Tracked paths
 
@@ -88,6 +88,7 @@ prototype/python/chitra_tts/local_io.py
 prototype/python/chitra_tts/private_dataset.py
 prototype/python/chitra_tts/prosody.py
 prototype/python/chitra_tts/rasa_dataset.py
+prototype/python/chitra_tts/tokenizer_validation.py
 prototype/python/chitra_tts/training_compat.py
 prototype/python/chitra_tts/training_preflight.py
 prototype/python/chitra_tts/training_text.py
@@ -127,6 +128,7 @@ prototype/python/tests/test_prosody.py
 prototype/python/tests/test_rasa_dataset_validation.py
 prototype/python/tests/test_reference_audio.py
 prototype/python/tests/test_synthesize_hindi_cli.py
+prototype/python/tests/test_tokenizer_validation.py
 prototype/python/tests/test_training_compat.py
 prototype/python/tests/test_training_preflight.py
 prototype/python/tests/test_training_text.py
@@ -140,9 +142,10 @@ prototype/python/training/requirements-training.txt
 ## Current project boundaries
 
 - MARK 39 CHITRA accepts Devanagari Hindi (hi-IN) only.
-- Main source includes spoken-Hindi transcript normalization, Devanagari VITS inventory, Rasa import/validation/duplicate-audio safeguards, a Rasa VITS trainer, local Coqui VITS adapter/model-pack helper and Hindi CLI.
+- The main source includes spoken-Hindi transcript normalization, Devanagari VITS inventory, Rasa import/validation safeguards, a random-initialization VITS trainer, local Coqui VITS adapter, and fail-closed tokenizer preflight.
+- CHI-079 tokenizer validation checks exact vocabulary membership, OOV state, explicit blank token and token IDs across train/validation/held-out test text and fixed Hindi smoke prompts before VITS model construction.
 - Inference reuses one PreparedHindiRequest across complete and provider-streaming interfaces; Coqui itself does not stream.
-- EthioDeploy service is health/status only; speech synthesis is permanently unavailable.
-- Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and Python 3.12.
-- No trained ASSET-007 checkpoint or genuine CHITRA-generated WAV exists. Rasa baseline has not been imported/trained and is not ASSET-007.
+- EthioDeploy service is health/status only; speech synthesis is unavailable.
+- Latest main CI at tree capture: run #160 passed editable package install, compile and 214 tests on Python 3.10 and Python 3.12.
+- No trained ASSET-007 checkpoint or genuine CHITRA-generated WAV exists. The Rasa baseline has not been imported/trained and is not ASSET-007.
 - MARK 38 VAANI S2S is a separate repository and must not be merged into CHITRA.
