@@ -8,7 +8,7 @@ An independent, local-first text-to-speech research and engineering project. CHI
 
 ## Current truthful status
 
-- Current PR #4 CI: compile PASS and 44/44 unit tests PASS on Python 3.10 and 3.12 (GitHub Actions run 51915406620).
+- PR #4 is merged to `main` at `f677965506e1434fd7b5c45ab52b17c6e18278b9`. Main CI run 51915616345: compile PASS and 44/44 unit tests PASS on Python 3.10 and 3.12.
 
 - The JARVIS Hindi/offline TTS research pack is being carried forward with its source provenance.
 - AI4Bharat IndicF5 is the first proof-of-concept candidate, not a final production selection.
