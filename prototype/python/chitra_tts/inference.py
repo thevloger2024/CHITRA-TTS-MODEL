@@ -328,9 +328,11 @@ def _validated_wav_duration(audio: VoiceAudio) -> float:
             sample_width = reader.getsampwidth()
             frames = reader.getnframes()
             compression = reader.getcomptype()
-            reader.readframes(frames)
+            frame_data = reader.readframes(frames)
     except (wave.Error, EOFError, OSError) as exc:
         raise VoiceUnavailableError(f"Backend returned an unreadable WAV: {exc}") from exc
+    if len(frame_data) != frames * channels * sample_width:
+        raise VoiceUnavailableError("WAV payload is truncated or does not match its frame count.")
     if compression != "NONE" or sample_width != 2:
         raise VoiceUnavailableError("Complete audio must be uncompressed PCM-16 WAV.")
     if sample_rate != audio.sample_rate_hz or channels != audio.channels:
