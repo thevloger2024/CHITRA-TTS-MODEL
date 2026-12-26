@@ -11,3 +11,11 @@
 - Write method: GitHub repository write API.
 - Source: thevloger2024/JARVIS main; TTS-only research files and prototype source were read, copied/adapted and attributed.
 - No source JARVIS or unrelated MARK repository write performed.
+
+
+## 2026-12-26 — Basic tester PR #1 merged
+- PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/1
+- Branch: feature/basic-asset007-test-ui-20261226.
+- CI run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51909559110 — Python 3.10 and 3.12 both PASS, 30 tests each.
+- Squash merge commit on main: 6949f00de76e5df932abacb473ac6aa9587b7298.
+- No private voice recording, transcript, model weights or generated WAV was included in the merge.
