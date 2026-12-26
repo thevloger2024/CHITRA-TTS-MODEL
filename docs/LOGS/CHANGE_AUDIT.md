@@ -460,3 +460,19 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No Hugging Face authentication, gated Rasa data download, new speaker-rights decision, training run, checkpoint or generated speech was performed.
 - Rasa remains a separate female-source baseline and is not ASSET-007. No private media, transcript, token, weights or other MARK project material was committed.
 - MARK 38 VAANI remains untouched and separate.
+
+## 2026-12-26 — Rasa byte-identical audio deduplication
+
+### Changed
+- The importer de-duplicates audio by the SHA-256 of the completed normalized mono PCM-16 WAV file, in addition to source filename/sample ID checks.
+- The dataset validator independently rejects byte-identical audio across different rows, paths and splits, including the held-out test boundary.
+- Updated synthetic audio fixtures so valid test rows are distinct; added an exact cross-split duplicate regression.
+
+### Verification
+- PR #52 merged as `65e51e2855266a2917224309737ca64b44a378de`.
+- Post-merge GitHub Actions run #51973097624 passed compile and dependency-free tests on Python 3.10 and Python 3.12.
+
+### Limits
+- Exact byte-level duplicate checking only; near-duplicate/similarity analysis is not implemented.
+- No Rasa gated audio, ASSET-007 media, credentials, model weights, VITS checkpoint or real speech was accessed or created.
+- MARK 38 VAANI remains separate and untouched.
