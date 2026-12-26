@@ -196,5 +196,29 @@ class InferenceEngineTests(unittest.TestCase):
             list(engine.stream(InferenceRequest("नमस्ते")))
 
 
+    def test_stream_validates_text_locale_and_numeric_controls(self):
+        backend = FakeBackend()
+        engine = InferenceEngine(backend)
+        invalid = (
+            InferenceRequest("   ", mode=InferenceMode.LOW_LATENCY_STREAM),
+            InferenceRequest("hello", language="xx", mode=InferenceMode.LOW_LATENCY_STREAM),
+            InferenceRequest("hello", rate=2.0, mode=InferenceMode.LOW_LATENCY_STREAM),
+            InferenceRequest("hello", pitch=float("nan"), mode=InferenceMode.LOW_LATENCY_STREAM),
+            InferenceRequest("hello", output_format="mp3", mode=InferenceMode.LOW_LATENCY_STREAM),
+        )
+        for request in invalid:
+            with self.subTest(request=request):
+                with self.assertRaises(ValueError):
+                    list(engine.stream(request))
+        self.assertEqual(backend.stream_calls, 0)
+
+    def test_empty_stream_is_not_reported_as_success(self):
+        backend = FakeBackend(chunks=[])
+        engine = InferenceEngine(backend)
+        request = InferenceRequest("नमस्ते", mode=InferenceMode.LOW_LATENCY_STREAM)
+        with self.assertRaisesRegex(VoiceUnavailableError, "without producing audio"):
+            list(engine.stream(request))
+
+
 if __name__ == "__main__":
     unittest.main()
