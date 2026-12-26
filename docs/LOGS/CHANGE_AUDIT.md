@@ -491,3 +491,15 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Exact byte-level duplicate checking only; near-duplicate/similarity analysis is not implemented.
 - No Rasa gated audio, ASSET-007 media, credentials, model weights, VITS checkpoint or real speech was accessed or created.
 - MARK 38 VAANI remains separate and untouched.
+
+## 2026-12-26 — Conversation history archive audit
+
+### Changed
+- Added a dated CHITRA TTS conversation/evidence archive and index under `docs/CHAT_HISTORY/`.
+- Added navigation references to the README, docs index, master plan, requirements, decision index, model registry, project tree and roadmap.
+- Recorded terminal output as historical user-provided evidence and kept the local 133-test run separate from CI run #123.
+
+### Privacy, scope and limits
+- No private voice media, exact private transcripts, credentials, embeddings, model weights or generated private samples were copied into the archive.
+- The archive is limited to records available in this task and is not claimed to be a complete account-wide export. Unknown timestamps remain marked unavailable.
+- No technical decision, model candidate, training authorization, runtime or product requirement was changed. MARK 38 VAANI and MARK 37 JARVIS repositories were not modified.
