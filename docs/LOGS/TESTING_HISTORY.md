@@ -25,3 +25,11 @@
 - Public repository secret/artifact scan beyond the committed ignore and policy rules.
 
 Do not interpret the contract-test pass as evidence of a trained CHITRA model, real speech synthesis, speaker similarity or Android readiness.
+
+
+## 2026-12-26 — Basic tester and reference-helper local checks
+- `py_compile`: tester GUI and reference helper PASS (Python 3.13 local validation only).
+- Reference-helper tests: 6/6 PASS.
+- FFmpeg integration check on the private 36.63 second source: a selected 8 second crop produced an 8.25 second, mono 24 kHz PCM_16 WAV with the 0.25 second tail pad.
+- The personal package also includes a ready 10 second prompt WAV derived from the supplied OGG.
+- Not tested: Windows GUI interaction, Python 3.10 dependency installation on the owner PC, 1.4 GiB model download, first IndicF5 inference, offline network trace, reference transcript correctness or voice similarity.
