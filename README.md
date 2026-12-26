@@ -69,3 +69,23 @@ Build and verify one small foundation at a time. Keep the provider contract inde
 ## Transcript and training readiness reassessment — 2026-12-26
 
 A provisional Hindi/Hinglish text draft from wording previously supplied by the owner has been attached locally to the four VAD clips. It remains **unverified**: the text has not been independently acoustically checked or forced-aligned to the clips. It is retained as `transcript_draft`, never as a training label. The current pilot still has only 34.29 seconds from one session, four coarse VAD windows, no session-aware split and no active approved model candidate. Training readiness remains BLOCKED and no training run has been started. See [private dataset preparation](docs/VOICE/PRIVATE_DATASET_PREPARATION.md).
+
+
+## Language frontend v2 — partial multilingual foundation
+
+- Hindi G2P now has additional curated schwa, conjunct, nukta and nasalization regression cases.
+- Romanized-Hindi conversion has a common-word map and a conservative fallback; ambiguous tokens are preserved and reported.
+- Starter Marathi, Bengali and Tamil pronunciation packs and English starter routing are available as **partial text/IPA utilities only**.
+- These packs are not complete pronunciation systems and do not provide speech synthesis. Native-speaker review and held-out language-specific evaluation remain pending.
+- IPA remains diagnostic metadata and is not sent to a TTS backend.
+
+## Training host preflight
+
+- A read-only preflight inventories Python, CPU, RAM, workspace storage, NVIDIA GPU and PyTorch/CUDA visibility.
+- Optional audio/data tools are isolated in `requirements-training-tools.txt`; the base CHITRA package remains dependency-free.
+- No PyTorch/CUDA runtime has been pinned or installed by this change. No model candidate, training loop or training run is active.
+- See [Language Frontend](docs/LANGUAGE_FRONTEND.md) and [Training Infrastructure](docs/TRAINING_INFRASTRUCTURE.md).
+
+## Private dataset v0.4 correction (local-only)
+
+The local owner-controlled pilot package was corrected to align its four provisional text drafts with the existing R4 phrase-level VAD mapping. All four remain unverified (`verified=false`; manifest `text=null`), word-level timestamps are not present, the split remains unassigned, and training remains blocked. The corrected archive is a private local artifact and is deliberately not stored in this public repository.

@@ -55,3 +55,17 @@ Run its regression suite with the existing command:
     PYTHONPATH=. python -m unittest discover -s tests -v
 
 The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
+
+
+## Language frontend v2
+The dependency-free frontend adds cautious Romanized-Hindi conversion, an English starter dictionary/number route, and partial Marathi/Bengali/Tamil script-to-IPA packs. These are experimental text/IPA preparation capabilities, not full language coverage or speech synthesis. Unknown and ambiguous tokens are surfaced rather than silently guessed. See `../../docs/LANGUAGE_FRONTEND.md`.
+
+## Training host preflight
+Run a read-only host inventory from this directory:
+
+~~~powershell
+python -m chitra_tts.training_preflight --workspace .
+python -m chitra_tts.training_preflight --workspace . --json
+~~~
+
+The optional `requirements-training-tools.txt` profile belongs in a separate virtual environment. It does not install PyTorch, TorchAudio, a TTS model, or a provider. Training remains blocked until candidate, rights, data and actual hardware gates pass. See `../../docs/TRAINING_INFRASTRUCTURE.md`.

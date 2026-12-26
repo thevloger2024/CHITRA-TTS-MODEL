@@ -88,3 +88,18 @@ Private runtime data is deliberately not part of this tree. `prototype/python/pr
     docs/LANGUAGE_FRONTEND.md
 
 This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
+
+
+## Language frontend v2
+- `prototype/python/chitra_tts/language/romanized.py`
+- updated `language/__init__.py`, `languages.py`, `normalization.py` and `phonemizer.py`
+- `prototype/python/evaluation/language_pronunciation_corpus.json` (text-only development seeds)
+- `prototype/python/tests/test_language_extended.py`
+
+## Training host preflight
+- `prototype/python/chitra_tts/training_preflight.py`
+- `prototype/python/requirements-training-tools.txt` (optional isolated profile)
+- `prototype/python/tests/test_training_preflight.py`
+- `docs/TRAINING_INFRASTRUCTURE.md`
+
+These additions are local/offline utilities only. They do not add a synthesizer or training loop.

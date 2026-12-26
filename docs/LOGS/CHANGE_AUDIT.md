@@ -228,3 +228,12 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Updated `private_dataset.py` to store `transcript_draft` separately, reserving `text` for entries explicitly human-verified. Added a unit test for this fail-closed behaviour.
 - Training remains BLOCKED: one 34.29-second session, four VAD windows, transcript acoustic verification pending, no session-safe split, no training-specific rights review and no active approved model candidate.
 - No ASR, TTS inference, training/fine-tuning, embeddings or speaker-similarity testing performed.
+
+
+## 2026-12-26 — Language v2 and training preflight feature integration
+
+- Imported the previously CI-tested multilingual frontend revision and the separately CI-tested candidate-neutral host-preflight revision into current main without copying any VAANI files or assets.
+- Kept the active CHITRA scope explicitly marked partial: Hindi/English and Romanized Hindi paths are starter implementations; Marathi/Bengali/Tamil packs are limited G2P metadata, not complete speech languages.
+- Merged overlapping documentation into the current private-dataset-aware main baseline and renumbered CHI-039 through CHI-056 and DEC-014 through DEC-016 to avoid duplicate identifiers.
+- Preserved the local-only dataset boundary; no private audio, transcript, reference candidate, weights or generated speech was added to the repository.
+- CI source evidence is from the tested feature commits noted in TESTING_HISTORY; current combined main commit will receive its own CI run.

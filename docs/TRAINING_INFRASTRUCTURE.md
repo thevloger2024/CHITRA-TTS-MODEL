@@ -1,0 +1,101 @@
+# CHITRA Training Infrastructure — MARK 39
+
+Snapshot: 2026-12-26
+
+## Current state
+
+- Host preflight utility: IMPLEMENTED; read-only inventory of Python, CPU, RAM, workspace storage, NVIDIA GPU and PyTorch/CUDA visibility.
+- Optional candidate-neutral audio/data utilities: DOCUMENTED in prototype/python/requirements-training-tools.txt; not installed into the base package.
+- PyTorch/CUDA training runtime: BLOCKED pending model/runtime selection and host-specific compatibility check.
+- Training loop, optimizer, checkpointing, dataset loader and model-specific configuration: NOT IMPLEMENTED; do not add until a candidate and training objective are approved.
+- Actual GPU availability on the owner's computer: NOT VERIFIED by this repository change.
+- No dataset, private recording, transcript, checkpoint or model weight is included.
+
+This is infrastructure preparation only. A green host preflight does not mean CHITRA has a selected model or is ready to train.
+
+## Interim hardware planning targets
+
+These are planning bands, not guaranteed requirements. Real requirements depend on the approved model graph, tokenization/frontend, sample rate, batch size, sequence length, precision, training method, data size and target device.
+
+| Workload | Interim planning target | What it enables |
+|---|---|---|
+| Text/audio preparation and contract tests | 4+ logical CPU cores, 8–16 GiB RAM, 30 GiB free SSD | Metadata, text preparation, audio validation and tests; no model training claim |
+| First approved local model evaluation | 8+ logical CPU cores, 32 GiB RAM, NVIDIA CUDA GPU where required, 100 GiB free SSD/NVMe | Candidate-specific install and small evaluation runs, subject to model fit |
+| Fine-tuning/custom training feasibility | 32–64 GiB system RAM and preferably 24 GiB+ GPU VRAM as an initial planning target | Only a feasibility target; large models or training from scratch may need substantially more |
+
+Do not treat 24 GiB VRAM or 100 GiB disk as a pass/fail guarantee. Before acquisition, calculate storage for model artifacts, dataset copies, temporary preprocessing, checkpoints, logs and at least one rollback checkpoint. Keep the private dataset and all checkpoints outside this public Git repository.
+
+## Python environment
+
+The existing CHITRA contracts and tests support Python 3.10+. The new training environment must be isolated from the default dependency-free prototype environment. Python 3.11 or 3.12 is a practical starting point to evaluate, but the final interpreter must satisfy the approved model and PyTorch wheel compatibility.
+
+Windows PowerShell example:
+
+~~~powershell
+cd prototype/python
+py -3.12 -m venv .venv-training
+.\.venv-training\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements-training-tools.txt
+~~~
+
+For Linux/macOS, create and activate a separate venv with the installed Python interpreter. Do not install these optional packages globally or into the contract-test environment.
+
+## PyTorch and CUDA installation
+
+Do not guess a CUDA wheel from the GPU name alone. First record the GPU and driver with nvidia-smi, then select the operating system, package manager, Python and compute platform in the official PyTorch installer. Install torch and the matching torchaudio build only when the approved candidate actually needs them.
+
+- Official selector: https://pytorch.org/get-started/locally/
+- Previous/version-specific wheel commands: https://pytorch.org/get-started/previous-versions/
+- TorchAudio compatibility and dependency notes: https://docs.pytorch.org/audio/stable/installation
+
+The TorchAudio compatibility matrix is version-sensitive. Use the release pairing shown by its official matrix rather than mixing arbitrary torch and torchaudio versions. Do not copy a CUDA command from an old research note.
+
+After installation, run:
+
+~~~powershell
+nvidia-smi
+python -m chitra_tts.training_preflight --workspace .
+python -m chitra_tts.training_preflight --workspace . --require-cuda
+python -c "import torch; print(torch.__version__); print(torch.version.cuda); print(torch.cuda.is_available())"
+~~~
+
+The strict command must return exit code 2 when PyTorch cannot see CUDA. A GPU listed by nvidia-smi but not by torch usually indicates a driver/wheel/environment mismatch; it is not a training pass.
+
+## Optional library roles
+
+| Package | Intended role | State |
+|---|---|---|
+| PyTorch | Tensor/autograd/model training and inference | Not installed/pinned by this change; candidate-specific selection required |
+| TorchAudio | Audio transforms/datasets only where the selected backend requires it | Not installed/pinned by this change; must match the chosen PyTorch release |
+| NumPy / SciPy | Numeric arrays and signal utilities | Optional training-tools profile |
+| SoundFile / librosa | Local audio read/write and feature preparation | Optional training-tools profile; verify codecs and formats for approved dataset |
+| PyYAML | Human-readable experiment configuration | Optional training-tools profile |
+| TensorBoard | Local training metrics and experiment curves | Optional training-tools profile |
+| tqdm | Progress reporting | Optional training-tools profile |
+| psutil | Cross-platform RAM fallback for preflight | Optional training-tools profile |
+
+No Transformers, model hub downloader, hosted inference SDK, remote dataset service, cloud TTS API, telemetry or automatic model download is added. Model-specific libraries must be justified and reviewed after M2 approval.
+
+## Data, storage and privacy gates
+
+1. Do not start speaker training or adaptation until explicit speaker permission, provenance and candidate-specific terms are verified.
+2. Keep source recordings, exact transcripts, derived features/embeddings, split manifests tied to private identity, generated samples and checkpoints in owner-controlled local storage.
+3. Use reproducible train/validation/test splits. Keep held-out evaluation recordings out of training and preprocessing-statistic fitting.
+4. Hash and record the approved local dataset manifest without publishing the private media or transcript.
+5. Record environment lock, GPU/driver, torch/torchaudio versions, random seeds, configuration, code revision and checkpoint hashes in private experiment records.
+6. Do not publish weights or speaker likeness until all rights, quality, privacy, reproducibility and owner-release gates pass.
+
+## Acceptance checklist
+
+- [x] Read-only host preflight and parser unit tests added.
+- [x] Optional training-tools profile separated from the dependency-free contract package.
+- [ ] Run preflight on the owner's actual training computer and attach the resulting non-sensitive hardware summary.
+- [ ] Select and approve one model/runtime candidate; no candidate is selected at this snapshot.
+- [ ] Confirm speaker/data permissions and prepare a separately permission-cleared, transcript-verified dataset.
+- [ ] Install a compatible PyTorch/CUDA environment in the isolated venv and record exact versions.
+- [ ] Confirm torch.cuda.is_available() and GPU VRAM on the target machine.
+- [ ] Freeze the candidate-specific dependency lock and reproducibility config.
+- [ ] Only then implement and run the approved training/evaluation pipeline.
+
+A host probe cannot verify the remaining owner, model, data or runtime gates.

@@ -201,3 +201,12 @@ Dataset preparation is not a TTS backend or model-selection decision. Training r
 ## Language frontend foundation (2026-12-26)
 
 A reusable, dependency-free language frontend now sits before the provider boundary as an optional preparation component. It returns normalized text and IPA metadata separately. It must not rewrite the TTS request automatically or pass IPA to a future model unless that model explicitly documents and passes tests for phoneme input. The current frontend implements basic Hindi/English normalization, script-based mixed-token routing and partial G2P; see LANGUAGE_FRONTEND.md for exact support and limitations. No TTS backend is currently approved, so synthesis remains unavailable.
+
+
+## Language frontend v2 — implementation boundary
+
+The active optional Python frontend now includes Hindi lexical G2P regressions, conservative Romanized-Hindi transliteration, starter English and Marathi/Bengali/Tamil packs, locale-sensitive normalization guards and explicit unsupported-token reporting. These are partial text/IPA components only. They do not create audio and must not be represented as complete multilingual pronunciation or TTS support. IPA remains separate from the provider contract. Native-speaker review and held-out language-specific corpora remain required.
+
+## Training infrastructure boundary
+
+The candidate-neutral host preflight is read-only. It reports host facts but never installs dependencies, downloads models, accesses private voice data, or launches training. Optional training tools remain separate from the base dependency-free package. Model-specific PyTorch/CUDA pins, training loops and checkpoints remain blocked until a separately approved candidate and permission-cleared corpus exist.

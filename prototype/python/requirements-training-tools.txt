@@ -1,0 +1,11 @@
+# Optional candidate-neutral audio/data/training utilities for an isolated environment.
+# This file deliberately does NOT install torch, torchaudio, a model, or a provider.
+# Install the exact PyTorch/CUDA build only after a model/runtime decision is approved.
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+librosa>=0.10
+PyYAML>=6.0
+tensorboard>=2.15
+tqdm>=4.66
+psutil>=5.9

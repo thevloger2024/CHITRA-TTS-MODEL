@@ -41,3 +41,14 @@ Do not add all candidate Android runtimes by default. Select one only after a fu
 | CHITRA language frontend | prototype/python/chitra_tts/language | Hindi Devanagari starter G2P, explicit English IPA lexicon, custom local lexicon registration | IMPLEMENTED as partial M5; native-language review and broader coverage pending |
 
 No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.
+
+
+## Additional language frontend dependencies
+- Romanized-Hindi transliteration, locale routing and starter G2P packs use Python standard-library code only.
+- No online transliteration, pronunciation, ASR or TTS endpoint is called.
+- The language packs are partial frontend code; they do not imply model-level language support.
+
+## Candidate-neutral training utility profile
+- `prototype/python/requirements-training-tools.txt` is an optional, separate environment for local audio/data tools (NumPy, SciPy, SoundFile, librosa, PyYAML, TensorBoard, tqdm and psutil).
+- The base package dependencies remain empty.
+- PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until a model candidate is approved and the host is inspected.

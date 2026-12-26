@@ -43,39 +43,31 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-037 | Validate on POCO M6 5G and retain broad Android compatibility | PLANNED | Actual device/API/build/runtime, latency/RAM/storage/thermal and offline evidence |
 | CHI-038 | Select and approve a replacement local TTS candidate before adding implementation | BLOCKED pending owner decision | Written decision must review Hindi fit, speaker conditioning, licence/provenance, offline/runtime feasibility and resource needs |
 
-## Additional private-dataset requirements
+## Canonical extension requirements (unique IDs; 2026-12-26)
 
 | ID | Requirement | Current state | Evidence / acceptance |
 |---|---|---|---|
-| CHI-039 | Prepare a private local voice dataset from VAD segments with safe paths, manifest hashes and a human-verification transcript gate | TESTED (focused local unit suite) | `chitra_tts/private_dataset.py`; five focused tests; local FFmpeg preparation smoke test |
-| CHI-040 | Bind exact human-verified transcript text to each prepared clip; never invent ASR text | BLOCKED | Four transcript entries remain pending; VAD is not sentence alignment |
-| CHI-041 | Keep the one-session pilot out of training until data sufficiency, session splits, permission scope and model gates pass | BLOCKED | 34.29-second intake only; no split, no training authorization and no active backend |
-## Language frontend requirements added 2026-12-26
+| CHI-039 | Provide deterministic Unicode text normalization and punctuation-preserving sentence segmentation without external runtime services | TESTED | Hindi/English and script-routing unit tests in the Python 3.10/3.12 CI matrix |
+| CHI-040 | Expand supported-locale common numbers, decimals, percentages, dates, times, currency markers and symbols | TESTED (documented formats only) | Regression cases; ambiguous formats and locale-specific gaps are explicit |
+| CHI-041 | Provide Hindi Devanagari G2P starter rules and curated pronunciation overrides | PARTIAL / TESTED | Lexicon and grapheme regression tests; full schwa/phonology and native-speaker review remain pending |
+| CHI-042 | Provide explicit starter English pronunciation lookup and report unknown words | PARTIAL / TESTED | Limited dictionary and unsupported-token cases; not full English G2P |
+| CHI-043 | Provide locale routing and custom lexicon extension without claiming unimplemented speech languages | TESTED (frontend only) | Locale-specific routing/normalization tests; no TTS synthesis claim |
+| CHI-044 | Keep language preparation independent from selected voice/model and never pass IPA without an approved input contract | IMPLEMENTED / TESTED | VoiceKit request contract remains unchanged; IPA is diagnostic metadata |
+| CHI-045 | Prepare a private local voice dataset from VAD segments with safe paths, hashes and transcript-verification gate | TESTED (local helper) | `chitra_tts/private_dataset.py`; focused unit suite and FFmpeg local smoke test |
+| CHI-046 | Bind exact human-verified transcript text to each clip; never promote an unverified draft | BLOCKED for verified labels | Four draft entries remain unverified; phrase-level mapping is not word-level forced alignment |
+| CHI-047 | Keep the one-session pilot out of training until sufficient data, leakage-safe splits, permission and model gates pass | BLOCKED | 34.29 seconds from one session; no split, no training authorization, no active backend |
+| CHI-048 | Improve Hindi G2P regressions for schwa, conjuncts, nukta and nasalization | PARTIAL / TESTED | Lexical and rule regression tests pass; native-speaker and held-out gold review pending |
+| CHI-049 | Convert common Romanized Hindi conservatively and preserve ambiguous/unsupported tokens | PARTIAL / TESTED | Common-form lexicon and fallback tests; spellings remain ambiguous and approximate |
+| CHI-050 | Provide starter Marathi, Bengali and Tamil text-to-IPA packs with explicit partial status | PARTIAL / TESTED | Basic script/G2P regression tests; locale phonology, lexicons and native-speaker review incomplete |
+| CHI-051 | Prevent Hindi/English number verbalization from being borrowed for Marathi/Bengali/Tamil without locale rules | TESTED | Regression tests confirm unsupported locales preserve numeric forms and warn |
+| CHI-052 | Keep all frontend processing dependency-free/offline and IPA separate from provider requests | TESTED (source contract) | Standard-library-only modules; no hosted API, model or download added |
+| CHI-053 | Provide a read-only candidate-neutral host inventory for Python, CPU, RAM, storage, NVIDIA GPU and PyTorch/CUDA | IMPLEMENTED / TESTED | `training_preflight.py` and Python 3.10/3.12 CI tests |
+| CHI-054 | Keep optional audio/data/training utilities isolated from the dependency-free TTS contract package | IMPLEMENTED | Separate `requirements-training-tools.txt`; base `pyproject.toml` dependencies remain empty |
+| CHI-055 | Pin a compatible PyTorch/CUDA/TorchAudio stack only after model/runtime approval and host inspection | BLOCKED | Requires named candidate, OS/interpreter/driver compatibility and official version pairing |
+| CHI-056 | Verify permission-cleared dataset, data sufficiency, storage, reproducible splits and held-out evaluation before training | BLOCKED | Private owner-controlled multi-session corpus and explicit training rights/evaluation record required |
 
-| ID | Requirement | Initial state | Evidence / acceptance |
-|---|---|---|---|
-| CHI-038 | Provide deterministic Unicode text normalization and punctuation-preserving sentence segmentation without external runtime services | IMPLEMENTED; CI pending | Unit tests for NFC, Devanagari digits, whitespace and sentence segments |
-| CHI-039 | Expand common Hindi/English numbers, decimals, percentages, ISO dates, clock times and currency markers using locale-aware rules | IMPLEMENTED; CI pending | Regression tests for Hindi/English and Indian grouping; ambiguous formats remain outside v1 |
-| CHI-040 | Provide Hindi Devanagari grapheme-to-IPA starter rules and reviewed common-word overrides | PARTIAL IMPLEMENTATION; CI pending | Unit tests plus future native-speaker/phonetics review; full schwa deletion and lexicon remain pending |
-| CHI-041 | Provide English pronunciation lookup without guessing unsupported words | PARTIAL IMPLEMENTATION; CI pending | Starter lexicon tests; unsupported Latin words must be returned explicitly |
-| CHI-042 | Provide an extensible locale/lexicon path for mixed and future multilingual input without claiming unimplemented language support | IMPLEMENTED; CI pending | Locale routing and custom-lexicon tests; each new locale needs its own rules and corpus |
-| CHI-043 | Keep language preparation independent from the selected voice/model and do not pass IPA to a backend without an approved input contract | IMPLEMENTED by separation | No synthesis backend exists; integration requires a separate reviewed adapter change |
+## Verification and scope notes
 
-## Language frontend verification update — 2026-12-26
-
-- CHI-038 text normalization and sentence segmentation: TESTED by the Python 3.10/3.12 CI matrix.
-- CHI-039 common number, date/time, currency, decimal and percent expansion: TESTED by the Python 3.10/3.12 CI matrix. Coverage is limited to the documented v1 formats.
-- CHI-040 Hindi IPA: PARTIAL IMPLEMENTATION; starter mapping unit tests pass, but full Hindi phonology and native-speaker/phonetics review remain pending.
-- CHI-041 English IPA: PARTIAL IMPLEMENTATION; starter dictionary and unknown-word reporting tests pass, but complete English lexicon/G2P is not claimed.
-- CHI-042 language routing/custom lexicon extension: basic routing tests pass. Additional language packs are not implemented or claimed.
-- CHI-043 model/voice independence: IMPLEMENTED in the optional frontend API; IPA is not implicitly passed to a TTS backend.
-- Evidence: GitHub Actions run #28, 54/54 tests passed on Python 3.10 and 3.12. See LOGS/TESTING_HISTORY.md.
-
-## Transcript and training status — 2026-12-26
-
-| Requirement | Updated state | Evidence |
-|---|---|---|
-| CHI-040 — Exact transcript for each clip | BLOCKED for verified labels; provisional owner-supplied draft preserved | Private dataset stores draft separately; `text` remains null and all four `verified` flags remain false |
-| CHI-041 — Training-ready permission-cleared corpus | BLOCKED | One 34.29-second session, four coarse VAD windows, no session split, no training-specific rights re-review and no approved model candidate |
-
-No training run has been started. These states must not be changed to TESTED/VERIFIED based solely on draft text or audio-file format checks.
+- The v2 language feature revision passed its Python 3.10 and 3.12 CI checks. This is code/unit-test evidence only; native-speaker quality, complete language coverage and generated speech are not verified.
+- The training-preflight feature revision passed its Python 3.10 and 3.12 CI checks. The owner's actual host/GPU was not inspected by this CI job.
+- No model candidate, synthesis backend, checkpoint, real TTS inference, speaker-similarity result, Android build or training run is claimed.

@@ -5,7 +5,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-SUPPORTED_LANGUAGES = frozenset({"auto", "hi-IN", "en-IN", "en-US", "hi-Latn-IN", "hinglish"})
+SUPPORTED_LANGUAGES = frozenset({"auto", "hi-IN", "en-IN", "en-US", "hi-Latn-IN", "hinglish", "mr-IN", "bn-IN", "ta-IN"})
 _DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 _HI = (
     "शून्य|एक|दो|तीन|चार|पाँच|छह|सात|आठ|नौ|दस|ग्यारह|बारह|तेरह|चौदह|"
@@ -45,11 +45,28 @@ class NormalizedText:
 
 def detect_language(text: str) -> str:
     dev = any("\u0900" <= c <= "\u097f" for c in text)
+    bengali = any("\u0980" <= c <= "\u09ff" for c in text)
+    tamil = any("\u0b80" <= c <= "\u0bff" for c in text)
     lat = any(c.isascii() and c.isalpha() for c in text)
+    if bengali:
+        return "bn-IN"
+    if tamil:
+        return "ta-IN"
     if dev and lat:
         return "hinglish"
-    return "hi-IN" if dev else "en-IN"
-
+    if dev:
+        return "hi-IN"
+    if lat:
+        tokens = {m.casefold() for m in re.findall(r"[A-Za-z]+", text)}
+        markers = {
+            "aap", "mujhe", "hain", "hai", "kya", "kaise", "nahi", "nahin",
+            "namaste", "namaskar", "shukriya", "dhanyavaad", "bahut", "bohot",
+            "karna", "karo", "mera", "meri", "mere", "tum", "aaj", "kal",
+            "chahiye", "sahi", "kaam", "poora", "pura", "hoon", "hu", "kyun",
+        }
+        if tokens & markers:
+            return "hi-Latn-IN"
+    return "en-IN"
 
 def _hi_under_1000(n: int) -> str:
     if n < 100:
@@ -143,68 +160,82 @@ class TextNormalizer:
         resolved = detect_language(text) if language == "auto" else language
         warnings = []
         if resolved == "hi-Latn-IN":
-            warnings.append("Romanized Hindi text is preserved; transliteration/pronunciation is not implemented.")
+            warnings.append("Romanized Hindi will be transliterated in the phoneme stage; ambiguous words may remain unchanged.")
         if resolved == "hinglish":
-            warnings.append("Mixed-script routing is basic; Romanized Hindi tokens require reviewed lexicon entries.")
+            warnings.append("Known Roman Hindi words are converted; unknown Latin tokens are treated as English or reported.")
+        if resolved in ("mr-IN", "bn-IN", "ta-IN"):
+            warnings.append("Locale-specific number/date verbalization is not implemented; digits and formats are preserved.")
 
-        number_locale = "hi-IN" if resolved == "hi-IN" else "en-US" if resolved == "en-US" else "en-IN"
+        if resolved in ("hi-IN", "hi-Latn-IN"):
+            number_locale = "hi-IN"
+        elif resolved == "en-US":
+            number_locale = "en-US"
+        elif resolved in ("mr-IN", "bn-IN", "ta-IN"):
+            number_locale = "raw"
+        else:
+            number_locale = "en-IN"
         if resolved == "hinglish":
             dev_count = sum(1 for c in text if "\u0900" <= c <= "\u097f")
             latin_count = sum(1 for c in text if c.isascii() and c.isalpha())
             number_locale = "hi-IN" if dev_count >= latin_count else "en-IN"
 
-        months = _MONTH_HI if number_locale == "hi-IN" else _MONTH_EN
+        if number_locale != "raw":
+            months = _MONTH_HI if number_locale == "hi-IN" else _MONTH_EN
 
-        def date_repl(m):
-            year, month, day = map(int, m.groups())
-            if not 1 <= month <= 12 or not 1 <= day <= 31:
-                return m.group(0)
-            return f"{day} {months[month]} {year}"
+            def date_repl(m):
+                year, month, day = map(int, m.groups())
+                if not 1 <= month <= 12 or not 1 <= day <= 31:
+                    return m.group(0)
+                if number_locale == "hi-IN":
+                    return f"{day} {months[month]} {_number_words(str(year), number_locale)}"
+                return f"{months[month]} {day}, {year}"
 
-        text = _ISO_DATE.sub(date_repl, text)
+            text = _ISO_DATE.sub(date_repl, text)
 
-        def time_repl(m):
-            hour, minute = int(m.group(1)), int(m.group(2))
-            suffix = (m.group(3) or "").upper()
-            if number_locale == "hi-IN":
-                phrase = _integer_words(hour, "hi-IN") + " बजकर " + _integer_words(minute, "hi-IN") + " मिनट"
+            def time_repl(m):
+                hour, minute = int(m.group(1)), int(m.group(2))
+                suffix = (m.group(3) or "").upper()
+                if number_locale == "hi-IN":
+                    phrase = _number_words(str(hour), "hi-IN") + " बजकर " + _number_words(str(minute), "hi-IN") + " मिनट"
+                    if suffix:
+                        phrase += " " + ("ए एम" if suffix == "AM" else "पी एम")
+                    return phrase
+                phrase = _number_words(str(hour), number_locale) + " " + _number_words(str(minute), number_locale)
                 if suffix:
-                    phrase += " " + ("ए एम" if suffix == "AM" else "पी एम")
+                    phrase += " " + ("A M" if suffix == "AM" else "P M")
                 return phrase
-            phrase = _integer_words(hour, number_locale) + " " + _integer_words(minute, number_locale)
-            if suffix:
-                phrase += " " + ("A M" if suffix == "AM" else "P M")
-            return phrase
 
-        text = _TIME.sub(time_repl, text)
+            text = _TIME.sub(time_repl, text)
 
-        def currency_repl(m):
-            symbol, amount = m.groups()
-            symbol = symbol.upper().rstrip(".")
-            if number_locale == "hi-IN":
-                unit = "रुपये" if symbol in ("₹", "RS", "INR") else "डॉलर" if symbol in ("$", "USD") else "यूरो"
-            else:
-                unit = "rupees" if symbol in ("₹", "RS", "INR") else "dollars" if symbol in ("$", "USD") else "euros"
-            return _number_words(amount, number_locale) + " " + unit
+            def currency_repl(m):
+                symbol, amount = m.groups()
+                symbol = symbol.upper().rstrip(".")
+                if number_locale == "hi-IN":
+                    unit = "रुपये" if symbol in ("₹", "RS", "INR") else "डॉलर" if symbol in ("$", "USD") else "यूरो"
+                else:
+                    unit = "rupees" if symbol in ("₹", "RS", "INR") else "dollars" if symbol in ("$", "USD") else "euros"
+                return _number_words(amount, number_locale) + " " + unit
 
-        text = _CURRENCY.sub(currency_repl, text)
+            text = _CURRENCY.sub(currency_repl, text)
 
-        def number_repl(m):
-            number, percent = m.groups()
-            phrase = _number_words(number, number_locale)
-            return phrase + ((" प्रतिशत" if number_locale == "hi-IN" else " percent") if percent else "")
+            def number_repl(m):
+                number, percent = m.groups()
+                phrase = _number_words(number, number_locale)
+                return phrase + ((" प्रतिशत" if number_locale == "hi-IN" else " percent") if percent else "")
 
-        text = _NUMBER.sub(number_repl, text)
-        symbols = {
-            "&": " और " if number_locale == "hi-IN" else " and ",
-            "+": " जोड़ " if number_locale == "hi-IN" else " plus ",
-            "=": " बराबर " if number_locale == "hi-IN" else " equals ",
-            "@": " एट " if number_locale == "hi-IN" else " at ",
-            "#": " हैश " if number_locale == "hi-IN" else " hash ",
-        }
-        for symbol, spoken in symbols.items():
-            text = text.replace(symbol, spoken)
+            text = _NUMBER.sub(number_repl, text)
+            symbols = {
+                "&": " और " if number_locale == "hi-IN" else " and ",
+                "+": " जोड़ " if number_locale == "hi-IN" else " plus ",
+                "=": " बराबर " if number_locale == "hi-IN" else " equals ",
+                "@": " एट " if number_locale == "hi-IN" else " at ",
+                "#": " हैश " if number_locale == "hi-IN" else " hash ",
+            }
+            for symbol, spoken in symbols.items():
+                text = text.replace(symbol, spoken)
+
         text = re.sub(r"\s+", " ", text).strip()
         text = re.sub(r"\s+([,.;:!?।॥])", r"\1", text)
         text = re.sub(r"([,;:])(?=\S)", r"\1 ", text)
         return NormalizedText(original, text, resolved, number_locale, _sentence_segments(text), tuple(warnings))
+
