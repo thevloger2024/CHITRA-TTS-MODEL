@@ -17,7 +17,7 @@ def reference_selection_signature(
     *,
     start_seconds: float,
     clip_seconds: float,
-) -> tuple[str, int, int, int, int]:
+) -> tuple[str, int, int, str, int, int]:
     """Fingerprint a source recording and crop so its transcript cannot be reused after changes."""
     source_path = Path(source).expanduser().resolve()
     if not source_path.is_file():
