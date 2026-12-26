@@ -491,3 +491,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Post-merge Actions run #170: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51982173699 — Python 3.10 and 3.12 both passed editable install, compile and 224/224 tests.
 - Added three generic R5 preflight files and updated the relevant documentation/audit records. No private voice archive, exact transcript, permission evidence, model checkpoint or generated WAV was committed.
 - Only MARK 39 CHITRA was changed. MARK 38 VAANI and MARK 37 JARVIS were not accessed or modified.
+
+
+## 2026-12-26 — CHI-082 hardened preflight follow-up
+- Target: `thevloger2024/CHITRA-TTS-MODEL`, MARK 39 only.
+- Final working branch: `fix/asset007-r5-preflight-final-20261226`, created from current main `465cf6bd09f07970f2609044de61a9c4a5b5ef57` after the initial PR #77 merge.
+- Scope: harden aggregate-only R5 archive validation and its synthetic ZIP regression suite; retain latest main docs/source rather than merging the stale 23-commit-behind working branch.
+- Only the generic validator/test files and related project documentation are changed. No private ZIP/audio/transcript or permission document entered Git.
+- CI/PR/merge identifiers will be recorded after the current branch passes.
+
