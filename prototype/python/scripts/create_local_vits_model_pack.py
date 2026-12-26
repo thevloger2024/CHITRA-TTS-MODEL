@@ -15,13 +15,12 @@ RUNTIME_VERSION = "0.22.0"
 def safe_file(root: Path, value: str) -> Path:
     if not isinstance(value, str) or not value or "\\" in value:
         raise SystemExit("Model file paths must be safe POSIX relative paths.")
+    parts = value.split("/")
+    if any(part in ("", ".", "..") for part in parts) or (parts and ":" in parts[0]):
+        raise SystemExit("Model file paths must be safe POSIX relative paths.")
     relative = PurePosixPath(value)
-    if relative.is_absolute() or any(part in ("", ".", "..") for part in value.split("/")):
-    relative = PurePosixPath(value)
-    if not value or relative.is_absolute() or "\\\\" in value or any(
-        part in ("", ".", "..") for part in relative.parts
-    ):
-        raise SystemExit("Model file paths must be safe relative paths.")
+    if relative.is_absolute():
+        raise SystemExit("Model file paths must be safe POSIX relative paths.")
     path = root
     for part in relative.parts:
         path = path / part
@@ -32,13 +31,9 @@ def safe_file(root: Path, value: str) -> Path:
         resolved.relative_to(root.resolve(strict=True))
     except (OSError, RuntimeError, ValueError) as exc:
         raise SystemExit("Model file is missing or escapes the private model folder: " + value) from exc
-    resolved = path.resolve(strict=True)
-    resolved.relative_to(root.resolve(strict=True))
     if not resolved.is_file():
         raise SystemExit("Expected a regular file: " + value)
     return resolved
-
-
 def digest(path: Path) -> str:
     hasher = hashlib.sha256()
     with path.open("rb") as stream:
@@ -70,7 +65,6 @@ def main() -> int:
     permission_path = safe_file(root, args.permission)
     config = json.loads(config_path.read_text(encoding="utf-8"))
     if not isinstance(config, dict) or config.get("model") != "vits" or config.get("use_phonemes") is not False:
-    if config.get("model") != "vits" or config.get("use_phonemes") is not False:
         raise SystemExit("Only the CHITRA Devanagari character-input VITS config is supported.")
     try:
         sample_rate = int(config["audio"]["sample_rate"])
@@ -82,8 +76,8 @@ def main() -> int:
         "schema_version", "voice_asset_id", "owner_attested",
         "training_use_authorized", "inference_use_authorized", "evidence_sha256",
     }
-    if not isinstance(permission, dict) or set(permission) != required or permission.get("schema_version") != 1:
-    if not isinstance(permission, dict) or set(permission) != required:
+    if (not isinstance(permission, dict) or set(permission) != required
+            or permission.get("schema_version") != 1):
         raise SystemExit("Permission file schema is invalid; copy the template and fill every field.")
     if permission.get("voice_asset_id") != "ASSET-007":
         raise SystemExit("Permission file must refer to ASSET-007.")
@@ -111,7 +105,6 @@ def main() -> int:
     metadata_temp = root / "model-metadata.json.tmp"
     metadata_temp.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     metadata_temp.replace(metadata_path)
-    metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     artifact_paths = [args.config, args.checkpoint, args.permission, "model-metadata.json"]
     artifacts = []
