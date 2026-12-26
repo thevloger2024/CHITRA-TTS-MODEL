@@ -530,3 +530,52 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Scope: current training-state reconciliation, roadmap/master-plan notes, audit/changelog records and documentation CI path coverage.
 - No private dataset/audio/transcript, HF token, checkpoint, weights or generated WAV is included.
 - MARK 38 VAANI and MARK 37 JARVIS were not modified.
+
+## 2026-12-27 — CHI-085 coordination branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39) only.
+- Base: current main after commit `6e4501d1ff8297e118eef31769a649f491de2515`, which already included the documentation path-filter change.
+- Branch: `coordination/chi085-team-charter-ci-coverage-20261227`.
+- Added `docs/TEAM_COORDINATION.md`, shared issue #94, active CHI-085 ownership and index/tree/changelog/audit references.
+- CI workflow was not edited because the other contributor's change was already present on main.
+- No force-push, reset, direct main write or other repository change was made.
+- No private dataset, audio, transcript, credential, model weight, checkpoint or generated WAV was added.
+
+## 2026-12-27 — CHI-085 no-pull policy update
+
+- Owner requested no `git pull` for all CHITRA contributors.
+- Added mandatory `git push -u origin <own-branch>` workflow to the coordination charter and task ownership register.
+- Explicitly prohibited direct main pushes, force-push and destructive history rewrites; main remains PR/owner-review only.
+- No pull command was run. The documentation files were updated on the CHI-085 coordination branch through the GitHub repository connector.
+- Shared issue #94 is the contributor acknowledgement channel.
+
+## 2026-12-27 — developer tool and no-pull coordination update
+
+- Updated `docs/TEAM_COORDINATION.md` on `coordination/chi085-team-charter-ci-coverage-20261227` with the strict no-pull/own-branch push policy and connected developer tool boundaries.
+- Posted the owner's mandatory policy and acknowledgement request in shared issue #94.
+- Repository updates were made as remote commits on the CHI-085 branch through the GitHub connector. No local `git pull` or local Git CLI push is claimed.
+- No direct main push or force-push was made.
+## 2026-12-27 — CHI-086 coordination branch and issue #92
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base: `main` at `68bdb1ebc2dd34b3a1ee25f4e2f26f96424e4e30`.
+- Branch: `coordination/three-contributor-control-20261227` (created from `main`).
+- Shared coordination thread: https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92.
+- Final PR #96 scope: new contributor coordination docs plus `docs/INDEX.md`, `docs/MASTER_PLAN.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/TREES/PROJECT_TREE.md` and this Git sync record. Roadmap, current status, changelog, audit and testing history were restored to main's versions to release all CHI-085 PR #91 paths.
+- The existing `fix/chi085-cpu-smoke-only-guard-20261227` branch was not edited. It is confirmed as C1's draft PR #91; this branch excludes all 11 PR #91 paths. The final 8-file comparison for PR #96 has zero path overlap.
+- PR #96: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/96 — open/reviewable; no source-code CI is triggered by the docs-only PR filter. No main-branch direct write, force-push, reset, branch rewrite or merge of another contributor branch was used.
+- No private data, HF token, model weights/checkpoints, generated audio or other MARK repository changes are included.
+
+## 2026-12-27 — Mandatory no-pull contributor policy
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL`; target branch: `main`.
+- Direct GitHub repository-integration commits recorded:
+  - `946d0232340caa706e13c51dfe25c211e8fb5672` — `AGENTS.md`, mandatory no-pull / normal-push workflow and connected developer-tool guidance.
+  - `f2552501abe655ec1e33dd81ca577eea3d156932` — `PROJECT_RULES.md`, owner-mandated contributor rule.
+  - `485beeb4548022d3e69dfa4ca080a1841cca8f5d` — `docs/LOGS/CHANGELOG.md`.
+  - `8bc0a4fdecf294e68b79bd026564865a8d2baf18` — `docs/LOGS/CHANGE_AUDIT.md`.
+  - `3131f59484c1b4281b8e4d9b56c661cf8f29f8db` — `docs/LOGS/TESTING_HISTORY.md`.
+- Coordination: opened [Issue #97](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/97); every active contributor must announce ownership and acknowledge the no-pull rule.
+- No local `git pull`, pull-merge, reset, branch rewrite or force-push was executed. The documentation commits were created directly through the GitHub repository integration (not by running a local Git CLI `git push`).
+- Future contributor requirement: use ordinary non-force `git push`; if rejected, stop and coordinate in Issue #97 rather than pulling or overwriting remote work.
+- No private media, transcript, credentials, model artifacts or other MARK project were included.

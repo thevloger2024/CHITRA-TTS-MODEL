@@ -430,3 +430,34 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Updated the training runbook, README, current status/roadmap and canonical requirements.
 - This is a safety and orchestration change only. It does not import Rasa, train a model, create a checkpoint or generate audio. PR CI is pending.
 
+## 2026-12-27 — CHI-085 contributor coordination charter
+
+- Added `docs/TEAM_COORDINATION.md` as the shared three-workstream charter for the owner, repository contributor and on-demand ChatGPT assistant workstream.
+- Created shared GitHub communication issue #94 for task claims, current status, blockers, handoffs and evidence.
+- Extended the development task ownership register with CHI-085 and explicit no-overlap/path-allowlist rules.
+- The repository's recent 100 commit records show two GitHub accounts; the third human contributor handle remains unconfirmed and is not guessed.
+- During the audit, the documentation path-filter change was found already merged to main by `kgsvideo2025-star` in commit `6e4501d1ff8297e118eef31769a649f491de2515`; no duplicate workflow edit was made.
+- No model, training, inference, dataset, private voice asset or other MARK repository was changed.
+
+## 2026-12-27 — CHI-085 strict no-pull / branch-push policy
+
+- Added the owner's requested team rule: no `git pull` or `git pull --rebase` for CHITRA.
+- Contributors must push only their own isolated branches; direct push to `main`, force-push and destructive history rewrites remain prohibited.
+- Latest-main/PR/path checks are read-only GitHub coordination checks, not pulls. If main moves, contributors pause and coordinate instead of overwriting.
+- Shared issue #94 is the acknowledgement and handoff thread.
+- This policy is compatible with branch-only pushes and reviewed PR merges; it does not authorize bypassing review or owner approval.
+
+## 2026-12-27 — connected developer tool guidance
+
+- Documented the assistant workstream's correct use boundaries for GitHub, Context7, Replit and Coder.
+- Clarified that GitHub remains CHITRA's canonical source of truth; Replit is used only for a specifically resolved and owner-approved Replit App, Context7 for current technical documentation, and Coder's app-builder handoff is not a GitHub commit.
+- Recorded the no-pull / own-branch push policy in the shared issue #94 for contributor acknowledgement.
+- Tool availability is session/account-specific; no claim is made that all contributors have identical connections.
+
+## 2026-12-27 — Mandatory no-pull contributor workflow
+
+- Added the owner-mandated Git workflow to `AGENTS.md` and `PROJECT_RULES.md`: no contributor/agent may run `git pull`, including IDE/GUI or automated pull/merge actions; contributors must use ordinary non-force `git push` after validation.
+- Defined the rejected-push procedure: stop, coordinate in the shared issue, preserve remote commits and resume only with a safe fast-forward push.
+- Opened [Issue #97](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/97) for all active contributors to announce owned files/tasks and acknowledge the rule.
+- Added connected developer-integration guidance while preserving repository privacy and MARK 38/39 separation.
+- Documentation/governance only; no source code, model, private data, weights or generated speech changed. No model-training or inference claim is made.

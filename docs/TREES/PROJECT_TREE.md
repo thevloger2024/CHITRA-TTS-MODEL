@@ -145,6 +145,14 @@ prototype/python/training/requirements-data.txt
 prototype/python/training/requirements-training.txt
 ```
 
+
+## Contributor coordination — 2026-12-27
+
+- `docs/COORDINATION/README.md` — shared three-contributor protocol and no-overlap rules.
+- `docs/COORDINATION/CONTRIBUTOR_ROSTER.md` — contributor IDs, observed account evidence and registration template.
+- `docs/COORDINATION/WORKSTREAM_BOARD.md` — task status, branch reservations and exclusive path claims.
+- GitHub issue #92 is the live contributor communication/handoff thread.
+
 ## Current boundaries
 
 - MARK 39 CHITRA accepts Devanagari Hindi (`hi-IN`) only.
@@ -153,3 +161,5 @@ prototype/python/training/requirements-training.txt
 - Rasa is not ASSET-007; no trained checkpoint or genuine CHITRA speech WAV exists.
 - The private ASSET-007 R5 archive remains blocked by manifest inventory, transcript/alignment, rights and session-split issues.
 - MARK 38 VAANI and MARK 39 CHITRA remain separate.
+
+docs/TEAM_COORDINATION.md

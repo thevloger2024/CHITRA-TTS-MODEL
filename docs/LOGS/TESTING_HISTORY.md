@@ -572,3 +572,9 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Updated the trainer and runbook to enforce the CPU smoke-only rule.
 - Pull-request CI result: pending at the time this history entry was written. Do not treat the existing main run #181 (255 tests) as verification of CHI-085.
 - No training runtime, private corpus import, checkpoint or generated WAV was involved.
+
+## 2026-12-27 — Contributor Git workflow documentation change
+
+- Scope: documentation/governance only (`AGENTS.md`, `PROJECT_RULES.md`, contributor coordination issue #97 and project logs).
+- No Python, package, unit, model-runtime, training or inference tests were run; no application source changed.
+- Existing CI evidence remains attached to the source commits and CI runs recorded above; it is not new evidence for this governance change.
