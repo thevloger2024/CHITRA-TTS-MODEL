@@ -434,3 +434,15 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - No private/gated Rasa or ASSET-007 audio was imported/used by this change.
 - No training/checkpoint, genuine WAV, Coqui runtime installation, Android app/APK or phone test.
 - No MARK 38 VAANI files/data/runtime were changed.
+
+## 2026-12-26 — Rasa spoken-Hindi preflight and duplicate-source audit
+
+### Changed
+- Dataset preflight re-runs the exact shared spoken-Hindi normalizer and rejects any manifest/metadata transcript that is not already in normalized form.
+- Private importer tracks source split + filename and stable sample IDs to reject duplicate audio records, avoids overwriting existing WAV files and cleans up a new file after a failed import step.
+- Removed unreachable duplicate validator raises and added regression tests for numeric normalization and repeated source audio.
+
+### Not done / gates retained
+- No Hugging Face authentication, gated Rasa data download, new speaker-rights decision, training run, checkpoint or generated speech was performed.
+- Rasa remains a separate female-source baseline and is not ASSET-007. No private media, transcript, token, weights or other MARK project material was committed.
+- MARK 38 VAANI remains untouched and separate.

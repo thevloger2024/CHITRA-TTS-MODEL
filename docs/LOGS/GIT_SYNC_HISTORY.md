@@ -332,3 +332,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Follow-up documentation commit: `fdfa35a74ab81e7815ca84bc5d44629f7403b1d5`; replaces duplicated requirements register with 78 unique canonical IDs and reconciles README/status/roadmap/local backend docs.
 - No private audio, transcript, HF token, model weights, checkpoint or generated speech were committed.
 - MARK 38 VAANI S2S and MARK 37 JARVIS repositories were not modified by the CHITRA source commit.
+
+## 2026-12-26 — Rasa spoken-Hindi integrity follow-up
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only; refreshed branch `fix/rasa-spoken-text-integrity-20261226-refresh` based on latest main at creation.
+- Added idempotent spoken-Hindi preflight, duplicate source-audio/sample ID protection and new negative tests. Latest main docs were preserved rather than copied from an older branch.
+- PR #44: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/44.
+- GitHub Actions run #51972375172 passed compile and the full dependency-free test matrix on Python 3.10 and 3.12.
+- No gated Rasa audio, private speaker recordings, HF token, model weights, checkpoint or generated speech were used. MARK 38 VAANI was not touched.
