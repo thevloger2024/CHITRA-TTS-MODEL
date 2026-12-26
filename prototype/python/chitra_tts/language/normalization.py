@@ -201,7 +201,7 @@ class TextNormalizer:
             year, month, day = int(year_s), int(month_s), int(day_s)
             try:
                 date(year, month, day)
-                return f"{_number_words(day_s)} {MONTHS_HI[month]} {_number_words(year_s)}"
+                return f"{_number_words(str(day))} {MONTHS_HI[month]} {_number_words(str(year))}"
             except ValueError:
                 warnings.append(f"अमान्य ISO तारीख {match.group(0)!r} को अंकों के हिन्दी उच्चारण में बदला गया।")
                 return " ".join(_number_words(part) for part in (year_s, month_s, day_s))
@@ -213,7 +213,7 @@ class TextNormalizer:
             hour, minute = int(hour_s), int(minute_s)
             if hour > 23:
                 warnings.append(f"अमान्य समय {match.group(0)!r} मिला।")
-            result = f"{_number_words(hour_s)} बजकर {_number_words(minute_s)} मिनट"
+            result = f"{_number_words(str(hour))} बजकर {_number_words(str(minute))} मिनट"
             return result + (f" {period}" if period else "")
 
         text = _TIME.sub(expand_time, text)
