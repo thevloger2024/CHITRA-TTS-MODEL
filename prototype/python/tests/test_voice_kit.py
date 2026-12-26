@@ -110,5 +110,14 @@ class VoiceKitHindiOnlyTests(unittest.TestCase):
         self.assertTrue(backend.closed)
 
 
+    def test_romanized_or_mixed_latin_input_is_rejected(self):
+        for text in ("Hello", "नमस्ते phone", "Namaste"):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "Devanagari"):
+                VoiceKit(FakeBackend()).synthesize(VoiceRequest(text))
+
+    def test_supported_language_registry_is_hindi_only(self):
+        from chitra_tts.contracts import SUPPORTED_LANGUAGES
+        self.assertEqual(SUPPORTED_LANGUAGES, frozenset({"auto", "hi-IN"}))
+
 if __name__ == "__main__":
     unittest.main()
