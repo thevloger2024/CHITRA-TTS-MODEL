@@ -50,3 +50,8 @@ An independent, local-first text-to-speech research and engineering project. CHI
 
 Build, run and verify one small capability at a time. The first milestone is to preserve research provenance, establish reproducible source/tests and verify the adapter's safety contracts. Model downloads are one-time artifact acquisition only; inference must then be testable with networking disabled. Publish any approved CHITRA model artifact to Hugging Face only after its tests, provenance, licensing, privacy and release gates pass.
 
+## Native Android tester handoff
+- Complete Android architecture: docs/ARCHITECTURE.md.
+- One-shot native Android build/integration prompt: docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md.
+- The Android app and Android model runtime are not yet implemented in this repository. This documentation handoff does not claim an APK or offline mobile inference.
+- Mandatory design: Liquid Glass only. Mandatory runtime: local/offline, ASSET-007 only, no cloud speech or voice substitution.
