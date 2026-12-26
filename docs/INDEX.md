@@ -33,6 +33,9 @@
 - LOGS/TESTING_HISTORY.md
 - LOGS/GIT_SYNC_HISTORY.md
 
+## Windows tester
+- WINDOWS_TESTER_QUICKSTART.md — root PowerShell setup/start flow and local testing steps
+
 ## Prototype
 - ../prototype/python/README.md — isolated desktop prototype setup and test commands
 - ../prototype/python/tester_app.py — minimal Windows ASSET-007 test GUI
