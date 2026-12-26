@@ -3,7 +3,7 @@
 | Milestone | Scope | Exit gate | Current state |
 |---|---|---|---|
 | M0 | Repository bootstrap, imported research, governance, registries and CI | Clean tree, provenance and privacy boundary | IMPLEMENTED |
-| M1 | Python contracts, local utility and fake-backend tests | Compile and unit tests pass in supported matrix | TESTED on prior main; this removal batch requires fresh CI |
+| M1 | Python contracts, local utility and fake-backend tests | Compile and unit tests pass in supported matrix | TESTED on main; GitHub Actions run #85 passed Python 3.10 and 3.12 |
 | M2 | Select a new local model candidate | Separate owner-approved decision, licences, speaker rights, Hindi fit and offline feasibility | VITS Hindi-female training path selected by DEC-019; no trained checkpoint/runtime |
 | M3 | Import gated Hindi-female Rasa audio and train VITS from scratch | Full licensed import, separate train/val/test, reproducible checkpoint | BLOCKED until owner accepts HF conditions and authenticates; trainer prepared |
 | M4 | ASSET-007 identity and Hindi speech-quality review | Frozen corpus, blind listening and separate speaker-similarity review | BLOCKED; no real synthesis samples |
