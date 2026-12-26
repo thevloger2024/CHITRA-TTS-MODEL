@@ -878,3 +878,41 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - MARK 38 VAANI S2S and MARK 37 JARVIS were not modified.
 - No local `git pull`, force-push, reset or branch rewrite was executed. These commits were made directly through the GitHub repository integration.
 - Python tests, Coqui runtime, model training and speech inference were not run because application code was not changed.
+
+## 2026-12-27 — CHI-087 bounded CPU-only VITS smoke samples
+
+### Before
+- CHI-085 rejected CPU training unless explicitly opted into one epoch and batch size one.
+- That setting alone did not cap the number of utterances in the full training metadata split; a one-epoch CPU run could still execute many optimizer steps.
+
+### Changed
+- Added `CPU_SMOKE_MAX_TRAIN_SAMPLES = 8` and `CPU_SMOKE_MAX_EVAL_SAMPLES = 2`.
+- Added deterministic `limit_cpu_smoke_samples` that slices only CPU lists and preserves the complete lists when CUDA is available.
+- Applied the helper after the pinned Coqui loader returns train/validation lists and before creating the Trainer, with a fail-closed empty-list check.
+- Added four regression tests and updated the runbook/plan/requirement/coordination records.
+
+### Verification boundary
+- PR #100 test-first RED was observed on both Python 3.10 and 3.12: package installation and compile succeeded; the full suite ran 265 tests and exactly the four new tests errored because the helper was not yet implemented.
+- Production helper/trainer implementation is now on the isolated CHI-087 branch. The post-implementation Python 3.10/3.12 CI matrix is pending; no GREEN claim is made yet.
+- No Rasa data was imported, no private ASSET-007 media was read, no checkpoint/training/inference/WAV was produced, and no credentials or weights were committed.
+- Only MARK 39 CHITRA is in scope. MARK 37 JARVIS and MARK 38 VAANI remain untouched.
+
+## 2026-12-27 — CHI-087 post-implementation CI verification
+
+- PR #100 run #207 passed package installation and compileall on Python 3.10 and 3.12.
+- The full dependency-free test suite passed 265/265 on each interpreter; all four sample-selection regression tests passed.
+- The draft PR remains open for Codex and owner review. No branch was merged by the coordinator.
+- This is a sample-selection/contract test result only; no real Coqui runtime, approved corpus, VITS training, checkpoint, ASSET-007 inference or audio quality evaluation was exercised.
+
+## 2026-12-27 — CHI-088 strict private dataset manifest review
+
+### Reviewed
+- C2 PR #99 changes only `prototype/python/chitra_tts/private_dataset.py` and `prototype/python/tests/test_private_dataset.py`.
+- Segment identifiers and transcript annotation IDs now require actual JSON integers. Boolean, float and string values are rejected rather than coerced.
+- Segment start/end/duration values must be finite JSON numbers; manifest file paths must be non-empty strings.
+- Regression fixtures are synthetic. No private audio, private transcripts or owner-held ASSET-007 material was opened.
+
+### Verification and handoff
+- GitHub Actions run #195 passed editable installation, compile and 264/264 tests on Python 3.10 and 3.12.
+- Greptile's PR security summary reported no security concern. PR #99 remains open pending owner review/approval.
+- No real Coqui runtime, corpus import, training, checkpoint, inference or speech-quality claim is made.

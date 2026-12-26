@@ -2,15 +2,16 @@
 
 **Coordination issue:** [#92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92)  
 **Last reconciled:** 2026-12-27  
-**Current main head inspected:** `5b6ec5c8fddea0afd5f48d53f6652c5f41a27a7b`  
-**Latest main CI at claim time:** [run #193](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52003479181) — success, Python 3.10 and 3.12  
+**Current main head inspected:** `be10be07d658ffa6bb6966082330b17817b18d71`  
+**Latest main CI at claim time:** [run #194](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004069841) — success, Python 3.10 and 3.12  
 **Purpose:** one owner per task and one active owner per file path.
 
 ## 1. Active claims and reservations
 
 | Task | Contributor | Branch / PR | Exact path reservation | State | Next action |
 |---|---|---|---|---|---|
-| CHI-087 — bound CPU-only VITS smoke sample count | C3 — ChatGPT coordinator | `fix/chi087-bounded-cpu-smoke-sample-20261227` (branch created; PR not yet open) | `prototype/python/chitra_tts/training_compat.py`, `prototype/python/scripts/train_hindi_female_vits.py`, `prototype/python/tests/test_training_compat.py`, `prototype/python/training/README.md`, `README.md`, `docs/PROJECT_STATUS_2026-12-26.md`, `docs/ROADMAP.md`, `docs/REQUIREMENTS.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/TESTING_HISTORY.md`, `docs/LOGS/GIT_SYNC_HISTORY.md` | **CLAIMED / IN PROGRESS** | Add deterministic CPU subset cap (8 train / 2 validation), regression tests, documentation and append-only audit; verify through PR CI. |
+| CHI-087 — bound CPU-only VITS smoke sample count | C3 — ChatGPT coordinator | `fix/chi087-bounded-cpu-smoke-sample-main-20261227`, [draft PR #100](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/100) | `prototype/python/chitra_tts/training_compat.py`, `prototype/python/scripts/train_hindi_female_vits.py`, `prototype/python/tests/test_training_compat.py`, `prototype/python/training/README.md`, `README.md`, `docs/PROJECT_STATUS_2026-12-26.md`, `docs/ROADMAP.md`, `docs/MASTER_PLAN.md`, `docs/REQUIREMENTS.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/TESTING_HISTORY.md`, `docs/LOGS/GIT_SYNC_HISTORY.md` | **TESTED / REVIEW PENDING** | PR #100 run #207 passed package installation, compileall and 265/265 dependency-free tests on Python 3.10/3.12. Codex review and owner review remain; no merge performed. |
+| CHI-088 — strict private dataset manifest numeric validation | C2 — ChatGPT assistant workstream (connected GitHub actor `kgsvideo2025-star`) | `workstream/chi087-strict-private-manifest-validation-20261227`, [open PR #99](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/99) | `prototype/python/chitra_tts/private_dataset.py`, `prototype/python/tests/test_private_dataset.py` | **OPEN / CI #195 SUCCESS** | Separate private-manifest validation task; 264/264 dependency-free tests on Python 3.10 and 3.12 per PR progress report; no overlap with CHI-087. |
 | CHI-085 — CPU-only VITS safety guard | C1 — `thevloger2024` | `fix/chi085-cpu-smoke-only-guard-20261227`, [merged PR #91](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/91) | Historical 11 paths in PR #91; reservation released on merge | **MERGED; FOLLOW-UP FOUND** | PR #91 CI passed, but its Codex P2 finding remains valid: one epoch/batch-size-one still processes the full corpus. CHI-087 addresses this gap without editing the merged branch. |
 | CHI-086 — three-contributor coordination | C3 — ChatGPT coordinator | `coordination/three-contributor-control-20261227`, [merged PR #96](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/96) | Historical 8 coordination/documentation paths in PR #96; reservation released on merge | **MERGED** | Coordination documents are present on main; this board is now reconciled to merged PR state. |
 | OWNER-GATE-001 — gated Rasa access/import and private corpus validation | C1 — repository owner | Owner's private local environment only; no Git path reserved | No public Git path; private data/token remain local | **BLOCKED / OWNER ACTION** | Owner accepts the gated Hugging Face terms in their account and performs the private import/verification. Keep HF_TOKEN and all private data out of chat/Git. |
@@ -20,8 +21,8 @@
 
 ## 2. Verified repo facts used for planning
 
-- Current main head at CHI-087 claim time: `5b6ec5c8fddea0afd5f48d53f6652c5f41a27a7b`.
-- Latest main workflow run at claim time: [run #193](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52003479181) — successful on Python 3.10 and 3.12, with 255 dependency-free contract tests per interpreter. This is baseline evidence, not proof of the CHI-087 change.
+- Current main head at the clean CHI-087 branch creation: `be10be07d658ffa6bb6966082330b17817b18d71`.
+- Latest main workflow run at branch creation: [run #194](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004069841) — successful on Python 3.10 and 3.12, with 255 dependency-free contract tests per interpreter. This is baseline evidence, not proof of the CHI-087 change.
 - PR #91 is merged and its PR CI/main CI succeeded. Its automated review still correctly noted that the accepted CPU mode can train over every item in the full training split; batch size one does not bound the number of optimizer steps.
 - Main contains Hindi-only frontend and normalization, training/data validation tools, a VITS-from-random-initialization recipe, resume guards, a separate Rasa baseline evaluator and a local ASSET-007 Coqui adapter.
 - There is no trained acoustic model, checkpoint, loaded synthesis runtime or genuine CHITRA WAV in the public repository.
@@ -47,7 +48,8 @@ These are gated milestones, not permission for a contributor to edit the paths. 
 
 ## 4. Path ownership rules for all contributors
 
-- C3 owns the exact CHI-087 path list above until the task's PR is merged/closed or explicitly released.
+- C3 owns the exact CHI-087 path list above until the task's PR is merged/closed or explicitly released; this includes `docs/MASTER_PLAN.md` as added in the issue #92 scope update.
+- C2's CHI-088 PR #99 is limited to `private_dataset.py` and `test_private_dataset.py`; neither of those paths is part of CHI-087.
 - C3 maintains `docs/COORDINATION/**` and this board. Other contributors submit updates in issue #92; C3 reconciles the board.
 - C1's merged CHI-085 files are no longer reserved, but do not edit the historical branch or rewrite its commits.
 - Each new implementation task reserves code, tests and task-specific docs as one non-overlapping path set before work starts.

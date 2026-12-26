@@ -461,3 +461,25 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Opened [Issue #97](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/97) for all active contributors to announce owned files/tasks and acknowledge the rule.
 - Added connected developer-integration guidance while preserving repository privacy and MARK 38/39 separation.
 - Documentation/governance only; no source code, model, private data, weights or generated speech changed. No model-training or inference claim is made.
+
+## 2026-12-27 — CHI-087 bounded CPU-only VITS smoke samples
+
+- Added `limit_cpu_smoke_samples` to cap the CPU smoke path to at most 8 training and 2 validation samples.
+- Wired the selected lists immediately after Coqui dataset loading and before `Trainer` construction; CUDA runs retain all loaded samples.
+- Kept CHI-085's explicit `--allow-cpu --epochs 1 --batch-size 1` guard; CHI-087 closes the gap that a single epoch could still traverse the full dataset.
+- Added regression tests for deterministic CPU selection, the 8/2 caps, empty inputs and unchanged CUDA sample lists.
+- Updated the training runbook, README, status, roadmap, master plan, requirements, ownership board and audit records.
+- No dataset import, real training, checkpoint, inference, audio generation or private material was used. The initial pending status was superseded by the passing PR #100 run #207, recorded in the CI verification addendum.
+
+## 2026-12-27 — CHI-087 CI verification addendum
+
+- PR #100 GitHub Actions run #207 passed on Python 3.10 and Python 3.12: editable install, compileall and 265/265 dependency-free tests on each interpreter.
+- The passing tests include the new CPU smoke sample cap and CUDA pass-through regressions.
+- The PR remains open/draft for review; no merge, training, checkpoint or real speech output is claimed.
+
+## 2026-12-27 — CHI-088 strict private-dataset manifest validation handoff
+
+- C2's isolated [PR #99](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/99) adds strict JSON-integer validation for segment IDs and transcript annotation IDs, finite-number validation for segment times/durations, and non-empty string validation for file paths.
+- Synthetic regression tests cover boolean, fractional/string IDs, boolean/non-numeric/non-finite timing fields and invalid annotation IDs.
+- GitHub Actions run [#195](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004112150) passed editable install, compile and 264/264 dependency-free tests on Python 3.10 and 3.12.
+- C3 recorded the documentation handoff without editing C2's two code/test files. PR #99 remains open for owner review/approval; no private dataset, voice media or credentials were accessed or committed.

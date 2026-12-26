@@ -55,3 +55,6 @@ Inference remains local/offline. Rasa is a separate baseline speaker, not ASSET-
 
 A code-level guard now restricts CPU-only VITS execution to an explicit one-epoch, batch-size-one smoke run. The normal 1000-epoch/batch-size-12 defaults and all larger CPU configurations are rejected when CUDA is unavailable. CUDA-enabled runs retain their normal configured training settings. CI for this change is pending on its pull request; no dataset import, training, checkpoint or WAV was produced by this guard change.
 
+## 2026-12-27 — CHI-087 bounded CPU smoke correction
+
+The CPU path continues to require explicit `--allow-cpu --epochs 1 --batch-size 1` and now caps the actual sample lists sent to Coqui Trainer at 8 train and 2 validation items. Selection is deterministic; CUDA retains the complete loaded lists. PR #100 contains the implementation and regression tests. GitHub Actions PR #100 run #207 passed editable package installation, compileall and 265/265 dependency-free tests on Python 3.10 and 3.12. This is code/contract verification only; it does not run training or prove the installed Coqui runtime, checkpoint restoration, speech quality or real inference.

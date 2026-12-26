@@ -94,13 +94,13 @@ CUDA workstation command:
 .\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice/rasa_hindi_female --output-dir training/output/chitra_hi_female_vits --epochs 1000 --batch-size 12
 ~~~
 
-The latest owner-PC preflight did not find NVIDIA hardware or PyTorch. CUDA training is BLOCKED there. The trainer has an explicit CPU-only escape hatch, but CPU speed and stability on that machine have **not** been benchmarked. CPU mode is now enforced in code: when CUDA is unavailable, `--allow-cpu` is accepted only with exactly `--epochs 1 --batch-size 1`; the default 1000-epoch/batch-size-12 run and every larger CPU run are rejected. This is only a pipeline smoke test, not a useful final model. Do not start a long CPU run.
+The latest owner-PC preflight did not find NVIDIA hardware or PyTorch. CUDA training is BLOCKED there. The trainer has an explicit CPU-only escape hatch, but CPU speed and stability on that machine have **not** been benchmarked. CPU mode is enforced in code: when CUDA is unavailable, `--allow-cpu` is accepted only with exactly `--epochs 1 --batch-size 1`, and the actual sample lists passed to Coqui Trainer are capped at 8 training and 2 validation samples. The sample selection is deterministic; CUDA runs retain all loaded samples. This is only a bounded pipeline smoke test, not a useful final model. Do not start a long CPU run.
 
 After all dataset, permission, and run-approval gates pass, launch on a compatible CUDA workstation:
 
     python scripts/train_hindi_female_vits.py --dataset-dir private_voice/rasa_hindi_female --output-dir training/output/chitra_hi_female_vits --epochs 1000 --batch-size 12
 
-A CPU-only run is an explicit experimental option, not a performance-ready path. It requires a CPU PyTorch/TorchAudio build and `--allow-cpu`; no CPU training-speed benchmark has been completed on the owner's computer. Start only with a one-epoch, batch-size-one smoke run after the full dataset is approved and imported. A CPU run does not make the CUDA gate pass.
+A CPU-only run is an explicit experimental option, not a performance-ready path. It requires a CPU PyTorch/TorchAudio build and `--allow-cpu`; no CPU training-speed benchmark has been completed on the owner's computer. The trainer limits this smoke run to at most 8 train and 2 validation samples after the dataset loader returns its metadata list. Run it only after the full dataset is approved and imported. A CPU run does not make the CUDA gate pass.
 
 The trainer fails closed on incomplete data, incorrect scope, unsupported characters, missing splits or an existing output path. Test data is never passed to the trainer.
 ## 6. Speaker identity boundary

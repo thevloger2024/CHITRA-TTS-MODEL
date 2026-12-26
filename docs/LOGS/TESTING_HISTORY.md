@@ -578,3 +578,25 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Scope: documentation/governance only (`AGENTS.md`, `PROJECT_RULES.md`, contributor coordination issue #97 and project logs).
 - No Python, package, unit, model-runtime, training or inference tests were run; no application source changed.
 - Existing CI evidence remains attached to the source commits and CI runs recorded above; it is not new evidence for this governance change.
+
+## 2026-12-27 — CHI-087 bounded CPU sample tests (RED phase)
+
+- Added four tests proving the CPU sample cap (at most 8 train / 2 validation), deterministic selection, unchanged complete CUDA lists and safe empty-list handling.
+- GitHub Actions PR #100, run #52004324255: editable package installation PASS and compileall PASS on Python 3.10 and Python 3.12.
+- The full dependency-free suite ran 265 tests on each interpreter. Exactly the four new `CpuTrainingSampleLimitTests` failed with ImportError because `limit_cpu_smoke_samples` was deliberately absent before the production implementation. This confirms the RED phase; it is not a final task failure and does not establish GREEN.
+- The helper and trainer integration have now been added. A fresh post-implementation CI run on the PR head is required before the milestone can be marked TESTED.
+- No Coqui installation, private corpus import, training, checkpoint creation, real inference or audio generation occurred.
+
+## 2026-12-27 — CHI-087 bounded CPU sample correction (GREEN phase)
+
+- GitHub Actions PR #100 run #207 (`52004674636`), head `39891aaae35d00abc64a34d90e2143b2ffbbd6fc`.
+- Python 3.10: editable package install PASS, compileall PASS, dependency-free unittest suite PASS — 265/265.
+- Python 3.12: editable package install PASS, compileall PASS, dependency-free unittest suite PASS — 265/265.
+- All four new sample-limit regressions passed, including deterministic 8/2 CPU caps, unchanged full CUDA lists and empty sequence behavior.
+- This verifies source/contract behavior only. No private Rasa import, Coqui runtime install, VITS training, checkpoint creation, real synthesis or generated WAV was performed.
+
+## 2026-12-27 — CHI-088 private manifest validator verification
+
+- GitHub Actions PR #99 run [#195](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004112150): Python 3.10 — editable install PASS, compile PASS, 264/264 tests PASS; Python 3.12 — editable install PASS, compile PASS, 264/264 tests PASS.
+- Tests use synthetic JSON and placeholder WAV fixtures only. They verify strict input validation, not actual ASSET-007 archive readiness, real Coqui, model training, inference or audio quality.
+- PR #99 remains open pending owner review/approval.
