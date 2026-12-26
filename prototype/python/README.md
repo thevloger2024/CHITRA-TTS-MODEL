@@ -85,3 +85,14 @@ A missing/invalid checkpoint, permission declaration, checksum or local runtime 
 No trained ASSET-007 checkpoint, approved local permission evidence or local Coqui runtime was supplied in this repository session. The current private pilot is four segments totaling 34.29 seconds with unverified transcript drafts from one recording session. It is not enough for a useful target-speaker TTS training run. Human transcript verification, broader same-speaker recording coverage, recording/session-held-out evaluation and training/inference permissions still block model training.
 
 The current PR adds only tested software contracts. Real synthesis, pronunciation quality, ASSET-007 similarity, offline cold-start, runtime performance, GPU/CPU compatibility and Android deployment remain unverified until a real local pack is available.
+
+
+## Command-line synthesis
+
+After an approved local ASSET-007 pack is ready:
+
+~~~powershell
+python scripts/synthesize_hindi.py --model-dir "D:\private\chitra\ASSET-007-vits" --text "नमस्ते। आज हम हिन्दी में बात करेंगे।" --output "D:\private\chitra\output.wav" --device cpu --rate 1.0
+~~~
+
+For longer passages, use a UTF-8 text file with --text-file instead of --text. The CLI never overwrites an existing output file. It prints only model/output metadata and timing, not the input transcript. It returns an error until the permission-cleared local checkpoint and runtime load successfully.
