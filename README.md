@@ -24,6 +24,8 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Private-text protection:** the baseline evaluator suppresses Coqui stdout/stderr because TTS 0.22.0 prints its sentence list. The regression test verifies that private text and diagnostics are not written to terminal/CI logs.
 
+**CPU safety:** when CUDA is unavailable, the VITS trainer rejects full/default CPU training and permits only an explicit one-epoch, batch-size-one pipeline smoke test.
+
 See [CHI-083 implementation details](docs/CHI-083-IMPLEMENTATION.md).
 
 ## Start here
