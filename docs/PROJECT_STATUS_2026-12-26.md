@@ -4,6 +4,10 @@
 **Audit date:** 2026-12-26  
 **Source commit audited:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896` (main)  
 **CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
+**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
+**Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
+**CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
 
 ## Verified implementation
 
@@ -85,6 +89,30 @@ Supported by this adapter: VITS duration-scale speech-rate control, prosody-plan
 9. Build Android only after desktop acceptance; then verify model portability, APK and POCO M6 5G airplane-mode inference.
 10. Complete privacy, licensing, security, reproducibility, quality and owner release reviews.
 
+## Project boundary
+
+MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice media, transcripts, checkpoints, dependencies, runtime services, private assets or development logs.
+
+## EthioDeploy deployment status — DEC-021
+
+
+The permission JSON is an owner-supplied declaration. Its flags and evidence-hash format are checked mechanically, but the software cannot independently verify the underlying consent evidence or biometric identity. Human review and the private evidence remain required.
+
+Supported by this adapter: VITS duration-scale speech-rate control, prosody-planned digital pauses, and loudness gain. Explicitly unsupported: pitch shifting, non-neutral emotion, breath synthesis and streaming. These requests are rejected rather than silently ignored.
+
+## Remaining work, in order
+
+1. Accept Rasa gated data terms and authenticate locally; import and verify all source/split hashes and licence attribution.
+2. Install-test a separate Python 3.10/3.11 environment for Coqui TTS 0.22.0 and matching PyTorch/TorchAudio. Do not install CUDA without compatible NVIDIA hardware/driver.
+3. Complete the Rasa baseline training run only after dataset, environment, rights and experiment authorization pass; retain the checkpoint privately.
+4. Build a separate ASSET-007 training/adaptation path after word-level transcript QA, more multi-session recordings, and training-specific rights review.
+5. Produce a permitted ASSET-007 checkpoint, create its private model pack and verify model-manifest revision/hash consistency.
+6. Load the real checkpoint with the local Coqui runtime, generate a genuine Hindi WAV and test with networking disabled.
+7. Perform human listening for intelligibility, pronunciation, naturalness, prosody and target-speaker similarity separately.
+8. Expand Hindi G2P with native-speaker review and held-out pronunciation evaluation.
+9. Build Android only after desktop acceptance; then verify model portability, APK and POCO M6 5G airplane-mode inference.
+10. Complete privacy, licensing, security, reproducibility, quality and owner release reviews.
+
 1. Owner accepts gated Rasa dataset conditions and authenticates locally.
 2. Import and validate the full female-neutral Hindi Rasa corpus; verify split counts and provenance.
 3. Complete ASSET-007 word-level transcript alignment and record more clean sessions; the current one-session pilot is too short for training/adaptation.
@@ -100,8 +128,9 @@ Supported by this adapter: VITS duration-scale speech-rate control, prosody-plan
 MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice media, transcripts, checkpoints, dependencies, runtime services, private assets or development logs.
 
 
-## Latest spoken-Hindi training-text change
+## Prepared Hindi request consistency repair — 2026-12-26
 
+A follow-up source repair consolidates Hindi normalization/G2P in `VoiceKit.prepare_request()` so complete inference and optional sync/async stream providers receive the same `PreparedHindiRequest` contract. A regression test asserts one canonical frontend pass. The Coqui adapter remains complete-WAV only and does not expose streaming. This is source/contract work; no real model was loaded or speech generated.
 CHITRA is MARK 39 and VAANI is MARK 38. Current repository trees show no CHITRA code import/runtime dependency in VAANI and no identical tracked Git blobs. The VAANI speech-generation subsystem is maintained inside MARK 38 and is not supplied by CHITRA.
 
 

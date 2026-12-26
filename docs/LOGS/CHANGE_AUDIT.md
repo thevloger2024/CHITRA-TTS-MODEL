@@ -403,6 +403,18 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - Tests use a fake synthesizer and generated test-only checkpoint bytes. The Coqui runtime, a trained model, audio naturalness and speaker similarity have not been verified.
 - Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.
 
+## 2026-12-26 — Hindi-only VITS transcript normalization audit
+
+### Changed
+- Introduced a dependency-free `normalize_hindi_training_text` preprocessing boundary for private Rasa training imports.
+- Normalized numeric notation into Hindi spoken words before metadata creation and strict character validation.
+- Removed Latin letters and ASCII digits from `HINDI_TRAINING_CHARACTERS`; added tests to prevent their reintroduction.
+- Updated the importer and training documentation to describe the preprocessing contract.
+
+### Not done / gates retained
+- This change does not download gated Rasa audio, satisfy access acceptance, establish new speaker rights, authorize a training run, create a VITS checkpoint or demonstrate speech generation.
+- No secrets, private audio/transcripts, model weights or generated speech were added to Git.
+- MARK 38 VAANI remains untouched and separate.
 
 ## 2026-12-26 — EthioDeploy status-only service audit
 
@@ -464,6 +476,28 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No training/checkpoint, genuine WAV, Coqui runtime installation, Android app/APK or phone test.
 - No MARK 38 VAANI files/data/runtime were changed.
 
+
+## 2026-12-26 — Prepared Hindi inference contract consistency
+
+### Before
+- InferenceEngine ran a second Hindi frontend/G2P pass instead of reusing VoiceKit's canonical preparation result.
+- Complete generation delegated an unprepared VoiceRequest through VoiceKit, while optional streaming protocols were typed as raw requests despite the backend requiring PreparedHindiRequest.
+
+### Changed
+- Added VoiceKit.prepare_request() and a shared prepared-request synthesis path with strict validation and existing audio-size/format checks.
+- Updated complete, sync-stream and async-stream orchestration/protocols to use PreparedHindiRequest; added regression coverage for exactly one frontend call and prepared payloads across the provider modes.
+- Added tests that keep the Coqui VITS adapter's streaming capability explicitly unavailable.
+- Updated the runbook, requirements, status and changelog to reflect the current contract boundary.
+
+### Verification boundary
+- Current main at PR base reported CI run #119 PASS: Python 3.10 and 3.12 each compiled and passed 168 tests.
+- This feature branch's new tests have not yet passed CI at the time of this audit entry.
+- No actual Coqui model/checkpoint, ASSET-007 WAV generation, speaker similarity, hardware latency or Coqui streaming was tested.
+
+### Safety and isolation
+- Only MARK 39 CHITRA-TTS-MODEL was changed. No MARK 38 VAANI or other MARK repository was modified.
+- No private recordings/transcripts, embeddings, model weights, credentials or generated personal audio were added to Git.
+- No hosted inference, model downloader, silent fallback, alternate speaker or hidden network call was added.
 ## 2026-12-26 — Rasa spoken-Hindi preflight and duplicate-source audit
 
 ### Changed
@@ -499,3 +533,14 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Recorded current ASSET-007 pilot evidence and limitations without treating estimated word timestamps as training transcripts.
 - Recorded current main CI run #147 and its evidence boundary: package/install/source/tests only.
 - No private audio, credentials, model weights or permission documents were accessed or changed.
+## 2026-12-26 — Conversation history archive audit
+
+### Changed
+- Added a dated CHITRA TTS conversation/evidence archive and index under `docs/CHAT_HISTORY/`.
+- Added navigation references to the README, docs index, master plan, requirements, decision index, model registry, project tree and roadmap.
+- Recorded terminal output as historical user-provided evidence and kept the local 133-test run separate from CI run #123.
+
+### Privacy, scope and limits
+- No private voice media, exact private transcripts, credentials, embeddings, model weights or generated private samples were copied into the archive.
+- The archive is limited to records available in this task and is not claimed to be a complete account-wide export. Unknown timestamps remain marked unavailable.
+- No technical decision, model candidate, training authorization, runtime or product requirement was changed. MARK 38 VAANI and MARK 37 JARVIS repositories were not modified.

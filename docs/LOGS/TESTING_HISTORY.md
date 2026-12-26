@@ -363,6 +363,12 @@ The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed an
 - The same run still showed the fake-backend `TemporaryDirectory` ResourceWarnings. Deterministic close/GC cleanup is included in this PR branch.
 - Re-run CI on this branch is pending; do not mark either correction TESTED until both Python matrix jobs pass.
 
+## GitHub Actions run #51971618503 — 2026-12-26 — Hindi-only VITS training text hardening
+
+Commit tested: `2171f8662e7af315146e07a20402aa54649bcd94` (PR #37 code changes).
+Python matrix: 3.10 and 3.12; both jobs passed compileall and the full dependency-free unittest suite.
+Coverage added for the Devanagari-only VITS character inventory, spoken-form normalization of numerals/dates/currency, numeric-only Hindi, Latin/Hinglish rejection, unsupported script/symbol rejection and importer preprocessing.
+These are source/contract tests only. No gated Rasa files were imported; no Coqui training, checkpoint creation, neural inference, generated WAV or voice-quality assessment was performed.
 
 ## 2026-12-26 — EthioDeploy status-service tests
 
@@ -421,3 +427,11 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.10: editable package metadata install PASS, compile PASS, 184/184 dependency-free tests PASS.
 - Python 3.12: editable package metadata install PASS, compile PASS, 184/184 dependency-free tests PASS.
 - No real Coqui model, private Rasa audio, trained checkpoint, speaker similarity or Android device was exercised.
+## 2026-12-26 — User-provided local Windows verification transcript (historical evidence)
+
+- Source: Library upload `Pasted text(1).txt`, created 2026-12-26 20:52:58 IST.
+- Captured environment: Windows 11 build 10.0.26300, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM and Intel UHD Graphics. `nvidia-smi` was absent; PyTorch was not installed and CUDA was unavailable.
+- `python -m compileall -q chitra_tts tests` completed successfully.
+- `python -m unittest discover -s tests -v`: 133 tests ran in 0.878 seconds; result `OK`. Temporary-directory ResourceWarning messages did not fail the run.
+- This is user-provided terminal evidence, not a fresh rerun for this documentation change. It is distinct from GitHub Actions run #123 (175/175 on Python 3.10 and 175/175 on Python 3.12).
+- Preflight reported Python contracts PASS, PyTorch runtime BLOCKED and CUDA training BLOCKED. No real model inference or speech generation was established.

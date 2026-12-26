@@ -56,3 +56,8 @@ After an approved pack and compatible local Coqui runtime exist, see [Local VITS
 The current ASSET-007 R5 intake passed ZIP integrity and 23/23 listed checksums. Four VAD phrases are marked phrase-reviewed. Its 101 word timestamps remain estimates/not-for-training and all train/validation/test splits remain excluded. Do not pass estimated timings to a trainer.
 
 All source/working audio, transcripts, permission evidence, embeddings, model weights/checkpoints, tokens and generated voice samples must stay in owner-controlled private storage.
+
+
+## Prepared Hindi request consistency
+
+InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exactly once. Complete generation and optional sync/async PCM stream providers receive `PreparedHindiRequest`, matching the stable `VoiceBackend` contract. Coqui VITS remains complete-WAV only; its stream capabilities are false and stream requests fail closed. This change is tested with fake providers, not a real model.

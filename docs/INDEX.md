@@ -179,3 +179,15 @@
 - VOICE/LOCAL_VITS_BACKEND.md — local Coqui adapter, model-pack layout, permissions and current real-inference blockers
 - ../prototype/python/chitra_tts/backends/coqui_vits.py — ASSET-007-only local VITS adapter
 - ../prototype/python/tests/test_local_vits_backend.py — fake-synthesizer contract tests; no real model weights
+
+
+## EthioDeploy status-only deployment
+- ../deployment/ethiodeploy/README.md — deploy steps, resource limits and owner authorization boundary
+- ../deployment/ethiodeploy/status_service.py — standard-library health/status service; no TTS or user-content routes
+- ../prototype/python/tests/test_ethiodeploy_status_service.py — local status-service HTTP/security tests
+- DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md — status-only cloud deployment decision; local/offline synthesis remains mandatory
+
+## Conversation history and evidence archive
+- CHAT_HISTORY/INDEX.md — chronological archive index and inclusion rules.
+- CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md — available TTS conversation summaries, IST timestamps, PowerShell setup/error/test evidence, consolidated owner requirements, decisions, research links, source-code map, current status and next-step plan.
+- The archive is not a full account-wide ChatGPT export; exact timestamps absent from source metadata are marked unavailable. Private media, transcripts, credentials and weights are excluded.

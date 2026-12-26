@@ -109,3 +109,8 @@ A review found that legacy same-day entries reused numeric headers DEC-014 and D
 ## DEC-020 — Local Coqui VITS backend adapter for ASSET-007 (2026-12-26)
 
 Approve implementation of a local-only adapter around Coqui TTS 0.22.0 for a fully trained/adapted and permission-cleared ASSET-007 Hindi hi-IN checkpoint. Acceptance is limited to an explicitly supplied local VITS pack with Devanagari character-input config, a separate local permission declaration, and SHA-256 artifact manifest. This decision does not authorize using the Rasa baseline speaker as ASSET-007, hosted inference, model downloads, automatic fallback, or training before the separate data/speaker-rights gates pass. Adapter implementation is not a trained model or verified real speech generation.
+
+
+## DEC-021 — EthioDeploy status-only control surface (2026-12-26)
+
+Authorize a minimal EthioDeploy health/status process only. It may expose `/healthz` and `/v1/status` as GET/HEAD routes and must report synthesis unavailable. It must reject write methods and must not accept text, audio, transcripts, voice references or model artifacts. Do not add hosted TTS, cloud inference, telemetry, request-body logging, user-content storage, a database or model dependencies. Actual CHITRA speech generation remains local/offline on an owner-controlled device after the ASSET-007 permission, checkpoint and runtime gates pass. Account connection, GitHub App authorization and project creation must be completed by the owner; source-code or local-test success is not evidence of a live deployment.
