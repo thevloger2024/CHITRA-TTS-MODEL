@@ -101,14 +101,32 @@ def analyze_wav(
     if not samples:
         raise AudioDiagnosticsError("WAV contains no audio samples.")
 
+    if samples.itemsize != 2:
+        raise AudioDiagnosticsError("This runtime cannot decode signed 16-bit PCM samples safely.")
+
     scale = 32768.0
-    absolute = [abs(sample) for sample in samples]
-    peak = max(absolute) / scale
-    mean_square = sum(sample * sample for sample in samples) / len(samples)
+    peak_sample = 0
+    sum_squares = 0
+    sum_samples = 0
+    clipping_count = 0
+    silence_count = 0
+    for sample in samples:
+        magnitude = abs(sample)
+        peak_sample = max(peak_sample, magnitude)
+        sum_squares += sample * sample
+        sum_samples += sample
+        if magnitude >= 32760:
+            clipping_count += 1
+        if magnitude <= 32:
+            silence_count += 1
+
+    sample_count = len(samples)
+    peak = peak_sample / scale
+    mean_square = sum_squares / sample_count
     rms = math.sqrt(mean_square) / scale
-    dc_offset = (sum(samples) / len(samples)) / scale
-    clipping_fraction = sum(value >= 32760 for value in absolute) / len(samples)
-    silence_fraction = sum(value <= 32 for value in absolute) / len(samples)
+    dc_offset = (sum_samples / sample_count) / scale
+    clipping_fraction = clipping_count / sample_count
+    silence_fraction = silence_count / sample_count
     duration = frame_count / sample_rate
 
     warnings: list[str] = []
