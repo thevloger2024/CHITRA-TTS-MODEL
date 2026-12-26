@@ -133,8 +133,9 @@ class HindiPhonemizerTests(unittest.TestCase):
         frontend = HindiOnlyFrontend()
         self.assertTrue(frontend.process("नमस्ते").phonemes.complete)
         self.assertIsInstance(LanguageFrontend(), HindiOnlyFrontend)
-        with self.assertRaises(HindiTextError):
-            frontend.process("नमस्ते hello", "hi-IN")
+        mixed = frontend.process("नमस्ते hello", "hi-IN")
+        self.assertFalse(mixed.phonemes.complete)
+        self.assertEqual(mixed.phonemes.unsupported_tokens, ("hello",))
 
 
 if __name__ == "__main__":
