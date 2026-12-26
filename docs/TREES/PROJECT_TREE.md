@@ -8,6 +8,8 @@
 ├── AGENTS.md
 ├── PROJECT_RULES.md
 ├── README.md
+├── SETUP-CHITRA-TEST.ps1
+├── START-CHITRA-TEST.ps1
 ├── MARK_PROJECT_REGISTRY.md
 ├── LICENSES_AND_ATTRIBUTIONS.md
 ├── SECURITY.md
@@ -16,6 +18,7 @@
 ├── .gitattributes
 ├── docs/
 │   ├── INDEX.md
+│   ├── WINDOWS_TESTER_QUICKSTART.md
 │   ├── MASTER_PLAN.md
 │   ├── ARCHITECTURE.md
 │   ├── REQUIREMENTS.md
@@ -43,6 +46,7 @@
     ├── scripts/
     │   └── run_chitra_tts_tester.ps1
     ├── tests/
+    │   └── test_windows_entrypoints.py
     ├── models/README.md
     ├── private_voice/README.md
     └── output/README.md
