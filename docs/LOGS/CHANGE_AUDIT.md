@@ -197,6 +197,13 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - No model weights or private voice files were present in tracked Git tree.
 - No alternate model/provider/system-TTS/cloud fallback was added. JARVIS, VAANI and all unrelated MARK repositories were not modified.
 
+## 2026-12-26 — Private voice dataset preparation foundation
+- Target: `thevloger2024/CHITRA-TTS-MODEL` only; branch `feat/private-voice-dataset-prep-20261226`.
+- Added `chitra_tts/private_dataset.py`, a CLI, focused tests and private dataset preparation documentation; updated the plan, architecture, requirements, roadmap, registries, tree, runbook and append-only logs.
+- The local pilot contains four VAD windows / 34.29 seconds of audio. The transcript is pending; VAD windows are not sentence-aligned. Data split, training readiness and training authorization remain false.
+- Safety review: private source/derived audio, exact transcript, private hashes, embeddings, generated speech and credentials are excluded from Git; existing `.gitignore` rules remain in place. No binary or private audio payload was added to the commit.
+- Local verification: five focused unit tests passed; local FFmpeg smoke preparation produced four mono 24 kHz PCM-16 WAVs with no samples at the digital clipping threshold.
+- Not performed: ASR, real TTS inference, speaker-similarity review, training/fine-tuning, model selection, Android build or physical-device tests. GitHub Actions status is pending until the PR run completes.
 ## 2026-12-26 — Language frontend v1 foundation
 
 ### Before
@@ -215,3 +222,28 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - IPA is diagnostic metadata only and is not passed to any model.
 - No hosted API, runtime network call, third-party package, model weight, private recording or transcript was added.
 - This is PARTIAL IMPLEMENTATION pending CI and language-quality review, not VERIFIED multilingual speech synthesis.
+
+## 2026-12-26 — Provisional transcript handling and training gate
+- PR #9 follow-up retains owner-supplied Hindi/Hinglish transcript wording only as unverified draft metadata in the private dataset; public Git contains no transcript text or private audio.
+- Updated `private_dataset.py` to store `transcript_draft` separately, reserving `text` for entries explicitly human-verified. Added a unit test for this fail-closed behaviour.
+- Training remains BLOCKED: one 34.29-second session, four VAD windows, transcript acoustic verification pending, no session-safe split, no training-specific rights review and no active approved model candidate.
+- No ASR, TTS inference, training/fine-tuning, embeddings or speaker-similarity testing performed.
+
+## 2026-12-26 — Natural voice / prosody metadata foundation
+
+### Before
+- VoiceRequest carried basic rate and pitch scales but had no explicit loudness, emotion, pause or breath-placement contract.
+- No deterministic sentence-level modulation/pause planner was available.
+- No active model/backend is selected; this remains unchanged.
+
+### Added
+- Dependency-free ProsodySettings with validated loudness, emotion, pause scale, optional breathing markers and per-segment emotion labels.
+- VoiceRequest.prosody with a backward-compatible neutral default; existing rate/pitch fields remain unchanged.
+- plan_prosody() and VoiceKit.plan_prosody() for text-preserving segment, intonation and pause metadata.
+- Optional breath-placement markers that remain disabled by default and never synthesize breath audio.
+- 11 focused unit tests, natural-voice documentation, requirement entries and project-tree updates.
+
+### Boundaries
+- No synthesis backend, model candidate, hosted API, system-TTS fallback or alternative voice was added.
+- Audible controls, human-like quality and breath sounds are not verified and remain blocked.
+- The planner returns metadata only; no generated WAV or private voice data is introduced.
