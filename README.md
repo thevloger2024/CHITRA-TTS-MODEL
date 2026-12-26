@@ -12,6 +12,7 @@ An independent, local-first text-to-speech research and engineering project. CHI
 - AI4Bharat IndicF5 is the first proof-of-concept candidate, not a final production selection.
 - The local reference-conditioned Python adapter is prototype code; it is not a model trained by CHITRA.
 - No new model has been trained or fine-tuned; no real CHITRA/ASSET-007 synthesis result or Android inference has been verified.
+- A minimal Windows test GUI and private-reference preparation helper are now implemented; actual local IndicF5 synthesis still awaits setup and the exact reference transcript.
 - Hindi is the initial prototype scope. English and Hinglish are not claimed as working in this prototype.
 - Model weights, private voice recordings, exact private reference transcripts, generated voice samples, unlock keys and credentials do not belong in this public repository.
 
@@ -36,7 +37,7 @@ An independent, local-first text-to-speech research and engineering project. CHI
 - [Documentation index](docs/INDEX.md)
 - [Imported JARVIS research pack](docs/RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md)
 - [ASSET-007 status reconciliation](docs/VOICE/ASSET-007_STATUS_RECONCILIATION.md)
-- [Prototype Python guide](prototype/python/README.md)
+- [Prototype Python guide and Windows test GUI](prototype/python/README.md)
 
 ## Development principle
 

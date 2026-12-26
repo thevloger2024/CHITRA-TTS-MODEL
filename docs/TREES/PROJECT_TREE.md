@@ -38,7 +38,10 @@
     ├── pyproject.toml
     ├── chitra_tts/
     ├── examples/run_indicf5_local.py
+    ├── tester_app.py (minimal Windows ASSET-007 test GUI)
+    ├── reference_audio.py (short prompt preparation)
     ├── scripts/
+    │   └── run_chitra_tts_tester.ps1
     ├── tests/
     ├── models/README.md
     ├── private_voice/README.md
