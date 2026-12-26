@@ -84,3 +84,17 @@ After the owner has accepted the AI4Bharat Rasa dataset terms and completed the 
 
 This checks train, validation and held-out test metadata plus the four fixed Hindi smoke prompts with the actual pinned Coqui tokenizer. It does not construct VITS, pass audio into a trainer, create a training output directory or start training. The normal CI suite uses a fake tokenizer and does not install Coqui or access the gated corpus; do not treat CI as a real local-tokenizer run.
 
+
+
+## ASSET-007 R5 ZIP preflight
+
+From `prototype/python` with the CHITRA package available on `PYTHONPATH`:
+
+~~~powershell
+python scripts/validate_asset007_r5_archive.py --archive "D:\\private\\ASSET_007_VOICE_DATASET_STAGING_R5.zip" --json-report "D:\\private\\asset007-r5-preflight.json"
+$LASTEXITCODE
+~~~
+
+The CLI reads the ZIP in place; it does not extract, modify or upload the archive. JSON output contains aggregate counts and blocker identifiers only—no archive/member paths, transcript text, audio or arbitrary metadata labels. Exit code 0 means mechanical preflight gates pass; exit code 2 means invalid or blocked. Every report sets `training_authorized=false` and `rights_human_review_required=true`. A mechanical pass is not permission to import data, train, adapt or publish a speaker model.
+
+The actual R5 package remains blocked by inventory mismatch, estimated/unverified word boundaries, transcript disagreements, Latin-script tokens, insufficient sessions and user-attested-only rights. The hardened checker has not yet been rerun against the real Library ZIP; the recorded figures are from the initial independent archive audit.
