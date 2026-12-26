@@ -36,6 +36,6 @@
 ## 2026-12-26 — Candidate reassessment and offline WAV diagnostics PR preparation
 - Branch: feat/offline-audio-diagnostics-and-model-reassessment-20261226.
 - Base: main at merged PR #2 commit a87c3835dbadd09585254088903571b0ae5ade78.
-- Added current official model-candidate reassessment, DEC-008, 12-case Hindi text corpus, standard-library WAV diagnostics, GUI action and six unit tests.
+- Added current official model-candidate reassessment, DEC-008, 12-case Hindi text corpus, standard-library WAV diagnostics, local corpus runner, GUI actions and 11 new unit tests.
 - PR and CI status will be recorded after opening and verification.
 - No other MARK repository was touched; private ASSET-007 data remained outside GitHub.
