@@ -4,8 +4,10 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
 **Snapshot:** 2026-12-26  
-**Audited source commit:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
-**Latest source CI:** GitHub Actions run #119 — Python 3.10: **168/168 PASS**; Python 3.12: **168/168 PASS**.
+**Latest main commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged)  
+**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**. Editable package installation and compile also passed.
+
+**Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
 
 ## Current truthful status
 
