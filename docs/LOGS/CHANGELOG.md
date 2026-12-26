@@ -220,6 +220,10 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Added fake-synthesizer tests for local WAV packaging, checksum/permission rejection and supported control boundaries.
 - No ASSET-007 checkpoint, private recordings, permission evidence or generated speech is included. Real model inference remains blocked.
 
+
+## 2026-12-26 — Backend merged and CI stabilized
+
+Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manifest helper, permission template and offline Hindi text-to-WAV CLI. Fixed post-merge duplicate validation blocks and the malformed Rasa held-out dataset test assertion; compileall now covers standalone scripts as well as package/tests. Final main CI run #115 passed on Python 3.10 and 3.12 with 162/162 tests. This verifies software contracts only; no real ASSET-007 checkpoint or genuine WAV exists yet.
 ## 2026-12-26 — Hindi-only VITS training transcript normalization
 
 - Added a dependency-free training-text normalizer so the Rasa importer writes spoken-form Hindi, not raw numeric notation, into VITS metadata.
