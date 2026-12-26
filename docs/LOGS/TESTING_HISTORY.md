@@ -234,3 +234,10 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compile source/tests and dependency-free contract tests both SUCCESS.
 - PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14.
 - This verifies the model-neutral interface and test doubles only. Real model synthesis, real streaming audio, first-audio hardware latency, model artifact hashing by a concrete adapter, ASSET-007 listening and Android inference remain NOT TESTED/BLOCKED.
+
+
+## 2026-12-26 — Main-branch post-merge verification
+
+- GitHub Actions push run #61 on merge commit `d06778b83f18a13fa363511749688a1cce98bb37`: SUCCESS.
+- Python 3.10 and Python 3.12: compile source/tests and dependency-free contract tests both SUCCESS.
+- This confirms the merged model-neutral inference contract on main. It does not test a real model/provider or claim generated speech.
