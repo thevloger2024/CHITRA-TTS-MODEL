@@ -35,5 +35,7 @@
 
 ## Prototype
 - ../prototype/python/README.md — isolated desktop prototype setup and test commands
+- ../prototype/python/tester_app.py — minimal Windows ASSET-007 test GUI
+- ../prototype/python/reference_audio.py — private reference clip trim/resample helper
 - ../prototype/python/chitra_tts/ — provider contract, fail-closed facade and IndicF5 adapter
 - ../.github/workflows/python-tests.yml — dependency-free CI contract tests
