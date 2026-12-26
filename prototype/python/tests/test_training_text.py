@@ -42,3 +42,6 @@ class HindiTrainingTextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_single_word_hindi_response_is_valid_for_training(self):
+        self.assertEqual(normalize_hindi_training_text("हाँ"), "हाँ")
