@@ -4,7 +4,7 @@
 **Audit date:** 2026-12-26  
 
 
-## Latest authoritative snapshot — current main after PR #75 (2026-12-26)
+## Latest verified source/runtime snapshot — post PR #72 (docs reconciled in PR #76, 2026-12-26)
 
 - **Main baseline at start of this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75; 130 tracked files).
 - **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72, negative INR precision correction).
