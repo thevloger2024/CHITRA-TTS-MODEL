@@ -10,6 +10,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import re
 import stat
 import wave
@@ -55,6 +56,7 @@ def _read_checksums(raw: bytes, files: dict[str, zipfile.ZipInfo], zf: zipfile.Z
     except UnicodeDecodeError as exc:
         raise Asset007ArchiveError("SHA256SUMS_R5.txt UTF-8 नहीं है।") from exc
     expected: dict[str, str] = {}
+    seen_folded: set[str] = set()
     for line_no, raw_line in enumerate(lines, 1):
         line = raw_line.strip()
         if not line or line.startswith("#"):
@@ -64,8 +66,10 @@ def _read_checksums(raw: bytes, files: dict[str, zipfile.ZipInfo], zf: zipfile.Z
             raise Asset007ArchiveError("SHA256SUMS_R5.txt की line " + str(line_no) + " गलत format में है।")
         digest, relative = match.groups()
         normalized = _safe_path(relative).as_posix()
-        if normalized in expected:
-            raise Asset007ArchiveError("SHA256SUMS_R5.txt में duplicate path मिला।")
+        folded = normalized.casefold()
+        if folded in seen_folded:
+            raise Asset007ArchiveError("SHA256SUMS_R5.txt में case-insensitive duplicate path मिला।")
+        seen_folded.add(folded)
         expected[normalized] = digest.lower()
 
     archive_paths = {
@@ -87,10 +91,9 @@ def _read_checksums(raw: bytes, files: dict[str, zipfile.ZipInfo], zf: zipfile.Z
     return {
         "status": "PASS" if ok else "FAIL",
         "entries_checked": checked,
-        "archive_files_without_checksum": missing,
-        "checksum_paths_not_in_archive": extra,
+        "archive_files_without_checksum_count": len(missing),
+        "checksum_paths_not_in_archive_count": len(extra),
         "hash_mismatch_count": len(mismatches),
-        "hash_mismatch_files": mismatches,
     }
 
 
@@ -116,40 +119,71 @@ def _wav_info(raw: bytes) -> dict[str, Any]:
 
 
 def _word_alignment_info(raw: bytes, manifest: dict[str, Any]) -> dict[str, int]:
-    counts = {"rows": 0, "verified": 0, "time_errors": 0, "segment_errors": 0, "index_errors": 0}
-    try:
-        rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
-    except (UnicodeDecodeError, csv.Error) as exc:
-        raise Asset007ArchiveError("Word timestamp CSV पढ़ी नहीं जा सकी।") from exc
-    counts["rows"] = len(rows)
-    bounds = {
-        str(item.get("segment_id")): (float(item.get("start_seconds", 0.0)), float(item.get("end_seconds", 0.0)))
-        for item in manifest.get("segments", [])
-        if isinstance(item, dict) and item.get("segment_id") is not None
+    counts = {
+        "rows": 0, "verified": 0, "time_errors": 0,
+        "segment_errors": 0, "index_errors": 0, "empty_word_labels": 0,
+        "segments_without_word_rows": 0,
     }
+    try:
+        reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+        required = {"segment_id", "word_index_in_segment", "word", "start_seconds_est", "end_seconds_est", "verified_word_boundary"}
+        if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+            raise Asset007ArchiveError("Word timestamp CSV में आवश्यक columns नहीं हैं।")
+        rows = list(reader)
+    except Asset007ArchiveError:
+        raise
+    except (UnicodeDecodeError, csv.Error):
+        raise Asset007ArchiveError("Word timestamp CSV पढ़ी नहीं जा सकी।") from None
+    counts["rows"] = len(rows)
+    bounds: dict[str, tuple[float, float]] = {}
+    segments = manifest.get("segments")
+    if not isinstance(segments, list):
+        counts["segment_errors"] += 1
+        segments = []
+    for item in segments:
+        if not isinstance(item, dict) or not isinstance(item.get("segment_id"), str):
+            counts["segment_errors"] += 1
+            continue
+        try:
+            start_bound = float(item.get("start_seconds"))
+            end_bound = float(item.get("end_seconds"))
+            segment_id = item["segment_id"].strip()
+            if not segment_id or segment_id in bounds or not (math.isfinite(start_bound) and math.isfinite(end_bound) and 0 <= start_bound < end_bound):
+                raise ValueError
+            bounds[segment_id] = (start_bound, end_bound)
+        except (TypeError, ValueError, OverflowError):
+            counts["segment_errors"] += 1
     indexes: dict[str, list[int]] = {}
     for row in rows:
-        counts["verified"] += int(str(row.get("verified_word_boundary", "")).strip().casefold() in {"true", "1", "yes"})
-        segment_id = str(row.get("segment_id", ""))
+        flag = str(row.get("verified_word_boundary", "")).strip().casefold()
+        counts["verified"] += int(flag in {"true", "1", "yes"})
+        word = row.get("word")
+        if not isinstance(word, str) or not word.strip():
+            counts["empty_word_labels"] += 1
+        segment_id = str(row.get("segment_id", "")).strip()
+        if not segment_id:
+            counts["segment_errors"] += 1
         try:
             index = int(row.get("word_index_in_segment", ""))
             start = float(row.get("start_seconds_est", ""))
             end = float(row.get("end_seconds_est", ""))
-            if index <= 0 or not (0 <= start < end):
+            if index <= 0 or not (math.isfinite(start) and math.isfinite(end) and 0 <= start < end):
                 counts["time_errors"] += 1
-            indexes.setdefault(segment_id, []).append(index)
+            if segment_id:
+                indexes.setdefault(segment_id, []).append(index)
             segment_bounds = bounds.get(segment_id)
             if segment_bounds is None or start < segment_bounds[0] - 0.05 or end > segment_bounds[1] + 0.05:
                 counts["segment_errors"] += 1
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             counts["time_errors"] += 1
     for values in indexes.values():
         if values != list(range(1, len(values) + 1)):
             counts["index_errors"] += 1
+    counts["segments_without_word_rows"] = sum(1 for segment_id in bounds if segment_id not in indexes)
     return counts
 
 
-def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
+def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
     """Return a sanitized integrity/readiness report for a private ASSET-007 R5 ZIP."""
     from pathlib import Path
 
@@ -172,14 +206,27 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
 
         files: dict[str, zipfile.ZipInfo] = {}
         roots: set[str] = set()
+        seen_paths: set[str] = set()
         for item in infos:
-            if item.is_dir():
-                continue
-            safe = _safe_path(item.filename)
+            is_directory = item.is_dir()
+            raw_name = item.filename[:-1] if is_directory and item.filename.endswith("/") else item.filename
+            safe = _safe_path(raw_name)
+            folded_path = safe.as_posix().casefold()
+            if folded_path in seen_paths:
+                raise Asset007ArchiveError("ZIP में case-insensitive duplicate path मिला।")
+            seen_paths.add(folded_path)
             if item.flag_bits & 0x1:
                 raise Asset007ArchiveError("Encrypted ZIP entries स्वीकार नहीं हैं।")
-            if stat.S_ISLNK((item.external_attr >> 16) & 0xFFFF):
+            mode = (item.external_attr >> 16) & 0xFFFF
+            file_type = stat.S_IFMT(mode)
+            if stat.S_ISLNK(mode):
                 raise Asset007ArchiveError("ZIP में symbolic link स्वीकार नहीं है।")
+            if is_directory:
+                if file_type not in (0, stat.S_IFDIR):
+                    raise Asset007ArchiveError("ZIP directory entry का file type गलत है।")
+                continue
+            if file_type not in (0, stat.S_IFREG):
+                raise Asset007ArchiveError("ZIP में non-regular file स्वीकार नहीं है।")
             if item.filename in files:
                 raise Asset007ArchiveError("ZIP में duplicate file path मिला।")
             if len(safe.parts) < 2:
@@ -246,10 +293,10 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
             "unlisted_archive_file_count": len(unlisted),
             "size_mismatch_count": len(size_errors),
             "sha256_mismatch_count": len(hash_errors),
-            "declared_but_missing_files": missing,
-            "unlisted_archive_files": unlisted,
-            "size_mismatch_files": size_errors,
-            "sha256_mismatch_files": hash_errors,
+            "declared_but_missing_files_count": len(missing),
+            "unlisted_archive_files_count": len(unlisted),
+            "size_mismatch_files_count": len(size_errors),
+            "sha256_mismatch_files_count": len(hash_errors),
         }
 
         consent = _json(zf.read(consent_name), "consent declaration")
@@ -293,30 +340,73 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
                 word_stats = _word_alignment_info(zf.read(word_name), manifest)
 
         disagreement_count = 0
+        disagreement_review_error = False
         disagreement_name = root + "review/transcript_disagreement_review.csv"
-        if disagreement_name in files:
+        if disagreement_name not in files:
+            disagreement_review_error = True
+        else:
             try:
                 disagreement_count = len(list(csv.DictReader(io.StringIO(zf.read(disagreement_name).decode("utf-8-sig")))))
             except (UnicodeDecodeError, csv.Error):
-                disagreement_count = 0
+                disagreement_review_error = True
 
         latin_token_count = 0
+        transcript_error = False
+        transcript_empty = False
         transcript_file = transcript.get("file")
-        if isinstance(transcript_file, str):
+        if not isinstance(transcript_file, str):
+            transcript_error = True
+        else:
             transcript_name = root + _safe_path(transcript_file).as_posix()
-            if transcript_name in files:
+            if transcript_name not in files:
+                transcript_error = True
+            else:
                 try:
-                    latin_token_count = len(_LATIN_TOKEN.findall(zf.read(transcript_name).decode("utf-8-sig")))
+                    transcript_text = zf.read(transcript_name).decode("utf-8-sig")
+                    transcript_empty = not bool(transcript_text.strip())
+                    latin_token_count = len(_LATIN_TOKEN.findall(transcript_text))
                 except UnicodeDecodeError:
-                    latin_token_count = 0
+                    transcript_error = True
 
-        segments = manifest.get("segments") if isinstance(manifest.get("segments"), list) else []
-        segment_seconds = round(sum(float(item.get("duration_seconds", 0.0)) for item in segments if isinstance(item, dict)), 3)
-        phrase_reviewed = sum(1 for item in segments if isinstance(item, dict) and item.get("phrase_level_text_reviewed") is True)
-        segment_word_verified = sum(1 for item in segments if isinstance(item, dict) and item.get("word_level_alignment_verified") is True)
+        segment_items = manifest.get("segments")
+        segments = segment_items if isinstance(segment_items, list) else []
+        segment_metadata_error = not isinstance(segment_items, list) or not segments
+        segment_seconds = 0.0
+        phrase_reviewed = 0
+        segment_word_verified = 0
+        seen_segment_ids: set[str] = set()
+        for item in segments:
+            if not isinstance(item, dict):
+                segment_metadata_error = True
+                continue
+            segment_id = item.get("segment_id")
+            if not isinstance(segment_id, str) or not segment_id.strip() or segment_id.strip() in seen_segment_ids:
+                segment_metadata_error = True
+            else:
+                seen_segment_ids.add(segment_id.strip())
+            try:
+                duration = float(item.get("duration_seconds"))
+                start_value = float(item.get("start_seconds"))
+                end_value = float(item.get("end_seconds"))
+                if (
+                    not (math.isfinite(duration) and math.isfinite(start_value) and math.isfinite(end_value))
+                    or duration <= 0
+                    or start_value < 0
+                    or end_value <= start_value
+                    or abs((end_value - start_value) - duration) > 0.10
+                ):
+                    segment_metadata_error = True
+                else:
+                    segment_seconds += duration
+            except (TypeError, ValueError, OverflowError):
+                segment_metadata_error = True
+            phrase_reviewed += int(item.get("phrase_level_text_reviewed") is True)
+            segment_word_verified += int(item.get("word_level_alignment_verified") is True)
+        segment_seconds = round(segment_seconds, 3)
 
         wav_errors: list[str] = []
         wav_checked = 0
+        actual_audio_seconds = 0.0
         for item in segments:
             if not isinstance(item, dict) or not isinstance(item.get("audio_file"), str):
                 wav_errors.append("malformed_segment_audio_path")
@@ -328,8 +418,15 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
             try:
                 info = _wav_info(zf.read(wav_name))
                 wav_checked += 1
+                actual_audio_seconds += info["duration_seconds"]
                 if (info["sample_rate_hz"], info["channels"], info["sample_width_bytes"]) != (24_000, 1, 2):
                     wav_errors.append("segment_audio_format_mismatch")
+                try:
+                    declared_duration = float(item.get("duration_seconds"))
+                    if not math.isfinite(declared_duration) or abs(info["duration_seconds"] - declared_duration) > 0.05:
+                        wav_errors.append("segment_duration_mismatch")
+                except (TypeError, ValueError, OverflowError):
+                    wav_errors.append("segment_duration_metadata_invalid")
             except Asset007ArchiveError:
                 wav_errors.append("corrupt_segment_audio")
 
@@ -346,7 +443,10 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
             blockers.append("dataset_manifest_inventory_mismatch")
         if wav_errors:
             blockers.append("segment_wav_validation_failed")
-        if (consent.get("speaker_identity_independently_verified") is not True
+        if phrase_reviewed < len(segments):
+            blockers.append("phrase_level_transcript_review_incomplete")
+        if (consent.get("status") != "INDEPENDENTLY_VERIFIED"
+                or consent.get("speaker_identity_independently_verified") is not True
                 or consent.get("signed_consent_document_present") is not True):
             blockers.append("speaker_identity_or_signed_rights_evidence_missing")
         if speaker.get("permission_status") != "INDEPENDENTLY_VERIFIED" or speaker.get("permission_verified_independently") is not True:
@@ -354,37 +454,59 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
         if (consent.get("training_use_authorized") is not True
                 or consent.get("inference_use_authorized") is not True):
             blockers.append("training_and_inference_rights_not_explicitly_verified")
-        if (word_stats["rows"] == 0 or word_stats["verified"] < word_stats["rows"]
-                or segment_word_verified < len(segments)
-                or transcript.get("word_level_timestamps", "").startswith("NOT_CREATED")):
+        if (
+            word_stats["rows"] == 0
+            or word_stats["verified"] < word_stats["rows"]
+            or word_stats["empty_word_labels"] > 0
+            or word_stats["segments_without_word_rows"] > 0
+            or segment_word_verified < len(segments)
+            or not str(transcript.get("word_level_timestamps", "")).startswith("CREATED_AND_VERIFIED")
+        ):
             blockers.append("true_word_level_alignment_missing")
-        if any(word_stats[k] for k in ("time_errors", "segment_errors", "index_errors")):
+        if any(word_stats[k] for k in ("time_errors", "segment_errors", "index_errors", "empty_word_labels", "segments_without_word_rows")):
             blockers.append("word_timestamp_structure_invalid")
+        if disagreement_review_error:
+            blockers.append("transcript_disagreement_review_missing_or_unreadable")
         if disagreement_count:
             blockers.append("transcript_disagreement_review_pending")
+        if transcript_error or transcript_empty:
+            blockers.append("verified_transcript_file_missing_or_unreadable")
         if latin_token_count:
             blockers.append("latin_script_tokens_conflict_with_hindi_only_training_contract")
+        if segment_metadata_error:
+            blockers.append("segment_manifest_metadata_missing_or_invalid")
         if source_recording_count < _MIN_SPLIT_SESSIONS:
             blockers.append("too_few_recording_sessions_for_session_disjoint_splits")
         if not split_valid:
             blockers.append("session_disjoint_split_evidence_missing_or_invalid")
-        if "EXCLUDED" in str(manifest.get("dataset_split", {})):
-            blockers.append("train_validation_test_splits_quarantined")
-        if str(readiness.get("status", "")).startswith("QUARANTINED"):
-            blockers.append("manifest_marks_dataset_quarantined")
+        dataset_split = manifest.get("dataset_split")
+        assigned_splits = (
+            isinstance(dataset_split, dict)
+            and all(dataset_split.get(key) == "ASSIGNED" for key in ("training", "validation", "test"))
+        )
+        if not assigned_splits:
+            blockers.append("train_validation_test_splits_not_explicitly_assigned")
+        if readiness.get("status") != "READY":
+            blockers.append("manifest_training_readiness_not_explicitly_ready")
 
         return {
             "schema_version": 1,
             "dataset_id": "ASSET_007",
             "dataset_revision": "R5",
-            "archive_name": path.name,
             "archive_crc": "PASS",
             "archive_member_count": len(files),
             "archive_size_bytes": path.stat().st_size,
             "checksum_manifest": checksum_report,
             "dataset_manifest_inventory": inventory_report,
             "speaker": {
-                "permission_status": consent.get("status", "UNKNOWN"),
+                "permission_status": (
+                    consent.get("status")
+                    if consent.get("status") in {
+                        "INDEPENDENTLY_VERIFIED",
+                        "USER_ATTESTED_PERMISSION_RECORDED",
+                    }
+                    else "UNRECOGNIZED"
+                ),
                 "speaker_identity_independently_verified": consent.get("speaker_identity_independently_verified") is True,
                 "signed_consent_document_present": consent.get("signed_consent_document_present") is True,
             },
@@ -397,25 +519,53 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
                 "estimated_time_range_errors": word_stats["time_errors"],
                 "outside_segment_time_range_count": word_stats["segment_errors"],
                 "word_index_sequence_errors": word_stats["index_errors"],
+                "empty_word_labels": word_stats["empty_word_labels"],
+                "segments_without_word_rows": word_stats["segments_without_word_rows"],
                 "transcript_disagreement_rows": disagreement_count,
+                "transcript_file_error": transcript_error,
+                "transcript_file_empty": transcript_empty,
+                "disagreement_review_error": disagreement_review_error,
                 "latin_script_token_count": latin_token_count,
             },
             "recording": {
                 "source_recording_count": source_recording_count,
                 "session_split_evidence": "PASS" if split_valid else "MISSING_OR_INVALID",
                 "session_split_counts": split_counts,
-                "speech_segment_seconds": segment_seconds,
+                "speech_segment_seconds_declared": segment_seconds,
+                "speech_segment_seconds_measured_from_wavs": round(actual_audio_seconds, 3),
             },
             "audio": {
                 "segments_validated": wav_checked,
                 "segment_wav_errors": sorted(set(wav_errors)),
                 "training_resample_required_hz": 22_050,
-                "source_master_full_scale_samples": source_master.get("full_scale_samples") if isinstance(source_master, dict) else None,
+                "source_master_full_scale_samples": (
+                    source_master.get("full_scale_samples")
+                    if isinstance(source_master, dict)
+                    and isinstance(source_master.get("full_scale_samples"), int)
+                    and not isinstance(source_master.get("full_scale_samples"), bool)
+                    and source_master.get("full_scale_samples") >= 0
+                    else None
+                ),
             },
             "training_readiness": {
                 "ready": not blockers,
                 "status": "READY" if not blockers else "BLOCKED",
                 "blockers": sorted(set(blockers)),
             },
+            "training_authorized": False,
+            "training_authorization_note": "Archive preflight is not owner authorization to import data, train, adapt or publish a speaker model.",
+            "rights_human_review_required": True,
             "private_content_emitted": False,
         }
+
+
+def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
+    """Return a sanitized report; convert malformed ZIP/manifest failures to a closed error."""
+    try:
+        return _validate_asset007_r5_archive_impl(archive_path)
+    except Asset007ArchiveError:
+        raise
+    except (OSError, zipfile.BadZipFile, EOFError, RuntimeError, ValueError, TypeError, KeyError, IndexError, OverflowError):
+        raise Asset007ArchiveError(
+            "R5 archive metadata या payload malformed है; कोई private content जारी नहीं किया गया।"
+        ) from None
