@@ -4,17 +4,15 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
 **Snapshot:** 2026-12-26  
-**Audited source commit:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
-**Latest source CI:** GitHub Actions run #119 — Python 3.10: **168/168 PASS**; Python 3.12: **168/168 PASS**.
+**Latest main commit:** `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` (docs-only sync after PR #63)  
+**Latest source commit:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged)  
+**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**. Editable package installation and compile also passed.
+
+**Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
 
 ## Current truthful status
 
 - Hindi text normalization, diagnostic G2P, VoiceKit contracts, inference orchestration, prosody metadata, WAV diagnostics and private dataset helpers are implemented and covered by dependency-free tests.
-**Audited source commit:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`  
-**Latest source CI:** GitHub Actions run #123 — Python 3.10: **175/175 PASS**; Python 3.12: **175/175 PASS**
-
-## Current truthful status
-
 - The active synthesis runtime is **NONE**. There is no trained checkpoint and no genuine CHITRA speech WAV has been generated.
 - DEC-019 selects a local VITS-from-random-initialization training recipe for a Hindi-female-neutral baseline. This is a training recipe, not a trained model; a local Coqui VITS adapter now exists as software infrastructure, but the active synthesis runtime remains NONE until a permitted ASSET-007 model pack is supplied.
 - The gated AI4Bharat Rasa Hindi female-neutral audio has not been imported. The owner must accept the access conditions in their own Hugging Face account and authenticate locally before import.
