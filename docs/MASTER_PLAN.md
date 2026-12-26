@@ -359,3 +359,14 @@ PR #77 merged to main as b49141f38affafb10651197fc5977f928a6d3b4a. Post-merge CI
 ## 2026-12-27 execution reconciliation
 
 The repository implementation is ready for the next owner-gated execution stage, but the acoustic model is not trained. Sequence: (1) owner accepts Rasa dataset access and keeps the read token local; (2) install-test isolated Python 3.10/3.11 Coqui with matching PyTorch/TorchAudio; (3) import the full pinned Rasa subset privately and pass dataset/tokenizer validation; (4) run a real short Coqui stop/resume smoke test; (5) train/evaluate the separate Rasa baseline; (6) only after independent data/rights remediation, pursue ASSET-007 adaptation; (7) validate real offline WAV inference and human listening before Android work. No token, private recording, transcript, checkpoint or model weight may be pushed to Git.
+
+## 2026-12-27 — CHI-086 three-contributor coordination
+
+**State:** IMPLEMENTED as repository coordination documentation on branch `coordination/three-contributor-control-20261227`; awaiting PR review/merge. This task changes governance and handoff sequencing only. It does not change the Hindi-only TTS architecture, dataset/model selection, training authorization, runtime, voice rights or milestone acceptance criteria.
+
+- Shared channel: [GitHub issue #92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92).
+- Source of truth: `docs/COORDINATION/CONTRIBUTOR_ROSTER.md` and `docs/COORDINATION/WORKSTREAM_BOARD.md`.
+- Enforced protocol: claim unique task ID and exact paths before editing; one active owner per path; dedicated branches/PRs; progress/blocker/handoff comments; no simultaneous shared-log writes.
+- Observed PR history contains two distinct author logins (`thevloger2024`, `kgsvideo2025-star`). C3 is transparently the ChatGPT coordination role; no separate third GitHub login is invented.
+- Existing `fix/chi085-cpu-smoke-only-guard-20261227` branch points at the inspected main SHA. Its creator/scope are unconfirmed, so no other contributor may duplicate or touch it until registered.
+- Model execution remains gated exactly as before: owner-side Rasa access/import, isolated Coqui environment and real resume smoke, then separate baseline and ASSET-007 rights/data gates, real offline speech acceptance, and only then Android work.
