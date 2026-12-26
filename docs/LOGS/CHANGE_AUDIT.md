@@ -28,3 +28,9 @@
 
 ### Isolation
 Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was modified.
+
+
+## Follow-up evidence and source capture
+- Added the original TTS provider contract specification as a source snapshot.
+- Verified GitHub Actions run #2: compile and 24 unit tests pass on Python 3.10 and 3.12.
+- Recorded the first-run workflow matrix error and its correction; the initial failure is not hidden.

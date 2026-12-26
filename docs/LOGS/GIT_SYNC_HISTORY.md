@@ -6,7 +6,7 @@
 - Main project payload commit: 18efd50509edec51b85b2f9601e0d3a1871743a0 (53 project files added alongside the initial README).
 - Follow-up correction commit: 6dc2fb9097295ec7eb35931401f4886c12847820 (workflow expression and explicit local-runner permission/terms switches).
 - Project and test evidence sync commit: 3dabd6df06cacf2e082f004812b07c1f11382e7f.
-- Verification record commit: pending this update.
+- Verification record commit: 73ad205c78a9393efbe420d5151c6d0e6841df91 (Python 3.10/3.12 CI evidence recorded).
 - Main updates were fast-forward ref updates with expected-head checks; no force-push or destructive ref update was used.
 - Write method: GitHub repository write API.
 - Source: thevloger2024/JARVIS main; TTS-only research files and prototype source were read, copied/adapted and attributed.

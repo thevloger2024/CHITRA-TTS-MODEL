@@ -26,7 +26,8 @@
 │   ├── TREES/PROJECT_TREE.md
 │   ├── RESEARCH/
 │   │   ├── UPSTREAM_SOURCE_INDEX.md
-│   │   └── JARVIS_TTS_RESEARCH_2026/ (original eight-file snapshot)
+│   │   ├── JARVIS_TTS_RESEARCH_2026/ (original eight-file snapshot)
+│   │   └── JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md
 │   └── LOGS/
 │       ├── CHANGELOG.md
 │       ├── CHANGE_AUDIT.md

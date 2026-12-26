@@ -8,3 +8,6 @@
 - Added Python CI workflow.
 - No private media, reference transcript, key, model weights, generated audio or Android app code was added.
 - No new CHITRA model training/fine-tuning or real synthesis was performed as part of this bootstrap.
+
+- Added the original JARVIS language-neutral provider contract as an additional source snapshot.
+- Recorded successful CI evidence for the 24-test Python suite on both Python 3.10 and 3.12.

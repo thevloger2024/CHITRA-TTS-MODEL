@@ -22,3 +22,9 @@ The eight files are copied without technical-content edits to preserve the resea
 - No unrelated JARVIS Android, agent, memory, UI, database or workflow implementation was copied.
 - No private audio, transcript, embedding, encrypted voice file, unlock key, model weights or generated samples were copied.
 - JARVIS remains the upstream research/original integration project. This source index is not permission to modify it.
+
+
+## Additional provider specification
+- Source: voice-kit/PROVIDER_CONTRACT.md in MARK 37 JARVIS main.
+- Destination: docs/RESEARCH/JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md.
+- Copied as a source snapshot to preserve mandatory provider status, identity, offline-only and rights gates. CHITRA's active implementation namespace and files remain under prototype/python/chitra_tts/.
