@@ -161,3 +161,22 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.10: compile PASS; dependency-free unit tests PASS.
 - Python 3.12: compile PASS; dependency-free unit tests PASS.
 - These tests validate retained contracts/helpers and fake-backend evaluation paths only. They do not prove model inference, speech quality, speaker similarity, Android build or on-device TTS.
+
+## 2026-12-26 — Language frontend v1 tests added
+- Added test_language_frontend.py for script routing, Devanagari digits, Hindi/English numbers, Indian currency grouping, decimal and percent expansion, ISO date/time wording, symbol/punctuation preservation, Hindi IPA overrides/rules, English starter lexicon, custom lexicon entries and unknown-word fail-explicit behavior.
+- Local result: pending execution in the supported Python 3.10/3.12 CI matrix.
+- These are frontend unit tests only. They do not verify speech synthesis, pronunciation quality with native speakers, model compatibility, voice identity or Android support.
+
+## 2026-12-26 — Language frontend PR verification status
+- PR #8 head: 4abce973c424b60110b48e047dcc7d1c1ade5057.
+- GitHub Actions workflow-run query returned zero runs and commit check-runs returned zero; no CI PASS is recorded for this change.
+- A local clone/test attempt was blocked because this execution environment could not resolve github.com. Compilation and the new 14 frontend unit tests therefore remain pending.
+- This is not a synthesis test. No approved backend exists; real audio generation, language-quality review and Android validation remain blocked/planned.
+
+## CI verification completed — Language frontend v1 (2026-12-26)
+- Workflow run #28: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51960044243
+- Tested source commit: 0aeb34cced0c70e0cf3ef165f74c368f8bad32a1.
+- Python 3.10: compileall PASS; unittest PASS, 54 tests.
+- Python 3.12: compileall PASS; unittest PASS, 54 tests.
+- Both jobs and the complete workflow concluded SUCCESS. The 14 new language frontend tests passed on both versions.
+- This verifies Python source/contracts and deterministic frontend unit cases only. It does not establish native-speaker pronunciation quality, complete multilingual coverage, model compatibility, TTS inference, speaker similarity or Android support.

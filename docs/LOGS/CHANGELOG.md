@@ -87,3 +87,10 @@
 - PR #7 merged by squash as main commit `8e2229a765b4f232e3abd0c7859aaf9b613cdd40`.
 - Post-merge GitHub Actions run 51958744562 passed compile and dependency-free tests on Python 3.10 and 3.12.
 - The active model registry now contains no selected model. Historical research remains archived; no replacement candidate was added.
+
+## 2026-12-26 — Dependency-free language frontend v1 foundation
+- Added a model-agnostic language package for Unicode normalization, script-based locale routing, Hindi/English number wording, ISO date/time/currency/percent/symbol expansion and punctuation-preserving sentence segments.
+- Added Hindi Devanagari IPA starter rules and common-word overrides plus a limited English IPA lexicon with explicit unsupported-word reporting and local custom-lexicon registration.
+- Added unit tests and a language frontend guide.
+- No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
+- Implementation is partial; CI and native-language quality review are required before stronger support claims.

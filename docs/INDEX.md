@@ -52,3 +52,7 @@
 ## Native Android app handoff
 - ARCHITECTURE.md — Android layers, voice boundary, offline rules and mandatory Liquid Glass design.
 - GOOGLE_AI_STUDIO_MASTER_PROMPT.md — single prompt for a native Kotlin/Compose app shell with speech generation disabled until a future backend is approved.
+
+- LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
+- ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
+- ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests

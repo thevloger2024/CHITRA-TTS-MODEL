@@ -126,3 +126,23 @@
 - Generic provider contracts, fail-closed VoiceKit, local I/O, reference-audio helper, WAV diagnostics, Hindi corpus and fake-backend evaluation tests were retained.
 - Historical model research/source provenance remain archived; no replacement model was selected.
 - Only CHITRA-TTS-MODEL was changed. No other MARK repository was modified.
+
+## 2026-12-26 — Language frontend v1 feature branch
+- Target: thevloger2024/CHITRA-TTS-MODEL.
+- Base commit: 8e2229a765b4f232e3abd0c7859aaf9b613cdd40.
+- Feature branch: feat/language-frontend-v1.
+- Change: dependency-free, model-agnostic language normalization and partial G2P foundation plus documentation and tests.
+- Write method: GitHub Git database objects on a new feature branch; no main-branch write or force update.
+- CI and pull-request review status: pending.
+
+## 2026-12-26 — PR #8 synchronized with latest main
+- Feature commit: 4fe9557f44003ec5fcce382af9d86cc5377c5e27.
+- Preserved the four newer main-branch log updates by creating merge commit 4abce973c424b60110b48e047dcc7d1c1ade5057 with first parent main dbf9e53ae70481fba7e1ac3c366a0801fd4eedf5 and second parent the feature commit.
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
+- Current PR state: open, not merged; GitHub reports mergeable=true. Main has not been changed by this task.
+
+## 2026-12-26 — Language frontend CI verification and PR state
+- CI-tested source commit: 0aeb34cced0c70e0cf3ef165f74c368f8bad32a1.
+- GitHub Actions run #28 completed SUCCESS on Python 3.10 and 3.12; see TESTING_HISTORY.md.
+- Pull request #8 remains OPEN and unmerged. Current code change is available for review at https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
+- No direct write or merge to main was made for this task.

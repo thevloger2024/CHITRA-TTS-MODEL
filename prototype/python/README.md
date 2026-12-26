@@ -36,3 +36,19 @@ The helper does not overwrite the source or an existing output. Keep the source,
 ## Future backend boundary
 
 No provider implementation is currently bundled. A future backend must be separately approved, implement the VoiceBackend contract, enforce ASSET-007 identity and permission, report offline-only behavior, validate model/source provenance and pass actual offline inference/listening gates. Do not restore IndicF5 or automatically substitute another model.
+
+## Language frontend foundation
+
+The optional language frontend is model-independent and dependency-free:
+
+    from chitra_tts.language import LanguageFrontend
+    result = LanguageFrontend().process("नमस्ते! आज 26 दिसंबर 2026 है।", "hi-IN")
+    print(result.normalized.normalized_text)
+    print(result.phonemes.ipa_text)
+    print(result.phonemes.unsupported_tokens)
+
+Run its regression suite with the existing command:
+
+    PYTHONPATH=. python -m unittest discover -s tests -v
+
+The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
