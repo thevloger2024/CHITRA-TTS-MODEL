@@ -144,3 +144,13 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Updated evaluation runner to remove Hugging Face-specific offline environment setup; future backends must enforce their own offline-only contract and pass VoiceKit validation.
 - New GitHub Actions result: PENDING. Do not report this change as tested until both Python matrix jobs complete.
 - No model was downloaded and no speech synthesis was run.
+
+
+## 2026-12-26 — Owner-requested IndicF5 retirement PR verification
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/7.
+- GitHub Actions run 51958540971 tested commit `90ee2685a08c49fee5376811325853bff70164d9`.
+- Python 3.10: compile source/tests PASS; dependency-free contract/unit tests PASS.
+- Python 3.12: compile source/tests PASS; dependency-free contract/unit tests PASS.
+- The CI run covers the source deletion, retained contracts/utilities, generic local I/O helper, updated evaluation runner and corrected compile target paths.
+- Subsequent changes to the Python distribution name (restored to the pre-existing `chitra-tts-prototype` package identity) and Git sync documentation do not alter source/test logic; no Python code changed after the passing CI head.
+- No model download, real TTS inference, ASSET-007 listening, Android build/inference or APK test was performed.
