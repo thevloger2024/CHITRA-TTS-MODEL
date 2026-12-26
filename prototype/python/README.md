@@ -37,6 +37,9 @@ The helper does not overwrite the source or an existing output. Keep the source,
 
 No provider implementation is currently bundled. A future backend must be separately approved, implement the VoiceBackend contract, enforce ASSET-007 identity and permission, report offline-only behavior, validate model/source provenance and pass actual offline inference/listening gates. Do not restore IndicF5 or automatically substitute another model.
 
+## Private voice dataset preparation
+
+`chitra_tts/private_dataset.py` and `scripts/prepare_private_voice_dataset.py` prepare local VAD segments as mono 24 kHz PCM-16 clips, create a JSONL manifest and write an empty transcript template. Only entries marked `verified: true` in a local transcript JSON file are included as text. The output folder should be under the ignored `private_voice/` directory. This helper performs no ASR, training, adaptation, embedding generation or synthesis. See `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`.
 ## Language frontend foundation
 
 The optional language frontend is model-independent and dependency-free:

@@ -191,6 +191,13 @@ Primary first device: POCO M6 5G. Record actual Android version, available RAM/s
 - Build a debug APK only after real build/static checks. If the APK exceeds GitHub's ordinary single-file limit, use a Release asset or Actions artifact rather than forcing it into Git.
 - No public release until licence, provenance, privacy, security, offline and owner-acceptance gates pass.
 
+## Private voice dataset preparation boundary
+
+A separate local-only data-preparation utility accepts VAD segment manifests and uses user-installed FFmpeg to convert each clip to mono 24 kHz signed PCM-16 WAV. It writes a local JSONL manifest, SHA-256 hashes, a blank transcript template and metadata. Only human-checked transcript entries explicitly marked `verified: true` are included as text. It does not call ASR, synthesize, create embeddings, adapt or train a model.
+
+The first intake contains four coarse VAD windows (34.29 seconds total). VAD boundaries are not sentence boundaries; exact text and language remain pending. No split is assigned because a single short recording session cannot support leakage-safe train/validation/test evaluation. The data folder is ignored by Git; public commits contain generic code/tests/docs only. See `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`.
+
+Dataset preparation is not a TTS backend or model-selection decision. Training readiness remains false until exact transcripts are human-verified, a sufficiently varied permission-cleared corpus exists, leakage-safe session splits are defined, speaker rights are reviewed for the proposed use, and a separately approved local model candidate is selected.
 ## Language frontend foundation (2026-12-26)
 
 A reusable, dependency-free language frontend now sits before the provider boundary as an optional preparation component. It returns normalized text and IPA metadata separately. It must not rewrite the TTS request automatically or pass IPA to a future model unless that model explicitly documents and passes tests for phoneme input. The current frontend implements basic Hindi/English normalization, script-based mixed-token routing and partial G2P; see LANGUAGE_FRONTEND.md for exact support and limitations. No TTS backend is currently approved, so synthesis remains unavailable.

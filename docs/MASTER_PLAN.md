@@ -76,6 +76,10 @@ CHITRA is not complete merely because an app builds or a provider interface exis
 ### Google AI Studio handoff
 Use Google AI Studio Build mode only as a code-generation/build environment. Do not upload private ASSET-007 audio or transcript. App inference must remain local/offline and disabled until the future backend approval gate is met.
 
+## M1.5 — Private voice dataset curation foundation
+Implement a local-only intake helper that converts VAD segments into the current mono 24 kHz PCM-16 working format, records a local manifest and emits a human transcript template. Keep all media, exact transcripts and private hashes outside Git. The first pilot is four VAD windows totaling 34.29 seconds; it is unannotated, has no train/validation/test split and is not training-ready. Do not run ASR, adaptation or training automatically.
+
+Exit: local manifest/audio integrity checks pass; human transcripts, additional permission-cleared sessions, speaker-rights review and a future separately approved model remain independent gates.
 ## 2026-12-26 — M5 language frontend foundation update
 
 A dependency-free, model-agnostic frontend has been added under prototype/python/chitra_tts/language. It provides Unicode normalization, conservative script detection, basic Hindi/English locale-aware number expansion, ISO date and clock-time expansion, common currency/percent/symbol handling, punctuation-preserving sentence segmentation, Hindi Devanagari IPA approximations, and a starter English pronunciation lexicon with explicit unknown-word reporting.
@@ -85,3 +89,9 @@ State: IMPLEMENTED in source; automated CI verification pending. This is a parti
 ## M5 frontend CI verification — 2026-12-26
 
 The first language frontend source batch passed GitHub Actions run #28: compile checks plus 54 unit tests on each of Python 3.10 and 3.12. This confirms the current dependency-free frontend and existing contract tests. M5 remains PARTIAL: full Hindi G2P, reviewed English pronunciation coverage, Romanized Hindi, additional locale packs and native-speaker evaluation are not complete. The repository still has no approved TTS backend, so no speech inference is claimed.
+
+## Transcript annotation and training gate update — 2026-12-26
+
+A provisional Hindi/Hinglish transcript draft has been retained in the owner's private dataset package from wording previously supplied in chat. No independent audio-to-text verification or forced alignment was performed; all four entries remain `verified: false`. The dataset helper now preserves unverified draft wording separately from the `text` field that is reserved for verified labels.
+
+The pilot remains 34.29 seconds across four coarse VAD windows from one session. It is not enough to start a meaningful TTS training/fine-tuning run, cannot be split session-safely, and lacks predeclared data acceptance thresholds and training-specific rights review. No model candidate is approved. TTS model training remains BLOCKED; do not run a random or placeholder trainer.

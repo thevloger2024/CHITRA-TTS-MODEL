@@ -25,6 +25,10 @@ Milestones are intentionally small. Do not skip a gate because a later phase is 
 
 Passing M7-A does not imply M7-B through M7-F passed. The app must never play another voice when the engine is blocked.
 
+## M1.5 — Private voice dataset preparation
+- State: IMPLEMENTED / TESTED locally for preparation; annotation and training BLOCKED.
+- Scope: convert VAD clips to 24 kHz mono PCM-16, emit a private manifest and human transcript template, and validate local files.
+- Exit gates still open: exact transcripts, broader permission-cleared recordings, session-aware split, speaker-rights review and approved offline model selection.
 ## 2026-12-26 — M5 language frontend progress
 
 M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now covers the first normalization and routing foundation plus test scaffolding. The acceptance gate is not yet passed: full Hindi schwa/lexicon coverage, English lexicon breadth, Romanized Hindi and additional locale packs still require work and reviewed evaluation data. No synthesis backend is selected or connected.

@@ -162,6 +162,14 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compile PASS; dependency-free unit tests PASS.
 - These tests validate retained contracts/helpers and fake-backend evaluation paths only. They do not prove model inference, speech quality, speaker similarity, Android build or on-device TTS.
 
+## 2026-12-26 — Private voice dataset helper
+- Environment: local Python 3.13.5 container runtime; FFmpeg available on PATH.
+- Command: `python -m unittest discover -s tests -p test_private_dataset.py -v`.
+- Result: PASS — 5 tests covering valid manifest ordering, path traversal rejection, duplicate segment rejection, human-verified transcript inclusion and unknown transcript rejection.
+- Command: `python -m compileall -q chitra_tts scripts tests`.
+- Result: PASS — changed Python source and tests compiled.
+- Local media smoke test: PASS — four VAD clips converted to mono 24 kHz signed PCM-16 WAV; total duration 34.29 seconds; output format validated; no clipping-threshold samples detected.
+- Full repository test suite and GitHub Actions: PENDING PR verification. No ASR, transcript accuracy, real model inference, training, speaker similarity or Android tests were performed.
 ## 2026-12-26 — Language frontend v1 tests added
 - Added test_language_frontend.py for script routing, Devanagari digits, Hindi/English numbers, Indian currency grouping, decimal and percent expansion, ISO date/time wording, symbol/punctuation preservation, Hindi IPA overrides/rules, English starter lexicon, custom lexicon entries and unknown-word fail-explicit behavior.
 - Local result: pending execution in the supported Python 3.10/3.12 CI matrix.
@@ -180,3 +188,9 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compileall PASS; unittest PASS, 54 tests.
 - Both jobs and the complete workflow concluded SUCCESS. The 14 new language frontend tests passed on both versions.
 - This verifies Python source/contracts and deterministic frontend unit cases only. It does not establish native-speaker pronunciation quality, complete multilingual coverage, model compatibility, TTS inference, speaker similarity or Android support.
+
+## 2026-12-26 — Provisional transcript retention safety test
+- Added a test that an unverified owner-supplied draft is preserved in annotation metadata but omitted from the verified transcript map.
+- Local verification against the working patch: 6 focused private-dataset unit tests PASS; compileall PASS; local FFmpeg conversion generated four valid 24 kHz mono PCM-16 WAVs and retained all four draft entries as unverified.
+- GitHub Actions for the new PR head: pending at the time of this log entry. The CI result must be checked before marking the branch fully tested.
+- No acoustic transcript verification, real TTS inference, training/fine-tuning, speaker similarity or Android tests were performed.

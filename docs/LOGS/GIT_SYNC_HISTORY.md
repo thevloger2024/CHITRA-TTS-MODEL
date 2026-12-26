@@ -126,6 +126,15 @@
 - Generic provider contracts, fail-closed VoiceKit, local I/O, reference-audio helper, WAV diagnostics, Hindi corpus and fake-backend evaluation tests were retained.
 - Historical model research/source provenance remain archived; no replacement model was selected.
 - Only CHITRA-TTS-MODEL was changed. No other MARK repository was modified.
+## 2026-12-26 — Private voice dataset preparation PR #9
+- Target repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base main head at branch creation: `dbf9e53ae70481fba7e1ac3c366a0801fd4eedf5`.
+- Feature branch: `feat/private-voice-dataset-prep-20261226`.
+- Implementation commit: `67f59f5b01d1194385082b866fb51c931ebf209c`; newline-format correction commit: `3072c26240896ebc3883a5339f1af30ca3f7b509`; verification-log corrections followed on the same branch.
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/9 (OPEN, not merged).
+- Sync used normal sequential commits and non-force branch updates. No force-push or destructive ref update was used.
+- No private source/derived audio, exact transcript, dataset media, private audio hashes, embeddings, generated speech, credentials or model weights were committed. Those remain in the owner's local private dataset archive.
+- Local focused unit tests and compile checks passed; GitHub Actions verification is pending.
 
 ## 2026-12-26 — Language frontend v1 feature branch
 - Target: thevloger2024/CHITRA-TTS-MODEL.
@@ -146,3 +155,9 @@
 - GitHub Actions run #28 completed SUCCESS on Python 3.10 and 3.12; see TESTING_HISTORY.md.
 - Pull request #8 remains OPEN and unmerged. Current code change is available for review at https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
 - No direct write or merge to main was made for this task.
+
+## 2026-12-26 — PR #9 transcript draft follow-up
+- Follow-up changes stay on `feat/private-voice-dataset-prep-20261226` and the existing PR #9.
+- The four private transcript drafts remain in the owner's private package only; no exact transcript text or recording was added to Git.
+- Updated code preserves draft text independently of verified label text. Training remains blocked and no model was selected or trained.
+- GitHub Actions must be checked against the latest PR head before merge.
