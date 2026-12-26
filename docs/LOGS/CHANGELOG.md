@@ -438,3 +438,10 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Latest-main/PR/path checks are read-only GitHub coordination checks, not pulls. If main moves, contributors pause and coordinate instead of overwriting.
 - Shared issue #94 is the acknowledgement and handoff thread.
 - This policy is compatible with branch-only pushes and reviewed PR merges; it does not authorize bypassing review or owner approval.
+
+## 2026-12-27 — connected developer tool guidance
+
+- Documented the assistant workstream's correct use boundaries for GitHub, Context7, Replit and Coder.
+- Clarified that GitHub remains CHITRA's canonical source of truth; Replit is used only for a specifically resolved and owner-approved Replit App, Context7 for current technical documentation, and Coder's app-builder handoff is not a GitHub commit.
+- Recorded the no-pull / own-branch push policy in the shared issue #94 for contributor acknowledgement.
+- Tool availability is session/account-specific; no claim is made that all contributors have identical connections.
