@@ -14,6 +14,7 @@ class WindowsEntrypointContractTests(unittest.TestCase):
         self.assertIn("$PSScriptRoot", script)
         self.assertNotIn("ExecutionPolicy Bypass", script)
         self.assertNotIn("RunAs", script)
+        self.assertNotIn("$IsWindows", script)  # Windows PowerShell 5.1 compatibility
 
     def test_root_start_entrypoint_calls_existing_tester_launcher(self):
         script = (PROJECT_ROOT / "START-CHITRA-TEST.ps1").read_text(encoding="utf-8")
@@ -27,7 +28,7 @@ class WindowsEntrypointContractTests(unittest.TestCase):
         self.assertIn("$App", script)
         self.assertIn("Write-Warning", script)
         self.assertNotIn("$Reference", script)
-        self.assertNotIn("(Join-Path $Model", script)
+        self.assertIn("foreach ($Required in @($Python, $App))", script)
 
 
 if __name__ == "__main__":
