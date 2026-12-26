@@ -483,3 +483,20 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Synthetic regression tests cover boolean, fractional/string IDs, boolean/non-numeric/non-finite timing fields and invalid annotation IDs.
 - GitHub Actions run [#195](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004112150) passed editable install, compile and 264/264 dependency-free tests on Python 3.10 and 3.12.
 - C3 recorded the documentation handoff without editing C2's two code/test files. PR #99 remains open for owner review/approval; no private dataset, voice media or credentials were accessed or committed.
+## 2026-12-27 — CHI-087 / CHI-088 merged-state reconciliation
+
+- CHI-087 / PR #100 merged by the owner on 2026-12-26 at 20:35:48 UTC as `fbb9920497e89afd1abb588995c3f62e9d6b3f1f`.
+- CPU smoke uses a deterministic cap of 8 training and 2 validation samples; CUDA retains all loaded samples. Codex review of source commit `39891aa` found no major issues or unresolved findings.
+- PR #100 head CI #208 passed 265/265 tests on Python 3.10 and 3.12; merge CI #216 passed both matrix jobs.
+- CHI-088 / PR #99 merged by the owner on 2026-12-26 at 20:36:02 UTC as `a465d0de77f73218dbc3d2c37a1f00397463724c`; its CI #195 passed 264/264 on both Python versions and merge CI #217 passed.
+
+## 2026-12-27 — CHI-090 test-first merge and follow-up
+
+- PR #102 merged the regression tests first at main commit `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`. Main CI #218–#220 failed on eight new invalid-value subcases because the production validator was not yet included.
+- C2 opened follow-up PR #103 with the production `rasa_dataset.py` validator; Actions run #221 passed 269/269 tests on Python 3.10 and 3.12. PR #103 remains open for owner review/merge.
+- No CHI-090 code/test paths were edited by C3.
+
+## 2026-12-27 — CHI-091 coordination reconciliation
+
+- Reconciled current main head, completed PRs #100 and #99, and C2's active PR #103 in the coordination board, ownership registry, master plan and append-only logs.
+- CHI-091 is documentation-only and reserves six coordination/plan/log paths. It does not change TTS source, model, dataset, weights or runtime.
