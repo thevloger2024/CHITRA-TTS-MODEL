@@ -100,3 +100,11 @@ This is preprocessing code only. It does not change DEC-019 data-access, provena
 | Duplicate source-audio protection | Implemented in private Rasa importer | Tracks source split/filename and sample ID; prevents duplicate source samples and WAV overwrite |
 
 These are dataset preparation/integrity safeguards only. Gated Rasa import, VITS training, checkpoint creation and real speech generation remain blocked/not performed.
+
+## Rasa exact-audio deduplication — 2026-12-26
+
+| Component | State | Boundary |
+|---|---|---|
+| Exact WAV-content SHA-256 deduplication | IMPLEMENTED / TESTED | Importer rejects byte-identical audio; independent preflight validator rejects duplicates across rows/paths/splits, including held-out test |
+
+This is exact-byte identity only; near-duplicate audio similarity and speaker identity are not established. Rasa import and VITS training remain gated/not run; no checkpoint or real generated audio exists.
