@@ -347,3 +347,8 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Refreshed the project status snapshot, linked the tokenizer implementation/tests from the documentation index, and regenerated the tracked project tree from main (130 tracked files).
 - PR #67 merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - This was documentation-only; no implementation, dataset, voice asset, model artifact or runtime was changed.
+
+
+## 2026-12-26 — ASSET-007 R5 private archive preflight
+
+Added a local-only preflight that distinguishes archive CRC/SHA checks from manifest inventory completeness, segment WAV format, word-time integrity, Hindi-only transcript and permission/session-split readiness. The actual private R5 ZIP has valid CRC and 23/23 checksum entries but an inconsistent inventory: 28 declared paths, 22 archive data files, 15 missing paths, 9 unlisted files and one README size/SHA mismatch. The dataset remains blocked: only one source recording/34.29 seconds, estimated word times, transcript disagreements, Latin tokens and user-attested-only permission. No private media/transcripts were added and no training/speech generation was attempted.

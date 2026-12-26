@@ -489,3 +489,12 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - No source or test files changed in PR #67; the repository workflow does not trigger on docs-only changes because its path filters cover `prototype/python/**` and the workflow file.
 - Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
 - PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.
+
+
+## 2026-12-26 — ASSET-007 R5 archive preflight
+
+- Added chitra_tts.asset007_archive and scripts/validate_asset007_r5_archive.py. The tool opens the ZIP in place, checks CRC, SHA256 list coverage/hashes, exact package-inventory coverage, required segment WAV format, word-time structure and aggregate readiness gates. It never extracts, writes back, uploads or emits transcript/audio content.
+- Added synthetic ZIP tests for a valid package, checksum mismatch, declared-inventory mismatch, unsafe path rejection, private transcript redaction, overlapping session splits, user-attested-only permission and estimated/unverified word boundaries.
+- Local scratch verification: 8 tests passed on the validator implementation. The real private R5 audit is not a CI fixture and is not included in Git.
+- Actual R5 sanitized result: CRC PASS; 23/23 checksum entries PASS; inventory FAIL (28 declared, 22 archive data files, 15 missing, 9 unlisted, one present README size/SHA mismatch); four VAD WAVs technically PASS; 101 estimated word-time rows and zero verified boundaries; four transcript disagreement rows; 13 Latin tokens; one source recording/34.29 seconds; permission user-attested only; no session-disjoint split; training BLOCKED.
+- CI for this implementation branch must be checked before marking the new test suite as repository-tested. No real Coqui model, target checkpoint, training or synthesis is run by this validator.

@@ -652,3 +652,12 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Read-back checks confirmed the CHI-079 requirement row, tokenizer links and 130-file tree.
 - No source-code, private voice-data, dataset, checkpoint, model-weight or credential path was changed.
 - The PR was documentation-only. The Python workflow is path-filtered to `prototype/python/**` and its workflow file, so no new CI run was triggered for PR #67.
+
+
+## 2026-12-26 — ASSET-007 R5 archive inventory audit
+
+- Added a standard-library private ZIP preflight with path traversal/symlink/duplicate/size checks, CRC, SHA256 coverage, dataset inventory verification, VAD WAV format and training-readiness checks.
+- The report is aggregate/sanitized; no audio bytes, transcript words, permission evidence or private archive entered Git.
+- Actual R5 result: ZIP CRC PASS and all 23 listed SHA checks PASS, but manifest inventory FAIL (28 declared, 22 archive data files, 15 declared-but-missing, 9 unlisted, one present README size/SHA mismatch). Four VAD clips pass technical format checks.
+- Transcript/rights/data blockers remain: 101 estimated timestamps with zero verified boundaries, four disagreement rows, 13 Latin tokens, one source recording / 34.29 seconds, user-attested-only permission, and no session-disjoint split. Training remains BLOCKED.
+- Added synthetic test fixtures only; no real model training or speech generation was performed.

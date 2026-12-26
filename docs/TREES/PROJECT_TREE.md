@@ -149,3 +149,10 @@ prototype/python/training/requirements-training.txt
 - Latest main CI at tree capture: run #160 passed editable package install, compile and 214 tests on Python 3.10 and Python 3.12.
 - No trained ASSET-007 checkpoint or genuine CHITRA-generated WAV exists. The Rasa baseline has not been imported/trained and is not ASSET-007.
 - MARK 38 VAANI S2S is a separate repository and must not be merged into CHITRA.
+
+
+## ASSET-007 R5 archive preflight additions — 2026-12-26
+
+- prototype/python/chitra_tts/asset007_archive.py — local-only ZIP/checksum/inventory and training-readiness checks; sanitized aggregate report only.
+- prototype/python/scripts/validate_asset007_r5_archive.py — owner-run CLI; no extraction or upload.
+- prototype/python/tests/test_asset007_archive.py — synthetic fixture tests for valid package, hash/inventory failure, unsafe paths, session overlap, rights, estimated boundaries and report privacy.
