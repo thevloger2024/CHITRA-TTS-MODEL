@@ -2,6 +2,17 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Audit date:** 2026-12-26  
+
+
+## Latest authoritative snapshot — post CHI-079 (2026-12-26)
+
+- **Main commit:** `c53ae533357fba3dcb1f58119644bcf371412d00`.
+- **Latest post-merge source CI:** GitHub Actions run #158 — Python 3.10 and 3.12 both PASS; compile and editable package install passed; 210 tests on each interpreter.
+- **Inference consistency:** VoiceKit performs the canonical Hindi normalization/G2P pass once and passes `PreparedHindiRequest` to complete and optional stream providers. The Coqui VITS adapter itself remains complete-WAV only and does not implement streaming.
+- **CHI-079 complete:** Coqui 0.22.0 tokenizer preflight rejects OOV/missing/extra/duplicate vocabulary symbols, checks blank-token and token-ID bounds, suppresses third-party transcript output, and validates all three split metadata sets plus fixed smoke sentences before VITS construction. PR #62 merged as `e0e7e0a`; CI #157 and main CI #158 each passed 210 tests on Python 3.10/3.12.
+- **Evidence boundary:** tokenizer unit tests use a Coqui-compatible fake; the pinned Coqui tokenizer has not yet been run against the owner's gated local corpus. The Rasa corpus is not imported, training has not run, and no trained checkpoint or genuine CHITRA WAV exists.
+- **Next external gate:** owner accepts the Rasa dataset terms and authenticates locally, completes the private corpus import and rights checks, then runs the documented `--validate-tokenizer-only` command inside the separate Python 3.10/3.11 Coqui environment. This is a prerequisite, not authorization to train.
+
 **Source commit audited:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896` (main)  
 **CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
 **Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
