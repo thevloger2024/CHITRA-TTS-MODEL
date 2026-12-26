@@ -421,3 +421,12 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Recorded the distinction between passing software tests and unperformed acoustic model training.
 - Expanded Python CI path filters so README, governance and documentation changes on main also run the Python 3.10/3.12 contract matrix.
 - No model, dataset, private voice asset, credential, checkpoint or generated audio was added. No MARK 38 VAANI files were accessed or changed.
+
+## 2026-12-27 — CHI-085 contributor coordination charter
+
+- Added `docs/TEAM_COORDINATION.md` as the shared three-workstream charter for the owner, repository contributor and on-demand ChatGPT assistant workstream.
+- Created shared GitHub communication issue #94 for task claims, current status, blockers, handoffs and evidence.
+- Extended the development task ownership register with CHI-085 and explicit no-overlap/path-allowlist rules.
+- The repository's recent 100 commit records show two GitHub accounts; the third human contributor handle remains unconfirmed and is not guessed.
+- During the audit, the documentation path-filter change was found already merged to main by `kgsvideo2025-star` in commit `6e4501d1ff8297e118eef31769a649f491de2515`; no duplicate workflow edit was made.
+- No model, training, inference, dataset, private voice asset or other MARK repository was changed.
