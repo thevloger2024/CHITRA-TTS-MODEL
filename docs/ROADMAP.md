@@ -3,12 +3,12 @@
 **Snapshot:** 2026-12-26  
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
-**Latest source CI:** run #160 — Python 3.10: 214/214 PASS; Python 3.12: 214/214 PASS. Editable package install and compile steps also passed.
-Earlier source CI runs #119 and #123 are retained as historical milestones; the current evidence is run #160 above.
-**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — editable package installation and compile PASS; Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**.
-**Latest merged text improvement:** PR #63 — INR rupees/paise, leading-zero identifiers, zero-padded date/time normalization; text-only improvement, not an acoustic model milestone.
+**Current main documentation commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (PR #74 docs-only sync).  
+**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
+**Latest Hindi text fixes:** PR #63 (INR/paise, identifiers, dates/times) and PR #72 (one negative marker for high-precision negative INR). These are text-only improvements, not acoustic-model milestones.
 
-Earlier CI runs #119, #123 and #147 are historical milestones.
+Earlier CI runs #119, #123, #147, #158 and #160 are historical.
 
 | Milestone | Scope | Current state | Remaining acceptance gate |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Android direction is native Kotlin + Jetpack Compose with Liquid Glass only. Do 
 | Milestone | Scope | Current status | Remaining acceptance gate |
 |---|---|---|---|
 | M0 | Repository governance, provenance, privacy and CI | IMPLEMENTED | Preserve source history; keep private data and weights out of Git. |
-| M1 | Python contracts, Hindi frontend, audio helpers and fake-backend tests | TESTED | Main CI run #85 passed Python 3.10/3.12; user PC passed 133 tests on Python 3.12.10 before latest Rasa-validator changes. Re-run local tests after pulling the latest main. |
+| M1 | Python contracts, Hindi frontend, audio helpers and fake-backend tests | TESTED | Main CI run #163 passed 216/216 dependency-free tests on Python 3.10 and 3.12; real model/audio acceptance remains pending. |
 | M1.5 | Private local recording intake | IMPLEMENTED / PARTIAL | Prior pilot has four VAD windows totalling about 34.29 seconds from one session; transcript drafts are unverified and do not form a training corpus. |
 | M2 | First Hindi-female baseline recipe | RECIPE APPROVED; NOT TRAINED | VITS from random initialization, Coqui TTS 0.22.0 toolkit, gated Rasa Hindi-female neutral corpus. This selects a training route, not an inference backend. |
 | M3 | Gated data import and VITS training | BLOCKED | Owner must accept Rasa access terms, authenticate locally, complete pinned import, pass dataset integrity/transcript/rights/split review, install a separate compatible environment, and authorize a run. No checkpoint exists. |
@@ -110,3 +110,11 @@ Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalizati
 ## 2026-12-26 — Conversation/evidence traceability
 
 The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.
+
+
+## CHI-081 — Negative INR precision correctness
+
+- [x] Apply exactly one negative marker to INR values with more than two fractional digits.
+- [x] Preserve every fractional digit; regression cases: `₹-1.234` and `₹-0.005`.
+- [x] PR #72 merged; main CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
+- Scope: deterministic Hindi text normalization only; no acoustic-model change.
