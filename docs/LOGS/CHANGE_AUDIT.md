@@ -96,5 +96,6 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - No private voice media, transcript, embeddings, generated output WAV or credentials were committed.
 
 ### Verification boundary
-- CI for the six new WAV diagnostic tests is pending.
+- GitHub Actions run 51915406620: compile PASS; unittest PASS, 44 tests on both Python 3.10 and 3.12.
+- Added owner-facing testing runbook and blank listening scorecard; private completed notes must remain in ignored local output.
 - Actual Windows setup, model download, local inference, offline network-denial, exact reference transcript validation and target-speaker listening remain NOT TESTED.
