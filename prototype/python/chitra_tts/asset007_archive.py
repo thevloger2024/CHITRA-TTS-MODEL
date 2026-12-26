@@ -88,10 +88,9 @@ def _read_checksums(raw: bytes, files: dict[str, zipfile.ZipInfo], zf: zipfile.Z
     return {
         "status": "PASS" if ok else "FAIL",
         "entries_checked": checked,
-        "archive_files_without_checksum": missing,
-        "checksum_paths_not_in_archive": extra,
+        "archive_files_without_checksum_count": len(missing),
+        "checksum_paths_not_in_archive_count": len(extra),
         "hash_mismatch_count": len(mismatches),
-        "hash_mismatch_files": mismatches,
     }
 
 
@@ -289,10 +288,10 @@ def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
             "unlisted_archive_file_count": len(unlisted),
             "size_mismatch_count": len(size_errors),
             "sha256_mismatch_count": len(hash_errors),
-            "declared_but_missing_files": missing,
-            "unlisted_archive_files": unlisted,
-            "size_mismatch_files": size_errors,
-            "sha256_mismatch_files": hash_errors,
+            "declared_but_missing_files_count": len(missing),
+            "unlisted_archive_files_count": len(unlisted),
+            "size_mismatch_files_count": len(size_errors),
+            "sha256_mismatch_files_count": len(hash_errors),
         }
 
         consent = _json(zf.read(consent_name), "consent declaration")
@@ -487,14 +486,20 @@ def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
             "schema_version": 1,
             "dataset_id": "ASSET_007",
             "dataset_revision": "R5",
-            "archive_name": path.name,
             "archive_crc": "PASS",
             "archive_member_count": len(files),
             "archive_size_bytes": path.stat().st_size,
             "checksum_manifest": checksum_report,
             "dataset_manifest_inventory": inventory_report,
             "speaker": {
-                "permission_status": consent.get("status", "UNKNOWN"),
+                "permission_status": (
+                    consent.get("status")
+                    if consent.get("status") in {
+                        "INDEPENDENTLY_VERIFIED",
+                        "USER_ATTESTED_PERMISSION_RECORDED",
+                    }
+                    else "UNRECOGNIZED"
+                ),
                 "speaker_identity_independently_verified": consent.get("speaker_identity_independently_verified") is True,
                 "signed_consent_document_present": consent.get("signed_consent_document_present") is True,
             },
@@ -525,7 +530,14 @@ def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
                 "segments_validated": wav_checked,
                 "segment_wav_errors": sorted(set(wav_errors)),
                 "training_resample_required_hz": 22_050,
-                "source_master_full_scale_samples": source_master.get("full_scale_samples") if isinstance(source_master, dict) else None,
+                "source_master_full_scale_samples": (
+                    source_master.get("full_scale_samples")
+                    if isinstance(source_master, dict)
+                    and isinstance(source_master.get("full_scale_samples"), int)
+                    and not isinstance(source_master.get("full_scale_samples"), bool)
+                    and source_master.get("full_scale_samples") >= 0
+                    else None
+                ),
             },
             "training_readiness": {
                 "ready": not blockers,
