@@ -146,3 +146,15 @@ The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It r
 - [ ] Independently verify speaker identity and explicit training/inference rights.
 - [ ] Collect enough clean multi-session recordings and create a session-disjoint train/validation/test split.
 - [ ] Re-run the preflight and clear every blocker before target-speaker training/adaptation.
+
+
+## CHI-082 — R5 private archive integrity and readiness
+- [x] Add a local-only ZIP preflight command; it reads the ZIP in place and never extracts or uploads private content.
+- [x] Check ZIP CRC/SHA list, exact manifest inventory, segment WAV formats and durations, transcript/review files, word alignment structure, explicit rights fields and session-disjoint splits.
+- [x] Harden output to aggregate counts and blocker identifiers only; reject unsafe/case-insensitive duplicate paths and always report `training_authorized=false`.
+- [ ] Pass the hardened follow-up CI and rerun it on the real Library R5 archive.
+- [ ] Resolve 15 missing / 9 unlisted manifest paths and one size/hash mismatch.
+- [ ] Verify 101 word boundaries, resolve four transcript disagreement rows and remove/resolve 13 Latin-script tokens against source audio.
+- [ ] Obtain independent rights evidence and enough permission-cleared recording sessions for disjoint splits.
+- **Current result:** BLOCKED. CRC and 23/23 checksum list pass, but dataset inventory, transcripts, word-level verification, rights and split sufficiency do not. No training/import is authorized by the preflight.
+
