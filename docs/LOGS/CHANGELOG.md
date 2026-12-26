@@ -324,3 +324,11 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - PR #62 merged as `e0e7e0ab38e959d589652772757da2266e5b88ce`; CI #157 and post-merge main CI #158 passed 210 tests on Python 3.10 and Python 3.12.
 - CI used a Coqui-compatible fake tokenizer. No real Coqui/corpus preflight, Rasa import, model training, checkpoint or speech generation was performed.
 
+
+
+## 2026-12-26 — Current main snapshot after PR #63
+
+- PR #63 source merge: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; follow-up documentation-only main commit: `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
+- Latest source CI remains run #160 on `3faa75155e56763763ddb2fc9373e45d8de9fcdf`: 214/214 tests passed on Python 3.10 and 214/214 on Python 3.12; editable package installation and compile passed.
+- The docs-only main commit added CHI-079 to the canonical requirement register and refreshed the tracked repository tree; it did not change source code or trigger a new Python CI run.
+- No trained checkpoint, genuine generated audio or acoustic-quality result is claimed.
