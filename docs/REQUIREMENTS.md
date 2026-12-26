@@ -7,13 +7,13 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-001 | Maintain an independent MARK38 repository and preserve source provenance | IMPLEMENTED | Project registry, source index and change audit |
 | CHI-002 | Runtime TTS must operate locally without hosted inference | PLANNED | Airplane-mode cold-start and network-denial test |
 | CHI-003 | No hosted TTS API or silent cloud/system-voice fallback | IMPLEMENTED in adapter design | Provider/identity gate tests plus network trace |
-| CHI-004 | Preserve ASSET-007 identity; reject mismatched provider | IMPLEMENTED in prototype source | Provider contract tests |
-| CHI-005 | Keep private source audio, transcript, keys and generated private speech out of public Git | IMPLEMENTED as repository policy | Ignore rules and repository/artifact scan |
-| CHI-006 | Require explicit speaker permission and model licence acknowledgement | IMPLEMENTED in prototype gate | Negative tests; private provenance review before real run |
+| CHI-004 | Preserve ASSET-007 identity; reject mismatched provider | TESTED | Provider contract tests pass in GitHub Actions |
+| CHI-005 | Keep private source audio, transcript, keys and generated private speech out of public Git | IMPLEMENTED as repository policy | Ignore rules and repository/artifact scan still required |
+| CHI-006 | Require explicit speaker permission and model licence acknowledgement | TESTED | Negative permission/terms tests pass; private provenance review still required before real use |
 | CHI-007 | Evaluate IndicF5 as first Hindi reference-conditioning candidate | PLANNED / candidate only | Pinned revision, local inference and comparative report |
 | CHI-008 | Preserve research, architecture, risk, roadmap and test evidence | IMPLEMENTED | Imported JARVIS TTS research snapshot |
-| CHI-009 | Maintain reproducible Python prototype and dependency-free tests | IMPLEMENTED / CI pending | Compile and unittest workflow |
-| CHI-010 | Produce valid 24 kHz mono WAV from candidate inference | PLANNED | WAV header/metadata and listening check |
+| CHI-009 | Maintain reproducible Python prototype and dependency-free tests | TESTED | GitHub Actions run #2: 24/24 tests on Python 3.10 and 3.12; compile steps pass |
+| CHI-010 | Produce valid 24 kHz mono WAV from candidate inference | PLANNED | WAV metadata and listening check after real local inference |
 | CHI-011 | Measure Hindi intelligibility, pronunciation, naturalness and speaker similarity independently | PLANNED | Frozen corpus and predeclared listening protocol |
 | CHI-012 | Add Hindi normalization, G2P and pronunciation dictionary | PLANNED | Unit and regression corpus |
 | CHI-013 | Test long-form, chunk seams, cancellation, malformed audio and reliability | PLANNED | Stress and soak report |

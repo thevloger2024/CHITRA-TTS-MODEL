@@ -1,13 +1,27 @@
 # Testing History
 
-## 2026-12-26 — Bootstrap test plan
-- Python compile check: pending GitHub Actions execution.
-- Python unittest contract suite: pending GitHub Actions execution.
-- Actual IndicF5 inference: NOT RUN; model weights are not present.
-- ASSET-007 voice similarity: NOT TESTED.
-- Hindi quality/normalization corpus: NOT TESTED.
-- Offline network-denial inference: NOT TESTED.
-- Android export/runtime/build/device playback: NOT TESTED.
-- Private media/secret scan: ignore policy added; post-push repository review pending.
+## 2026-12-26 — First CI attempt and correction
+- Workflow run #1: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51905259112
+- Commit: 18efd50509edec51b85b2f9601e0d3a1871743a0.
+- Python 3.10 and 3.12 jobs both stopped in Set up Python; compile and unit-test steps were skipped.
+- Cause: malformed literal matrix-version expression in the initial workflow YAML.
+- Correction: commit 6dc2fb9097295ec7eb35931401f4886c12847820 fixed the Python matrix expression and tightened the Windows runner's explicit permission/terms switches.
 
-Never mark pending items as PASS. Append exact workflow URL, commit SHA, interpreter version, command and result after CI completes.
+## 2026-12-26 — Successful GitHub Actions verification
+- Workflow run #2: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51905332140
+- Tested commit: 6dc2fb9097295ec7eb35931401f4886c12847820.
+- Result: completed / success.
+- Python 3.10 job: compileall PASS; unittest PASS, 24 tests.
+- Python 3.12 job: compileall PASS; unittest PASS, 24 tests.
+- Total: 48 successful test executions across the two interpreter versions.
+- Covered contracts, fail-closed speaker-permission/model-terms gates, unavailable model/reference/transcript conditions, unsupported English request handling, local-only flags, WAV helper validation and provider identity/network/rights checks.
+
+## Not tested by this CI run
+- Actual IndicF5 inference or model download.
+- ASSET-007 voice similarity, intelligibility or naturalness.
+- End-to-end offline inference with OS networking disabled.
+- Hindi normalization/G2P acceptance corpus.
+- Android export/runtime/build/device playback.
+- Public repository secret/artifact scan beyond the committed ignore and policy rules.
+
+Do not interpret the contract-test pass as evidence of a trained CHITRA model, real speech synthesis, speaker similarity or Android readiness.

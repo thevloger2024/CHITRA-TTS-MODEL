@@ -2,10 +2,10 @@
 
 | Milestone | Scope | Exit gate | Current state |
 |---|---|---|---|
-| M0 | Repository bootstrap, imported research, governance, registries and CI | Clean tree, provenance and privacy boundary | IMPLEMENTED; CI pending |
-| M1 | Python contract and adapter source verification | Compile and unit tests pass in CI | IMPLEMENTED; CI pending |
+| M0 | Repository bootstrap, imported research, governance, registries and CI | Clean tree, provenance and privacy boundary | IMPLEMENTED; CI PASS |
+| M1 | Python contract and adapter source verification | Compile and unit tests pass in the supported matrix | TESTED; 24/24 tests pass on Python 3.10 and 3.12 |
 | M2 | Isolated IndicF5 environment and pinned model files | Dependency check, model hashes and licence review | PLANNED |
-| M3 | First local Hindi inference | Valid WAV generated while network disabled | BLOCKED pending local model/reference/transcript/permission |
+| M3 | First local Hindi inference | Valid WAV generated while network is disabled | BLOCKED pending local model/reference/transcript/permission |
 | M4 | Voice identity and Hindi speech quality | Predeclared listening and quality thresholds pass | PLANNED |
 | M5 | Hindi normalization, G2P and lexicon | Frozen pronunciation suite passes | PLANNED |
 | M6 | Long-form, streaming, cancellation and audio diagnostics | Robustness/error budget passes | PLANNED |
