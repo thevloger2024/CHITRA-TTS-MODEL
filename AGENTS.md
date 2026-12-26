@@ -34,3 +34,12 @@ Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED. Use BLOCKE
 3. Run compile, unit and relevant security/privacy checks.
 4. Check docs and registries agree with actual implementation.
 5. Use a normal fast-forward push; never force-push.
+
+## Android app and visual design guardrails
+- The owner-facing tester must be a native Android app in Kotlin + Jetpack Compose, not a web wrapper.
+- Liquid Glass is the sole approved UI direction: calm translucent glass surfaces, subtle blur, fine borders and restrained highlights. No futuristic, cyberpunk, HUD, holographic, neon or sci-fi styling.
+- Runtime speech synthesis remains entirely local/offline. Google AI Studio is a code-generation/build environment only; do not add Gemini API, hosted TTS, Firebase, cloud inference, telemetry or remote model downloads to the app.
+- ASSET-007 is the only target voice path. Never add a voice selector, Android system TTS, sample voices, Piper, Indic-Speak or another speaker fallback.
+- Do not claim Android inference until the complete selected model graph executes locally on a physical Android device in airplane mode and produces a reviewed sample.
+- Keep large upstream model weights and private voice material outside Git. The Android app may consume an explicit checksum-verified local model pack.
+- Do not commit an APK or mark the app complete unless the APK was actually built, installed and tested. Record binary size; use a Release/Actions artifact if GitHub normal file limits prevent storage.
