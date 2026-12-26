@@ -39,3 +39,13 @@ This register assigns bounded implementation work and records final PR/CI eviden
 7. Re-check main, open PRs and changed-file lists immediately before implementation and before PR creation. A newer main commit supersedes an old snapshot; preserve it rather than copying stale files.
 8. Do not represent a historical contributor focus as a current assignment. Contributor status must be confirmed by that contributor.
 9. See [TEAM_COORDINATION.md](../TEAM_COORDINATION.md) and [shared issue #94](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/94).
+
+## Strict no-pull / branch-push policy — all contributors
+
+- `git pull` and `git pull --rebase` are prohibited for CHITRA work.
+- Push commits only to the contributor's own isolated branch with `git push -u origin <own-branch>`.
+- Direct pushes to `main`, force-pushes, shared-branch rewrites and destructive resets are prohibited.
+- Check latest main, PRs and changed-file lists through GitHub before starting; this is a read-only coordination check, not a pull.
+- If main advances during work, stop and coordinate in issue #94. Do not pull or overwrite. Rebase/replay only your own work on a fresh branch from latest main after checking the diff, or ask the owner for a handoff.
+- Merge to main only by reviewed PR and owner approval.
+- Required acknowledgement: every contributor confirms the rule in [issue #94](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/94).
