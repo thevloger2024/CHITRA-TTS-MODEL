@@ -108,3 +108,31 @@ class RasaBaselineSynthesisTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_synthesizer_diagnostics_do_not_print_private_text(self):
+        import contextlib
+        import io
+        import sys
+
+        class PrintingSynthesizer(FakeSynthesizer):
+            def tts(self, *, text, split_sentences):
+                print(text)
+                print("model diagnostic", file=sys.stderr)
+                return [0.05, -0.05, 0.1, -0.1]
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "run"
+            root.mkdir()
+            self._make_run(root)
+            output = Path(folder) / "baseline.wav"
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                result = synthesize_rasa_baseline(
+                    root, "निजी मूल्यांकन वाक्य", output,
+                    synthesizer_factory=PrintingSynthesizer,
+                )
+            self.assertTrue(output.is_file())
+            self.assertEqual(result["voice_identity"], "Rasa baseline (not ASSET-007)")
+            self.assertNotIn("निजी मूल्यांकन वाक्य", stdout.getvalue())
+            self.assertNotIn("निजी मूल्यांकन वाक्य", stderr.getvalue())
+            self.assertNotIn("model diagnostic", stderr.getvalue())
