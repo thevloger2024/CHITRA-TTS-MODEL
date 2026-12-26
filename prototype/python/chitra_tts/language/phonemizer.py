@@ -290,7 +290,7 @@ class PhonemeGenerator:
                 status = "lexicon"
             else:
                 ipa = _hindi_ipa(normalized_token)
-                status = "grapheme_rule_approximation"
+                status = "rule_based_conservative"
                 used_rules = True
 
             if ipa:
