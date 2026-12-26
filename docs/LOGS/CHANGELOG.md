@@ -20,3 +20,12 @@
 - Added a Windows PowerShell launcher and six reference-helper tests.
 - The user's original OGG and derived private WAV are included only in a separate personal test ZIP; no private media or transcript is committed to GitHub.
 - Actual model setup/download, first inference and owner listening/voice-match approval remain pending.
+
+
+## 2026-12-26 — Windows tester startup reliability
+- Added root-level SETUP-CHITRA-TEST.ps1 and START-CHITRA-TEST.ps1 entrypoints so the setup and model-download sequence is discoverable from the extracted project root.
+- Added a visual Windows quick-start guide.
+- Changed the inner tester launcher to require only its Python environment and GUI source; missing model weights are shown as a warning and missing reference audio can be prepared from the GUI.
+- Added contract tests for entrypoint paths, Windows PowerShell 5.1 compatibility and no security-policy bypass.
+- No private media, transcript, generated WAV, model weights or credentials were added.
+- Actual Windows execution, model download and real inference remain unverified.
