@@ -82,3 +82,21 @@
 - ../prototype/python/scripts/train_hindi_female_vits.py — local VITS training from random initialization
 - ../prototype/python/scripts/generate_hindi_female_recording_script.py — vowel/consonant/matra/nukta/conjunct/barakhadi prompts
 - ../prototype/python/chitra_tts/language/hindi_inventory.py — Hindi grapheme inventory and coverage checks
+## Active Hindi language frontend
+- LANGUAGE_FRONTEND.md — Hindi-only frontend API, limitations and pronunciation acceptance gates.
+- ../prototype/python/chitra_tts/language/ — Hindi-only Devanagari normalization, registry and diagnostic IPA.
+- ../prototype/python/tests/test_language_frontend.py — Hindi normalization, numbers, punctuation, G2P and fail-closed unsupported-language tests.
+- ../prototype/python/tests/test_language_extended.py — Hindi schwa, conjunct, nukta, nasalization and scope regressions.
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — Hindi-only text development seed; not a gold standard.
+
+## Training host preflight
+- TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
+- ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
+- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools.
+- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa signal-analysis stack.
+- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard metrics.
+
+
+## Inference engine foundation
+- ../prototype/python/chitra_tts/inference.py — model-neutral complete-WAV and optional streaming orchestration, local runtime attestation and latency metrics; no model bundled
+- ../prototype/python/tests/test_inference_engine.py — fail-closed, WAV validation, streaming and lifecycle contract tests using test doubles only

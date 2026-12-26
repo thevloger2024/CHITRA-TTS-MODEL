@@ -115,3 +115,20 @@ The source repository is gated on Hugging Face. The owner must accept its access
 The Rasa speaker is a separate studio female voice, not ASSET-007. It is suitable for a Hindi-female baseline, not for claiming owner voice identity. ASSET-007 adaptation requires additional clean, verified recordings from the same female speaker and separate session-disjoint evaluation.
 
 State: training path IMPLEMENTED in a feature branch; source import BLOCKED pending gated access; checkpoint NOT TRAINED; real inference NOT AVAILABLE. No hosted TTS API is used.
+## 2026-12-26 — Owner scope correction: Hindi only
+
+The active CHITRA language frontend is **Hindi (hi-IN) only**, accepting Devanagari input. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred. The earlier English dictionary was limited and the Romanized-Hindi fallback was approximate; exposing them would risk unreliable pronunciation. The current source reports Latin-script tokens in Hindi text as unsupported rather than guessing. Devanagari is shared across languages, so script detection alone does not prove the language is Hindi.
+
+M5 now focuses on Hindi normalization, lexicon coverage, schwa behavior, conjuncts, nukta, nasalization, native-speaker review and held-out pronunciation evaluation. Fresh CI is required for this Hindi-only source state; previous multilingual v2 CI is historical and does not validate these changes.
+## 2026-12-26 — Model-neutral inference orchestration foundation
+
+Added a provider-neutral Python inference façade for request validation, complete WAV structural checks, synthesis/real-time-factor metrics, optional ordered PCM streaming, first-audio timing, local runtime attestation and load/unload/stop lifecycle hooks. Streaming is pull-based and opt-in; it never falls back to complete generation.
+
+The façade has no default provider and no model-specific dependency. It requires the existing ASSET-007 identity, offline-only status and rights-verification contract, plus a loaded runtime whose artifact manifest has a SHA-256 and whose adapter attests that all files were checked offline. The adapter—not the façade—must compute and verify those actual file hashes.
+
+State: source foundation IMPLEMENTED; CI verification pending. This is not a real TTS model and does not generate audio without an approved provider. M2 remains BLOCKED pending a separate written owner-approved model decision; M3 real local WAV inference remains BLOCKED until M2 passes.
+
+
+## Inference orchestration CI result — 2026-12-26
+
+GitHub Actions run #59 passed the compile and dependency-free contract-test jobs on Python 3.10 and Python 3.12 for PR #14. The model-neutral orchestration source is now TESTED. Actual speech generation, stream latency, provider artifact verification, ASSET-007 review and local-device inference remain BLOCKED until an approved real provider is implemented.

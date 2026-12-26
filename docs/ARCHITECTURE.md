@@ -224,3 +224,23 @@ The offline training preparation path is separate from the runtime VoiceKit boun
 6. Evaluate the test split and human-reviewed pronunciation before enabling any inference backend.
 
 Rasa uses a different studio female speaker from ASSET-007. It produces a Hindi-female baseline, not an owner voice clone. Target-speaker adaptation is separate and requires a larger, accurately transcribed ASSET-007 corpus. Audio, manifests, tokens and weights remain private and outside Git.
+## Active language scope correction — Hindi only (2026-12-26)
+
+The current active language frontend is Hindi (India, hi-IN) with Devanagari input only. Previous v2 Romanized-Hindi, Hinglish, English, Marathi, Bengali and Tamil starter paths are historical/deferred, not active support. Their partial pronunciation coverage could produce unreliable readings, so they are not exposed in the current registry. Latin-script words embedded in Devanagari Hindi text are reported as unsupported instead of guessed. Devanagari is also used by languages such as Marathi, so script detection alone cannot prove that every Devanagari input is Hindi. The IPA output remains diagnostic metadata and is not fed into VoiceKit. No active TTS backend exists.
+## Model-neutral inference orchestration contract (2026-12-26)
+
+A dependency-free orchestration layer has been added at `prototype/python/chitra_tts/inference.py`. It sits above the existing fail-closed `VoiceKit` contract and accepts only an explicitly injected provider.
+
+- **Text input:** `InferenceRequest` carries text, supported locale tag, rate, pitch, output format, delivery mode and a request ID. Both complete and streaming paths validate the same text/control constraints.
+- **Complete audio:** `generate()` returns one PCM-16 WAV only after reopening it with the standard-library WAV reader and checking compression, frame count, sample rate and channel metadata. It reports synthesis duration, audio duration and real-time factor.
+- **Streaming audio:** `stream()` is an optional, pull-based interface over ordered raw PCM-16LE chunks. It checks sequence numbers, chunk size, frame alignment and stable format. The first chunk's elapsed time is the first-audio latency measurement. Pull-based iteration provides backpressure; a consumer must stop playback if an exception is raised.
+- **Low-latency policy:** streaming is explicit opt-in. It never silently falls back to full-WAV synthesis. Audio already played cannot be recalled if a later chunk fails.
+- **Local execution gate:** provider runtime attestation must state a pinned model ID/revision, runtime, device, loaded state, verified artifact manifest SHA-256 and no network requirement. The adapter must actually hash/check every required file before reporting `artifacts_verified=true`; the contract validates the attestation fields but does not hash model files itself.
+- **Lifecycle:** optional provider `load()` / `unload()` hooks manage only the injected local model. No download, provider selection, cloud endpoint, system-TTS path or alternate speaker is added.
+
+**State boundary:** the orchestration contracts and deterministic test doubles are IMPLEMENTED in source; verification is pending CI. There is still no approved provider, model checkpoint or real speech output in CHITRA. The interface does not unblock M2 model selection or M3 offline inference.
+
+
+## Inference engine CI verification update (2026-12-26)
+
+The model-neutral inference contract and its deterministic tests passed GitHub Actions run #59 on Python 3.10 and 3.12. Both compile and dependency-free test steps succeeded. This moves the orchestration source contract to TESTED. It does not test or verify a real synthesis backend, model-file hashing, real-time performance, ASSET-007 voice identity, device execution or Android playback; those gates remain blocked.

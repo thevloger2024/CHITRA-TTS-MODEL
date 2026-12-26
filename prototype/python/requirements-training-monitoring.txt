@@ -1,0 +1,2 @@
+# Optional local training metrics dashboard.
+tensorboard>=2.15

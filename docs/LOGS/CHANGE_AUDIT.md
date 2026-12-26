@@ -254,3 +254,42 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 
 ### Not completed
 - No Rasa audio downloaded; no dataset import verified; no training run or checkpoint; no synthesis or listening evaluation.
+## 2026-12-26 — Owner-requested Hindi-only language scope
+
+### Scope
+- Active language is Hindi (hi-IN), Devanagari input only.
+- Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred from the active runtime.
+- The reason is quality: the prior English dictionary was limited and Romanized-Hindi fallback was approximate. The owner requested Hindi as the sole required language, so incomplete optional packs were removed rather than advertised.
+### Source changes
+- Restricted normalization and language routing to Hindi.
+- Kept Hindi G2P lexicon/rule fallback; Latin-script tokens in mixed text are explicit unsupported tokens.
+- Removed Romanized-Hindi code/export and removed non-Hindi language registry entries.
+- Replaced multilingual test seeds with Hindi-only regression tests/corpus.
+### Verification boundary
+- The earlier v2 CI run verified the previous multilingual source only; it is not evidence for the current Hindi-only state.
+- Fresh CI is PENDING. Native Hindi pronunciation review and held-out accuracy measurement remain pending.
+- No model/backend, API, audio or private voice material was added.
+## 2026-12-26 — Model-neutral inference orchestration audit
+
+### Before
+- Existing VoiceKit accepted text and returned complete audio from an injected provider, with fail-closed identity/offline/rights checks.
+- It had no reusable streaming API, local model load/unload contract, first-audio timing field or synthesis real-time-factor report.
+- The active model registry contained no selected model or backend following IndicF5 retirement.
+
+### Added
+- A model-neutral `InferenceEngine` with strict request validation for text, locale, rate, pitch, format and mode.
+- Complete PCM-16 WAV structural validation before the artifact is returned.
+- Optional ordered PCM-16LE streaming, bounded chunk checks, stable-format enforcement, first-audio timing and stop-on-error; no silent stream-to-complete fallback.
+- Local runtime attestation requiring model ID/revision, runtime, device, loaded state, a 64-character artifact-manifest SHA-256 and no network requirement.
+- Unit tests that use clearly labelled fake providers only.
+
+### Boundaries
+- No model candidate, concrete provider adapter, model weight, new third-party dependency, remote service, system-TTS fallback, alternate speaker or cloud path was introduced.
+- The runtime attestation contract does not itself hash model files; any future adapter must perform and document the real checks before setting its verified flag.
+- Source is implemented; CI verification is pending. Real synthesis, real streaming, speaker similarity, measured performance and Android inference remain NOT TESTED/BLOCKED.
+- Only CHITRA-TTS-MODEL was changed; MARK 37 JARVIS and MARK 38 VAANI remain untouched.
+
+## 2026-12-26 — Optional dependency installability correction
+
+The owner's Windows Python 3.12 setup reported that its configured package source exposed no SciPy candidate. Official PyPI metadata confirms a Windows x86-64 CPython 3.12 wheel exists for SciPy 1.11.2; Python 3.12 incompatibility is therefore not established. The minimal tools profile is separated from optional SciPy/librosa audio analysis and TensorBoard monitoring. No package-source credentials were requested or exposed.
+

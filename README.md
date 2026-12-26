@@ -78,6 +78,14 @@ A provisional Hindi/Hinglish text draft from wording previously supplied by the 
 - Starter Marathi, Bengali and Tamil pronunciation packs and English starter routing are available as **partial text/IPA utilities only**.
 - These packs are not complete pronunciation systems and do not provide speech synthesis. Native-speaker review and held-out language-specific evaluation remain pending.
 - IPA remains diagnostic metadata and is not sent to a TTS backend.
+## Language frontend status — Hindi only
+
+- **Active language: Hindi (India), hi-IN, Devanagari input.**
+- Hindi normalization covers common numbers, dates, times, currency, symbols and punctuation. Hindi G2P uses curated word entries plus conservative grapheme rules and explicit uncertainty warnings.
+- Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred. The previous English dictionary was limited and Romanized-Hindi fallback was approximate, so these optional packs are not claimed as reliable.
+- A fresh Python 3.10/3.12 CI run is required for the Hindi-only source. Earlier multilingual v2 CI does not validate this scope change.
+- The frontend returns normalized text and diagnostic IPA only. No TTS backend is selected and no speech audio is synthesized.
+- Details: [Hindi Language Frontend](docs/LANGUAGE_FRONTEND.md).
 
 ## Training host preflight
 

@@ -178,3 +178,50 @@
 - Follow-up documentation, governance and CI changes are on the same feature branch.
 - No main-branch write or force-push. No private audio, transcript, Hugging Face token, dataset media or model checkpoint committed.
 - Rasa file import and VITS training are blocked/pending gated data acceptance; no inference or release claimed.
+## 2026-12-26 — Hindi-only language scope PR
+
+- Built on current main commit bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b to preserve the latest private-dataset and training-preflight work.
+- New branch: feat/hindi-only-language-scope-20261226.
+- Active language: Hindi hi-IN, Devanagari input only. Removed the active Romanized-Hindi module and disabled English, Hinglish, Marathi, Bengali and Tamil packs after identifying incomplete pronunciation/transliteration coverage.
+- Updated source, regression tests, Hindi-only pronunciation corpus, README, API guide, dependency registry, requirements, decision and history docs.
+- No force-push or direct main-branch write. Fresh Python 3.10/3.12 PR CI is required before this change is considered tested.
+## 2026-12-26 — Inference engine PR #14 and main synchronization
+
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14.
+- Feature branch: `feat/model-neutral-inference-engine-20261226`.
+- Initial implementation base: `a7825f4562c461e682b79dd721c62076c3b05d4d`.
+- PR was opened while main had advanced to `bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b`; branch synchronization preserves the newer main history and overlays only the inference-engine files and append-only documentation.
+- No merge to main, release or deployment was performed by this task. CI and final review remain separate acceptance gates.
+- Only CHITRA-TTS-MODEL is in scope; MARK 37 JARVIS and MARK 38 VAANI were not modified.
+
+
+## 2026-12-26 — PR #14 synchronized with main and CI verified
+
+- Branch: `feat/model-neutral-inference-engine-20261226`.
+- Synchronization commit: `33803f0e276317fe40e9fd3bf6cb1ee0adcbc9ba`, with current main as first parent and the inference feature branch as second parent.
+- PR #14: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14; branch is mergeable; PR remains open and has not been merged by this task.
+- GitHub Actions run #59 passed on Python 3.10 and 3.12.
+- This remains a model-neutral interface change; no provider or model weights were added.
+
+
+## 2026-12-26 — PR #14 merge completion
+
+- PR #14 (model-neutral inference engine): MERGED by squash after the PR became clean/mergeable.
+- Main-branch merge commit: `d06778b83f18a13fa363511749688a1cce98bb37`.
+- Validation: GitHub Actions run #59 passed Python 3.10 and 3.12 compile/test jobs on the unchanged inference source.
+- The earlier PR #14 entry above records its status before merge; this entry supersedes the then-open state.
+- No TTS model, provider, weights, generated audio or private voice data was added. M2 model approval and M3 real inference remain BLOCKED.
+
+
+## 2026-12-26 — Main-branch post-merge CI confirmation
+
+GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce98bb37` completed successfully on Python 3.10 and Python 3.12. The inference engine remains an interface foundation only; real model inference is still blocked.
+
+## 2026-12-26 — Training package profile correction branch
+
+- Target: thevloger2024/CHITRA-TTS-MODEL only.
+- Branch: fix/training-package-profiles-20261226 from current main.
+- Split minimal preparation dependencies from optional SciPy/librosa audio analysis and TensorBoard monitoring after the owner's Windows pip report.
+- Added official PyPI index diagnostics; no TLS-verification bypass, secret or credential handling was introduced.
+- No model install, dataset transfer, training run or MARK 38 change occurred.
+

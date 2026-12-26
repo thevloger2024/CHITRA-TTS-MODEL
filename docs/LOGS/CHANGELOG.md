@@ -128,3 +128,27 @@
 - Added a Coqui TTS 0.22.0 VITS trainer that initializes from random weights and refuses incomplete/mismatched dataset imports.
 - Added training instructions and DEC-014. Raw corpus import and model training have NOT run: Rasa files are gated and require the owner's Hugging Face terms acceptance and local token.
 - Rasa voice is a separate studio speaker, not ASSET-007. No checkpoint, real inference or voice-identity match is claimed.
+## 2026-12-26 — Owner-requested Hindi-only language scope
+
+- Restricted the active CHITRA language registry and normalizer to Hindi (hi-IN), Devanagari input.
+- Removed the active Romanized-Hindi module and removed English, Hinglish, Marathi, Bengali and Tamil from runtime support.
+- Latin-script tokens embedded in Hindi text are reported as unsupported rather than guessed.
+- Replaced multilingual regression seeds with Hindi-only tests and a Hindi-only text pronunciation corpus.
+- Fresh CI is required; prior multilingual v2 CI remains historical evidence only.
+- No hosted API, TTS backend, model weights, private voice data or audio synthesis was added.
+## 2026-12-26 — Model-neutral inference engine foundation
+
+- Added `prototype/python/chitra_tts/inference.py` above the existing VoiceKit provider boundary.
+- Added complete PCM-16 WAV structural validation and synthesis/audio-duration/real-time-factor reporting.
+- Added optional pull-based PCM-16LE streaming contracts, sequence/frame/format/chunk-size checks, first-audio elapsed-time measurement and stop-on-error behavior.
+- Added explicit local runtime attestation and load/unload hooks; no download, provider selection, model dependency or fallback voice.
+- Added deterministic inference-engine tests with test doubles only; CI result pending at this log entry.
+- M2 model approval and M3 real local inference remain BLOCKED. No model weights, private audio/transcript, generated audio or credentials were added.
+
+## 2026-12-26 — Split optional training dependencies after Windows install report
+
+- Simplified requirements-training-tools.txt to NumPy, SoundFile, PyYAML, tqdm and psutil so basic preparation is not blocked by SciPy/librosa wheels.
+- Moved SciPy and librosa into requirements-training-audio.txt, and TensorBoard into requirements-training-monitoring.txt.
+- Added a PyPI index diagnostic and cautions against disabling TLS verification or sharing package-index credentials.
+- This is a dependency-profile/documentation correction; no PyTorch, CUDA, model, dataset or training loop was added.
+

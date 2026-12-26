@@ -39,3 +39,6 @@ No training job was started. The active model candidate remains **None**; IndicF
 | ASSET-007 | Owner's target speaker identity | Separate future adaptation; current 36.6-second reference is insufficient |
 
 The Rasa speaker is not ASSET-007. Never conflate the baseline voice with the target identity.
+## Inference façade note — 2026-12-26
+
+The new `InferenceEngine` is model-neutral orchestration code only. It is **not** a selected model, checkpoint, runtime or synthesis backend and does not change the active model selection above (None). An injected provider must pass the separate owner approval, licence/provenance, ASSET-007 rights, full local artifact verification and offline-runtime gates before it can be used. Test doubles are confined to unit tests.
