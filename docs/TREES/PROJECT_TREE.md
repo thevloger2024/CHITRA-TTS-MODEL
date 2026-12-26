@@ -1,7 +1,7 @@
 # CHITRA Repository Tree — Current Main
 
 Snapshot: 2026-12-26
-Main commit at tree capture: 3faa75155e56763763ddb2fc9373e45d8de9fcdf
+Main commit at tree capture: 93a886b750fd1a38ee825a5b397be1ade4563f58
 Tracked file blobs: 130. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
 
 ## Tracked paths
@@ -146,6 +146,6 @@ prototype/python/training/requirements-training.txt
 - CHI-079 tokenizer validation checks exact vocabulary membership, OOV state, explicit blank token and token IDs across train/validation/held-out test text and fixed Hindi smoke prompts before VITS model construction.
 - Inference reuses one PreparedHindiRequest across complete and provider-streaming interfaces; Coqui itself does not stream.
 - EthioDeploy service is health/status only; speech synthesis is unavailable.
-- Latest main CI at tree capture: run #160 passed editable package install, compile and 214 tests on Python 3.10 and Python 3.12.
+- Latest main CI at tree capture: run #163 passed editable package installation, compile and 216 tests on Python 3.10 and Python 3.12.
 - No trained ASSET-007 checkpoint or genuine CHITRA-generated WAV exists. The Rasa baseline has not been imported/trained and is not ASSET-007.
 - MARK 38 VAANI S2S is a separate repository and must not be merged into CHITRA.
