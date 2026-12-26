@@ -13,32 +13,24 @@ RUNTIME_VERSION = "0.22.0"
 
 
 def safe_file(root: Path, value: str) -> Path:
+    """Resolve a regular model-pack file without following links or escaping root."""
     if not isinstance(value, str) or not value or "\\" in value:
         raise SystemExit("Model file paths must be safe POSIX relative paths.")
     parts = value.split("/")
-    if any(part in ("", ".", "..") for part in parts) or (parts and ":" in parts[0]):
-        raise SystemExit("Model file paths must be safe POSIX relative paths.")
-    relative = PurePosixPath(value)
-    if relative.is_absolute():
-        raise SystemExit("Model file paths must be safe POSIX relative paths.")
-    path = root
-    for part in relative.parts:
-        path = path / part
-        if path.is_symlink():
-            raise SystemExit("Symlinked model files are not allowed: " + value)
-    if value.startswith("/") or any(part in ("", ".", "..") for part in value.split("/")):
+    if value.startswith("/") or any(part in ("", ".", "..") for part in parts):
         raise SystemExit("Model file paths must be safe relative paths.")
     relative = PurePosixPath(value)
     if relative.is_absolute() or (relative.parts and ":" in relative.parts[0]):
         raise SystemExit("Model file paths must be safe relative paths.")
+
     try:
         root = root.expanduser().resolve(strict=True)
-        path = root
+        candidate = root
         for part in relative.parts:
-            path = path / part
-            if path.is_symlink():
+            candidate = candidate / part
+            if candidate.is_symlink():
                 raise SystemExit("Symlinked model files are not allowed: " + value)
-        resolved = path.resolve(strict=True)
+        resolved = candidate.resolve(strict=True)
         resolved.relative_to(root)
     except SystemExit:
         raise
@@ -47,6 +39,8 @@ def safe_file(root: Path, value: str) -> Path:
     if not resolved.is_file():
         raise SystemExit("Expected a regular file: " + value)
     return resolved
+
+
 def digest(path: Path) -> str:
     hasher = hashlib.sha256()
     with path.open("rb") as stream:

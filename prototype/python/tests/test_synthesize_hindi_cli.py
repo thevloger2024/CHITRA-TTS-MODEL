@@ -5,8 +5,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-
 SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -41,6 +39,11 @@ class HindiSynthesisCliTests(unittest.TestCase):
             unsafe_path = "subfolder" + chr(92) + "checkpoint.pth"
             with self.assertRaises(SystemExit):
                 safe_file(Path(folder), unsafe_path)
+
+    def test_model_pack_rejects_parent_traversal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(SystemExit):
+                safe_file(Path(folder), "../outside.pth")
 
     def test_rejects_non_wav_output(self):
         with tempfile.TemporaryDirectory() as folder:

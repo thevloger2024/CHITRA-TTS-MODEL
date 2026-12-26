@@ -34,16 +34,15 @@ _SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 
 def _safe_relative_path(value: object, field_name: str) -> PurePosixPath:
+    """Accept only safe POSIX relative paths inside the private model pack."""
     if not isinstance(value, str) or not value or "\\" in value:
-        raise VoiceUnavailableError(f"{field_name} must be a safe relative path.")
         raise VoiceUnavailableError(f"{field_name} must be a safe POSIX relative path.")
-    if value.startswith("/") or any(part in ("", ".", "..") for part in value.split("/")):
+    parts = value.split("/")
+    if value.startswith("/") or any(part in ("", ".", "..") for part in parts):
         raise VoiceUnavailableError(f"{field_name} contains an unsafe path.")
     path = PurePosixPath(value)
-    if path.is_absolute():
+    if path.is_absolute() or (path.parts and ":" in path.parts[0]):
         raise VoiceUnavailableError(f"{field_name} contains an unsafe path.")
-    if path.parts and ":" in path.parts[0]:
-        raise VoiceUnavailableError(f"{field_name} cannot contain a drive-qualified path.")
     return path
 
 
