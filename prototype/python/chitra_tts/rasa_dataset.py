@@ -138,7 +138,7 @@ def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any
     if summary.get("complete_import") is not True:
         raise RasaDatasetValidationError("Dataset import partial/incomplete है; training रोक दी गई.")
     if summary.get("test_split_used_for_training") is not False:
-        raise RasaDatasetValidationError("Held-out test split cannot be used for training (test split training में उपयोग नहीं हो सकता).")
+        raise RasaDatasetValidationError("held-out test split cannot be used for training (test split training में उपयोग नहीं हो सकता).")
 
     metadata = {split: _metadata(root / f"metadata_{split}.csv", split) for split in SPLITS}
     manifest_path = root / "manifest.jsonl"
