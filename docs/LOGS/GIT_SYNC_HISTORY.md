@@ -309,3 +309,4 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Added normalized spoken-Hindi enforcement to dataset preflight and duplicate-source/audio-ID protection to the private corpus importer; removed unreachable duplicate errors and added regression tests.
 - PR #40: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/40.
 - CI status was not yet available at this log entry. No gated data download, training run, checkpoint, generated audio, secret or private speaker material was used. MARK 38 VAANI was not touched.
+- GitHub Actions run #51972113491 passed on Python 3.10 and 3.12, including compileall and the complete dependency-free test suite.
