@@ -404,7 +404,7 @@ class InferenceEngine:
     def plan_prosody(self, request: InferenceRequest) -> ProsodyPlan:
         """Return Hindi prosody metadata without generating or playing audio."""
         self._validate_request(request)
-        prepared = self._prepare_hindi_text(request)
+        prepared, _ = self._prepare_hindi_request(request)
         return plan_prosody(
             prepared.normalized_text, rate=request.rate, pitch=request.pitch,
             settings=request.prosody,
