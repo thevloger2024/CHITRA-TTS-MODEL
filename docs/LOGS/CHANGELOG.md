@@ -520,4 +520,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Exact scope is six coordination/registry/master-plan/audit-log files; no Python source or test paths changed.
 - PR #105 is intentionally draft because main still has the eight CHI-090 test-first failures until C2's green PR #103 is merged. No test workflow was scheduled for this docs-only PR head; no test-pass claim is made.
 - The PR body records the merge state of PR #100/#99 and the separate C2 CHI-090/#103 and CHI-091/#104 workstreams.
+## 2026-12-27 — CHI-092 authoritative current-state addendum
+
+- Added the same dated execution snapshot to README, project status, roadmap and requirements, so the old run #181 reference is clearly labelled as the last successful pre-CHI-090 baseline, not latest main.
+- Current main is `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`; main run #220 fails eight CHI-090 strict-count regression cases.
+- C2 PR #103 own run #221 passed 269/269 on Python 3.10 and 3.12 but remains unmerged. C2 PR #104 run #224 passed install, compile and its two privacy tests on both versions; its full suite inherits the eight main CHI-090 failures.
+- CHI-087 / PR #100 and CHI-088 / PR #99 are merged. The acoustic model/vocoder remains NOT IMPLEMENTED; no corpus import, training/checkpoint, loaded runtime or genuine WAV exists.
+- PR #105 now carries ten docs-only files; prior snapshots and append-only history were preserved.
 
