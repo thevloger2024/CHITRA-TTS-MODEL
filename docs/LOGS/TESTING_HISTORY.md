@@ -110,3 +110,13 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Added two backend tests for manifest-required fail-closed state and modified-weight rejection before model load.
 - Added four Windows contract tests for x64/tool/disk preflight, model revision/size/hash manifest, environment freeze and GUI transcript invalidation.
 - CI result: pending; no real IndicF5 download or inference was performed in CI.
+
+## 2026-12-26 — Latest main CI recheck before Android handoff
+- GitHub Actions run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51928457255.
+- Both Python 3.10 and Python 3.12 workflow jobs completed successfully; compile and dependency-free contract-test steps passed.
+- This is Python source/contract evidence only. It does not test real IndicF5 inference, ASSET-007 similarity, Android export, Kotlin/Gradle, APK installation or mobile offline operation.
+
+## 2026-12-26 — Android handoff planning only
+- No Android source/build/test was run during the architecture and prompt documentation update.
+- No APK, ONNX/LiteRT/ExecuTorch export, model pack or device inference result was generated.
+- Android acceptance remains NOT TESTED; M7-A through M7-F must be evidenced separately.
