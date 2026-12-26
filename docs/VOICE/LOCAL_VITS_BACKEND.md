@@ -1,26 +1,21 @@
 # CHITRA Local VITS Backend
 
-Date: 2026-12-26  
-Project: MARK 39 — CHITRA TTS MODEL  
-State: **Adapter implemented; real model execution blocked pending an approved ASSET-007 pack**
+**Project:** MARK 39 — CHITRA TTS MODEL  
+**State:** Adapter, model-pack helper and CLI implemented; real ASSET-007 inference remains BLOCKED.
 
-## Scope
+## What exists
 
-The Python package now includes a local Coqui TTS 0.22.0 VITS adapter behind the existing InferenceEngine. The adapter loads a supplied local checkpoint and config only. It does not select a hosted service, download a model or substitute another speaker.
+- `prototype/python/chitra_tts/backends/coqui_vits.py`: optional local Coqui TTS 0.22.0 adapter.
+- `prototype/python/scripts/create_local_vits_model_pack.py`: creates local metadata and SHA-256 manifest around an existing checkpoint/config/permission declaration. It does not train, download or create model weights.
+- `prototype/python/templates/voice-permission.template.json`: permission declaration template; all permission values default to false.
+- `prototype/python/scripts/synthesize_hindi.py`: local Hindi WAV CLI.
+- Fake-synthesizer tests verify the provider contract and test-only WAV packaging.
 
-The accepted model pack must be:
-- VITS, trained from random initialization under the approved CHITRA recipe;
-- Hindi only (hi-IN);
-- Devanagari character input with use_phonemes=false;
-- target voice identity ASSET-007;
-- Coqui TTS runtime 0.22.0;
-- mono PCM-16 WAV at the sample rate declared in the VITS config.
+The code does not constitute a trained checkpoint. No ASSET-007 VITS model pack is present, the Coqui runtime has not been installation-tested on the owner PC, and no genuine CHITRA-generated WAV exists.
 
-CHITRA's IPA/G2P output is diagnostic metadata. It is not the conditioning input to this character-based VITS recipe.
+## Accepted model pack
 
-## Private model-pack layout
-
-Keep this folder outside Git and under owner-controlled private storage:
+Keep the pack outside Git in owner-controlled private storage:
 
 ~~~text
 ASSET-007-vits/
@@ -31,92 +26,63 @@ ASSET-007-vits/
 └── model-manifest.json
 ~~~
 
-The config and checkpoint must come from a separately authorized ASSET-007 training/adaptation run. The gated Rasa female-neutral baseline is a different speaker and is not accepted as ASSET-007.
+Requirements:
+- VITS, local checkpoint created by a separately authorized ASSET-007 training/adaptation process;
+- language hi-IN, Devanagari character input and `use_phonemes=false`;
+- voice identity declaration ASSET-007;
+- Coqui TTS 0.22.0;
+- WAV sample rate consistent with the VITS config;
+- model metadata revision exactly matches the artifact manifest revision;
+- manifest covers config, checkpoint, permission declaration and metadata, with sizes and SHA-256 values.
 
-## Permission declaration
+The Rasa female-neutral baseline is a different speaker and is not accepted as ASSET-007.
 
-Copy prototype/python/templates/voice-permission.template.json into the private model folder as voice-permission.json:
+## Permission declaration — important limitation
 
-~~~json
-{
-  "schema_version": 1,
-  "voice_asset_id": "ASSET-007",
-  "owner_attested": false,
-  "training_use_authorized": false,
-  "inference_use_authorized": false,
-  "evidence_sha256": ""
-}
-~~~
+The template includes:
+- `owner_attested`;
+- `training_use_authorized`;
+- `inference_use_authorized`;
+- a SHA-256 reference to private permission evidence.
 
-Set the three permission flags to true only after the specific ASSET-007 source recording's provenance and training/inference permissions are evidenced. The SHA-256 value references private permission evidence; the evidence itself must not be committed. A software flag cannot independently prove consent or legal rights.
+The adapter requires all flags to be true and the evidence hash to be a valid 64-character SHA-256 string. The software checks the declaration and its local manifest. **It cannot independently verify the underlying consent document, legal rights, speaker identity or that the checkpoint acoustically matches ASSET-007.** The owner must review and retain the private evidence; a boolean flag is not proof.
 
-## Create the local manifest
+## Create a local model pack
 
-After an approved ASSET-007 checkpoint exists and the permission declaration is complete, run:
+Only after an authorized ASSET-007 checkpoint, config and permission declaration already exist:
 
 ~~~powershell
 python scripts/create_local_vits_model_pack.py --model-dir "D:\private\chitra\ASSET-007-vits" --revision "asset007-vits-r1"
 ~~~
 
-The script does not download, copy or upload model files. It checks the VITS character-input config and writes metadata plus SHA-256/size entries for the config, checkpoint, permission declaration and metadata.
+The script uses local files only, rejects unsafe paths/symlinks and invalid permission/sample-rate metadata, and writes metadata/manifests through exclusive temporary files. It does not download, copy or upload weights.
 
-## Runtime API
+## Run local synthesis
 
-~~~python
-from pathlib import Path
-from chitra_tts import InferenceEngine, InferenceRequest
-from chitra_tts.backends import CoquiVitsBackend
-
-backend = CoquiVitsBackend(Path(r"D:\private\chitra\ASSET-007-vits"), device="cpu")
-engine = InferenceEngine(backend)
-engine.load()
-result = engine.generate(InferenceRequest("नमस्ते। आज हम हिन्दी में बात करेंगे।"))
-Path("output.wav").write_bytes(result.audio.data)
-engine.close()
-~~~
-
-The optional runtime is pinned to Coqui TTS 0.22.0. Use an isolated compatible Python environment (documented for Python 3.10/3.11) and install a matching PyTorch/TorchAudio build locally. CUDA is opt-in; requesting it does not silently fall back to CPU.
-
-## Supported and unsupported controls
-
-- Speech rate uses VITS duration scaling.
-- Comma/clause and sentence pauses are inserted as digital silence from the prosody plan.
-- Pitch shift is rejected; no pitch-conditioned VITS training or DSP pitch shift is implemented.
-- Non-neutral emotion is rejected; the initial approved recipe is neutral.
-- Breathing markers are rejected; the backend does not fabricate breaths.
-- This adapter does not implement streaming; no complete-WAV fallback is used for stream requests.
-
-## Verification and blocker status
-
-| Gate | State |
-|---|---|
-| Local provider implementation and lazy loader | Implemented |
-| Hindi-only / ASSET-007 / VITS / runtime metadata gates | Implemented |
-| Local permission and checksum validation | Implemented; contract tests added |
-| Real Coqui package and trained checkpoint execution | Not verified; no target model supplied |
-| ASSET-007 checkpoint and permission evidence | Not supplied; blocked |
-| Natural voice, pronunciation and target-speaker similarity | Not tested; no target-speaker model/sample |
-| Training readiness | Blocked; current private pilot is four segments / 34.29 seconds with unverified transcript drafts from one session |
-
-Backend software is not a trained model. The system must continue to return unavailable until a complete, permitted ASSET-007 pack is installed locally and successfully loaded.
-
-
-## Explicit limitations and verification boundary
-
-The adapter's contract tests use a generated in-memory waveform and test-only files. They verify orchestration, manifest rejection and PCM WAV packaging; they do **not** execute the Coqui runtime or prove the trained voice sounds natural or matches ASSET-007. Real inference remains blocked until the owner supplies a complete ASSET-007 model pack and local Coqui TTS 0.22.0/PyTorch environment.
-
-The VITS adapter uses Coqui's documented model duration scale for speed control and rejects pitch shift, non-neutral emotion and breathing markers rather than silently claiming those controls work.
-## CI verification update — 2026-12-26
-
-GitHub Actions run #88 compiled the package and tests on Python 3.10 and 3.12. All 9 tests in test_local_vits_backend.py passed in both matrix jobs, using a test-only fake synthesizer. The full suite ran 149 tests; 147 passed and two Rasa dataset-validator assertions failed on case-sensitive error-message wording. Overall CI is therefore FAIL pending that separate validation-message/test fix. This run does not import Coqui TTS, load real checkpoint weights or demonstrate natural speech.
-
-
-## Command-line use
-
-A convenience CLI is available at prototype/python/scripts/synthesize_hindi.py. Once the local pack and runtime have been prepared:
+Use a compatible isolated Python 3.10/3.11 runtime with Coqui TTS 0.22.0 and matching local PyTorch/TorchAudio installed:
 
 ~~~powershell
 python scripts/synthesize_hindi.py --model-dir "D:\private\chitra\ASSET-007-vits" --text-file "D:\private\chitra\input-hi.txt" --output "D:\private\chitra\output.wav" --device cpu --rate 1.0
 ~~~
 
-Use --text for short direct input or --text-file for a UTF-8 transcript. Output is exclusive-create: an existing file is never overwritten. Only local model files are loaded; absent permissions, weights or runtime cause an error.
+Use `--text` for direct input or `--text-file` for UTF-8 text. The CLI creates a new WAV and refuses to overwrite an existing output path. CUDA is explicit; it fails if CUDA is unavailable and does not silently fall back to CPU.
+
+## Current controls
+
+| Feature | Adapter state |
+|---|---|
+| Speech rate | Implemented through VITS duration scaling |
+| Pause placement | Inserts digital silence from the prosody plan |
+| Loudness | Applies gain from the plan |
+| Pitch shift | Unsupported; rejected |
+| Non-neutral emotion | Unsupported by the neutral checkpoint; rejected |
+| Breathing audio | Not synthesized; rejected |
+| Streaming | Not implemented; stream requests are not converted to complete-WAV output |
+
+The metadata planner is not proof that a sound is naturally expressive. Actual acoustic behavior requires a trained target checkpoint and listening review.
+
+## Test and runtime evidence
+
+Main GitHub Actions run #119 passed 168/168 dependency-free tests on Python 3.10 and 168/168 on Python 3.12. Tests include fake Coqui synthesizers and synthetic model-pack fixtures. They verify code contracts only; they do not import the real Coqui package, load trained weights, prove speaker identity, test offline network denial or demonstrate natural speech.
+
+The latest recorded owner-PC preflight reports Windows 11, Python 3.12.10 tools environment, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free space, no NVIDIA GPU/`nvidia-smi`, no PyTorch in the current venv and no CUDA. Coqui TTS 0.22.0 requires a separate Python 3.10/3.11 environment. Windows installation and CPU performance remain unverified.
