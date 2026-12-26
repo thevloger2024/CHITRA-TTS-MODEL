@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Compile source and tests
-        run: python -m compileall -q prototype/python/chitra_tts prototype/python/examples prototype/python/tests
+        run: python -m compileall -q prototype/python/chitra_tts prototype/python/examples prototype/python/tests prototype/python/tester_app.py prototype/python/reference_audio.py
       - name: Run dependency-free contract tests
         env:
           PYTHONPATH: prototype/python
