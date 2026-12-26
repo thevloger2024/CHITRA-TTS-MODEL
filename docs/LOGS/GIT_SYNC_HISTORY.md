@@ -146,3 +146,12 @@
 - GitHub Actions run #28 completed SUCCESS on Python 3.10 and 3.12; see TESTING_HISTORY.md.
 - Pull request #8 remains OPEN and unmerged. Current code change is available for review at https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
 - No direct write or merge to main was made for this task.
+## 2026-12-26 — Hindi-only CHITRA pipeline feature branch
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Base main commit: a7825f4562c461e682b79dd721c62076c3b05d4d.
+- Feature branch: feat/hindi-only-tts-pipeline-20261226.
+- Source commits: 1df79509a939bb1053f71e602b569fad5a1fa899; 6b450af9ab3fdc8ae13c9a5d7da7f1a216fc3163; e01e969bee523084e01981599070fdbbbd011ffd.
+- Documentation/blueprint commit: bc82329aece7bac2d35e7455c096d9ea3bd4e889.
+- Scope: strict Devanagari Hindi-only input, Hindi normalization and G2P, VoiceKit integration via PreparedHindiRequest, and in-house Hindi acoustic-model/vocoder blueprint.
+- No third-party checkpoint, model weights, training data, private voice material, hosted service or multilingual fallback added.
+- No main-branch write or force update. CI and PR review are pending.
