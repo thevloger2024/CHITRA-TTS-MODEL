@@ -88,9 +88,29 @@
 - Post-merge GitHub Actions run 51958744562 passed compile and dependency-free tests on Python 3.10 and 3.12.
 - The active model registry now contains no selected model. Historical research remains archived; no replacement candidate was added.
 
+## 2026-12-26 — Local-only private voice dataset preparation
+- Added a model-independent dataset helper and CLI to convert VAD segments to mono 24 kHz PCM-16 WAV and write a local JSONL manifest, audio hashes and a transcript template.
+- Added validation for segment IDs, duration ranges, manifest-relative file paths and explicitly human-verified transcript entries; added five focused unit tests.
+- Prepared a first private pilot locally: four VAD windows totaling 34.29 seconds plus a cleaned master. Exact transcripts remain pending; no split or training readiness is claimed.
+- Added privacy, annotation, data-sufficiency and permission gates to documentation and registries. Private media, exact transcript text and per-file hashes were not committed.
+- No ASR model, hosted API, TTS model, training/fine-tuning, speaker embedding or synthesis backend was added.
 ## 2026-12-26 — Dependency-free language frontend v1 foundation
 - Added a model-agnostic language package for Unicode normalization, script-based locale routing, Hindi/English number wording, ISO date/time/currency/percent/symbol expansion and punctuation-preserving sentence segments.
 - Added Hindi Devanagari IPA starter rules and common-word overrides plus a limited English IPA lexicon with explicit unsupported-word reporting and local custom-lexicon registration.
 - Added unit tests and a language frontend guide.
 - No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
 - Implementation is partial; CI and native-language quality review are required before stronger support claims.
+
+## 2026-12-26 — Provisional transcript retention and training-gate correction
+- Added the owner-supplied Hindi/Hinglish wording as a private provisional draft attached to the four VAD windows; it is not claimed to be acoustically verified.
+- Updated the local dataset helper to preserve unverified draft text separately from the verified `text` field; verified training labels remain blank until explicitly checked.
+- Added a focused unit test proving draft text is retained without being promoted to verified text.
+- Confirmed training readiness remains BLOCKED for the 34.29-second one-session pilot; no TTS training or fine-tuning was initiated and no model candidate was selected.
+
+## 2026-12-26 — Natural voice / prosody foundation
+
+- Added dependency-free ProsodySettings, pause/intonation planning, emotion metadata and optional breath-placement markers; preserved existing rate/pitch fields in VoiceRequest.
+- Added VoiceKit.plan_prosody() for metadata planning without requiring or activating a synthesis backend.
+- Added 11 focused tests and owner-facing natural-voice documentation.
+- No model, backend, runtime dependency, hosted API, voice sample, breathing audio or private voice data was added.
+- Actual acoustic naturalness, audible control effects and real breath generation remain BLOCKED pending a separately approved local backend and human listening review.

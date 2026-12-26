@@ -31,3 +31,18 @@ The generic `run_hindi_evaluation(voice)` function accepts an injected VoiceKit-
 
 ## Future inference gate
 Do not download or run a model until a separate candidate decision is approved and the implementation, licences, exact source revision, local runtime and rights gates are recorded. The future runbook must then specify exact commands, environment, output checks, offline verification and listening acceptance. Do not reuse the retired candidate-specific steps.
+
+## Private dataset preparation
+
+From `prototype/python`, with Python 3.10+ and a user-installed FFmpeg:
+
+~~~powershell
+python scripts/prepare_private_voice_dataset.py --segments-manifest "C:\\path\\to\\segments_manifest.json" --master-wav "C:\\path\\to\\cleaned_master.wav" --output-dir "private_voice\\asset007_dataset_<session>"
+python -m unittest discover -s tests -p test_private_dataset.py -v
+~~~
+
+The output directory must be new and should remain under the ignored `private_voice/` folder. Transcript JSON is optional and private; an entry is used only when `verified: true`. The helper does not run ASR or training. VAD clips remain unsplit and unannotated until human review. See `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`.
+
+## Prosody metadata tests
+
+The dependency-free suite includes test_prosody.py. Run the same full suite using the commands above. The prosody tests verify settings bounds, exact text preservation, punctuation-based intonation, pause planning/scaling, per-segment emotion metadata and optional breath-placement markers. These tests do not generate audio and do not prove audible naturalness, actual pause insertion, breathing, speaker similarity or model compatibility.

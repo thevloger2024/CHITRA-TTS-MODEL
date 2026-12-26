@@ -8,7 +8,7 @@
 | M3 | Controlled artifact acquisition and first offline Hindi inference | Valid local WAV generated with network disabled | BLOCKED until M2 approval |
 | M4 | ASSET-007 identity and Hindi speech-quality review | Frozen corpus, blind listening and separate speaker-similarity review | BLOCKED; no real synthesis samples |
 | M5 | Hindi normalization, G2P and lexicon | Frozen pronunciation suite passes | PLANNED |
-| M6 | Long-form robustness, cancellation and audio diagnostics | Reliability and quality error budget passes | PLANNED; generic WAV diagnostics implemented |
+| M6 | Long-form robustness, cancellation, audio diagnostics and prosody | Metadata planner tests pass; after backend approval, real audio quality/error budget passes | PARTIAL IMPLEMENTATION; deterministic pause/emotion/intonation planning added; audible quality remains BLOCKED |
 | M7 | Native Kotlin/Compose Android app and on-device local model runtime | Approved complete graph synthesizes with ASSET-007 in airplane mode on POCO M6 5G | BLOCKED pending M2–M4; Android source absent |
 | M8 | Optional speaker adaptation/custom training | Authorized data and held-out improvement proven | PLANNED; not started |
 | M9 | Model packaging, Hugging Face publication and downstream integration | Licence/security/provenance/release approval | PLANNED |
@@ -25,6 +25,10 @@ Milestones are intentionally small. Do not skip a gate because a later phase is 
 
 Passing M7-A does not imply M7-B through M7-F passed. The app must never play another voice when the engine is blocked.
 
+## M1.5 — Private voice dataset preparation
+- State: IMPLEMENTED / TESTED locally for preparation; annotation and training BLOCKED.
+- Scope: convert VAD clips to 24 kHz mono PCM-16, emit a private manifest and human transcript template, and validate local files.
+- Exit gates still open: exact transcripts, broader permission-cleared recordings, session-aware split, speaker-rights review and approved offline model selection.
 ## 2026-12-26 — M5 language frontend progress
 
 M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now covers the first normalization and routing foundation plus test scaffolding. The acceptance gate is not yet passed: full Hindi schwa/lexicon coverage, English lexicon breadth, Romanized Hindi and additional locale packs still require work and reviewed evaluation data. No synthesis backend is selected or connected.
@@ -32,3 +36,7 @@ M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now co
 ## 2026-12-26 — Language frontend CI result
 
 The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Actions run #28 passed compileall and 54/54 tests on Python 3.10 and 3.12. M5 remains PARTIAL IMPLEMENTATION because complete G2P, broader lexicons, Romanized Hindi, additional languages and native-speaker review have not passed their acceptance gates.
+
+## 2026-12-26 — Natural voice prosody foundation
+
+M6 now includes a dependency-free prosody settings contract and deterministic sentence-level metadata planner. Focused tests cover pauses, intonation, emotion overrides, loudness/rate/pitch metadata and optional breath markers. Actual audio modulation, breath sounds, model support and human-like quality remain blocked until an approved local backend is selected and evaluated.
