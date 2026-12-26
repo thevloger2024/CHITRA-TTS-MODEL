@@ -33,3 +33,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - FFmpeg integration check on the private 36.63 second source: a selected 8 second crop produced an 8.25 second, mono 24 kHz PCM_16 WAV with the 0.25 second tail pad.
 - The personal package also includes a ready 10 second prompt WAV derived from the supplied OGG.
 - Not tested: Windows GUI interaction, Python 3.10 dependency installation on the owner PC, 1.4 GiB model download, first IndicF5 inference, offline network trace, reference transcript correctness or voice similarity.
+
+
+## 2026-12-26 — PR #1 GitHub Actions verification
+- Run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51909559110
+- Python 3.10: compile PASS; unittest PASS, 30 tests.
+- Python 3.12: compile PASS; unittest PASS, 30 tests.
+- Added coverage includes reference-duration probing, reference-length bound, negative start rejection, source-duration boundary, overwrite protection and same-source/output protection.
+- These are source/contract/helper tests only. They do not perform IndicF5 inference or assert ASSET-007 speaker similarity.
