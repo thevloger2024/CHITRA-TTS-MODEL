@@ -48,5 +48,5 @@ Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED, plus BLOCK
 - Do not commit an APK or mark the app complete unless the APK was actually built, installed and tested. Record binary size; use a Release/Actions artifact if GitHub normal file limits prevent storage.
 
 
-## Hindi-female first model exception (DEC-014)
+## Hindi-female first model exception (DEC-019)
 The owner has approved a Hindi-only female neutral VITS training path from random initialization using the gated AI4Bharat Rasa Hindi corpus. This authorizes the recipe and private data importer only. The owner must accept Hugging Face dataset access conditions and authenticate locally. Do not claim a completed import or checkpoint until verified. Rasa's female speaker is not ASSET-007. Keep the target voice private and use a separate later adaptation stage.

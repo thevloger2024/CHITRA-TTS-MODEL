@@ -333,3 +333,11 @@ The owner's Windows Python 3.12 setup reported that its configured package sourc
 
 ### Verification boundary
 - This was a public documentation/source review only. No model download, hardware probe, code tests, inference, offline network-denial test, ASSET-007 conditioning or listening review was performed.
+
+
+## 2026-12-26 — Hindi-female training status reconciliation
+
+- Assigned the first Hindi-female VITS-from-scratch training recipe the unique decision ID DEC-019. Historical DEC-014 records remain reserved for private voice intake and model-neutral inference work.
+- Renumbered this feature's requirements to CHI-063–CHI-069 without rewriting the earlier requirement history.
+- Corrected the status wording: training recipe is implemented; gated Rasa audio import is blocked pending the owner's own acceptance/authentication; no checkpoint or deployable TTS backend exists.
+- Closed stale repair PR #20 because newer source repairs are already on main; did not merge the stale branch.

@@ -66,7 +66,7 @@ The active language registry exposes only hi-IN. Romanized Hindi, Hinglish, Engl
 - PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until a model candidate is approved and the host is inspected.
 
 
-## Optional Hindi-female training dependencies (DEC-014)
+## Optional Hindi-female training dependencies (DEC-019)
 
 | Package | Purpose | Use / constraint |
 |---|---|---|
