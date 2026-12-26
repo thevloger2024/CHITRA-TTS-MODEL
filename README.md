@@ -91,3 +91,8 @@ MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recor
 ## Conversation history and project archive
 
 The dated CHITRA conversation/evidence archive is indexed in [docs/CHAT_HISTORY](docs/CHAT_HISTORY/INDEX.md). It consolidates the available 2026-12-26 chat summaries, terminal-log evidence, research pointers, decisions, source-code map and next steps. It is not a full account-wide chat export; unavailable timestamps are marked as such. Private voice recordings, exact private transcripts, credentials, embeddings and model weights are excluded.
+
+
+## ASSET-007 private dataset audit
+
+CHITRA includes a local-only R5 archive preflight. It checks ZIP CRC, SHA-256 checksums, declared file inventory, WAV format and training-readiness gates without extracting or uploading private files. The current R5 archive is checksum-valid but has an inconsistent file inventory and remains training-blocked; see docs/VOICE/PRIVATE_DATASET_PREPARATION.md. This tool does not perform ASR/forced alignment, grant speaker rights, import data or train a model.
