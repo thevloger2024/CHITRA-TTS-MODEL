@@ -16,7 +16,7 @@ from typing import Any
 
 from .audio_diagnostics import analyze_wav
 from .contracts import VoiceRequest
-from .demo import enable_local_only_mode, write_wav_atomically
+from .local_io import write_wav_atomically
 from .kit import VoiceKit
 
 PYTHON_ROOT = Path(__file__).resolve().parents[1]
@@ -105,7 +105,6 @@ def run_hindi_evaluation(
     The result is a private local report. It does not grade pronunciation,
     naturalness, intelligibility, or similarity to the target speaker.
     """
-    enable_local_only_mode()
     status = voice.status()
     if not status.ready:
         raise RuntimeError(status.message or "Selected voice is not ready for evaluation.")

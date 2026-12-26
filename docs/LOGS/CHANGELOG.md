@@ -72,3 +72,13 @@
 - **Scope:** Documentation/identity only. No TTS source, model, reference media, dataset, private voice data, dependencies, runtime, CI workflow or release artifact changed.
 - **Verification:** Updated files are read back from the PR branch. Application tests/build and real TTS inference are NOT RUN; this documentation correction does not claim any runtime verification.
 - **Deployment:** None. No model or APK published.
+
+
+## 2026-12-26 — Owner-requested IndicF5 retirement from active CHITRA source
+- Retired the IndicF5 proof-of-concept from active CHITRA implementation; no replacement model was selected.
+- Removed the candidate-specific Python backend, pinned model-integrity helper, upstream setup/download scripts, synthesis example, Windows tester GUI, root-level setup/start entrypoints and tests tied to those paths.
+- Preserved generic provider contracts, fail-closed VoiceKit, local I/O helpers, reference-audio preparation/fingerprinting, WAV diagnostics, the text-only Hindi corpus and fake-backend evaluation tests.
+- Reworked current plans, architecture, registries, requirements, roadmap, Android handoff and owner testing documentation to show that no active model/backend exists and Generate must remain unavailable.
+- Preserved prior IndicF5 research, upstream provenance and earlier changelog/audit entries as historical records; added a clear archival notice to the reassessment.
+- No model weights, private voice material, generated speech or credentials were present in the tracked repository tree. No replacement backend, cloud service or alternate voice was added.
+- CI for this removal batch: pending at the time of this log entry; no real inference was run.

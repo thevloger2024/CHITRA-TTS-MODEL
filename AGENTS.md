@@ -4,29 +4,31 @@ Read README.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, docs/INDEX.md, docs/
 
 ## Repository boundary
 - Work only in thevloger2024/CHITRA-TTS-MODEL unless the owner explicitly authorizes another repository action.
-- MARK 37 JARVIS is the upstream source of imported TTS research and prototype code. It is not the workspace to modify during CHITRA work.
-- Do not read, write, merge, reset, force-push, rename or deploy any other MARK repository as part of CHITRA tasks.
-- Carry forward only TTS-specific research, contracts and prototype code. Do not import unrelated JARVIS systems, Android application code, memory, agents or assets.
+- MARK 37 JARVIS is the upstream source of historical TTS research and prototype provenance. It is not the workspace to modify during CHITRA work.
+- MARK 38 VAANI S2S MODEL is a separate project. Do not read, write, merge, reset, force-push, rename or deploy any other MARK repository as part of CHITRA tasks.
+- Carry forward only TTS-specific research, contracts and prototype utilities. Do not import unrelated JARVIS application, Android, memory, agent or asset systems.
 
 ## Preservation and change discipline
-- Preserve all existing files, completed work, requirements, decisions, research, assets, tests and history.
-- Never replace a completed implementation with a new scaffold. Make additive, minimal, reviewable changes.
-- Work one small milestone at a time. Do not claim the whole model is complete from a single prototype.
-- Every meaningful change must update the relevant plan, requirement, decision, registry, project tree, changelog, change audit, testing history and Git sync history in the same change set.
-- Keep one coherent PR for a logically complete batch; avoid unnecessary tiny PRs. Never bypass review or use force-push.
+- Preserve all existing requirements, decisions, research, assets, reusable utilities, tests and history unless the owner explicitly requests removal.
+- Never replace completed work with a scaffold. Make additive, minimal, reviewable changes.
+- Work one small milestone at a time. Do not claim a complete model from a contract or prototype.
+- Every meaningful change must update the relevant plan, requirements, decisions, registries, project tree, changelog, change audit, testing history and Git sync history in the same change set.
+- Keep one coherent PR for a logically complete batch; avoid unnecessary tiny PRs. Never bypass review or force-push.
 
 ## Model, voice and network rules
-- Inference must be local/offline after required artifacts have been deliberately obtained and verified.
-- No hosted TTS API, remote inference endpoint, cloud fallback, silent telemetry or hidden runtime download.
-- Never silently substitute Android system TTS, Piper Rohan or another speaker for ASSET-007.
-- The original reference is immutable. Only verified local working copies may be processed.
+- **No active synthesis backend or model candidate is currently selected.**
+- IndicF5 was retired from active CHITRA use on 2026-12-26. Do not restore its source adapter, setup/download scripts, pinned dependencies, model-integrity workflow or Android integration.
+- Do not select or add a replacement model, voice or runtime automatically. A new candidate requires a separate written owner-approved decision after technical, licence, dataset, speaker-rights, offline and device-feasibility review.
+- A future inference implementation must be local/offline after explicit, checksum-verified artifact acquisition. No hosted TTS API, remote inference endpoint, cloud fallback, silent telemetry or hidden runtime download.
+- Never silently substitute Android system TTS, Piper, Indic-Speak or another speaker for ASSET-007.
+- The original voice reference is immutable. Only verified local working copies may be processed.
 - Never commit private recordings, private transcripts, generated private voice samples, encrypted voice payloads, unlock keys, tokens or credentials.
 - A voice-reference recording is not a trained TTS model. Reference conditioning, speaker adaptation/fine-tuning and training from scratch are separate processes.
 - Do not clone, train, export or distribute a speaker likeness without the required explicit permission and provenance evidence. Keep permission gates fail-closed.
-- Model, code, dataset and speaker permissions/licences must be reviewed separately.
+- Model, code, dataset and speaker permissions/licences must be reviewed separately for any future candidate.
 
 ## Evidence and quality
-Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED. Use BLOCKED with an exact reason when a prerequisite is absent. Do not label a test PASS unless its command, environment and result are recorded. A CI contract-test pass is not proof of real inference, speaker similarity, Android compatibility or release readiness.
+Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED, plus BLOCKED and RETIRED. Use BLOCKED with an exact reason when a prerequisite is absent. Use RETIRED for a capability intentionally removed by owner decision. Do not label a test PASS unless its command, environment and result are recorded. A CI contract-test pass is not proof of real inference, speaker similarity, Android compatibility or release readiness.
 
 ## Before committing
 1. Inspect changed paths and current branch/head.
@@ -38,8 +40,9 @@ Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED. Use BLOCKE
 ## Android app and visual design guardrails
 - The owner-facing tester must be a native Android app in Kotlin + Jetpack Compose, not a web wrapper.
 - Liquid Glass is the sole approved UI direction: calm translucent glass surfaces, subtle blur, fine borders and restrained highlights. No futuristic, cyberpunk, HUD, holographic, neon or sci-fi styling.
-- Runtime speech synthesis remains entirely local/offline. Google AI Studio is a code-generation/build environment only; do not add Gemini API, hosted TTS, Firebase, cloud inference, telemetry or remote model downloads to the app.
-- ASSET-007 is the only target voice path. Never add a voice selector, Android system TTS, sample voices, Piper, Indic-Speak or another speaker fallback.
+- Runtime speech synthesis, when a backend is eventually approved, must remain entirely local/offline. Google AI Studio is a code-generation/build environment only; do not add Gemini API, hosted TTS, Firebase, cloud inference, telemetry or remote model downloads to the app.
+- ASSET-007 is the only target voice path. Never add a voice selector, Android system TTS, sample voices, Piper, Indic-Speak or another-speaker fallback.
+- Until a new backend is explicitly approved and validated, keep Generate unavailable and do not create fake/silent audio.
 - Do not claim Android inference until the complete selected model graph executes locally on a physical Android device in airplane mode and produces a reviewed sample.
-- Keep large upstream model weights and private voice material outside Git. The Android app may consume an explicit checksum-verified local model pack.
+- Keep large upstream model weights and private voice material outside Git. A future app may consume an explicit checksum-verified local model pack only after approval.
 - Do not commit an APK or mark the app complete unless the APK was actually built, installed and tested. Record binary size; use a Release/Actions artifact if GitHub normal file limits prevent storage.

@@ -87,3 +87,32 @@
 - Branch head verified immediately before this sync-log update: `54fdd1b615303e2f2c3abd529e8271c9b39ecd7b`.
 - The post-edit identity read-back verification was appended to docs/LOGS/TESTING_HISTORY.md in this PR.
 - Status remains documentation-only; runtime tests were NOT RUN and no inference/release is claimed.
+
+
+## 2026-12-26 — PR #6 expanded with owner-requested model retirement
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Updated the existing identity-correction branch `docs/correct-chitra-mark39-identity-20261226` rather than creating another PR.
+- Base branch head before this batch: 307275a8b8930cb9ade261286f27a18e9bf47e2c.
+- Scope: retire active IndicF5 code/workflows, retain generic contracts and local utilities, update active docs/registries/tests, preserve archival research and append audit records.
+- Sync method: one normal Git tree commit and non-force branch ref update. The new commit SHA and CI run are verified after the GitHub response.
+- Only CHITRA-TTS-MODEL was modified; no other MARK repository was written.
+
+
+## 2026-12-26 — PR #7 opened for active IndicF5 retirement
+- PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/7.
+- Canonical MARK 39 identity correction was merged separately in PR #6 (merge commit `a5ae453fc16f115a3803a8fca0b65952131fb3c9`).
+- Model-retirement implementation commit: `47d507f4258b31dcde51731ba728cc1c6ce50a07`.
+- Candidate-specific code/launcher deletion commit: `f1f1983a7c40fdd90fda13aeda1a17faab558c14`.
+- Workflow compile-path correction commit: `b0670df29ce4eacedb276f89610463c2ddb934b4`.
+- Branch was synchronized to the current main base using a non-force merge commit: `90ee2685a08c49fee5376811325853bff70164d9` (base `a5ae453fc16f115a3803a8fca0b65952131fb3c9`).
+- PR #7 head at creation: `90ee2685a08c49fee5376811325853bff70164d9`; GitHub Actions PR run `51958540971` was queued for Python 3.10 and 3.12 when checked.
+- Only CHITRA-TTS-MODEL was changed. No other MARK repository was written.
+
+
+## 2026-12-26 — PR #7 code verification and latest sync
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/7.
+- Verified source-change CI commit: `90ee2685a08c49fee5376811325853bff70164d9`.
+- GitHub Actions run `51958540971`: Python 3.10 and Python 3.12 compile + dependency-free unit-test jobs both SUCCESS.
+- Latest documentation/package-metadata sync head: `a410d419fa16de06a88b9f7046f6f0e907cca76b`.
+- The only Python change after the passing CI head restored the existing distribution name `chitra-tts-prototype`; no Python source or test logic changed after the passing run.
+- Only CHITRA-TTS-MODEL was modified. No other MARK repository was written.

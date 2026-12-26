@@ -152,3 +152,40 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - **Isolation:** Only `thevloger2024/CHITRA-TTS-MODEL` is in scope. MARK 37 JARVIS and MARK 38 VAANI were read for identity verification only; neither repository was modified.
 - **Runtime impact:** None. No application/runtime/model/media/CI/deployment change.
 - **Rollback:** Revert this documentation-only PR; keep the historical bootstrap entries unchanged.
+
+
+## 2026-12-26 — Owner-requested retirement of IndicF5 from active CHITRA source
+
+### Before
+- The active CHITRA Python prototype exported an IndicF5 backend and model-integrity verifier.
+- PowerShell setup/download and synthesis launchers installed candidate-specific dependencies and fetched pinned model files.
+- The Windows tester GUI invoked that backend and exposed model-dependent generation/evaluation actions.
+- Android handoff documentation instructed a future app generator to integrate the same candidate.
+
+### Removed from active source
+- IndicF5 backend and backend export.
+- Pinned model-integrity helper and its tests.
+- Candidate-bound model setup/download, synthesis example, root setup/start entrypoints and Windows tester GUI/launch scripts.
+- Candidate-specific backend and launcher tests.
+
+### Preserved
+- Dependency-free VoiceBackend/VoiceKit contracts and fail-closed behavior.
+- Generic private local I/O, reference-audio preparation/fingerprinting, WAV diagnostics, Hindi text corpus and fake-backend evaluation runner/tests.
+- Historical research, imported JARVIS provenance, prior decision records, changelog entries and test history, clearly labelled as archival where they could otherwise be mistaken for active instructions.
+- Existing ASSET-007 privacy and permission requirements and Liquid Glass Android design requirement.
+
+### Safety / isolation
+- No alternate model, speaker, system TTS, hosted endpoint or cloud fallback was added.
+- No private voice media, transcripts, generated speech, model weights, credentials or local caches were committed.
+- Only CHITRA-TTS-MODEL was modified. MARK 37 JARVIS, MARK 38 VAANI and all other MARK repositories were left untouched.
+
+### Verification boundary
+- Source/contract/helper CI must pass on the updated PR branch before this change is considered tested.
+- No real IndicF5 inference, replacement-model inference, Android inference, APK build or ASSET-007 listening review was performed by this change.
+
+
+## Post-change verification — PR #7
+- GitHub Actions run 51958540971 completed successfully on both Python 3.10 and 3.12 for the source-removal commit.
+- Retained active Python files were scanned for IndicF5, model-integrity loader, old GUI and setup/download references; no matches were found.
+- Recursive Git tree check found no IndicF5 backend, model-integrity source, candidate-bound GUI, model setup/download script, synthesis example or candidate-specific tests.
+- No real TTS, model inference, Android build or device inference was performed.
