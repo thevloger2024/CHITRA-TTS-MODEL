@@ -2,6 +2,8 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Audit date:** 2026-12-26  
+**Source commit audited:** `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896` (main)  
+**CI evidence:** run #147 — Python 3.10: 184/184 PASS; Python 3.12: 184/184 PASS; package metadata install and compile passed.
 **Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
 **CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
 **Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
@@ -12,10 +14,10 @@
 | Area | State | Evidence boundary |
 |---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
-| Python package | Main CI repair for two Rasa integrity assertions committed | Run #90 passed 139 tests on Python 3.10 and 139 on Python 3.12 before merge; run #91 is validating the merged repair |
+| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #147 passed package install, compile and 184 tests on Python 3.10 and Python 3.12 |
 | Hindi frontend | Hindi-only normalization, supported numbers/dates/times/currency, punctuation and strict Devanagari input checks | Text/IPA processing only |
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
-| VoiceKit/inference | Fail-closed provider, request, WAV, streaming, lifecycle and metrics contracts | Fake provider tests only; no real backend |
+| VoiceKit/inference | Fail-closed provider, prepared-request, WAV, lifecycle and metrics contracts | Fake provider tests only; no trained checkpoint or real model execution |
 | Natural voice features | Rate, pitch, loudness/emotion settings and pause/intonation/breath metadata | Metadata only; no audible effects verified |
 | Audio processing | Local reference preparation, WAV diagnostics and private VAD-segment helper | Technical checks only |
 | R5 private intake | ZIP integrity PASS; all 23 listed file checksums PASS; cleaned master and four segments pass technical format checks | Private Library only; no data added to Git |
@@ -23,7 +25,7 @@
 | R5 permission | Consent record says user-attested permission was recorded | Not independent verification or a blanket distribution licence |
 | Dataset status | 34.29 seconds of VAD speech from one source session | All train/validation/test splits excluded; not training-ready |
 | First training path | DEC-019 selects local VITS from random initialization for Hindi-female-neutral baseline | Rasa import gated; no import/training/checkpoint |
-| Local inference adapter | Local Coqui VITS 0.22.0 provider and Hindi WAV CLI merged | Software source and fake-provider contracts only; no loaded ASSET-007 checkpoint or real voice output |
+| Local inference adapter | Local Coqui VITS 0.22.0 provider and Hindi WAV CLI merged | Adapter software and fake-provider contracts only; no loaded ASSET-007 checkpoint or real voice output |
 | New integrity gate | Pinned Rasa provenance/licence/filter/split/text/path/WAV/hash validator added and fixture-tested | Does not import or validate the real gated corpus until owner access is accepted |
 | Host preflight | Read-only host inventory tool and tests exist | Owner's PC/GPU/driver/RAM/storage not inspected |
 | Android design | Kotlin + Jetpack Compose and Liquid Glass documented | No Android source, APK or device inference |
@@ -152,3 +154,12 @@ GitHub Actions run #115 passed Python 3.10 and 3.12 compile plus 162/162 depende
 
 After local VITS model-pack/manifest hardening on main commit `43355f65ac7599f9344353ea2009ab2893e6c93c`, GitHub Actions run #119 passed compile and all 168 dependency-free contract tests on Python 3.10 and 3.12. The result is source/contract verification only. It does not change the active synthesis runtime state: no trained ASSET-007 checkpoint or real CHITRA speech output exists.
 Source commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` adds a deterministic training-text normalizer that expands supported numerals, dates, times, currency and punctuation into spoken Hindi before VITS metadata is written. It rejects Latin/Hinglish/other scripts rather than transliterating or dropping them. The training character inventory is explicitly Devanagari. This is text-preparation logic; it does not prove that the model has acoustically learned every grapheme.
+
+
+## Current verification update — 2026-12-26
+
+Main commit audited: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`.
+
+GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
+
+The package CI now installs the project in editable mode without runtime dependencies, compiles source/tests, then runs the complete dependency-free suite on Python 3.10 and 3.12. This verifies package metadata and software contracts only. It does not verify Coqui runtime installation, trained weights, speech naturalness, ASSET-007 identity or Android playback.

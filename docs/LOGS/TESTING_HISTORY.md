@@ -421,6 +421,12 @@ Commit tested: `1f961144356f50d93811e63862fec25cf7718e07` (PR #44 source changes
 
 Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Python 3.10 and Python 3.12 matrix jobs both passed compileall and the complete dependency-free unittest suite. Test coverage includes exact byte-identical WAV detection across separate audio paths/splits; fixture WAV payloads are intentionally distinct. This validates source/data-integrity contracts only, not near-duplicate speech similarity, model training, genuine synthesis or speaker identity.
 
+
+## 2026-12-26 — Main CI run #147
+
+- Python 3.10: editable package metadata install PASS, compile PASS, 184/184 dependency-free tests PASS.
+- Python 3.12: editable package metadata install PASS, compile PASS, 184/184 dependency-free tests PASS.
+- No real Coqui model, private Rasa audio, trained checkpoint, speaker similarity or Android device was exercised.
 ## 2026-12-26 — User-provided local Windows verification transcript (historical evidence)
 
 - Source: Library upload `Pasted text(1).txt`, created 2026-12-26 20:52:58 IST.

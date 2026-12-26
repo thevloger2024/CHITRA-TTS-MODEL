@@ -280,6 +280,13 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - PR #52 merged as `65e51e2855266a2917224309737ca64b44a378de`. Post-merge CI run #51973097624 passed Python 3.10 and 3.12.
 - This does not detect near-duplicates or prove speaker identity. No gated dataset import, VITS training, checkpoint or generated audio occurred.
 
+
+## 2026-12-26 — Current status reconciliation and CI #147
+
+- Reconciled the master plan, roadmap, ASSET-007 permission/runtime status and training guide with the merged local Coqui adapter and current Hindi inference contracts.
+- Explicitly distinguished adapter software from an active trained model/runtime.
+- Recorded main CI run #147: package metadata install, compile and 184 dependency-free tests passed on Python 3.10 and Python 3.12.
+- Confirmed no gated Rasa import, VITS training, ASSET-007 checkpoint, real generated speech or Android test has occurred.
 ## 2026-12-26 — Consolidated CHITRA TTS conversation archive
 
 - Added `docs/CHAT_HISTORY/` with a dated archive of the available CHITRA TTS conversation summaries, IST date/time provenance, Windows terminal setup and test evidence, owner requirements, current decision references, research pointers, source-code map and next-step plan.

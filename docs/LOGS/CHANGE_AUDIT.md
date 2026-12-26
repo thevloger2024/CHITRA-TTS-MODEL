@@ -526,6 +526,13 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No Rasa gated audio, ASSET-007 media, credentials, model weights, VITS checkpoint or real speech was accessed or created.
 - MARK 38 VAANI remains separate and untouched.
 
+
+## 2026-12-26 — Current status and provenance audit
+
+- Removed current-status contradictions that said no adapter source exists, while retaining the fact that no model checkpoint or active synthesis runtime exists.
+- Recorded current ASSET-007 pilot evidence and limitations without treating estimated word timestamps as training transcripts.
+- Recorded current main CI run #147 and its evidence boundary: package/install/source/tests only.
+- No private audio, credentials, model weights or permission documents were accessed or changed.
 ## 2026-12-26 — Conversation history archive audit
 
 ### Changed
