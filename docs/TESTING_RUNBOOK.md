@@ -21,6 +21,15 @@ Keep the extracted project folder outside OneDrive-synced folders where possible
 
 ## B. One-time Windows setup
 
+Before starting, confirm that the Python Launcher can find Python 3.10 x64 and that Git is available:
+
+~~~powershell
+py -3.10 --version
+git --version
+~~~
+
+The first command must report Python 3.10.x; the second must print a Git version. If Python 3.10 is missing, install Python 3.10 x64 alongside existing versions—do not remove or replace Python 3.12/3.13. If Git is missing, install Git for Windows. Do not disable device security controls to install or run either tool.
+
 Open PowerShell in the extracted project root and run:
 
 ~~~powershell
