@@ -104,3 +104,17 @@ The dependency-free language frontend now has a wider partial foundation: Hindi 
 ## Training infrastructure preparation — 2026-12-26
 
 A read-only Python/CPU/RAM/storage/NVIDIA/PyTorch/CUDA host inventory and isolated optional audio/data tools profile are available. This does not install a training stack, select a model, download weights, authorize speaker use or create a training run. Host-specific checks and model/data/rights approval remain separate gates.
+
+
+## 2026-12-26 — Model-neutral inference orchestration foundation
+
+Added a provider-neutral Python inference façade for request validation, complete WAV structural checks, synthesis/real-time-factor metrics, optional ordered PCM streaming, first-audio timing, local runtime attestation and load/unload/stop lifecycle hooks. Streaming is pull-based and opt-in; it never falls back to complete generation.
+
+The façade has no default provider and no model-specific dependency. It requires the existing ASSET-007 identity, offline-only status and rights-verification contract, plus a loaded runtime whose artifact manifest has a SHA-256 and whose adapter attests that all files were checked offline. The adapter—not the façade—must compute and verify those actual file hashes.
+
+State: source foundation IMPLEMENTED; CI verification pending. This is not a real TTS model and does not generate audio without an approved provider. M2 remains BLOCKED pending a separate written owner-approved model decision; M3 real local WAV inference remains BLOCKED until M2 passes.
+
+
+## Inference orchestration CI result — 2026-12-26
+
+GitHub Actions run #59 passed the compile and dependency-free contract-test jobs on Python 3.10 and Python 3.12 for PR #14. The model-neutral orchestration source is now TESTED. Actual speech generation, stream latency, provider artifact verification, ASSET-007 review and local-device inference remain BLOCKED until an approved real provider is implemented.

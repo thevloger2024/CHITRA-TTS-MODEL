@@ -103,3 +103,13 @@ This is an optional text-preparation foundation; it does not add a model, backen
 - `docs/TRAINING_INFRASTRUCTURE.md`
 
 These additions are local/offline utilities only. They do not add a synthesizer or training loop.
+
+
+## Inference orchestration additions (2026-12-26)
+
+    prototype/python/chitra_tts/
+        inference.py                         # model-neutral complete/stream orchestration contract
+    prototype/python/tests/
+        test_inference_engine.py              # deterministic provider-contract tests only
+
+No model adapter, model weights, private voice data or generated audio is included by these additions.
