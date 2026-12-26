@@ -1,0 +1,38 @@
+# CHITRA Documentation Index
+
+## Project baseline
+- MASTER_PLAN.md — purpose, stages and exit gates
+- ARCHITECTURE.md — local TTS pipeline and boundaries
+- REQUIREMENTS.md — traceable owner requirements and current states
+- ROADMAP.md — small incremental milestones
+- ../PROJECT_RULES.md — non-negotiable repository rules
+
+## Imported upstream research
+- RESEARCH/UPSTREAM_SOURCE_INDEX.md — provenance and mapping
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md — original MARK 37 research pack source snapshot
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/01_RESEARCH_SUMMARY.md
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/02_MODEL_ASSESSMENT.md
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/03_TARGET_ARCHITECTURE.md
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/04_DEVELOPMENT_ROADMAP.md
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/05_RISKS_BUGS_AND_ERRORS.md
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/06_TEST_AND_ACCEPTANCE_PLAN.md
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/07_REFERENCES.md
+
+## Decisions and registries
+- DECISIONS/DECISION_LOG.md
+- REGISTRIES/MODEL_REGISTRY.md
+- REGISTRIES/ASSET_REGISTRY.md
+- REGISTRIES/DEPENDENCY_REGISTRY.md
+- VOICE/ASSET-007_STATUS_RECONCILIATION.md
+- TREES/PROJECT_TREE.md
+
+## Logs
+- LOGS/CHANGELOG.md
+- LOGS/CHANGE_AUDIT.md
+- LOGS/TESTING_HISTORY.md
+- LOGS/GIT_SYNC_HISTORY.md
+
+## Prototype
+- ../prototype/python/README.md — isolated desktop prototype setup and test commands
+- ../prototype/python/chitra_tts/ — provider contract, fail-closed facade and IndicF5 adapter
+- ../.github/workflows/python-tests.yml — dependency-free CI contract tests

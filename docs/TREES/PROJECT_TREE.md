@@ -1,0 +1,47 @@
+# CHITRA Repository Tree
+
+~~~text
+/
+├── .github/
+│   ├── workflows/python-tests.yml
+│   └── pull_request_template.md
+├── AGENTS.md
+├── PROJECT_RULES.md
+├── README.md
+├── MARK_PROJECT_REGISTRY.md
+├── LICENSES_AND_ATTRIBUTIONS.md
+├── SECURITY.md
+├── PROVENANCE.md
+├── .gitignore
+├── .gitattributes
+├── docs/
+│   ├── INDEX.md
+│   ├── MASTER_PLAN.md
+│   ├── ARCHITECTURE.md
+│   ├── REQUIREMENTS.md
+│   ├── ROADMAP.md
+│   ├── DECISIONS/DECISION_LOG.md
+│   ├── REGISTRIES/
+│   ├── VOICE/ASSET-007_STATUS_RECONCILIATION.md
+│   ├── TREES/PROJECT_TREE.md
+│   ├── RESEARCH/
+│   │   ├── UPSTREAM_SOURCE_INDEX.md
+│   │   └── JARVIS_TTS_RESEARCH_2026/ (original eight-file snapshot)
+│   └── LOGS/
+│       ├── CHANGELOG.md
+│       ├── CHANGE_AUDIT.md
+│       ├── TESTING_HISTORY.md
+│       └── GIT_SYNC_HISTORY.md
+└── prototype/python/
+    ├── README.md
+    ├── pyproject.toml
+    ├── chitra_tts/
+    ├── examples/run_indicf5_local.py
+    ├── scripts/
+    ├── tests/
+    ├── models/README.md
+    ├── private_voice/README.md
+    └── output/README.md
+~~~
+
+This is the intended bootstrap tree. Update this document in the same change whenever a directory or subsystem is added, removed or renamed. Model weights and private voice files are intentionally absent.

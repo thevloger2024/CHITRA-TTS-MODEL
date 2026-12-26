@@ -1,0 +1,36 @@
+# Agent Instructions — MARK 38 CHITRA TTS MODEL
+
+Read README.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, docs/INDEX.md, docs/MASTER_PLAN.md, docs/ARCHITECTURE.md, docs/REQUIREMENTS.md, docs/ROADMAP.md and relevant registries before editing.
+
+## Repository boundary
+- Work only in thevloger2024/CHITRA-TTS-MODEL unless the owner explicitly authorizes another repository action.
+- MARK 37 JARVIS is the upstream source of imported TTS research and prototype code. It is not the workspace to modify during CHITRA work.
+- Do not read, write, merge, reset, force-push, rename or deploy any other MARK repository as part of CHITRA tasks.
+- Carry forward only TTS-specific research, contracts and prototype code. Do not import unrelated JARVIS systems, Android application code, memory, agents or assets.
+
+## Preservation and change discipline
+- Preserve all existing files, completed work, requirements, decisions, research, assets, tests and history.
+- Never replace a completed implementation with a new scaffold. Make additive, minimal, reviewable changes.
+- Work one small milestone at a time. Do not claim the whole model is complete from a single prototype.
+- Every meaningful change must update the relevant plan, requirement, decision, registry, project tree, changelog, change audit, testing history and Git sync history in the same change set.
+- Keep one coherent PR for a logically complete batch; avoid unnecessary tiny PRs. Never bypass review or use force-push.
+
+## Model, voice and network rules
+- Inference must be local/offline after required artifacts have been deliberately obtained and verified.
+- No hosted TTS API, remote inference endpoint, cloud fallback, silent telemetry or hidden runtime download.
+- Never silently substitute Android system TTS, Piper Rohan or another speaker for ASSET-007.
+- The original reference is immutable. Only verified local working copies may be processed.
+- Never commit private recordings, private transcripts, generated private voice samples, encrypted voice payloads, unlock keys, tokens or credentials.
+- A voice-reference recording is not a trained TTS model. Reference conditioning, speaker adaptation/fine-tuning and training from scratch are separate processes.
+- Do not clone, train, export or distribute a speaker likeness without the required explicit permission and provenance evidence. Keep permission gates fail-closed.
+- Model, code, dataset and speaker permissions/licences must be reviewed separately.
+
+## Evidence and quality
+Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED. Use BLOCKED with an exact reason when a prerequisite is absent. Do not label a test PASS unless its command, environment and result are recorded. A CI contract-test pass is not proof of real inference, speaker similarity, Android compatibility or release readiness.
+
+## Before committing
+1. Inspect changed paths and current branch/head.
+2. Verify no private audio, generated samples, model weights, credentials or local caches are staged.
+3. Run compile, unit and relevant security/privacy checks.
+4. Check docs and registries agree with actual implementation.
+5. Use a normal fast-forward push; never force-push.

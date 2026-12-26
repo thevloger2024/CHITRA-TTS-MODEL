@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.venv/
+.venv-*/
+venv/
+
+# Local model artifacts and caches
+prototype/python/models/IndicF5/
+prototype/python/models/**/model.safetensors
+prototype/python/models/**/*.bin
+prototype/python/models/**/*.pt
+prototype/python/models/**/*.pth
+prototype/python/models/**/*.onnx
+prototype/python/.cache/
+prototype/python/.hf-cache/
+.cache/
+huggingface/
+**/.huggingface/
+
+# Private voice assets and derived data
+prototype/python/private_voice/*
+!prototype/python/private_voice/README.md
+*.wav
+*.ogg
+*.opus
+*.mp3
+*.flac
+*.enc
+*.b64
+*PRIVATE*KEY*
+*UNLOCK*KEY*
+*reference-transcript*
+*speaker-embedding*
+*voice-profile-private*
+
+# Generated output and logs
+prototype/python/output/*
+!prototype/python/output/README.md
+*.log
+.DS_Store
+Thumbs.db

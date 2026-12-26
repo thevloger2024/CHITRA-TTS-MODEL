@@ -1,0 +1,24 @@
+# CHITRA Requirements Register
+
+State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exists; TESTED = named tests passed; VERIFIED = end-to-end evidence reviewed; BLOCKED = a required prerequisite is absent.
+
+| ID | Requirement | Initial state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-001 | Maintain an independent MARK38 repository and preserve source provenance | IMPLEMENTED | Project registry, source index and change audit |
+| CHI-002 | Runtime TTS must operate locally without hosted inference | PLANNED | Airplane-mode cold-start and network-denial test |
+| CHI-003 | No hosted TTS API or silent cloud/system-voice fallback | IMPLEMENTED in adapter design | Provider/identity gate tests plus network trace |
+| CHI-004 | Preserve ASSET-007 identity; reject mismatched provider | IMPLEMENTED in prototype source | Provider contract tests |
+| CHI-005 | Keep private source audio, transcript, keys and generated private speech out of public Git | IMPLEMENTED as repository policy | Ignore rules and repository/artifact scan |
+| CHI-006 | Require explicit speaker permission and model licence acknowledgement | IMPLEMENTED in prototype gate | Negative tests; private provenance review before real run |
+| CHI-007 | Evaluate IndicF5 as first Hindi reference-conditioning candidate | PLANNED / candidate only | Pinned revision, local inference and comparative report |
+| CHI-008 | Preserve research, architecture, risk, roadmap and test evidence | IMPLEMENTED | Imported JARVIS TTS research snapshot |
+| CHI-009 | Maintain reproducible Python prototype and dependency-free tests | IMPLEMENTED / CI pending | Compile and unittest workflow |
+| CHI-010 | Produce valid 24 kHz mono WAV from candidate inference | PLANNED | WAV header/metadata and listening check |
+| CHI-011 | Measure Hindi intelligibility, pronunciation, naturalness and speaker similarity independently | PLANNED | Frozen corpus and predeclared listening protocol |
+| CHI-012 | Add Hindi normalization, G2P and pronunciation dictionary | PLANNED | Unit and regression corpus |
+| CHI-013 | Test long-form, chunk seams, cancellation, malformed audio and reliability | PLANNED | Stress and soak report |
+| CHI-014 | Prove inference with network disabled after one-time artifact acquisition | PLANNED | Airplane mode, network trace and cold-start report |
+| CHI-015 | Evaluate Android runtime only after desktop candidate passes | PLANNED | ABI/operator/build/device evidence |
+| CHI-016 | Publish approved model artifacts only after release gates pass | PLANNED | Provenance, licence, privacy, tests and owner release approval |
+| CHI-017 | Consider fine-tuning/custom training only if measurable baseline failure justifies it | PLANNED | Permission-cleared dataset, held-out comparison and rollback |
+| CHI-018 | Update plan, registries, tree, changelog, audit and test history with changes | IMPLEMENTED as governance | Same-change-set review |
