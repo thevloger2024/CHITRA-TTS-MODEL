@@ -42,3 +42,8 @@ The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Acti
 
 - Language frontend v2: IMPLEMENTED and tested in the Python 3.10/3.12 CI matrix on the feature revision; pronunciation coverage remains partial and native-speaker evaluation is pending.
 - Training host preflight: IMPLEMENTED and tested in the Python 3.10/3.12 CI matrix; actual owner-computer inventory, model/runtime approval and training remain BLOCKED.
+
+
+## 2026-12-26 — M5 scope correction: Hindi-only
+
+The current active M5 language target is Hindi (hi-IN), Devanagari input only. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred because their previous starter implementations did not meet a reliable pronunciation-quality bar. Earlier v2 expansion notes are historical. Next acceptance work is Hindi native-speaker review, a reviewed held-out corpus, error/coverage measurement and fresh CI for the Hindi-only code. Devanagari script alone cannot distinguish Hindi from other languages using that script. No synthesis backend is active.

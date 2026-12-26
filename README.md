@@ -71,13 +71,14 @@ Build and verify one small foundation at a time. Keep the provider contract inde
 A provisional Hindi/Hinglish text draft from wording previously supplied by the owner has been attached locally to the four VAD clips. It remains **unverified**: the text has not been independently acoustically checked or forced-aligned to the clips. It is retained as `transcript_draft`, never as a training label. The current pilot still has only 34.29 seconds from one session, four coarse VAD windows, no session-aware split and no active approved model candidate. Training readiness remains BLOCKED and no training run has been started. See [private dataset preparation](docs/VOICE/PRIVATE_DATASET_PREPARATION.md).
 
 
-## Language frontend v2 — partial multilingual foundation
+## Language frontend status — Hindi only
 
-- Hindi G2P now has additional curated schwa, conjunct, nukta and nasalization regression cases.
-- Romanized-Hindi conversion has a common-word map and a conservative fallback; ambiguous tokens are preserved and reported.
-- Starter Marathi, Bengali and Tamil pronunciation packs and English starter routing are available as **partial text/IPA utilities only**.
-- These packs are not complete pronunciation systems and do not provide speech synthesis. Native-speaker review and held-out language-specific evaluation remain pending.
-- IPA remains diagnostic metadata and is not sent to a TTS backend.
+- **Active language: Hindi (India), hi-IN, Devanagari input.**
+- Hindi normalization covers common numbers, dates, times, currency, symbols and punctuation. Hindi G2P uses curated word entries plus conservative grapheme rules and explicit uncertainty warnings.
+- Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred. The previous English dictionary was limited and Romanized-Hindi fallback was approximate, so these optional packs are not claimed as reliable.
+- A fresh Python 3.10/3.12 CI run is required for the Hindi-only source. Earlier multilingual v2 CI does not validate this scope change.
+- The frontend returns normalized text and diagnostic IPA only. No TTS backend is selected and no speech audio is synthesized.
+- Details: [Hindi Language Frontend](docs/LANGUAGE_FRONTEND.md).
 
 ## Training host preflight
 

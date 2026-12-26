@@ -40,9 +40,9 @@ No provider implementation is currently bundled. A future backend must be separa
 ## Private voice dataset preparation
 
 `chitra_tts/private_dataset.py` and `scripts/prepare_private_voice_dataset.py` prepare local VAD segments as mono 24 kHz PCM-16 clips, create a JSONL manifest and write an empty transcript template. Only entries marked `verified: true` in a local transcript JSON file are included as text. The output folder should be under the ignored `private_voice/` directory. This helper performs no ASR, training, adaptation, embedding generation or synthesis. See `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`.
-## Language frontend foundation
+## Hindi-only language frontend
 
-The optional language frontend is model-independent and dependency-free:
+The local, dependency-free frontend currently supports **Hindi (India) in Devanagari script only**:
 
     from chitra_tts.language import LanguageFrontend
     result = LanguageFrontend().process("नमस्ते! आज 26 दिसंबर 2026 है।", "hi-IN")
@@ -50,22 +50,12 @@ The optional language frontend is model-independent and dependency-free:
     print(result.phonemes.ipa_text)
     print(result.phonemes.unsupported_tokens)
 
-Run its regression suite with the existing command:
+Run its regression suite from this directory:
 
-    PYTHONPATH=. python -m unittest discover -s tests -v
+    python -m compileall -q chitra_tts tests
+    python -m unittest discover -s tests -v
 
-The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
+The frontend prepares normalized Hindi text and diagnostic IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P remains partial: common words use lexical overrides, uncovered words use conservative grapheme rules, and native-speaker pronunciation review is still required. Latin-script tokens inside Hindi text are reported as unsupported rather than guessed.
 
-
-## Language frontend v2
-The dependency-free frontend adds cautious Romanized-Hindi conversion, an English starter dictionary/number route, and partial Marathi/Bengali/Tamil script-to-IPA packs. These are experimental text/IPA preparation capabilities, not full language coverage or speech synthesis. Unknown and ambiguous tokens are surfaced rather than silently guessed. See `../../docs/LANGUAGE_FRONTEND.md`.
-
-## Training host preflight
-Run a read-only host inventory from this directory:
-
-~~~powershell
-python -m chitra_tts.training_preflight --workspace .
-python -m chitra_tts.training_preflight --workspace . --json
-~~~
-
-The optional `requirements-training-tools.txt` profile belongs in a separate virtual environment. It does not install PyTorch, TorchAudio, a TTS model, or a provider. Training remains blocked until candidate, rights, data and actual hardware gates pass. See `../../docs/TRAINING_INFRASTRUCTURE.md`.
+Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are intentionally deferred. No partial English or multilingual pack is advertised as supported.
+See ../../docs/LANGUAGE_FRONTEND.md for scope, limitations and acceptance gates.

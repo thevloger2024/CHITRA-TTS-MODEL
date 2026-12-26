@@ -117,3 +117,13 @@
 - Renumbered requirement and decision records to ensure every current ID is unique after the private-dataset and frontend batches.
 - No TTS model/backend, weights, provider, model download, real synthesis, speaker embedding or training loop was added.
 - Language packs remain partial; native-speaker reviews and held-out acceptance data are pending.
+
+
+## 2026-12-26 — Owner-requested Hindi-only language scope
+
+- Restricted the active CHITRA language registry and normalizer to Hindi (hi-IN), Devanagari input.
+- Removed the active Romanized-Hindi module and removed English, Hinglish, Marathi, Bengali and Tamil from runtime support.
+- Latin-script tokens embedded in Hindi text are reported as unsupported rather than guessed.
+- Replaced multilingual regression seeds with Hindi-only tests and a Hindi-only text pronunciation corpus.
+- Fresh CI is required; prior multilingual v2 CI remains historical evidence only.
+- No hosted API, TTS backend, model weights, private voice data or audio synthesis was added.

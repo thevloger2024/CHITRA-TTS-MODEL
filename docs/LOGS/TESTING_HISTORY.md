@@ -217,3 +217,12 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - The combined integration commit is expected to trigger the repository Python 3.10/3.12 workflow.
 - Until that workflow completes successfully, the integrated main state is CI-PENDING. Earlier feature-branch checks do not substitute for the combined-main run.
 - No real model inference, generated WAV, speaker-similarity, Android, or training result is claimed.
+
+
+## 2026-12-26 — Hindi-only scope correction: fresh verification pending
+
+- Replaced multilingual frontend tests with Hindi-only tests for Devanagari routing, Hindi numbers/dates/currency, lexical schwa cases, conjunct/nukta/nasalization and explicit unsupported-token handling.
+- Removed the active Romanized-Hindi module and non-Hindi runtime packs.
+- Earlier v2 CI runs verified the previous multilingual implementation only; they are not evidence for the current Hindi-only head.
+- Current Hindi-only compile/unit-test CI: PENDING.
+- Native Hindi speaker/phonetics review, held-out pronunciation accuracy, TTS inference and Android tests: NOT RUN / BLOCKED.

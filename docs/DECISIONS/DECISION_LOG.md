@@ -52,3 +52,8 @@ Add optional, dependency-free text/IPA starter paths for Romanized Hindi, Hingli
 ## DEC-016 — Candidate-neutral training infrastructure only (2026-12-26)
 
 Provide a read-only host inventory and an optional isolated audio/data utility profile without selecting a model or installing model-specific dependencies. Do not pin PyTorch/TorchAudio/CUDA, download weights or start training until a replacement local candidate is separately approved and speaker/data permission, provenance, licence, hardware and evaluation gates pass. A successful host preflight is not model, dataset, training or release approval. APPROVED as infrastructure preparation only.
+
+
+## DEC-017 — Keep CHITRA's active language scope Hindi-only (2026-12-26)
+
+The active CHITRA language frontend must expose Hindi (India, hi-IN) only, using Devanagari input. Romanized-Hindi, Hinglish, English, Marathi, Bengali and Tamil packs are deferred from the active runtime because the previous starter implementations had incomplete pronunciation coverage or approximate transliteration. Do not include them merely to increase the language count. Latin-script tokens embedded in Devanagari Hindi text must be explicitly reported as unsupported, never silently guessed. Devanagari is shared by multiple languages and is not sufficient for reliable language identification by itself. Reconsider an additional language only after the Hindi baseline has native-speaker review and a separate owner-approved quality gate. This decision supersedes DEC-015's broader optional language-pack scope; historical implementation and CI records remain append-only. APPROVED by owner instruction.
