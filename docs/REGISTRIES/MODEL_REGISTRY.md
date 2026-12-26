@@ -10,3 +10,6 @@
 | F5-TTS / XTTS and alternatives | Exact versions not selected | Future comparison only | Version-specific Hindi, rights, licence, size and offline/mobile checks required | NOT SELECTED |
 
 Model weight files and the generated local integrity manifest are never stored in Git. Before any download, record exact source URL, revision, expected size, actual local SHA-256, code/weights licence, dataset terms, access conditions, required custom code and dependency versions. Never infer a user's voice rights from a model licence.
+
+## Android deployment status
+No Android export or inference runtime has been selected or verified for the complete IndicF5 graph. ONNX Runtime Mobile, LiteRT and ExecuTorch may be evaluated, but none is approved until the tokenizer/frontend, reference conditioning, model graph and audio generation all work end-to-end on the target device. No Android weights, ONNX file or quantized derivative currently exists in this repository.
