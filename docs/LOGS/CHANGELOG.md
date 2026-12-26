@@ -221,3 +221,12 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Removed Latin letters and ASCII digits from the VITS character inventory; the training alphabet is now Devanagari Hindi plus approved punctuation.
 - Added regression coverage for Hindi-only rejection, numeric expansion, currency/date normalization and alphabet boundaries.
 - No dataset was downloaded, no model was trained, no checkpoint/audio was created, and no MARK 38 VAANI project content was touched.
+
+
+## 2026-12-26 — Prepared Hindi inference contract consistency
+- Centralized provider request preparation in `VoiceKit.prepare_request()`; it performs the strict Hindi-only normalization/G2P pass once and returns normalized text plus `PreparedHindiRequest`.
+- Updated complete inference and optional synchronous/asynchronous PCM streaming to pass the same `PreparedHindiRequest` contract to backends.
+- Removed the inference engine's duplicate legacy frontend path and added a regression test proving the canonical Hindi frontend runs once.
+- Added a Coqui VITS regression test confirming the adapter does not advertise or fake streaming; stream requests fail closed.
+- No model weights, private voice material, credentials, downloads, network inference or alternative voice were added. MARK 38 VAANI was not modified.
+- Feature-branch CI is pending at the time of this changelog entry.
