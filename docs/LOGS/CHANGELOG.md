@@ -304,3 +304,13 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Updated the project tree, documentation index, dependency registry and append-only logs to state the current source/CI boundaries.
 - No private audio, transcript, HF token, permission evidence, model weights, checkpoint or generated speech was committed.
 - EthioDeploy remains health/status only and does not host TTS.
+
+
+## 2026-12-26 — Main verification and documentation closure
+
+- Restored malformed frontend package files after the PR #55 merge compile failure.
+- Main run #153 passed editable package install, compile and 191 tests on Python 3.10 and 191 on Python 3.12.
+- Consolidated current requirements into unique CHI-001–CHI-081.
+- Reconciled status, README, roadmap, architecture, master plan, local backend, training environment, decision index, dependency registry, documentation index and tracked tree.
+- Documented EthioDeploy as status-only and local Coqui VITS as adapter software that still requires a genuine ASSET-007 checkpoint.
+- No private audio, transcript, token, consent evidence, weights, checkpoint or generated audio was committed.

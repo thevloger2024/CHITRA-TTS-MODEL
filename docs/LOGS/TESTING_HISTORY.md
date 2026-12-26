@@ -445,3 +445,12 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.10: editable package install PASS, compile PASS, 191/191 tests PASS.
 - Python 3.12: editable package install PASS, compile PASS, 191/191 tests PASS.
 - These tests cover package/source contracts and generated fixtures. No Rasa import, VITS training, real Coqui model load, genuine CHITRA WAV or ASSET-007 identity/listening test was performed.
+
+
+## 2026-12-26 — Authoritative status reconciliation
+
+- Main run #153: editable package install PASS; compile PASS; Python 3.10 191/191 and Python 3.12 191/191.
+- The suite covers source, importer safeguards, frontend, VoiceKit, inference orchestration, fake Coqui VITS adapter and status-service contracts.
+- CI does not download/import the gated Rasa corpus, install the Coqui model runtime, train a checkpoint, load genuine weights or generate speech.
+- PR #55's malformed frontend merge was restored from the known-good snapshot before run #153; the compile and full suite then passed.
+- No real ASSET-007 checkpoint, genuine CHITRA Hindi WAV, speaker similarity or naturalness/listening result exists.

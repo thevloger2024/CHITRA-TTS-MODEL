@@ -560,3 +560,20 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No gated Rasa import, VITS training, checkpoint, real Coqui weights, genuine Hindi WAV, ASSET-007 listening/identity review or Android build was performed.
 - EthioDeploy is status-only and has no speech endpoint.
 - No MARK 38 VAANI files, datasets or runtimes were changed.
+
+
+## 2026-12-26 — Final main-branch evidence and project boundary
+
+### Verified
+- Main run #153 passed editable package install, compile and 191 tests on Python 3.10 and 191 on Python 3.12.
+- Canonical requirements register contains unique CHI-001–CHI-081.
+- Current docs distinguish the Rasa training baseline, ASSET-007 target voice, local adapter software and no active loaded neural model.
+- EthioDeploy health/status service is status-only; no speech inference route exists.
+- MARK 38 VAANI and MARK 39 CHITRA remain separate repositories.
+
+### Not done / release gates
+- No Rasa gated import or VITS training/checkpoint.
+- No real ASSET-007 checkpoint/model pack, genuine CHITRA WAV, offline inference trace, listening or speaker identity test.
+- No native Android source/APK or POCO M6 5G inference.
+- EthioDeploy project has not been created by owner authorization; no live deployment URL.
+- Private R5 word timings remain estimated/not-for-training; permission is user-attested only.
