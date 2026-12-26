@@ -3,10 +3,10 @@
 **Snapshot:** 2026-12-26  
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
-**Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — editable package installation and compile PASS; Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**.
-**Latest merged text improvement:** PR #63 — INR rupees/paise, leading-zero identifiers, zero-padded date/time normalization; text-only improvement, not an acoustic model milestone.
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on main commit `66f3126f98bfef346f8310c0d40fbbf12894285f` — editable package installation and compile PASS; Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.
+**Latest merged Hindi text improvements:** PR #63 adds rupees/paise and leading-zero identifiers; PR #72 preserves the single negative sign for higher-precision negative INR decimals. These are text-normalization changes, not acoustic model milestones.
 
-Earlier CI runs #119, #123 and #147 are historical milestones.
+Earlier CI runs #119, #123, #147, #158 and #160 are historical milestones.
 
 | Milestone | Scope | Current state | Remaining acceptance gate |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Android direction is native Kotlin + Jetpack Compose with Liquid Glass only. Do 
 | Milestone | Scope | Current status | Remaining acceptance gate |
 |---|---|---|---|
 | M0 | Repository governance, provenance, privacy and CI | IMPLEMENTED | Preserve source history; keep private data and weights out of Git. |
-| M1 | Python contracts, Hindi frontend, audio helpers and fake-backend tests | TESTED | Main CI run #85 passed Python 3.10/3.12; user PC passed 133 tests on Python 3.12.10 before latest Rasa-validator changes. Re-run local tests after pulling the latest main. |
+| M1 | Python contracts, Hindi frontend, audio helpers and fake-backend tests | TESTED | Main CI run #163 passed compile and 216/216 dependency-free tests on Python 3.10 and Python 3.12; real model/audio acceptance remains pending. |
 | M1.5 | Private local recording intake | IMPLEMENTED / PARTIAL | Prior pilot has four VAD windows totalling about 34.29 seconds from one session; transcript drafts are unverified and do not form a training corpus. |
 | M2 | First Hindi-female baseline recipe | RECIPE APPROVED; NOT TRAINED | VITS from random initialization, Coqui TTS 0.22.0 toolkit, gated Rasa Hindi-female neutral corpus. This selects a training route, not an inference backend. |
 | M3 | Gated data import and VITS training | BLOCKED | Owner must accept Rasa access terms, authenticate locally, complete pinned import, pass dataset integrity/transcript/rights/split review, install a separate compatible environment, and authorize a run. No checkpoint exists. |
