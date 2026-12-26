@@ -22,3 +22,5 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-016 | Publish approved model artifacts only after release gates pass | PLANNED | Provenance, licence, privacy, tests and owner release approval |
 | CHI-017 | Consider fine-tuning/custom training only if measurable baseline failure justifies it | PLANNED | Permission-cleared dataset, held-out comparison and rollback |
 | CHI-018 | Update plan, registries, tree, changelog, audit and test history with changes | IMPLEMENTED as governance | Same-change-set review |
+| CHI-019 | Provide a minimal Windows GUI for an owner-led local Hindi TTS listening test using ASSET-007 | IMPLEMENTED | GUI compiles; unit tests pass; actual inference and owner voice-match review remain pending |
+| CHI-020 | Prepare a short local speaker-reference clip without timbre-altering filters and require its exact transcript | IMPLEMENTED | Six helper tests pass; real sample conversion verified at 24 kHz mono PCM; transcript correctness is owner-checked |
