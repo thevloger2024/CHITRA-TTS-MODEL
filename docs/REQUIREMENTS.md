@@ -133,3 +133,8 @@ Earlier development batches reused some CHI numbers across sections and recorded
 ## Project boundary
 
 MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Code, datasets, recordings, transcripts, weights, dependencies, runtime services, private assets and development logs must remain separate.
+
+
+## Prepared Hindi request consistency repair — 2026-12-26
+
+InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exactly once and passes `PreparedHindiRequest` to complete, sync-stream and async-stream providers. The streaming protocol now matches `VoiceBackend.synthesize()`. Coqui VITS remains complete-WAV only; its streaming status is false and stream requests fail closed. New regression tests are included in the active feature branch; CI result will be recorded after it completes.
