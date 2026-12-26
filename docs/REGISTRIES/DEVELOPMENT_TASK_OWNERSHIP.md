@@ -19,3 +19,23 @@ This register assigns bounded implementation work and records final PR/CI eviden
 2. Avoid editing paths owned by another active PR; synchronize using normal merge commits, never force-push.
 3. Update canonical requirements, ownership and append-only logs with final PR and CI evidence.
 4. Distinguish source/contract tests from real model load, checkpoint training, speaker identity and audio quality.
+
+## Active coordination tasks
+
+| Task ID | Responsibility | Owner | Branch | Status | Exclusive scope | Recorded |
+|---|---|---|---|---|---|---|
+| CHI-085 | Establish three-workstream coordination charter, shared issue protocol and repository navigation links | ChatGPT assistant workstream (on-demand; no separate GitHub identity) | `coordination/chi085-team-charter-ci-coverage-20261227` | ACTIVE — PR pending; no model/runtime code | `docs/TEAM_COORDINATION.md`, coordination/index/tree/log records only. CI workflow is explicitly excluded because its documentation path change already landed on main in commit `6e4501d1ff8297e118eef31769a649f491de2515`. | 2026-12-27 |
+
+## Contributor confirmation required
+
+- `thevloger2024`: owner/approver; confirm the exact third human contributor's GitHub handle if separate from the two accounts visible in recent commit history.
+- `kgsvideo2025-star`: historical focus is R5 integrity/privacy/regression work; post current task, branch and exclusive path allowlist in issue #94 before taking a new task.
+- ChatGPT assistant: coordination/documentation and unowned contract/test work only; invoked on demand, not a background GitHub monitor.
+
+## Additional ownership protocol
+
+5. Every new task must be claimed in issue #94 with a unique CHI ID, branch, base commit, exact owned paths, excluded paths, next work and test evidence.
+6. A path is exclusively owned until an explicit handoff is acknowledged; overlapping changes stop until the owners agree on a split or handoff.
+7. Re-check main, open PRs and changed-file lists immediately before implementation and before PR creation. A newer main commit supersedes an old snapshot; preserve it rather than copying stale files.
+8. Do not represent a historical contributor focus as a current assignment. Contributor status must be confirmed by that contributor.
+9. See [TEAM_COORDINATION.md](../TEAM_COORDINATION.md) and [shared issue #94](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/94).
