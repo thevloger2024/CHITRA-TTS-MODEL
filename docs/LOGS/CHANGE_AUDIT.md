@@ -396,3 +396,28 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - No model download, network inference, fallback voice or Rasa/ASSET-007 identity substitution is implemented.
 - Tests use a fake synthesizer and generated test-only checkpoint bytes. The Coqui runtime, a trained model, audio naturalness and speaker similarity have not been verified.
 - Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.
+
+
+## 2026-12-26 — Prepared Hindi inference contract consistency
+
+### Before
+- InferenceEngine ran a second Hindi frontend/G2P pass instead of using VoiceKit's canonical preparation result.
+- Complete generation delegated a raw VoiceRequest through VoiceKit, while optional streaming protocols were also typed as raw VoiceRequest despite the backend protocol requiring PreparedHindiRequest.
+- Source-level docs did not consistently distinguish the DEC-020 Coqui VITS adapter software from an actual available model/checkpoint.
+
+### Changed
+- Added VoiceKit.prepare_request() and a single prepared-request synthesis path with request validation and output-size/format metadata checks.
+- Updated complete, sync-stream and async-stream orchestration/protocols to share PreparedHindiRequest; added a regression test for exactly one frontend call and prepared content across provider modes.
+- Added tests that keep Coqui VITS streaming explicitly unavailable.
+- Removed duplicate language registry/import declarations and an unreachable duplicate path-validator error.
+- Reconciled rules, README, status, plan, requirements, runbook, registries, docs index/tree and changelog.
+
+### Verification boundary
+- Main base commit f0973caaa717d7754609763f976a65923246a3f7 had GitHub Actions run #115 PASS: Python 3.10 and 3.12 each compiled source/tests and passed 162 unit tests.
+- This feature branch's new regression tests have not yet passed CI at the time of this audit entry.
+- No real Coqui runtime/checkpoint, ASSET-007 WAV generation, speaker similarity, hardware latency, or Coqui streaming was tested.
+
+### Safety and isolation
+- Only MARK 39 CHITRA-TTS-MODEL was changed. No MARK 38 VAANI or other MARK repository was accessed/modified.
+- No private recordings/transcripts, embeddings, model weights, credentials or generated personal audio were added to Git.
+- No hosted inference, model downloader, silent fallback, alternate speaker or hidden network call was added.
