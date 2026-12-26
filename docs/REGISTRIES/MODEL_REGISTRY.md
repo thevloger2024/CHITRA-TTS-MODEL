@@ -43,3 +43,13 @@ ASSET-007 requires its own sufficient, permission-cleared recordings, exact word
 ## Rights and release boundary
 
 Model code, weights, training dataset and target-speaker recording each have separate provenance/licence/permission requirements. The owner permission declaration is an attestation gate; the adapter cannot independently verify legal consent or biometric speaker identity. Keep private evidence and all model artifacts outside Git. Publish nothing until owner approval, quality, privacy, security and reproducibility gates pass.
+
+## Hindi VITS transcript/data integrity extension — 2026-12-26
+
+| Component | State | Boundary |
+|---|---|---|
+| Spoken-Hindi training text normalization | Implemented in `chitra_tts/training_text.py` | Importer expands numerals/dates/currency into Hindi words and rejects Latin/other scripts |
+| Dataset preflight normalization check | Implemented in `chitra_tts/rasa_dataset.py` | Requires stored metadata to be idempotent under the same normalizer before model initialization |
+| Duplicate Rasa source-row protection | Implemented in private importer | Repeated source audio/sample IDs are rejected; existing WAV files are not overwritten |
+
+These changes are preprocessing and integrity gates only. Gated Rasa access/import, training, checkpoint creation and real speech generation remain incomplete.
