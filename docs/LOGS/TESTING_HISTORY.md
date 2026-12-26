@@ -193,3 +193,12 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - The Hindi test expected nasalization on हिंदी, where anusvara before dental द is realized as a nasal consonant /n/; the corrected test checks vowel nasalization on हैं instead.
 - The Roman fallback test used chala, which is intentionally a curated lexicon word; the corrected test uses chalat to exercise the grapheme fallback.
 - These were test-expectation errors, not reported runtime exceptions. The assertions are corrected in the next commit; fresh CI is required before a PASS can be recorded.
+
+## 2026-12-26 — Language frontend v2 verification PASS
+- GitHub Actions run #42: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51961745151
+- Tested commit: 9e41489818e3b5ece938de3704816cb9d2be9e0b.
+- Python 3.10: compileall PASS; unittest PASS, 70 tests.
+- Python 3.12: compileall PASS; unittest PASS, 70 tests.
+- Both jobs and the complete workflow concluded SUCCESS.
+- The first run #41 found two incorrect expectations in newly added tests; the tests were corrected. The final #42 run includes those corrected cases.
+- These are frontend/contract tests only. Native-speaker pronunciation accuracy, held-out G2P performance, complete multilingual coverage, real TTS inference, speaker similarity and Android remain unverified/BLOCKED.

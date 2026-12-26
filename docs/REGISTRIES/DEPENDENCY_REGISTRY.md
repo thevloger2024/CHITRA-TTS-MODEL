@@ -50,3 +50,9 @@ No cloud language API, hosted pronunciation endpoint, online dictionary or runti
 | Tamil starter pack | Python standard library only | Tamil grapheme-to-IPA inventory | PARTIAL; context-sensitive allophones pending |
 
 No external transliteration/G2P API or runtime model was added. AI4Bharat IndicXlit is documented as external research only, not a CHITRA dependency.
+
+## Language frontend v2 CI verification — 2026-12-26
+
+- Python standard-library-only language frontend: TESTED on Python 3.10 and 3.12, GitHub Actions run #42 (70/70 unit tests each, compileall PASS).
+- This evidence verifies code behavior only; native language quality, held-out accuracy and speech-synthesis integration remain unverified.
+- No hosted transliteration/G2P service, external package, runtime model or model download is used.

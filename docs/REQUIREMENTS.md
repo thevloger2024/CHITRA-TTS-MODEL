@@ -73,3 +73,14 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-046 | Add local Bengali and Tamil starter G2P packs and explicit Marathi Devanagari pack | PARTIAL IMPLEMENTATION; CI pending | Script routing, basic grapheme inventories and regression tests; locale-specific phonology remains incomplete |
 | CHI-047 | Prevent Hindi/English number-word rules from being applied to Marathi/Bengali/Tamil without locale data | IMPLEMENTED; CI pending | New packs preserve digits/date/time/currency forms and emit an explicit warning |
 | CHI-048 | Keep all language processing dependency-free/offline and keep IPA separate from TTS provider requests | IMPLEMENTED by design | Standard-library-only modules; no external API, model, download or backend added |
+
+## Language frontend v2 verification — 2026-12-26
+
+| ID | Verified state | Evidence / remaining boundary |
+|---|---|---|
+| CHI-044 | TESTED (code-level) | Hindi lexical schwa, conjunct, nukta and nasal regression tests pass; native-speaker review and a held-out gold corpus remain pending |
+| CHI-045 | TESTED (code-level) | Romanized-Hindi common forms, fallback, English preservation and unsupported-token cases pass; transliteration is still approximate for unfamiliar spellings |
+| CHI-046 | TESTED (starter packs) | Marathi, Bengali and Tamil routes pass basic tests; locale-specific phonology, lexicons and quality review remain PARTIAL |
+| CHI-047 | TESTED | Marathi/Bengali/Tamil numeric/date forms remain unchanged; no Hindi/English number reading is incorrectly borrowed |
+| CHI-048 | TESTED (source contract) | No network/API/model dependency added; IPA remains separate from VoiceKit |
+- Evidence: GitHub Actions run #42, 70/70 tests PASS on Python 3.10 and 3.12, including compileall. See LOGS/TESTING_HISTORY.md.

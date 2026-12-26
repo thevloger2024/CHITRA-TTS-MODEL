@@ -57,3 +57,11 @@ Build and verify one small foundation at a time. Keep the provider contract inde
 - The approved visual direction remains Liquid Glass only, using Kotlin + Jetpack Compose.
 - Do not implement or advertise speech generation until an approved local backend is integrated and verified.
 - Google AI Studio may be used as a code-generation/build environment only; it must not introduce a hosted speech runtime.
+
+## Language frontend status
+
+- The local language frontend now includes Hindi lexical pronunciation exceptions and conservative grapheme rules, Romanized-Hindi transliteration, Hinglish English-token preservation, and starter Marathi, Bengali and Tamil IPA routes.
+- Code/unit-test verification: GitHub Actions run #42 passed 70/70 tests on Python 3.10 and 3.12 (compileall PASS).
+- These are frontend-only partial language packs. Native-speaker pronunciation evaluation and held-out accuracy measurement remain pending.
+- No TTS model/backend has been selected; this code does not synthesize speech or call a hosted API.
+- Details and API examples: [Language Frontend](docs/LANGUAGE_FRONTEND.md).

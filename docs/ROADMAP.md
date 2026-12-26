@@ -36,3 +36,7 @@ The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Acti
 ## 2026-12-26 — M5 language frontend expansion
 
 Added code for Hindi lexicon-first pronunciation and conservative final-schwa fallback, Romanized Hindi conversion, Hinglish English-token preservation, and starter Marathi/Bengali/Tamil phoneme packs. Source/CI verification is pending. M5 remains PARTIAL until native reviewers validate pronunciation, a held-out corpus is measured and each additional pack has complete locale-specific rules.
+
+## 2026-12-26 — M5 v2 CI verification
+
+The v2 frontend source is TESTED at code/unit-test level: GitHub Actions run #42 passed compileall and 70/70 tests on Python 3.10 and 3.12. Native-speaker Hindi/Romanized-Hindi review, complete language-specific phonology and held-out pronunciation evaluation remain open; M5 is PARTIAL, not VERIFIED.

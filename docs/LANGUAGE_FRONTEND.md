@@ -1,7 +1,7 @@
 # CHITRA Language Frontend — v2 language foundation
 
 Snapshot: 2026-12-26  
-Implementation state: source added; CI verification pending  
+Implementation state: Python 3.10/3.12 CI passed; native-speaker pronunciation review pending  
 Runtime dependencies: Python standard library only  
 Active TTS model/backend: none selected
 

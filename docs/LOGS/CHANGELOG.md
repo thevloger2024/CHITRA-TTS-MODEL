@@ -102,3 +102,7 @@
 - Added a text-only pronunciation regression seed corpus and an extended language test suite.
 - No hosted API, external package, model download, TTS backend, private recording or transcript was introduced.
 - All new packs remain PARTIAL pending CI and native-speaker review.
+
+## 2026-12-26 — Language frontend v2 CI verification
+- V2 source passed GitHub Actions run #42: 70/70 tests on Python 3.10 and 3.12; compileall passed on both versions.
+- This is code-level verification only. The Hindi/Marathi/Bengali/Tamil pronunciation packs remain partial pending native-speaker review and held-out evaluation.

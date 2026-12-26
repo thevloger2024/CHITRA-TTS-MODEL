@@ -228,3 +228,9 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - No universal medial-schwa deletion rule; known word exceptions take precedence and uncovered G2P is marked conservative.
 - Marathi/Bengali/Tamil preserve numbers rather than borrowing Hindi/English number reading.
 - No third-party dependency, network call, TTS model, backend or private voice asset is included.
+
+## 2026-12-26 — Language frontend v2 verification
+
+- CI run #42 verified the expanded source: compileall PASS and 70/70 unit tests on Python 3.10 and 3.12.
+- The two initial v2 test expectation errors were corrected; corrected assertions cover nasal consonant vs vowel nasalization and exercise the Roman fallback separately from a lexicon entry.
+- No real TTS/audio test, native-speaker evaluation, held-out G2P accuracy measurement or model integration was performed.
