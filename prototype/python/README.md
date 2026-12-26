@@ -59,3 +59,28 @@ The frontend prepares normalized Hindi text and diagnostic IPA metadata only. It
 
 Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are intentionally deferred. No partial English or multilingual pack is advertised as supported.
 See ../../docs/LANGUAGE_FRONTEND.md for scope, limitations and acceptance gates.
+
+## Language frontend v2
+The dependency-free frontend adds cautious Romanized-Hindi conversion, an English starter dictionary/number route, and partial Marathi/Bengali/Tamil script-to-IPA packs. These are experimental text/IPA preparation capabilities, not full language coverage or speech synthesis. Unknown and ambiguous tokens are surfaced rather than silently guessed. See `../../docs/LANGUAGE_FRONTEND.md`.
+
+## Training host preflight
+Run a read-only host inventory from this directory:
+
+~~~powershell
+python -m chitra_tts.training_preflight --workspace .
+python -m chitra_tts.training_preflight --workspace . --json
+~~~
+
+The optional `requirements-training-tools.txt` profile belongs in a separate virtual environment. It does not install PyTorch, TorchAudio, a TTS model, or a provider. Training remains blocked until candidate, rights, data and actual hardware gates pass. See `../../docs/TRAINING_INFRASTRUCTURE.md`.
+
+
+## Model-neutral inference orchestration
+
+`chitra_tts/inference.py` adds `InferenceEngine`, `InferenceRequest` and two explicit output modes:
+
+- `InferenceMode.COMPLETE`: returns one structurally validated PCM-16 WAV with synthesis time, audio duration and real-time-factor metrics.
+- `InferenceMode.LOW_LATENCY_STREAM`: yields ordered raw PCM-16LE chunks from a provider that explicitly implements streaming. The first chunk reports elapsed time from request start. Chunk size, sequence, frame alignment and format consistency are checked.
+
+A provider must be injected; the module does not choose or download a model. Before use, the existing ASSET-007/offline/rights checks and a local runtime attestation are required. The provider adapter must pin its model revision and actually verify its local artifact files before reporting the manifest SHA-256 as verified. No network-dependent runtime is accepted. Streaming is opt-in and does not fall back to complete generation after a stream failure.
+
+This is an orchestration interface, **not an active TTS backend**. Test doubles in `tests/test_inference_engine.py` do not generate speech. No real local model, generated WAV, streaming provider or latency result is currently available; M2 model approval and M3 real inference remain BLOCKED.

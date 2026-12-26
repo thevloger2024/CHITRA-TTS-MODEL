@@ -76,3 +76,19 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 ## Owner language scope correction — 2026-12-26
 
 DEC-017 supersedes the active multilingual direction recorded in DEC-015. Only Hindi (hi-IN) in Devanagari is active. English, Romanized Hindi, Hinglish, Marathi, Bengali and Tamil are deferred rather than presented as working languages. Latin tokens embedded in Hindi text must be reported as unsupported. Fresh Python 3.10/3.12 CI is required for this reduced source state; earlier v2 CI is not evidence for the current Hindi-only code.
+## Inference engine requirements added 2026-12-26
+
+| ID | Requirement | Initial state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-044 | Accept text synthesis requests with request ID, locale, rate, pitch, output mode and strict input validation | IMPLEMENTED in provider-neutral contract | Unit tests for both complete and streaming request validation; CI pending |
+| CHI-045 | Produce a complete PCM-16 WAV and structurally validate framing, duration, sample rate and channels before returning it | IMPLEMENTED as an orchestration contract; real output BLOCKED | Deterministic malformed-WAV and metadata-mismatch tests; real model artifact and listening review still required |
+| CHI-046 | Offer optional ordered PCM-16LE streaming with bounded chunks, stable format checks, stop-on-error and no silent complete-mode fallback | IMPLEMENTED as an optional provider contract | Sequence, chunk-format, partial-frame, cancellation and no-fallback tests; no real streaming provider exists |
+| CHI-047 | Measure complete synthesis time, audio duration, real-time factor and first-audio latency | IMPLEMENTED as measurement fields | Measurements must be collected on an approved real runtime before setting or claiming latency targets |
+| CHI-048 | Permit local execution only when a pinned runtime reports loaded state, verified artifact manifest SHA-256 and no network dependency | IMPLEMENTED as a fail-closed attestation contract; real local inference BLOCKED | Adapter must verify every artifact hash and pass cold-start/airplane-mode tests; no current model/provider is selected |
+
+These requirements describe a model-neutral interface. They do not change CHI-038's owner-approval gate, authorize a model, or establish that speech has been generated.
+
+
+## Inference engine verification update — 2026-12-26
+
+CHI-044 through CHI-048 passed the model-neutral contract compile/unit-test matrix in GitHub Actions run #59 on Python 3.10 and 3.12. State: TESTED at the orchestration-contract level. This is not evidence of actual TTS synthesis, first-audio latency on hardware, streaming audio quality or offline model execution; the corresponding real-provider acceptance remains BLOCKED.

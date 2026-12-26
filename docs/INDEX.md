@@ -76,3 +76,8 @@
 - TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
 - ../prototype/python/requirements-training-tools.txt — optional candidate-neutral training utilities, not installed in base package.
+
+
+## Inference engine foundation
+- ../prototype/python/chitra_tts/inference.py — model-neutral complete-WAV and optional streaming orchestration, local runtime attestation and latency metrics; no model bundled
+- ../prototype/python/tests/test_inference_engine.py — fail-closed, WAV validation, streaming and lifecycle contract tests using test doubles only

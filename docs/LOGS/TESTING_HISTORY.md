@@ -226,3 +226,25 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Earlier v2 CI runs verified the previous multilingual implementation only; they are not evidence for the current Hindi-only head.
 - Current Hindi-only compile/unit-test CI: PENDING.
 - Native Hindi speaker/phonetics review, held-out pronunciation accuracy, TTS inference and Android tests: NOT RUN / BLOCKED.
+## 2026-12-26 — Inference engine contract tests added
+
+- Added `tests/test_inference_engine.py` for no-backend fail-closed behavior, missing/unverified/network-dependent runtime rejection, complete-WAV framing and metadata checks, metrics, ordered streaming, first-chunk timing, no-fallback behavior, invalid chunk/frame handling and lifecycle delegation.
+- The new test provider and generated WAV fixture are deterministic test doubles; they are not a speech model or generated voice samples.
+- Compile and full Python 3.10/3.12 GitHub Actions matrix: PENDING at this log entry.
+- Real local inference, actual streaming, ASSET-007 listening, latency benchmarking and Android tests: NOT RUN; no approved backend exists.
+
+
+## 2026-12-26 — Inference engine CI verification
+
+- GitHub Actions workflow run #59: SUCCESS.
+- Python 3.10: compile source/tests and dependency-free contract tests both SUCCESS.
+- Python 3.12: compile source/tests and dependency-free contract tests both SUCCESS.
+- PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14.
+- This verifies the model-neutral interface and test doubles only. Real model synthesis, real streaming audio, first-audio hardware latency, model artifact hashing by a concrete adapter, ASSET-007 listening and Android inference remain NOT TESTED/BLOCKED.
+
+
+## 2026-12-26 — Main-branch post-merge verification
+
+- GitHub Actions push run #61 on merge commit `d06778b83f18a13fa363511749688a1cce98bb37`: SUCCESS.
+- Python 3.10 and Python 3.12: compile source/tests and dependency-free contract tests both SUCCESS.
+- This confirms the merged model-neutral inference contract on main. It does not test a real model/provider or claim generated speech.

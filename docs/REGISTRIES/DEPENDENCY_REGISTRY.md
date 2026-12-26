@@ -46,3 +46,8 @@ The active language registry exposes only hi-IN. Romanized Hindi, Hinglish, Engl
 - `prototype/python/requirements-training-tools.txt` is an optional, separate environment for local audio/data tools (NumPy, SciPy, SoundFile, librosa, PyYAML, TensorBoard, tqdm and psutil).
 - The base package dependencies remain empty.
 - PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until a model candidate is approved and the host is inspected.
+
+
+## Inference orchestration dependencies added 2026-12-26
+
+The provider-neutral inference layer uses only the existing Python standard library: `io`, `math`, `re`, `time`, `uuid`, `wave`, `dataclasses`, `enum` and `typing`. No new package, model runtime, download client, hosted API or network dependency was added. A future approved model adapter must be proposed and reviewed separately; do not pin PyTorch/CUDA or add model packages before M2 approval.

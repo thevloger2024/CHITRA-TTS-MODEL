@@ -27,3 +27,8 @@ The private voice dataset utility is model-independent and does not select, down
 
 ## Training status — 2026-12-26
 No training job was started. The active model candidate remains **None**; IndicF5 remains retired and no replacement has been selected. A one-session, 34.29-second pilot with unverified labels is not a meaningful TTS training/fine-tuning corpus. Do not infer readiness from the presence of four WAV files.
+
+
+## Inference façade note — 2026-12-26
+
+The new `InferenceEngine` is model-neutral orchestration code only. It is **not** a selected model, checkpoint, runtime or synthesis backend and does not change the active model selection above (None). An injected provider must pass the separate owner approval, licence/provenance, ASSET-007 rights, full local artifact verification and offline-runtime gates before it can be used. Test doubles are confined to unit tests.

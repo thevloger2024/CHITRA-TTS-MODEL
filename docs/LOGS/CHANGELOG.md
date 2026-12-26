@@ -127,3 +127,11 @@
 - Replaced multilingual regression seeds with Hindi-only tests and a Hindi-only text pronunciation corpus.
 - Fresh CI is required; prior multilingual v2 CI remains historical evidence only.
 - No hosted API, TTS backend, model weights, private voice data or audio synthesis was added.
+## 2026-12-26 — Model-neutral inference engine foundation
+
+- Added `prototype/python/chitra_tts/inference.py` above the existing VoiceKit provider boundary.
+- Added complete PCM-16 WAV structural validation and synthesis/audio-duration/real-time-factor reporting.
+- Added optional pull-based PCM-16LE streaming contracts, sequence/frame/format/chunk-size checks, first-audio elapsed-time measurement and stop-on-error behavior.
+- Added explicit local runtime attestation and load/unload hooks; no download, provider selection, model dependency or fallback voice.
+- Added deterministic inference-engine tests with test doubles only; CI result pending at this log entry.
+- M2 model approval and M3 real local inference remain BLOCKED. No model weights, private audio/transcript, generated audio or credentials were added.
