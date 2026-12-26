@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "language": "hi-IN",
+  "purpose": "Frozen neutral Hindi text corpus for later offline TTS listening and regression evaluation.",
+  "notes": [
+    "Do not treat text coverage as a model quality pass.",
+    "Generate every item with the same model revision and permitted reference when a real local baseline becomes available.",
+    "Review intelligibility, pronunciation, naturalness, and target-speaker similarity separately.",
+    "Keep all generated audio and any ASR/listening notes private; do not commit private voice outputs."
+  ],
+  "cases": [
+    {
+      "id": "HI-001",
+      "category": "basic_greeting",
+      "text": "नमस्कार! आपका दिन शुभ हो।"
+    },
+    {
+      "id": "HI-002",
+      "category": "aspirated_consonants",
+      "text": "खिड़की के पास ठंडी हवा चल रही है।"
+    },
+    {
+      "id": "HI-003",
+      "category": "conjuncts",
+      "text": "प्रशिक्षण, दृष्टिकोण और उत्कृष्टता के लिए नियमित अभ्यास ज़रूरी है।"
+    },
+    {
+      "id": "HI-004",
+      "category": "nukta_words",
+      "text": "कृपया फ़ोन और ज़रूरी फ़ाइल को सुरक्षित रखें।"
+    },
+    {
+      "id": "HI-005",
+      "category": "nasalization",
+      "text": "चाँदनी रात में गाँव के बाहर शांत वातावरण है।"
+    },
+    {
+      "id": "HI-006",
+      "category": "punctuation",
+      "text": "क्या आप तैयार हैं? चलिए, धीरे-धीरे शुरू करते हैं।"
+    },
+    {
+      "id": "HI-007",
+      "category": "numbers_date",
+      "text": "आज 26 दिसंबर 2026 है और यह पहला परीक्षण है।"
+    },
+    {
+      "id": "HI-008",
+      "category": "time_and_units",
+      "text": "बैठक शाम 5 बजकर 30 मिनट पर शुरू होगी और लगभग 45 मिनट चलेगी।"
+    },
+    {
+      "id": "HI-009",
+      "category": "long_sentence",
+      "text": "जब हम किसी नई तकनीक को ध्यान से समझते हैं, तो उसकी खूबियों के साथ उसकी सीमाएँ भी पहचान पाते हैं।"
+    },
+    {
+      "id": "HI-010",
+      "category": "paragraph",
+      "text": "अच्छी आवाज़ केवल तेज़ या ऊँची होने से अच्छी नहीं बनती। उसमें शब्दों की स्पष्टता, सही विराम, स्वाभाविक गति और भाव के अनुसार उतार-चढ़ाव होना चाहिए। इसी परीक्षण में हम इन सभी बातों को अलग-अलग सुनकर जाँचेंगे।"
+    },
+    {
+      "id": "HI-011",
+      "category": "question_and_emphasis",
+      "text": "क्या हर समस्या का समाधान तुरंत मिल जाता है? नहीं, लेकिन सही जानकारी और धैर्य से हम बेहतर निर्णय ले सकते हैं।"
+    },
+    {
+      "id": "HI-012",
+      "category": "long_form_continuity",
+      "text": "सुबह की हल्की धूप कमरे में आ रही थी। बाहर पक्षियों की आवाज़ सुनाई दे रही थी। मेज़ पर रखी किताब खुली थी और उसके पास एक छोटी नोटबुक रखी थी। आज का काम था एक-एक कदम को जाँचना, परिणाम लिखना और फिर अगला कदम चुनना।"
+    }
+  ]
+}

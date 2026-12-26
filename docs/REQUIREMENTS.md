@@ -12,7 +12,7 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-006 | Require explicit speaker permission and model licence acknowledgement | TESTED | Negative permission/terms tests pass; private provenance review still required before real use |
 | CHI-007 | Evaluate IndicF5 as first Hindi reference-conditioning candidate | PLANNED / candidate only | Pinned revision, local inference and comparative report |
 | CHI-008 | Preserve research, architecture, risk, roadmap and test evidence | IMPLEMENTED | Imported JARVIS TTS research snapshot |
-| CHI-009 | Maintain reproducible Python prototype and dependency-free tests | TESTED | GitHub Actions run #2: 24/24 tests on Python 3.10 and 3.12; compile steps pass |
+| CHI-009 | Maintain reproducible Python prototype and dependency-free tests | TESTED | Latest merged main baseline: 33/33 tests on Python 3.10 and 3.12; compile steps pass (run 51912577621 on PR #2 head; post-merge run 51912714183 also passed) |
 | CHI-010 | Produce valid 24 kHz mono WAV from candidate inference | PLANNED | WAV metadata and listening check after real local inference |
 | CHI-011 | Measure Hindi intelligibility, pronunciation, naturalness and speaker similarity independently | PLANNED | Frozen corpus and predeclared listening protocol |
 | CHI-012 | Add Hindi normalization, G2P and pronunciation dictionary | PLANNED | Unit and regression corpus |
@@ -25,3 +25,6 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-019 | Provide a minimal Windows GUI for an owner-led local Hindi TTS listening test using ASSET-007 | IMPLEMENTED | GUI compiles; unit tests pass; actual inference and owner voice-match review remain pending |
 | CHI-020 | Prepare a short local speaker-reference clip without timbre-altering filters and require its exact transcript | IMPLEMENTED | Six helper tests pass; real sample conversion verified at 24 kHz mono PCM; transcript correctness is owner-checked |
 | CHI-021 | Provide root-level Windows setup/start entrypoints and allow the GUI to open before model/reference preparation | IMPLEMENTED | PowerShell entrypoints and static contract tests; Windows execution remains unverified until owner-PC launch |
+| CHI-022 | Provide local objective diagnostics for a generated CHITRA PCM WAV without claiming speaker similarity | IMPLEMENTED | New module validates 24 kHz mono PCM_16 and measures duration, peak/RMS, clipping, near-silence and DC offset; six new tests await CI |
+| CHI-023 | Maintain a frozen Hindi text-only evaluation corpus for repeatable voice review | IMPLEMENTED | 12 Hindi cases are registered in prototype/python/evaluation; no audio generation or listening result yet |
+| CHI-024 | Select model candidates against the ASSET-007 reference-voice requirement | TESTED (research review) | DEC-008 rejects Indic-Speak as a target path because its current card states no voice cloning; IndicF5 remains evaluation-only |

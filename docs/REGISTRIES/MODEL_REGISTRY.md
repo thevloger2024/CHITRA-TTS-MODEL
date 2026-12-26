@@ -2,9 +2,9 @@
 
 | Model / runtime | Version or revision | Purpose | Licence / rights state | Status |
 |---|---|---|---|---|
-| AI4Bharat IndicF5 | Model revision fb652a96e508091045890dae5bb99fe511facbcf (JARVIS research snapshot, 2026-12-26) | First Hindi reference-conditioned TTS candidate | JARVIS research records stated MIT model-card licence; current model card, code, dependencies, data terms and distribution rights must be rechecked | CANDIDATE — not approved for release |
+| AI4Bharat IndicF5 | Model revision fb652a96e508091045890dae5bb99fe511facbcf; source commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7 | First Hindi reference-conditioned TTS candidate for ASSET-007 | Current Hub card: MIT; `gated=auto`; requires explicit speaker permission. Code, dependency, dataset, model access and redistribution rights remain separate gates. `model.safetensors` = 1,402,789,408 bytes (about 1.31 GiB). | CANDIDATE — first local evaluation only; not downloaded in this work session or approved for release |
 | IndicF5 source package | Source revision 13f7c4d627cc10111aea8fe9c0039462cacacdc7 | Local Python prototype dependency | Verify current upstream source/licence/dependency closure before installation | PINNED IN SETUP SCRIPT; installation not verified here |
-| Indic-Speak | See original assessment | Candidate comparison only | Recheck speaker-conditioning capability and licence | NOT SELECTED |
+| Bodhan AI / AI4Bharat Indic-Speak | Hub revision 76e0814f189321efe550011850cd288dae366aad; primary `model.safetensors` = 6,601,886,504 bytes (about 6.15 GiB) | Comparison only; 22 Indian languages plus English | Current card: Indic Open Model License v1.0; `gated=auto`; base Llama 3.2, SNAC and Vocos terms also apply. Explicitly states no voice cloning and uses its own library voices. | REJECTED for ASSET-007 identity path; no fallback |
 | Piper | See original assessment | Lightweight comparison only | Generic Piper voice is not ASSET-007; never an automatic fallback | NOT SELECTED |
 | F5-TTS / XTTS and alternatives | Exact versions not selected | Future comparison only | Version-specific Hindi, rights, licence, size and offline/mobile checks required | NOT SELECTED |
 

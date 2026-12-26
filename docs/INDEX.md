@@ -8,6 +8,7 @@
 - ../PROJECT_RULES.md — non-negotiable repository rules
 
 ## Imported upstream research
+- RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md — current IndicF5 / Indic-Speak fit and release-gate review
 - RESEARCH/UPSTREAM_SOURCE_INDEX.md — provenance and mapping
 - RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md — original MARK 37 research pack source snapshot
 - RESEARCH/JARVIS_TTS_RESEARCH_2026/01_RESEARCH_SUMMARY.md
@@ -36,9 +37,14 @@
 ## Windows tester
 - WINDOWS_TESTER_QUICKSTART.md — root PowerShell setup/start flow and local testing steps
 
+## Evaluation assets
+- ../prototype/python/evaluation/README.md
+- ../prototype/python/evaluation/hindi_baseline_corpus.json — frozen Hindi text-only evaluation inputs
+
 ## Prototype
 - ../prototype/python/README.md — isolated desktop prototype setup and test commands
 - ../prototype/python/tester_app.py — minimal Windows ASSET-007 test GUI
 - ../prototype/python/reference_audio.py — private reference clip trim/resample helper
+- ../prototype/python/chitra_tts/audio_diagnostics.py — local objective PCM WAV checks only
 - ../prototype/python/chitra_tts/ — provider contract, fail-closed facade and IndicF5 adapter
 - ../.github/workflows/python-tests.yml — dependency-free CI contract tests

@@ -80,3 +80,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Rewrote the test file to assert the actual nested Join-Path expressions used by both root entrypoints.
 - This is a test-only correction; no implementation paths or runtime behavior changed.
 - Latest-head CI is required before this PR can be merged.
+
+
+## 2026-12-26 — Offline WAV diagnostics and candidate reassessment batch
+- Added six unit tests using deterministic synthetic PCM data for valid output metadata, empty WAV, wrong sample rate, stereo rejection, clipping detection and silent WAV reporting.
+- Added a 12-case Hindi text-only evaluation corpus; this is an input asset, not a test result.
+- Added the GUI-level WAV diagnostics view; it reports objective file/audio properties only and explicitly does not claim intelligibility, naturalness or speaker similarity.
+- CI status for this batch: pending.
+- No real IndicF5 inference or private voice review occurred in this work session.

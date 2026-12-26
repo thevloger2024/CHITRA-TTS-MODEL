@@ -28,6 +28,7 @@
 │   ├── VOICE/ASSET-007_STATUS_RECONCILIATION.md
 │   ├── TREES/PROJECT_TREE.md
 │   ├── RESEARCH/
+│   │   ├── CURRENT_MODEL_REASSESSMENT_2026-12-26.md
 │   │   ├── UPSTREAM_SOURCE_INDEX.md
 │   │   ├── JARVIS_TTS_RESEARCH_2026/ (original eight-file snapshot)
 │   │   └── JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md
@@ -40,16 +41,32 @@
     ├── README.md
     ├── pyproject.toml
     ├── chitra_tts/
+    │   ├── audio_diagnostics.py
+    │   ├── backends/indicf5.py
+    │   ├── contracts.py
+    │   ├── demo.py
+    │   └── kit.py
     ├── examples/run_indicf5_local.py
-    ├── tester_app.py (minimal Windows ASSET-007 test GUI)
-    ├── reference_audio.py (short prompt preparation)
+    ├── tester_app.py
+    ├── reference_audio.py
     ├── scripts/
+    │   ├── setup_indicf5_windows.ps1
+    │   ├── download_indicf5_model.ps1
+    │   ├── prepare_reference_audio.ps1
     │   └── run_chitra_tts_tester.ps1
+    ├── evaluation/
+    │   ├── README.md
+    │   └── hindi_baseline_corpus.json
     ├── tests/
-    │   └── test_windows_entrypoints.py
+    │   ├── test_indicf5_backend.py
+    │   ├── test_indicf5_demo.py
+    │   ├── test_reference_audio.py
+    │   ├── test_voice_kit.py
+    │   ├── test_windows_entrypoints.py
+    │   └── test_audio_diagnostics.py
     ├── models/README.md
     ├── private_voice/README.md
     └── output/README.md
 ~~~
 
-This is the intended bootstrap tree. Update this document in the same change whenever a directory or subsystem is added, removed or renamed. Model weights and private voice files are intentionally absent.
+This is the current source tree. Model weights, private voice files, transcripts, embeddings and generated WAVs are intentionally absent from GitHub. Update this document in the same change whenever a directory or subsystem is added, removed or renamed.

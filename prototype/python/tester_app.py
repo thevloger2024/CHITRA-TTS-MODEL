@@ -15,6 +15,7 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 
+from chitra_tts.audio_diagnostics import AudioDiagnosticsError, analyze_wav
 from chitra_tts import (
     DEFAULT_VOICE_ASSET_ID,
     IndicF5Backend,
@@ -136,6 +137,9 @@ class ChitraTester:
         ttk.Button(
             actions, text="Open output folder", command=lambda: self._open_path(OUTPUT_WAV.parent)
         ).pack(side="left")
+        ttk.Button(
+            actions, text="Analyze generated WAV", command=self._analyze_output
+        ).pack(side="left", padx=(8, 0))
         ttk.Label(outer, textvariable=self.status_var, wraplength=790).pack(anchor="w", pady=(8, 0))
 
     def _browse_reference(self) -> None:
@@ -200,6 +204,31 @@ class ChitraTester:
                 text="Model missing. पहले SETUP-CHITRA-TEST.ps1 चलाएँ; official pinned model "
                      "लगभग 1.4 GB (करीब 1.31 GiB) weights download करेगा।"
             )
+
+    def _analyze_output(self) -> None:
+        try:
+            report = analyze_wav(OUTPUT_WAV)
+        except (OSError, AudioDiagnosticsError) as exc:
+            messagebox.showerror("WAV diagnostics unavailable", str(exc))
+            return
+        warnings = "\n".join(f"• {item}" for item in report.warnings)
+        if not warnings:
+            warnings = "No objective file-level warnings."
+        peak = f"{report.peak_dbfs:.1f} dBFS" if report.peak_dbfs != float("-inf") else "-inf dBFS"
+        rms = f"{report.rms_dbfs:.1f} dBFS" if report.rms_dbfs != float("-inf") else "-inf dBFS"
+        messagebox.showinfo(
+            "CHITRA WAV diagnostics",
+            f"Duration: {report.duration_seconds:.2f} sec\n"
+            f"Format: {report.sample_rate_hz} Hz, {report.channels} channel, "
+            f"{report.sample_width_bytes * 8}-bit PCM\n"
+            f"Peak: {peak}\n"
+            f"RMS: {rms}\n"
+            f"Clipping: {report.clipping_fraction * 100:.3f}%\n"
+            f"Near-silence: {report.silence_fraction * 100:.1f}%\n\n"
+            f"Warnings:\n{warnings}\n\n"
+            "These are file/audio-level checks only; they do not measure Hindi pronunciation, "
+            "naturalness or ASSET-007 speaker similarity."
+        )
 
     def _generate(self) -> None:
         if self.worker_running:

@@ -74,3 +74,24 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 
 ### Verification boundary
 - Static launcher contracts are added to CI; actual Windows PowerShell execution, policy behavior, Python install, model download and IndicF5 inference remain pending.
+
+
+## 2026-12-26 — Model candidate reassessment and offline WAV diagnostics
+
+### Added
+- `docs/RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md` with current official candidate evidence and DEC-008 rationale.
+- `prototype/python/evaluation/hindi_baseline_corpus.json` and its README (12 text-only Hindi cases; no private audio).
+- `prototype/python/chitra_tts/audio_diagnostics.py` for local 24 kHz mono PCM_16 metadata and signal-level checks.
+- `prototype/python/tests/test_audio_diagnostics.py` with six synthetic-signal tests.
+- GUI action `Analyze generated WAV`, with explicit messaging that technical diagnostics do not score pronunciation, naturalness or speaker similarity.
+- Updated model/dependency registries, roadmap, requirements, README, index, tree, decision log and Python guide.
+
+### Decision and boundaries
+- IndicF5 remains the first ASSET-007 reference-conditioning candidate; it is not a final selection or CHITRA-trained model.
+- Indic-Speak is not selected for ASSET-007 because its current card says no voice cloning; no alternate voice fallback is added.
+- No hosted inference or paid Hugging Face compute job was started.
+- No private voice media, transcript, embeddings, generated output WAV or credentials were committed.
+
+### Verification boundary
+- CI for the six new WAV diagnostic tests is pending.
+- Actual Windows setup, model download, local inference, offline network-denial, exact reference transcript validation and target-speaker listening remain NOT TESTED.
