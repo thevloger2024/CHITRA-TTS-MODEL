@@ -607,3 +607,20 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Actions run #195 passed editable install, compile and 264/264 tests on Python 3.10 and 3.12.
 - C3 appended this handoff on its already reserved documentation/log branch in the shared coordinator PR #100; the C2 code branch was not modified. PR #99 remains open for owner review/approval.
 - The update used the connected GitHub repository integration on an isolated branch. No local `git pull`, `git pull --rebase`, force-push, direct-main write, reset or history rewrite was run. No private audio, transcripts, credentials, checkpoints, weights or other MARK repositories were included.
+## 2026-12-27 — CHI-087 / CHI-088 merge verification
+
+- PR #100 / CHI-087 was merged by the owner on 2026-12-26 at 20:35:48 UTC as `fbb9920497e89afd1abb588995c3f62e9d6b3f1f`. The merged CPU smoke code caps actual Coqui Trainer sample lists at 8 train / 2 validation when CUDA is unavailable; CUDA keeps the full loaded lists.
+- PR #100 source/head CI #208 passed 265/265 tests on Python 3.10 and 3.12; merge CI #216 passed both matrix jobs. Codex reviewed source commit `39891aa` and found no major issues/unresolved findings.
+- PR #99 / CHI-088 was merged by the owner on 2026-12-26 at 20:36:02 UTC as `a465d0de77f73218dbc3d2c37a1f00397463724c`; PR CI #195 passed 264/264 tests on Python 3.10/3.12 and merge CI #217 passed.
+
+## 2026-12-27 — CHI-090 main CI follow-up
+
+- PR #102 merged test-first changes to main at `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`; main Actions runs #218–#220 failed on the newly introduced strict-count coercion tests, as the production validation had not yet landed.
+- C2 owns follow-up PR #103 on `fix/chi090-rasa-summary-strict-counts-followup-20261227`, with exact scope limited to `prototype/python/chitra_tts/rasa_dataset.py` and `prototype/python/tests/test_rasa_dataset_validation.py`. Run #221 passed 269/269 tests on Python 3.10 and 3.12. No C3 edits were made to those paths.
+
+## 2026-12-27 — CHI-091 documentation reconciliation branch
+
+- Main head inspected before branch creation: `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`.
+- Branch: `docs/chi091-postmerge-coordination-reconcile-20261227`; owned paths are `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/MASTER_PLAN.md`, `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md` and `docs/LOGS/GIT_SYNC_HISTORY.md`.
+- This is a clean new branch from current main; earlier post-merge documentation commits on the historical CHI-087 branch were not rebased, rewritten or force-pushed.
+- No local `git pull`, direct-main write, destructive reset, force-push, private media/token/checkpoint/weight commit or other MARK repository action occurred.
