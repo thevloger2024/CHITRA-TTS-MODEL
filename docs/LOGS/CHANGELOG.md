@@ -354,5 +354,5 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - The source fix and two regression tests merged via PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
 - GitHub Actions run #161 passed editable package install, compile and 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
 - Regression coverage includes `₹-1.234` and `₹-0.005`, preserves every fractional digit and verifies the negative marker occurs once.
-- Documentation, requirement and audit follow-up is PR #73 (CHI-081). PR #68 was closed after the source fix independently landed in PR #72; CHI-080 remains the existing PR #63 numeric-normalization requirement.
+- Documentation, requirement and audit follow-up is PR #75 (CHI-081). PR #68 was closed after the source fix independently landed in PR #72; CHI-080 remains the existing PR #63 numeric-normalization requirement.
 - No model, checkpoint, private voice asset, generated speech or runtime dependency was added.

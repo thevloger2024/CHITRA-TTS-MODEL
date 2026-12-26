@@ -117,5 +117,5 @@ The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It r
 - [x] Preserve all fractional digits without rounding.
 - [x] Add regression coverage for `₹-1.234` and `₹-0.005`.
 - [x] Pass GitHub Actions run #161: 216/216 tests on Python 3.10 and 216/216 on Python 3.12.
-- Source fix merged through PR #72; project-history traceability is recorded in documentation PR #73.
+- Source fix merged through PR #72; project-history traceability is recorded in documentation PR #75.
 - No acoustic model, runtime dependency, voice data or checkpoint changed.
