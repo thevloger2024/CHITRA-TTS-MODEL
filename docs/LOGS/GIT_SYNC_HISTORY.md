@@ -60,3 +60,11 @@
 - Added local reference fingerprinting and transcript invalidation, a pinned model SHA-256 manifest/verifier, hash verification before inference, stronger Windows preflight, and focused tests.
 - No private audio, transcript, output, model weights, token or credentials were committed.
 - PR and CI evidence will be recorded after final source checks.
+
+## 2026-12-26 — Android architecture and AI Studio master-prompt batch
+- Target: thevloger2024/CHITRA-TTS-MODEL, branch main.
+- Base head before the handoff batch: f72ae6f6b00b6e5441afe41bd7bb83e7dcb302b6.
+- Added docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md and updated architecture, master plan, requirements, roadmap, README, agent/project rules, index, decisions, model/dependency registries, project tree and audit/testing logs.
+- GitHub main was advanced only with normal non-force commits; no force-push or destructive ref update was used.
+- No APK, upstream weights, private voice data, transcript, generated sample or credentials were added.
+- The current branch head is the authoritative final sync reference; this log records the batch scope and non-destructive sync method.
