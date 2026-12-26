@@ -123,6 +123,7 @@ A local CLI must accept Hindi Devanagari text or a UTF-8 text file, load only th
 | CHI-064 | Private R5 TTS execution pack provenance | ARCHIVED / VERIFIED INTEGRITY | 55 text seeds and old smoke scripts are historical, not active runtime. |
 | CHI-065 | MARK 38/39 repository separation | AUDIT PASS | No direct cross-repo import/runtime link or identical tracked blob detected; see separate audits. |
 | CHI-066 | Canonical unique requirement IDs and current status | IMPLEMENTED as governance | This register is canonical; historical IDs in old logs are archival. |
+| CHI-067 | EthioDeploy deployment may expose health/status metadata only; no speech input, uploads, hosted synthesis or cloud inference | IMPLEMENTED / TESTED (local service tests) | `deployment/ethiodeploy/status_service.py`; only GET/HEAD health/status routes; write methods rejected; no text/audio storage; actual EthioDeploy deployment remains owner-authorized and pending |
 
 ## Current truth
 

@@ -85,4 +85,12 @@ After an approved ASSET-007 model pack is installed locally, the CLI can create 
 - Local/offline model and audio path; no hosted speech runtime, Gemini runtime dependency, telemetry or online fallback.
 - Android follows desktop model/training and inference acceptance; no app is claimed today.
 
+## Local ASSET-007 VITS backend (software only)
+
+A local Coqui TTS 0.22.0 VITS adapter is available behind CHITRA's inference engine. It accepts only a checksum-verified, Devanagari Hindi hi-IN model pack explicitly attested for ASSET-007. It never downloads a model or calls hosted inference. The adapter is not a trained checkpoint: real speech generation remains blocked until the owner provides the permitted ASSET-007 model and a compatible local runtime. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
+
+
+## EthioDeploy status-only deployment
+
+A tiny Python-standard-library service is prepared for EthioDeploy at the repository root. It exposes only `/healthz` and `/v1/status`; it has no speech-generation, audio-upload, transcript or user-content endpoint, and it always reports synthesis unavailable. CHITRA's speech path remains local/offline. See [the deployment guide](deployment/ethiodeploy/README.md) and [DEC-021](docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md). Connecting the owner's EthioDeploy account and creating the hosted project still require the owner to authorize GitHub access.
 MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recordings, transcripts, model weights, dependencies, runtime services, private assets and logs must remain separate.

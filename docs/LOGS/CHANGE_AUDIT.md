@@ -404,6 +404,21 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.
 
 
+## 2026-12-26 — EthioDeploy status-only service audit
+
+### Added
+- Root `main.py`, the `deployment/ethiodeploy` standard-library service and its deploy guide.
+- Seven local tests covering allowed routes, status truth, no synthesis endpoint, rejected write methods, HEAD handling, non-echo behavior and port validation.
+- DEC-021 and associated requirements, architecture, status, roadmap, registry, tree and history entries.
+
+### Boundaries preserved
+- No hosted TTS, cloud inference, speech text/audio upload, transcript processing, database, telemetry, model loading or ASSET-007 asset transfer.
+- No third-party package dependency was added. The service is separate from the local CHITRA inference engine.
+- MARK 38 VAANI S2S and all other MARK repositories were not accessed or modified.
+
+### Verification boundary
+- Local Python 3.13.5 compileall and seven service tests passed.
+- EthioDeploy account authorization and live deployment were not performed; no deployment URL is claimed.
 ## 2026-12-26 — Backend integration and CI completion
 
 - PR #25 merged the local Coqui TTS 0.22.0 VITS adapter, local model-pack manifest creator, ASSET-007 permission template and Hindi WAV CLI.

@@ -364,6 +364,13 @@ The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed an
 - Re-run CI on this branch is pending; do not mark either correction TESTED until both Python matrix jobs pass.
 
 
+## 2026-12-26 — EthioDeploy status-service tests
+
+- Environment: Python 3.13.5, isolated temporary test workspace.
+- Command: `python -m compileall -q deployment test_ethiodeploy_status_service.py` followed by `PYTHONPATH=<workspace> python -m unittest -v <status-test-module>`.
+- Result: compileall PASS; 7/7 tests PASS.
+- Covered health JSON, status-only / local-offline declaration, permanently unavailable synthesis, missing synthesis route, POST rejection, no request-body echo, HEAD response, non-echo 404 and invalid port handling.
+- The tests execute the HTTP service locally. They do not test EthioDeploy's build system, account connection or a live hosted deployment; they do not execute a TTS model.
 ## Final local backend and Rasa integrity CI — 2026-12-26
 
 - PR #34 repaired the malformed nested `assertRaisesRegex` context managers in the Rasa held-out dataset validation test.

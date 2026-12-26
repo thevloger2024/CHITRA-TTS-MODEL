@@ -211,6 +211,9 @@ Current execution status: main CI run #115 passes 162/162 dependency-free tests 
 The authoritative milestone snapshot is [ROADMAP.md](ROADMAP.md); current host facts and commands are in [TRAINING_INFRASTRUCTURE.md](TRAINING_INFRASTRUCTURE.md). Historical appended notes below are retained for audit and may describe superseded intermediate states. The active language contract is Devanagari Hindi (hi-IN) only. DEC-019's VITS recipe is approved, but Rasa import/training have not run. The owner's Python 3.12 `.venv-training` is for contracts/tools; the pinned TTS 0.22.0 recipe requires a separate Python 3.10/3.11 venv. The owner PC reports no NVIDIA GPU and no PyTorch in the current venv. No checkpoint, real WAV synthesis or inference provider exists.
 
 
+## EthioDeploy status-only control surface — DEC-021
+
+EthioDeploy is used only for a small health/status process, not the TTS backend. The repository-root `main.py` starts a Python-standard-library server on `0.0.0.0:$PORT`; it exposes only `/healthz` and `/v1/status`, rejects write methods, and never accepts text/audio or model artifacts. The status response permanently reports synthesis unavailable. This gives the owner a deployable service-health endpoint without changing CHITRA's local/offline inference rule. The owner must connect the GitHub account and create the EthioDeploy project; deployment is not yet claimed.
 ## Current local backend status — 2026-12-26
 
 PR #25 merged the local Coqui TTS 0.22.0 VITS adapter and offline Hindi WAV CLI. The implementation is software infrastructure only: it loads a locally supplied ASSET-007 checkpoint after the Hindi-only model config, permission declaration and model artifact SHA-256 manifest pass. No cloud API, model downloader or speaker fallback exists.

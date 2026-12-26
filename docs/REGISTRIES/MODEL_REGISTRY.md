@@ -87,6 +87,10 @@ Model code, weights, training dataset and target-speaker recording each have sep
 | Local model metadata + SHA-256 manifest | Implemented | Verifies checkpoint, config, metadata and permission declaration before loading |
 | Real voice generation | Blocked | Requires a valid local ASSET-007 checkpoint, verified permission evidence and installed compatible runtime |
 
+
+## EthioDeploy status surface — no model selection
+
+DEC-021 adds a status-only deployment process. It does not load or select a TTS model, does not move ASSET-007 assets off-device, and must report `synthesis_available=false`. The active real-synthesis model/checkpoint status is unchanged: no verified ASSET-007 checkpoint is available; speech generation remains local/offline and blocked pending the required private model pack and runtime evidence.
 ## Hindi-only VITS training text preprocessing — 2026-12-26
 
 | Component | State | Boundary |

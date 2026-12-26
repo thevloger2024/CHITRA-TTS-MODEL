@@ -105,6 +105,13 @@ MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice me
 CHITRA is MARK 39 and VAANI is MARK 38. Current repository trees show no CHITRA code import/runtime dependency in VAANI and no identical tracked Git blobs. The VAANI speech-generation subsystem is maintained inside MARK 38 and is not supplied by CHITRA.
 
 
+## EthioDeploy deployment status — DEC-021
+
+- A status-only Python service is implemented on the review branch; it exposes health and non-sensitive readiness metadata only.
+- It has no synthesis, text, transcript, audio, upload, database, storage or model-loading route. It always reports speech generation unavailable.
+- Seven local HTTP/security tests pass on Python 3.13.5. This does not prove hosted deployment.
+- EthioDeploy account connection, GitHub App authorization and project creation remain owner actions; no live URL is claimed.
+- Free-tier compute is for the status process only; it is not suitable for the CHITRA VITS model or speech inference.
 ## Local backend status after PR #25 / PR #33 / PR #34 — 2026-12-26
 
 The local Coqui TTS 0.22.0 VITS adapter and offline Hindi WAV CLI are now merged into main. The adapter checks the ASSET-007 identity, hi-IN Devanagari character-input config, local permission declaration and model-file SHA-256 manifest before loading. It has no hosted API, model downloader or alternate-speaker fallback.
