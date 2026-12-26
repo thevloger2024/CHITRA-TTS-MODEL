@@ -36,7 +36,7 @@ A working host-preflight utility and passing code tests do not mean the dataset 
 
 The active CHITRA contract tests support Python 3.10+. Keep the user's current Python 3.12 `.venv-training` for contract tests and preparation tools.
 
-The selected legacy training pin `TTS==0.22.0` declares Python `>=3.9,<3.12` (see [PyPI package metadata](https://pypi.org/project/TTS/0.22.0/)). Therefore create a separate Python 3.10 or 3.11 environment named `.venv-vits`. The VITS entrypoint now rejects unsupported Python versions before loading training dependencies.
+The selected legacy training pin `TTS==0.22.0` declares Python `>=3.9,<3.12` (see [PyPI package metadata](https://pypi.org/project/TTS/0.22.0/)). Therefore create a separate Python 3.10 or 3.11 environment named `.venv-vits`. The VITS entrypoint now rejects unsupported Python versions before loading training dependencies. Native Windows installation of the pinned legacy Coqui TTS 0.22.0 stack has not been verified by CHITRA CI; upstream documentation describes Ubuntu testing and package classifiers list POSIX/Linux. Treat install compatibility as an open gate. Perform an isolated install-only smoke test before importing data. WSL2 Ubuntu may be evaluated separately if native Windows installation fails.
 
 PowerShell, from `prototype/python`:
 
