@@ -19,6 +19,8 @@
 ├── docs/
 │   ├── INDEX.md
 │   ├── WINDOWS_TESTER_QUICKSTART.md
+│   ├── TESTING_RUNBOOK.md
+│   ├── TESTING_LISTENING_REVIEW_TEMPLATE.md
 │   ├── MASTER_PLAN.md
 │   ├── ARCHITECTURE.md
 │   ├── REQUIREMENTS.md
