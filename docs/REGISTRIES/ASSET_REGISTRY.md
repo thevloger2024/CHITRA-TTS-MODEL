@@ -21,3 +21,8 @@ A provisional Hindi/Hinglish transcript draft has been attached to the four clip
 | ASSET-007 | Owner identifies uploaded reference as female Hindi; approximately 36.6 seconds | Private owner storage; never commit media/transcript/embeddings | Target identity for later separate adaptation; insufficient by itself for scratch training |
 
 The source speaker, ASSET-007 and their transcripts must remain separate speaker records. Dataset access is blocked until the owner accepts Rasa's gated conditions and authenticates locally.
+
+
+## R5 evidence reconciliation — 2026-12-26
+
+The newest private R5 manifest supersedes the earlier v0.3/v0.4 annotation snapshot: all four VAD phrases are marked reviewed at phrase level. The 101 word timestamps are estimated/not-for-training; all train/validation/test splits remain excluded. Permission is user-attested, not independently verified. The 34.29-second one-session intake is not training-ready. See [Private Dataset Preparation](../VOICE/PRIVATE_DATASET_PREPARATION.md).

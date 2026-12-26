@@ -6,12 +6,12 @@ Snapshot: 2026-12-26
 
 - Host preflight utility: IMPLEMENTED; read-only inventory of Python, CPU, RAM, workspace storage, NVIDIA GPU and PyTorch/CUDA visibility.
 - Optional candidate-neutral audio/data utilities: DOCUMENTED in prototype/python/requirements-training-tools.txt; not installed into the base package.
-- PyTorch/CUDA training runtime: BLOCKED pending model/runtime selection and host-specific compatibility check.
-- Training loop, optimizer, checkpointing, dataset loader and model-specific configuration: NOT IMPLEMENTED; do not add until a candidate and training objective are approved.
+- PyTorch/CUDA training runtime: BLOCKED pending the owner's actual host inventory and a compatible isolated training environment.
+- Hindi-female-neutral VITS training recipe, gated Rasa importer and dataset-integrity validator: IMPLEMENTED as scripts; the corpus has not been imported and the trainer has not been run.
 - Actual GPU availability on the owner's computer: NOT VERIFIED by this repository change.
-- No dataset, private recording, transcript, checkpoint or model weight is included.
+- No training dataset, private recording, checkpoint or model weight is included in public Git. Private R5 ASSET-007 audio remains in owner-controlled storage.
 
-This is infrastructure preparation only. A green host preflight does not mean CHITRA has a selected model or is ready to train.
+This is infrastructure preparation plus a selected training recipe. A green host preflight does not mean the gated corpus is imported or CHITRA is ready to train.
 
 ## Interim hardware planning targets
 
@@ -114,11 +114,12 @@ No Transformers, model hub downloader, hosted inference SDK, remote dataset serv
 - [x] Read-only host preflight and parser unit tests added.
 - [x] Minimal training-tools profile separated from optional audio-analysis and monitoring packages.
 - [ ] Run preflight on the owner's actual training computer and attach the resulting non-sensitive hardware summary.
-- [ ] Select and approve one model/runtime candidate; no candidate is selected at this snapshot.
+- [x] Select the first training recipe: Hindi-female-neutral VITS from random initialization (DEC-019). This is not a deployable inference backend.
+- [ ] Separately approve/verify a deployable inference runtime and complete offline model graph.
 - [ ] Confirm speaker/data permissions and prepare a separately permission-cleared, transcript-verified dataset.
 - [ ] Install a compatible PyTorch/CUDA environment in the isolated venv and record exact versions.
 - [ ] Confirm torch.cuda.is_available() and GPU VRAM on the target machine.
 - [ ] Freeze the candidate-specific dependency lock and reproducibility config.
 - [ ] Only then implement and run the approved training/evaluation pipeline.
 
-A host probe cannot verify the remaining owner, model, data or runtime gates.
+A host probe cannot verify the remaining owner, data, rights, dependency or runtime gates. The owner's actual training PC has not been inspected.

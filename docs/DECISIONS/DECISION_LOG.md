@@ -84,3 +84,8 @@ The owner explicitly approved starting a research/documentation evaluation of Ma
 No checkpoint/source acquisition, model-weight download, dependency installation, code import, provider adapter, runtime activation, voice conditioning, ASSET-007 audio use, training, fine-tuning, or publication is authorized by this evaluation-only decision. Those actions require a separate written owner-approved decision after the exact hardware, immutable model revision, model/code/component/data terms, speaker rights, offline artifact closure, reference transcript and real-audio acceptance gates are reviewed.
 
 The Maya evaluation must reject hosted inference and must not add a different speaker or fallback. The active CHITRA synthesis runtime remains **None** until a separate adoption decision and end-to-end offline verification pass. APPROVED for research-only screening; integration/acquisition remain BLOCKED.
+
+
+## Decision ID reconciliation note — 2026-12-26
+
+A review found that legacy same-day entries reused numeric headers DEC-014 and DEC-015 for different decision titles. Their historical text remains unchanged. Use the full title and the canonical [Decision Index](DECISION_INDEX.md) to disambiguate. Do not cite a bare reused number as a unique decision reference.

@@ -1,3 +1,5 @@
+> **Authoritative status (2026-12-26):** DEC-019 selects a Hindi-female-neutral VITS-from-random-initialization training recipe. This is not a checkpoint or deployable inference backend. The Rasa source is gated; import and training have not run. A new pre-training integrity gate verifies pinned dataset provenance, splits, Devanagari text, safe WAV paths and hashes before model initialization. ASSET-007 R5 phrase review is recorded, but word times are estimated and the 34.29-second one-session pilot is not training-ready. The active synthesis runtime remains NONE. See [Current Status](PROJECT_STATUS_2026-12-26.md) and [Canonical Requirements](REQUIREMENTS.md).
+
 # MARK 39 — CHITRA TTS MODEL Master Plan
 
 Snapshot: 2026-12-26  
@@ -11,7 +13,7 @@ In scope: research, model/runtime comparison after owner approval, local text no
 
 Out of scope: hosted TTS, cloud inference, online speech-generation services, silent system-TTS fallback, unreviewed speaker cloning, private voice media in Git, Android app features unrelated to speech synthesis, and claims of a custom-trained model before one exists.
 
-**Current backend state:** No active model candidate, adapter, model downloader or inference runtime exists in active CHITRA source. IndicF5 was retired by owner decision on 2026-12-26. No alternative is selected.
+**Current inference-backend state:** No active model candidate, adapter, model downloader or inference runtime exists in active CHITRA source. IndicF5 was retired by owner decision on 2026-12-26. DEC-019 selects a VITS training recipe only; no checkpoint exists.
 
 ## 3. Development sequence
 
@@ -23,8 +25,8 @@ Exit: file tree and provenance are complete; no private media or model weights a
 Compile the CHITRA Python package. Run unit tests for the voice contract, fail-closed provider facade, reference-audio helper, WAV diagnostics and generic evaluation runner. Fake backends must remain labelled as test doubles, not synthesizers.
 Exit: CI passes on the supported Python matrix; tests do not require model weights or network access.
 
-### M2 — Select a future local model candidate
-This milestone is **BLOCKED pending a separate owner-approved decision**. Compare potential candidates against Hindi quality, reference-conditioning capability, complete local/offline inference, model/code/dataset terms, speaker rights, dependency closure, artifact size, desktop feasibility and Android feasibility. Do not restore IndicF5 or automatically substitute another provider.
+### M2 — Select a deployable local inference backend
+The VITS training recipe selected by DEC-019 does not satisfy this inference-runtime milestone. This milestone remains **BLOCKED pending a separate owner-approved decision**. Compare potential candidates against Hindi quality, reference-conditioning capability, complete local/offline inference, model/code/dataset terms, speaker rights, dependency closure, artifact size, desktop feasibility and Android feasibility. Do not restore IndicF5 or automatically substitute another provider.
 Exit: a written decision names one candidate, source revision, licence/provenance gates, exact requirements and explicit owner approval. No downloads before this gate.
 
 ### M3 — Controlled artifact acquisition and first offline inference
