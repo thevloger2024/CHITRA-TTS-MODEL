@@ -577,3 +577,30 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No native Android source/APK or POCO M6 5G inference.
 - EthioDeploy project has not been created by owner authorization; no live deployment URL.
 - Private R5 word timings remain estimated/not-for-training; permission is user-attested only.
+
+
+## 2026-12-26 — CHI-079 Coqui Hindi tokenizer preflight
+
+### Before
+- Coqui TTS 0.22.0 silently dropped OOV characters in `TTSTokenizer.encode()` and printed full source text to stdout.
+- VITS `add_blank=True` could use the fallback `blank_id == len(vocab)` when no explicit blank symbol existed.
+- Hindi punctuation was configured both inside the character inventory and separately as punctuation, risking duplicate symbols with `is_unique=True`.
+- VITS model argument `num_chars` retained a generic default rather than the actual Hindi vocabulary size.
+
+### Changed
+- Added fail-closed validation of vocabulary membership/uniqueness, special tokens, blank ID, OOV reporting, token sequence length and all emitted token-ID bounds.
+- Suppressed tokenizer stdout/stderr and redacted all input transcript content from failure diagnostics.
+- Integrated tokenizer preflight over local train/validation/test metadata and fixed smoke sentences before VITS construction; added a validation-only CLI mode.
+- Configured punctuation exactly once, an explicit `<BLNK>` symbol, and the exact validated model vocabulary size.
+
+### Verification
+- PR #62 merged at `e0e7e0ab38e959d589652772757da2266e5b88ce`.
+- CI #157: Python 3.10 and 3.12 PASS, 210 tests each.
+- Post-merge main CI #158: Python 3.10 and 3.12 PASS, 210 tests each.
+- Tests use a fake Coqui-compatible tokenizer. Real pinned Coqui execution against the private gated corpus has not been performed.
+
+### Safety and isolation
+- No private audio/transcripts, HF token, model weights or generated personal audio entered Git.
+- No dataset import, training run, checkpoint or hosted inference was started.
+- Only MARK 39 CHITRA was modified; MARK 38 VAANI was not touched.
+
