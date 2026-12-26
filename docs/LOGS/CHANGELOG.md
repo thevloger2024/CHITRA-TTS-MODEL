@@ -413,3 +413,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - PR #89 merged at `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`. Post-merge main CI run #181 passed 255/255 tests on Python 3.10 and 255/255 on Python 3.12; package installation and compile passed.
 - A documentation-only cleanup branch consolidates README/current status/roadmap, one canonical row per CHI-001–CHI-084, the ownership register and the tracked-file tree. Dated history stays append-only.
 - No Rasa data import, model training, checkpoint creation, real Coqui inference or genuine speech WAV was performed.
+
+## 2026-12-27 — CHI-085 CPU-only training safety
+
+- Added a reusable training-device policy guard.
+- The VITS trainer now rejects CPU-only training unless the owner explicitly opts in with `--allow-cpu` and selects exactly one epoch with batch size one.
+- Added regression tests for CUDA full-training allowance, CPU opt-in, rejection of default/oversized CPU runs and acceptance of the single smoke configuration.
+- Updated the training runbook, canonical requirements and current status/roadmap.
+- This is a safety and orchestration change only. It does not import Rasa, train a model, create a checkpoint or generate audio. PR CI is pending.
