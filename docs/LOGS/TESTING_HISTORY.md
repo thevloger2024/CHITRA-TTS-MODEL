@@ -154,3 +154,10 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - The CI run covers the source deletion, retained contracts/utilities, generic local I/O helper, updated evaluation runner and corrected compile target paths.
 - Subsequent changes to the Python distribution name (restored to the pre-existing `chitra-tts-prototype` package identity) and Git sync documentation do not alter source/test logic; no Python code changed after the passing CI head.
 - No model download, real TTS inference, ASSET-007 listening, Android build/inference or APK test was performed.
+
+## 2026-12-26 — Post-merge MARK 39 IndicF5 retirement verification
+- Main commit: `8e2229a765b4f232e3abd0c7859aaf9b613cdd40`.
+- GitHub Actions run 51958744562 completed successfully.
+- Python 3.10: compile PASS; dependency-free unit tests PASS.
+- Python 3.12: compile PASS; dependency-free unit tests PASS.
+- These tests validate retained contracts/helpers and fake-backend evaluation paths only. They do not prove model inference, speech quality, speaker similarity, Android build or on-device TTS.
