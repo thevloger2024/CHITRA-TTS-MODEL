@@ -60,6 +60,10 @@ def validate_tokenizer_configuration(
         raise TokenizerPreflightError("Configured special-token values are invalid.")
     required.update(specials)
     actual = set(vocab)
+    add_blank = getattr(tokenizer, "add_blank", None)
+    blank = getattr(characters, "blank", None)
+    if add_blank is True and (not blank or blank not in actual):
+        raise TokenizerPreflightError("Coqui add_blank is enabled but its blank token is missing.")
     missing = required - actual
     unexpected = actual - required
     if missing:
@@ -90,13 +94,9 @@ def validate_tokenizer_configuration(
     if getattr(tokenizer, "text_cleaner", None) is not None:
         raise TokenizerPreflightError("The Hindi VITS tokenizer must not apply an unreviewed text cleaner.")
 
-    add_blank = getattr(tokenizer, "add_blank", None)
     if not isinstance(add_blank, bool):
         raise TokenizerPreflightError("Coqui tokenizer blank-token configuration is not explicit.")
-    blank = getattr(characters, "blank", None)
     if add_blank:
-        if not blank or blank not in actual:
-            raise TokenizerPreflightError("Coqui add_blank is enabled but its blank token is missing.")
         blank_id = getattr(characters, "blank_id", None)
         if (
             isinstance(blank_id, bool)
@@ -155,9 +155,10 @@ def _validate_one(tokenizer: Any, text: str, label: str, vocab_size: int) -> int
         # This task's configured pipeline is grapheme-only, with no cleaner or
         # phonemizer. Coqui inserts one blank before/between/after each grapheme
         # when add_blank=True, so the emitted sequence length is deterministic.
-        expected_count = len(text) * (2 if getattr(tokenizer, "add_blank", False) else 1) + (
-            2 if getattr(tokenizer, "use_eos_bos", False) else 0
-        )
+        add_blank = bool(getattr(tokenizer, "add_blank", False))
+        expected_count = len(text) * (2 if add_blank else 1) + (
+            1 if add_blank else 0
+        ) + (2 if getattr(tokenizer, "use_eos_bos", False) else 0)
         if len(token_ids) != expected_count:
             raise TokenizerPreflightError(
                 f"{label}: Coqui token count does not match configured grapheme/blank settings; source text redacted."
