@@ -483,3 +483,9 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Synthetic regression tests cover boolean, fractional/string IDs, boolean/non-numeric/non-finite timing fields and invalid annotation IDs.
 - GitHub Actions run [#195](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004112150) passed editable install, compile and 264/264 dependency-free tests on Python 3.10 and 3.12.
 - C3 recorded the documentation handoff without editing C2's two code/test files. PR #99 remains open for owner review/approval; no private dataset, voice media or credentials were accessed or committed.
+
+## 2026-12-27 — CHI-087 Codex review / ready-for-review update
+
+- Codex completed its code review of source commit `39891aaae3` and reported no major issues, no unresolved findings.
+- PR #100 was marked ready for review. It remains open and unmerged; owner approval is still required.
+- Latest documentation-sync head CI run #208 passed 265/265 tests on Python 3.10 and Python 3.12.
