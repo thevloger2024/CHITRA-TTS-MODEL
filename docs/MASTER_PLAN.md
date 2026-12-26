@@ -1,5 +1,32 @@
 # Authoritative status — 2026-12-26
 
+# Current authoritative snapshot — 2026-12-27 (supersedes older current-main snippets below)
+
+**Current main head:** `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`.
+
+### Recently merged work
+
+- **CHI-087 / PR #100** merged by the owner at 2026-12-26 20:35:48 UTC as `fbb9920497e89afd1abb588995c3f62e9d6b3f1f`. CPU-only VITS smoke now applies a deterministic cap of 8 training and 2 validation samples to the lists passed to Coqui Trainer; CUDA preserves all loaded samples. Codex reviewed source commit `39891aa` and reported no major issues or unresolved findings. PR head CI #208 passed 265/265 tests on Python 3.10 and 3.12; merge CI #216 passed both matrix jobs.
+- **CHI-088 / PR #99** merged by the owner at 2026-12-26 20:36:02 UTC as `a465d0de77f73218dbc3d2c37a1f00397463724c`. Its strict private-dataset manifest validation and synthetic tests were confined to `private_dataset.py` and `test_private_dataset.py`. PR CI #195 passed 264/264 tests on Python 3.10 and 3.12; merge CI #217 passed both matrix jobs.
+- **CHI-090 / PR #102** merged test-first at 2026-12-26 20:37:37 UTC as `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`. This merge contained the new strict import-summary count tests before their production validator, so main Actions runs #218–#220 failed on eight targeted invalid-value subcases. C2's follow-up **PR #103** now contains the matching `rasa_dataset.py` implementation; Actions run #221 passed 269/269 tests on Python 3.10 and Python 3.12. PR #103 is open and awaits owner review/merge.
+
+### Current main and acceptance state
+
+- Main's latest push CI at this snapshot is [run #220](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52005334810), which failed due to the CHI-090 test-first merge described above. The implementation fix is green on PR #103 but is not yet in main.
+- CHITRA's acoustic model and vocoder remain **NOT IMPLEMENTED**. The in-house blueprint's Hindi phone encoder, duration/prosody module, acoustic decoder, vocoder and local inference adapter are design boundaries, not trained neural model components.
+- No gated Rasa corpus has been imported; no VITS training run or checkpoint exists; no genuine CHITRA-generated WAV or loaded synthesis runtime is available.
+- ASSET-007's current private pilot remains insufficient for training/adaptation: one source session, approximately 34.29 seconds, estimated word timings, transcript/phonetic QA and rights/provenance gaps. Do not train from it.
+- The owner-PC preflight remains the last recorded evidence: no NVIDIA/CUDA or PyTorch in the contract environment; the pinned Coqui TTS 0.22.0 profile requires an isolated Python 3.10/3.11 environment and has not been verified on native Windows.
+- The next model milestone must be a small, reproducible design/prototype and compute/data feasibility review for CHITRA-owned acoustic-model/vocoder components. Do not silently replace the active Hindi-only/from-scratch decisions, import third-party source/weights, start training, or build Android before the existing rights/data/runtime gates pass.
+
+### Coordination source of truth
+
+- Current exclusive task paths and contributor state: [WORKSTREAM_BOARD.md](COORDINATION/WORKSTREAM_BOARD.md) and [DEVELOPMENT_TASK_OWNERSHIP.md](REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md).
+- CHI-091 reconciles the post-merge coordination and append-only history after PRs #100 and #99. CHI-090's production fix remains separately owned by C2 in PR #103.
+
+---
+
+
 **Current main:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (PR #75 documentation-only merge). The latest source CI is [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755), testing source commit `66f3126f98bfef346f8310c0d40fbbf12894285f`: editable package installation, compile and **216 dependency-free tests on each of Python 3.10 and 3.12** passed. PR #75 changed documentation only and did not trigger another source CI run.
 
 PR #63 (CHI-080) adds INR rupees/paise wording, precision-preserving decimals, leading-zero identifier pronunciation and natural zero-padded date/time normalization. PR #72 (CHI-081) fixes negative INR values with more than two fractional digits so the negative marker appears exactly once; regression tests cover `₹-1.234` and `₹-0.005`. CHI-079's Coqui 0.22.0 tokenizer preflight remains merged (PR #62), with tests using a Coqui-compatible fake tokenizer.
