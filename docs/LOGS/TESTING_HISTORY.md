@@ -489,3 +489,12 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - No source or test files changed in PR #67; the repository workflow does not trigger on docs-only changes because its path filters cover `prototype/python/**` and the workflow file.
 - Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
 - PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.
+
+
+## 2026-12-26 — CHI-080 negative INR precision regression
+- PR #72 head: `ca053d68c04f5350e50682a48bc580c22329679c`; CI run #161 passed Python 3.10 and 3.12.
+- Post-merge main: `66f3126f98bfef346f8310c0d40fbbf12894285f`; CI run #163 passed Python 3.10 and 3.12.
+- Both matrix jobs passed editable package installation, compile and 216/216 dependency-free tests.
+- Added assertions for exactly one `ऋण` marker in `₹-1.234` and `₹-0.005`, while preserving fractional digits.
+- No Coqui runtime, gated dataset, VITS training, checkpoint, genuine WAV or speaker-quality test was performed.
+
