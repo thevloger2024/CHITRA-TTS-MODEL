@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main commit at this snapshot:** 3faa75155e56763763ddb2fc9373e45d8de9fcdf
+**Latest main commit at this snapshot:** 172fe13ea4c3af66037801ce1a0066ba18de3691 (docs-only PR #75 after source commit 66f3126f98bfef346f8310c0d40fbbf12894285f).
 
 ## Status definitions
 
@@ -238,17 +238,17 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 | CHI-077 | Restrict VITS training alphabet to Devanagari and allowed Hindi punctuation | IMPLEMENTED / TESTED; held-out acoustic coverage pending |
 | CHI-078 | Keep canonical status, requirements and latest CI evidence synchronized | IMPLEMENTED as this update |
 | CHI-079 | Validate the pinned Coqui TTS 0.22.0 Hindi grapheme tokenizer for OOV symbols, exact vocabulary, blank configuration and token IDs across train/validation/held-out test text and fixed smoke prompts before VITS construction | TESTED (dependency-free Coqui-compatible fake-tokenizer CI); real Coqui/corpus execution BLOCKED | PR #62 merged as `e0e7e0a`; PR run #157 and post-merge run #158 each passed 210 tests on Python 3.10 and 3.12. Transcript output is suppressed/redacted; no dataset import/training/checkpoint/speech was performed. |
-| CHI-080 | Normalize INR currency and standalone numeric identifiers for natural Hindi speech: rupees/paise for up to two decimals, preserve extra precision, retain leading zeroes, and normalize padded date/time digits | IMPLEMENTED / TESTED by Hindi normalization regression suite; native-speaker review pending | PR #63 merged as `3faa751`; CI #159 and #160 passed the 214-test Python 3.10/3.12 matrix. Text normalization only; no acoustic-quality claim. |
-| CHI-081 | Normalize negative INR values with more than two fractional digits using exactly one negative marker while preserving every fractional digit | IMPLEMENTED / TESTED (CI run #161: 216/216 on Python 3.10 and 3.12) | Fix merged via PR #72 at `66f3126`; regression cases cover `₹-1.234` and `₹-0.005` and verify a single negative marker. Text normalization only; no acoustic/model quality claim. |
+| CHI-080 | Normalize INR currency and standalone numeric identifiers for natural Hindi speech: rupees/paise for up to two decimals, preserve extra precision, retain leading zeroes, and normalize padded date/time digits | IMPLEMENTED / TESTED; native-speaker review pending | PR #63 merged as `3faa751`; PR CI #159 and main CI #160 passed 214 tests on Python 3.10/3.12. Extended-precision negative sign correction tracked separately as CHI-081. Text normalization only. |
+| CHI-081 | Normalize negative INR values with more than two fractional digits using exactly one negative marker while preserving every fractional digit | IMPLEMENTED / TESTED | Source fix merged via PR #72 (`66f3126`); documentation audit merged via PR #75 (`172fe13`). PR CI #161 and post-merge main CI #163 passed 216 tests on Python 3.10/3.12. Regression cases cover `₹-1.234` and `₹-0.005`. Text normalization only. |
 
 ## Current engineering truth
 
-- Latest main snapshot at this register update: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`. GitHub Actions push run #160 (`51978455567`) passed editable package metadata installation, compile and 214/214 dependency-free tests on Python 3.10 and 214/214 on Python 3.12.
+- Latest main snapshot at this register update: `172fe13ea4c3af66037801ce1a0066ba18de3691` (PR #75 docs-only merge). Latest source CI run #163 (`51979725755`) tested source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` and passed editable package installation, compile and 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
 
 - The Hindi-only frontend, training-text normalizer, G2P metadata, VoiceKit, prosody planner, local audio helpers, Rasa importer/integrity gate, VITS baseline trainer, local Coqui VITS adapter, model-pack creator and CLI source exist.
-- Latest main CI run #160 passed editable package install, compile and 214 unit/contract tests on Python 3.10 and 214 on Python 3.12. Earlier run #123 is historical evidence only. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
+- Latest source CI run #163 passed editable package install, compile and 216 unit/contract tests on Python 3.10 and 216 on Python 3.12. Earlier runs #123 and #160 are historical source evidence only. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
 - The Rasa import path now normalizes numbers/punctuation into spoken Devanagari Hindi before writing metadata, rejects Latin/Hinglish/other scripts, and uses a Devanagari-only training alphabet.
-- PR #63 extends product-text normalization for INR rupees/paise, precision-preserving long decimals, standalone leading-zero identifiers and zero-padded dates/times; these are text-only changes and need continued native-speaker review.
+- PR #63/#72 extend product-text normalization for INR rupees/paise, precision-preserving long decimals, exactly one negative marker, standalone leading-zero identifiers and zero-padded dates/times; these are text-only changes and need continued native-speaker review.
 - DEC-019's VITS training recipe uses gated AI4Bharat Rasa Hindi female-neutral data as a separate baseline speaker. The corpus has not been imported and training has not run.
 - The local ASSET-007 adapter accepts a separate owner-attested, checksum-verified local Hindi VITS pack. No real ASSET-007 checkpoint or approved pack is available. The Rasa baseline must never be passed off as ASSET-007.
 - The private R5 ASSET-007 archive passed ZIP integrity and all 23 listed checksums. Four VAD phrases are phrase-reviewed; 101 word times are estimates/not-for-training. One source recording and 34.29 seconds of VAD speech are insufficient for target adaptation/training.
