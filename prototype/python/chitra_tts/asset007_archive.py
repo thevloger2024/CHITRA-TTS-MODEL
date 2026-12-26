@@ -269,14 +269,21 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
         split_valid = False
         if isinstance(session_splits, dict):
             sets: dict[str, set[str]] = {}
+            duplicate_split_ids = False
             for split_name in split_counts:
                 values = session_splits.get(split_name)
                 if isinstance(values, list) and all(isinstance(v, str) and v.strip() for v in values):
                     sets[split_name] = {v.strip() for v in values}
                     split_counts[split_name] = len(sets[split_name])
+                    if len(sets[split_name]) != len(values):
+                        duplicate_split_ids = True
             if len(sets) == 3 and all(split_counts[k] for k in split_counts):
                 combined = set().union(*sets.values())
-                split_valid = sum(len(x) for x in sets.values()) == len(combined) and len(combined) >= _MIN_SPLIT_SESSIONS
+                split_valid = (
+                    not duplicate_split_ids
+                    and sum(len(x) for x in sets.values()) == len(combined)
+                    and len(combined) >= _MIN_SPLIT_SESSIONS
+                )
 
         word_stats = {"rows": 0, "verified": 0, "time_errors": 0, "segment_errors": 0, "index_errors": 0}
         word_file = word_alignment.get("file")
@@ -347,7 +354,9 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
         if (consent.get("training_use_authorized") is not True
                 or consent.get("inference_use_authorized") is not True):
             blockers.append("training_and_inference_rights_not_explicitly_verified")
-        if word_stats["rows"] == 0 or word_stats["verified"] < word_stats["rows"] or transcript.get("word_level_timestamps", "").startswith("NOT_CREATED"):
+        if (word_stats["rows"] == 0 or word_stats["verified"] < word_stats["rows"]
+                or segment_word_verified < len(segments)
+                or transcript.get("word_level_timestamps", "").startswith("NOT_CREATED")):
             blockers.append("true_word_level_alignment_missing")
         if any(word_stats[k] for k in ("time_errors", "segment_errors", "index_errors")):
             blockers.append("word_timestamp_structure_invalid")
@@ -384,6 +393,7 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
                 "segment_count": len(segments),
                 "word_timestamp_rows": word_stats["rows"],
                 "verified_word_boundaries": word_stats["verified"],
+                "segments_with_verified_word_alignment": segment_word_verified,
                 "estimated_time_range_errors": word_stats["time_errors"],
                 "outside_segment_time_range_count": word_stats["segment_errors"],
                 "word_index_sequence_errors": word_stats["index_errors"],

@@ -24,13 +24,16 @@ def wav_bytes() -> bytes:
     return buffer.getvalue()
 
 
-def build_archive(path: Path, *, inventory_mismatch: bool = False, checksum_mismatch: bool = False) -> None:
+def build_archive(
+    path: Path, *, inventory_mismatch: bool = False, checksum_mismatch: bool = False,
+    split_overlap: bool = False, rights_ok: bool = True, word_boundary_valid: bool = True,
+) -> None:
     files: dict[str, bytes] = {
         "audio/processed/segments/seg1.wav": wav_bytes(),
         "transcripts/transcript.txt": "नमस्ते दुनिया।\n".encode("utf-8"),
         "transcripts/words.csv": (
             "segment_id,word_index_in_segment,word,start_seconds_est,end_seconds_est,verified_word_boundary\n"
-            "segment-1,1,नमस्ते,0,0.5,true\n"
+            "segment-1,1,नमस्ते,0,0.5," + ("true" if word_boundary_valid else "false") + "\n"
         ).encode("utf-8"),
         "review/transcript_disagreement_review.csv": b"segment_id,status\n",
         "reports/audio_quality_R5.json": json.dumps({
@@ -38,10 +41,10 @@ def build_archive(path: Path, *, inventory_mismatch: bool = False, checksum_mism
         }).encode(),
         "consent/consent_status_user_attested.json": json.dumps({
             "status": "INDEPENDENTLY_VERIFIED",
-            "speaker_identity_independently_verified": True,
-            "signed_consent_document_present": True,
-            "training_use_authorized": True,
-            "inference_use_authorized": True,
+            "speaker_identity_independently_verified": rights_ok,
+            "signed_consent_document_present": rights_ok,
+            "training_use_authorized": rights_ok,
+            "inference_use_authorized": rights_ok,
         }).encode(),
     }
     declared = [{
@@ -55,7 +58,10 @@ def build_archive(path: Path, *, inventory_mismatch: bool = False, checksum_mism
         "dataset_revision": "R5",
         "inventory_scope": "All package files other than this self-referential manifest and SHA256SUMS.txt.",
         "files": declared,
-        "speaker": {"permission_status": "INDEPENDENTLY_VERIFIED", "permission_verified_independently": True},
+        "speaker": {
+            "permission_status": "INDEPENDENTLY_VERIFIED" if rights_ok else "USER_ATTESTED_PERMISSION_RECORDED",
+            "permission_verified_independently": rights_ok,
+        },
         "recording": {"dataset_recording_count": 3},
         "transcript": {
             "file": "transcripts/transcript.txt",
@@ -63,12 +69,16 @@ def build_archive(path: Path, *, inventory_mismatch: bool = False, checksum_mism
             "word_alignment": {"file": "transcripts/words.csv"},
         },
         "dataset_split": {"training": "ASSIGNED", "validation": "ASSIGNED", "test": "ASSIGNED"},
-        "session_splits": {"train": ["session-001"], "validation": ["session-002"], "test": ["session-003"]},
+        "session_splits": {
+            "train": ["session-001"],
+            "validation": ["session-001" if split_overlap else "session-002"],
+            "test": ["session-003"],
+        },
         "training_readiness": {"status": "READY"},
         "segments": [{
             "segment_id": "segment-1", "start_seconds": 0.0, "end_seconds": 1.0,
             "audio_file": "audio/processed/segments/seg1.wav", "duration_seconds": 1.0,
-            "phrase_level_text_reviewed": True, "word_level_alignment_verified": True,
+            "phrase_level_text_reviewed": True, "word_level_alignment_verified": word_boundary_valid,
         }],
     }
     files["metadata/dataset_manifest_R5.json"] = json.dumps(manifest, ensure_ascii=False).encode()
@@ -120,6 +130,29 @@ class Asset007ArchiveTests(unittest.TestCase):
                 writer.writestr(ROOT + "../outside.txt", b"bad")
             with self.assertRaises(Asset007ArchiveError):
                 validate_asset007_r5_archive(str(archive))
+
+    def test_overlapping_recording_sessions_across_splits_are_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, split_overlap=True)
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertIn("session_disjoint_split_evidence_missing_or_invalid", result["training_readiness"]["blockers"])
+
+    def test_user_attested_rights_do_not_pass_independent_rights_gate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, rights_ok=False)
+            result = validate_asset007_r5_archive(str(archive))
+            blockers = result["training_readiness"]["blockers"]
+            self.assertIn("speaker_permission_not_independently_verified", blockers)
+            self.assertIn("training_and_inference_rights_not_explicitly_verified", blockers)
+
+    def test_estimated_word_boundaries_are_not_treated_as_verified(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "r5.zip"
+            build_archive(archive, word_boundary_valid=False)
+            result = validate_asset007_r5_archive(str(archive))
+            self.assertIn("true_word_level_alignment_missing", result["training_readiness"]["blockers"])
 
     def test_report_never_returns_private_transcript_content(self):
         with tempfile.TemporaryDirectory() as folder:
