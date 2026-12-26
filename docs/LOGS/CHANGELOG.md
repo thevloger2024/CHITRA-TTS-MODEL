@@ -102,3 +102,11 @@
 - Added an isolated optional training-tools requirements profile without changing the base package dependencies.
 - Documented interim hardware planning targets, official PyTorch/CUDA selection, local privacy controls and blocked training gates.
 - No model, training loop, dataset, weight, PyTorch wheel, CUDA runtime or hosted service was added.
+
+## 2026-12-26 — Training infrastructure CI verification
+
+- GitHub Actions PR run #44 / 51961992163: SUCCESS.
+- Python 3.10: compile PASS; 62/62 unit tests PASS.
+- Python 3.12: compile PASS; 62/62 unit tests PASS.
+- Tests cover memory/GPU output parsing and host inventory report assembly with mocked hardware, including missing-workspace rejection.
+- This does not verify the owner's GPU/driver, CUDA installation, real model, dataset or training run.

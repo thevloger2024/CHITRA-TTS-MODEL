@@ -38,3 +38,9 @@ The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Acti
 M1-T is IMPLEMENTED at the host-diagnostics/scaffolding level: a read-only Python host preflight, parser tests and an optional candidate-neutral audio/data tools profile are present. The profile does not install PyTorch or select CUDA. Local host verification and CI are still pending at this log point.
 
 M2 remains BLOCKED: no model/runtime is approved. M8 custom training remains NOT STARTED until a candidate, speaker/data permissions, dataset split, exact dependency lock and resource feasibility are approved. A preflight pass cannot move either gate automatically.
+
+## 2026-12-26 — M1-T CI verification
+
+GitHub Actions PR run #44 (run ID 51961992163) completed SUCCESS on Python 3.10 and Python 3.12. Compile checks passed and all 62 unit tests passed in each interpreter, including the new memory/GPU parser and host-report assembly/workspace validation tests.
+
+The CI runner is not the owner's training computer. NVIDIA hardware, local driver, CUDA-enabled PyTorch, private dataset readiness and actual training remain NOT VERIFIED/BLOCKED. M2 model selection and M8 training have not started.

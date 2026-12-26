@@ -47,6 +47,6 @@ No cloud language API, hosted pronunciation endpoint, online dictionary or runti
 | PyTorch | Tensor/autograd and model training | NOT PINNED; select a compatible build only after model approval and hardware inspection |
 | TorchAudio | Optional audio operations if required by the selected backend | NOT PINNED; choose the matching supported release/build with PyTorch |
 | CUDA runtime / NVIDIA driver | GPU compute path | NOT VERIFIED on owner host; choose through the official PyTorch platform selector after GPU/driver inventory |
-| training_preflight.py | Read-only host/GPU/CUDA inventory | IMPLEMENTED; parser tests added, CI pending |
+| training_preflight.py | Read-only host/GPU/CUDA inventory | IMPLEMENTED; 62 tests pass on Python 3.10/3.12; owner host still unverified |
 
 Keep the main CHITRA prototype dependency-free. The optional profile contains no model downloader, Transformers stack, hosted inference client, cloud dataset SDK or runtime model fetcher. Freeze exact versions only when the approved model's dependency closure is known.

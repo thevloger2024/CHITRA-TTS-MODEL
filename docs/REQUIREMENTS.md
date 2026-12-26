@@ -68,7 +68,7 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 
 | ID | Requirement | State | Evidence / acceptance |
 |---|---|---|---|
-| CHI-044 | Provide a read-only, candidate-neutral inventory of Python, CPU, RAM, workspace storage, NVIDIA GPU, PyTorch and CUDA without installing or downloading anything | IMPLEMENTED; parser tests added, CI pending | training_preflight.py plus test_training_preflight.py |
+| CHI-044 | Provide a read-only, candidate-neutral inventory of Python, CPU, RAM, workspace storage, NVIDIA GPU, PyTorch and CUDA without installing or downloading anything | IMPLEMENTED; host inventory/parser tests TESTED by CI run #44 (62 tests on Python 3.10 and 3.12) | training_preflight.py plus test_training_preflight.py |
 | CHI-045 | Keep optional training utilities isolated from the dependency-free TTS contract package | IMPLEMENTED as a separate requirements profile | requirements-training-tools.txt; base pyproject dependencies remain empty |
 | CHI-046 | Pin a compatible PyTorch/CUDA/TorchAudio stack only after model/runtime approval and host inspection | BLOCKED | Official platform selector, exact versions, driver, interpreter and candidate compatibility must be recorded |
 | CHI-047 | Verify permission-cleared dataset, storage capacity, reproducibility and held-out split before training | BLOCKED | Private owner-controlled dataset manifest and training acceptance record required |

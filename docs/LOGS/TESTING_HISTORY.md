@@ -188,3 +188,13 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Local compile/unit execution: pending in this change batch.
 - GitHub Actions Python 3.10/3.12 matrix: pending.
 - No GPU training, PyTorch CUDA validation on the owner's machine, model inference, dataset processing or speaker review was performed.
+
+## 2026-12-26 — Training host preflight verification
+
+- PR: #11 — https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/11.
+- Tested commit: 3d2430689a4f34ab07497c469797ebd2b03f6cca.
+- GitHub Actions run #44 / 51961992163: SUCCESS.
+- Python 3.10: compile PASS; unittest PASS, 62 tests.
+- Python 3.12: compile PASS; unittest PASS, 62 tests.
+- Added coverage checks Linux memory parsing, nvidia-smi parsing, host-report aggregation with mocked hardware and missing workspace failure.
+- Actual owner PC GPU, NVIDIA driver, CUDA-enabled PyTorch, model training, data access and speech inference: NOT TESTED.

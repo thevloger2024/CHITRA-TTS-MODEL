@@ -223,3 +223,7 @@ Scope: MARK 39 CHITRA repository only, feature branch feat/training-infrastructu
 Added the read-only training host inventory, its parser tests, a separate candidate-neutral requirements profile and training infrastructure documentation. Updated architecture, master plan, requirement/decision/dependency registries, roadmap, documentation index, repository tree, README and append-only history.
 
 Boundary review: no MARK 38 VAANI source or data touched; no active model selected; no training/inference started; no private audio, transcript, embeddings, weights, credentials or generated samples added; no hosted TTS or model-download service introduced. PyTorch/CUDA and actual owner-host capability remain unverified.
+
+## 2026-12-26 — Training infrastructure CI evidence
+
+The final code head for PR #11 is 3d2430689a4f34ab07497c469797ebd2b03f6cca. GitHub Actions run #44 (51961992163) passed compile and 62/62 unit tests on both Python 3.10 and 3.12. The additional tests exercise report assembly with mocked resources and invalid workspace handling. No live GPU or PyTorch CUDA hardware verification is implied.
