@@ -32,6 +32,12 @@ The tests use fake backends and temporary placeholder assets. They verify contra
 
 The actual model download and first inference have not been completed by this repository bootstrap. Keep reference audio, exact transcript, credentials and output WAV private. Never commit them.
 
+## Root-level Windows entrypoints
+
+When using the repository or a complete tester bundle, run `SETUP-CHITRA-TEST.ps1` from the project root for the isolated environment and one-time model download. After it succeeds, run `START-CHITRA-TEST.ps1`. The inner tester launcher requires only the isolated Python executable and GUI source; it no longer blocks the GUI when the model or prepared reference WAV is missing. The GUI itself reports missing prerequisites and keeps Generate unavailable until they are present.
+
+If Windows security policy blocks a script, do not disable or bypass the policy. Ask the device administrator to review the script and approve it through the normal device-management process.
+
 ## Basic Windows test GUI
 
 A minimal GUI is available for the first owner listening test:
