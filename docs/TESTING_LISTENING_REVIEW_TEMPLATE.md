@@ -3,7 +3,7 @@
 > Copy this file into `prototype/python/output/` before filling it. Keep the completed copy private and do not commit it to GitHub.
 
 Date/time:
-Model revision: ai4bharat/IndicF5 @ fb652a96e508091045890dae9bb99fe511facbcf (verify exact local model revision before use)
+Model revision: ai4bharat/IndicF5 @ fb652a96e508091045890dae5bb99fe511facbcf (verify exact local model revision before use)
 Reference clip filename (local only):
 Exact reference transcript verified by listening: YES / NO
 Speaker permission verified for this use: YES / NO
