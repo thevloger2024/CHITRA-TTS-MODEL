@@ -34,3 +34,7 @@ The original `TTS==0.22.0` package remains the pinned legacy profile. The `coqui
 - No private audio, exact transcript, Hugging Face token, embedding, model weight or checkpoint may enter public Git.
 - No training or adaptation until dataset licence/access, transcript, split, data sufficiency and speaker-rights gates pass.
 - EthioDeploy remains health/status only; it is not a speech-generation host.
+
+## 2026-12-27 — Training safety update
+
+CHI-085 adds a fail-closed CPU policy: without CUDA, only an explicit one-epoch, batch-size-one smoke test is accepted with `--allow-cpu`. Full baseline training remains dependent on a suitable compute environment, accepted/imported corpus, verified split metadata and runtime preflight. PR CI is pending.
