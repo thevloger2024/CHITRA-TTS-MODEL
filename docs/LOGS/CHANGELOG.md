@@ -88,6 +88,12 @@
 - Post-merge GitHub Actions run 51958744562 passed compile and dependency-free tests on Python 3.10 and 3.12.
 - The active model registry now contains no selected model. Historical research remains archived; no replacement candidate was added.
 
+## 2026-12-26 — Local-only private voice dataset preparation
+- Added a model-independent dataset helper and CLI to convert VAD segments to mono 24 kHz PCM-16 WAV and write a local JSONL manifest, audio hashes and a transcript template.
+- Added validation for segment IDs, duration ranges, manifest-relative file paths and explicitly human-verified transcript entries; added five focused unit tests.
+- Prepared a first private pilot locally: four VAD windows totaling 34.29 seconds plus a cleaned master. Exact transcripts remain pending; no split or training readiness is claimed.
+- Added privacy, annotation, data-sufficiency and permission gates to documentation and registries. Private media, exact transcript text and per-file hashes were not committed.
+- No ASR model, hosted API, TTS model, training/fine-tuning, speaker embedding or synthesis backend was added.
 ## 2026-12-26 — Dependency-free language frontend v1 foundation
 - Added a model-agnostic language package for Unicode normalization, script-based locale routing, Hindi/English number wording, ISO date/time/currency/percent/symbol expansion and punctuation-preserving sentence segments.
 - Added Hindi Devanagari IPA starter rules and common-word overrides plus a limited English IPA lexicon with explicit unsupported-word reporting and local custom-lexicon registration.
@@ -95,15 +101,20 @@
 - No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
 - Implementation is partial; CI and native-language quality review are required before stronger support claims.
 
-## 2026-12-26 — Training infrastructure preparation
+## 2026-12-26 — Provisional transcript retention and training-gate correction
+- Added the owner-supplied Hindi/Hinglish wording as a private provisional draft attached to the four VAD windows; it is not claimed to be acoustically verified.
+- Updated the local dataset helper to preserve unverified draft text separately from the verified `text` field; verified training labels remain blank until explicitly checked.
+- Added a focused unit test proving draft text is retained without being promoted to verified text.
+- Confirmed training readiness remains BLOCKED for the 34.29-second one-session pilot; no TTS training or fine-tuning was initiated and no model candidate was selected.
+## 2026-12-26 — Strict Hindi-only frontend and model input boundary
+- Narrowed the active CHITRA input contract to Devanagari Hindi (hi-IN); English, Hinglish, Romanized Hindi and other locales/scripts are rejected.
+- Added Hindi-only number/date/time/INR/unit/symbol normalization and strengthened Devanagari phoneme handling for nukta, aspiration, conjunct aksharas and nasalization; medial schwa and broad lexicon coverage remain partial.
+- Connected the Hindi-only frontend to VoiceKit. The model boundary now receives PreparedHindiRequest containing normalized Hindi text and word-level Hindi phoneme strings.
+- Added an in-house Hindi-only acoustic-model/vocoder blueprint for the owner-approved direction. No third-party model/checkpoint or runtime dependency was added; no model training or real inference was performed.
+- Preserved strict MARK 38/39 separation and all existing offline, privacy, ASSET-007 and IndicF5-retirement rules.
 
-- Added a read-only host preflight for Python, CPU, RAM, workspace storage, NVIDIA GPU, PyTorch and CUDA visibility.
-- Added parser-only unit tests for Linux memory and nvidia-smi inventory parsing.
-- Added an isolated optional training-tools requirements profile without changing the base package dependencies.
-- Documented interim hardware planning targets, official PyTorch/CUDA selection, local privacy controls and blocked training gates.
-- No model, training loop, dataset, weight, PyTorch wheel, CUDA runtime or hosted service was added.
 
-## 2026-12-26 — Training infrastructure CI verification
+## 2026-12-26 — Language frontend v2 and training-host preflight integration
 
 - GitHub Actions PR run #44 / 51961992163: SUCCESS.
 - Python 3.10: compile PASS; 62/62 unit tests PASS.
@@ -111,6 +122,47 @@
 - Tests cover memory/GPU output parsing and host inventory report assembly with mocked hardware, including missing-workspace rejection.
 - This does not verify the owner's GPU/driver, CUDA installation, real model, dataset or training run.
 
+- Added partial Hindi G2P regression coverage, cautious Romanized-Hindi conversion, English starter routing/lookup, and Marathi/Bengali/Tamil starter IPA packs.
+- Added a text-only language pronunciation development corpus; it contains no private audio and is not a native-speaker gold standard.
+- Added read-only training host preflight for Python, CPU, RAM, storage, NVIDIA and PyTorch/CUDA visibility.
+- Added a separate optional candidate-neutral audio/data requirements profile; the base contract package remains dependency-free.
+- Renumbered requirement and decision records to ensure every current ID is unique after the private-dataset and frontend batches.
+- No TTS model/backend, weights, provider, model download, real synthesis, speaker embedding or training loop was added.
+- Language packs remain partial; native-speaker reviews and held-out acceptance data are pending.
+
+## 2026-12-26 — Natural voice / prosody foundation
+
+- Added dependency-free ProsodySettings, pause/intonation planning, emotion metadata and optional breath-placement markers; preserved existing rate/pitch fields in VoiceRequest.
+- Added VoiceKit.plan_prosody() for metadata planning without requiring or activating a synthesis backend.
+- Added 12 focused tests and owner-facing natural-voice documentation.
+- No model, backend, runtime dependency, hosted API, voice sample, breathing audio or private voice data was added.
+- Actual acoustic naturalness, audible control effects and real breath generation remain BLOCKED pending a separately approved local backend and human listening review.
+
+## 2026-12-26 — Hindi-female VITS training path
+
+- Recorded owner scope: first model Hindi-only, female, neutral; English and other languages deferred.
+- Added Devanagari grapheme inventory and unit tests for vowels, consonants, matras, nukta, digits, conjuncts and barakhadi.
+- Added read-aloud prompts for additional same-speaker ASSET-007 recording coverage.
+- Added an authenticated importer for the pinned AI4Bharat Rasa Hindi corpus, female-neutral filter, local WAV conversion, SHA-256 manifest, deterministic validation and held-out test preservation.
+- Added a Coqui TTS 0.22.0 VITS trainer that initializes from random weights and refuses incomplete/mismatched dataset imports.
+- Added training instructions and DEC-014. Raw corpus import and model training have NOT run: Rasa files are gated and require the owner's Hugging Face terms acceptance and local token.
+- Rasa voice is a separate studio speaker, not ASSET-007. No checkpoint, real inference or voice-identity match is claimed.
+## 2026-12-26 — Owner-requested Hindi-only language scope
+
+- Restricted the active CHITRA language registry and normalizer to Hindi (hi-IN), Devanagari input.
+- Removed the active Romanized-Hindi module and removed English, Hinglish, Marathi, Bengali and Tamil from runtime support.
+- Latin-script tokens embedded in Hindi text are reported as unsupported rather than guessed.
+- Replaced multilingual regression seeds with Hindi-only tests and a Hindi-only text pronunciation corpus.
+- Fresh CI is required; prior multilingual v2 CI remains historical evidence only.
+- No hosted API, TTS backend, model weights, private voice data or audio synthesis was added.
+## 2026-12-26 — Model-neutral inference engine foundation
+
+- Added `prototype/python/chitra_tts/inference.py` above the existing VoiceKit provider boundary.
+- Added complete PCM-16 WAV structural validation and synthesis/audio-duration/real-time-factor reporting.
+- Added optional pull-based PCM-16LE streaming contracts, sequence/frame/format/chunk-size checks, first-audio elapsed-time measurement and stop-on-error behavior.
+- Added explicit local runtime attestation and load/unload hooks; no download, provider selection, model dependency or fallback voice.
+- Added deterministic inference-engine tests with test doubles only; CI result pending at this log entry.
+- M2 model approval and M3 real local inference remain BLOCKED. No model weights, private audio/transcript, generated audio or credentials were added.
 
 ## 2026-12-26 — Split optional training dependencies after Windows install report
 
@@ -118,3 +170,70 @@
 - Moved SciPy and librosa into requirements-training-audio.txt, and TensorBoard into requirements-training-monitoring.txt.
 - Added a PyPI index diagnostic and cautions against disabling TLS verification or sharing package-index credentials.
 - This is a dependency-profile/documentation correction; no PyTorch, CUDA, model, dataset or training loop was added.
+
+## 2026-12-26 — Maya 2 Native research-only candidate screen
+
+- Recorded DEC-018: owner approval is limited to a public-source/documentation evaluation of Maya 2 Native.
+- Added a Hindi/reference-conditioning, runtime/hardware, license/data-provenance and Natural Voice feature-gap assessment.
+- Kept the in-house Hindi-only VITS direction and Hindi-only product contract unchanged; the active synthesis runtime remains None.
+- No model weights/source/dependencies, private voice data, generated audio, provider adapter or hosted API were added.
+- Hardware, ASSET-007 permission/reference, immutable checkpoint hash, full license review and actual offline inference remain blocked pending separate adoption approval.
+
+
+## 2026-12-26 — Hindi-female training decision and CI status reconciliation
+
+- Corrected the VITS baseline training decision reference to unique DEC-019; DEC-014 remains the model-neutral inference orchestration decision and DEC-017 remains the Hindi-only product-language scope decision.
+- Renumbered the new Hindi-female training requirements to CHI-063 through CHI-069 so they do not reuse earlier IDs.
+- Reconciled the roadmap and model registry: VITS training recipe is selected, but gated corpus import, training and checkpoint creation have not run; synthesis runtime remains unavailable.
+- The older repair PR #20 was closed as superseded by newer Hindi-pipeline repairs already on main.
+
+
+## 2026-12-26 — Local VITS backend adapter
+
+Added a local Coqui TTS 0.22.0 VITS adapter for an explicitly supplied Hindi hi-IN ASSET-007 model pack. Added permission and model-file checksum verification, local WAV assembly, VITS duration-scale rate control, punctuation pause insertion, a local model-pack metadata/manifest creator and backend contract tests with an injected fake synthesizer. Also restored the Hindi frontend/package modules from the last known-good source snapshot while incorporating the latest main-branch frontend repairs. No trained ASSET-007 checkpoint or generated voice sample is included or claimed.
+
+
+## 2026-12-26 — Local synthesis CLI
+
+Added a small command-line entry point for local Hindi synthesis once a permitted ASSET-007 model pack exists. It accepts Devanagari text or a UTF-8 text file, uses the local InferenceEngine/Coqui VITS adapter, records synthesis timing metadata and refuses to overwrite an existing WAV. Added four CLI contract tests. No model or voice sample is bundled.
+## 2026-12-26 — Hindi-only Rasa training data integrity guard
+
+- Added a standard-library validator for the pinned Rasa Hindi female-neutral import, including provenance, manifest, split isolation, CSV transcript matching, per-file SHA-256, safe paths and PCM-16 WAV properties.
+- Connected the validator to the VITS trainer before importing PyTorch/Coqui or initializing a model.
+- Rejected Latin/English letters in the Rasa importer to keep the training corpus aligned with the Hindi-only product scope.
+- Added generated-fixture tests for valid packages, altered WAVs, transcript mismatches, Latin text, path traversal and held-out test protection.
+- No gated corpus download or training was performed; CI is pending.
+
+
+## 2026-12-26 — Test cleanup and VITS environment guard
+
+- Fixed the inference test double's temporary-directory lifecycle by registering deterministic cleanup on backend close and garbage collection; added tests for both paths to remove the ResourceWarning source seen in the owner-PC run.
+- Added a dependency-free compatibility guard so the VITS 0.22.0 trainer stops before loading dependencies when run outside Python 3.10/3.11. Added tests for supported and rejected interpreter versions.
+- Rewrote the Python and training guides to make the Hindi-only product boundary, approved Rasa/VITS recipe, data-integrity validation, Python environment split, and CPU-vs-CUDA status explicit.
+- Reconciled the training infrastructure, roadmap and master plan against latest main's Rasa manifest validator and the owner's actual preflight (no NVIDIA GPU/PyTorch in the contract venv).
+- No package was installed, dataset imported, private voice data accessed, model trained, checkpoint created or audio synthesized as part of these changes. Branch CI is pending.
+
+## 2026-12-26 — Local ASSET-007 VITS backend adapter
+
+- Added an optional local Coqui TTS 0.22.0 adapter, model-pack manifest creator and permission template.
+- Added fail-closed checks for ASSET-007 identity, Hindi character-input config, local permission declaration, model file hashes and offline-only inference.
+- Added fake-synthesizer tests for local WAV packaging, checksum/permission rejection and supported control boundaries.
+- No ASSET-007 checkpoint, private recordings, permission evidence or generated speech is included. Real model inference remains blocked.
+
+## 2026-12-26 — Hindi-only VITS training transcript normalization
+
+- Added a dependency-free training-text normalizer so the Rasa importer writes spoken-form Hindi, not raw numeric notation, into VITS metadata.
+- Expanded Devanagari/ASCII numerals, supported dates, times, currency and percentages into Hindi words before character validation.
+- Removed Latin letters and ASCII digits from the VITS character inventory; the training alphabet is now Devanagari Hindi plus approved punctuation.
+- Added regression coverage for Hindi-only rejection, numeric expansion, currency/date normalization and alphabet boundaries.
+- No dataset was downloaded, no model was trained, no checkpoint/audio was created, and no MARK 38 VAANI project content was touched.
+
+
+## 2026-12-26 — Spoken-Hindi Rasa training text and Devanagari-only inventory
+
+- Added deterministic normalization of private Rasa transcripts into spoken Hindi before writing VITS metadata.
+- Expanded supported numerals, dates, time, currency and punctuation to Hindi words.
+- Rejected Latin/Hinglish/other scripts and unsupported graphemes; did not silently transliterate or drop text.
+- Restricted the VITS training alphabet to Devanagari characters and approved punctuation.
+- GitHub Actions run #123 passed compile and 175/175 tests on Python 3.10 and 175/175 on Python 3.12.
+- No Rasa audio import, VITS training, checkpoint, real Coqui inference or generated audio was performed.

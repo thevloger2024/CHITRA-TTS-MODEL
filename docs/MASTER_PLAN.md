@@ -1,93 +1,72 @@
 # MARK 39 — CHITRA TTS MODEL Master Plan
 
-Snapshot: 2026-12-26  
-Status: TTS contracts and reusable local utilities are retained; no active model candidate or synthesis backend is selected; no new model trained.
+**Snapshot:** 2026-12-26  
+**Product:** Hindi (hi-IN), Devanagari only, local/offline synthesis.  
+**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
+**Source CI:** run #119 — Python 3.10 168/168 PASS; Python 3.12 168/168 PASS.
 
-## 1. Mission
-Build a maintainable Hindi-first TTS engine that can run locally without hosted inference, has measurable speech quality, preserves the selected speaker identity only with required permission, and can later be evaluated for offline Android deployment. CHITRA is independent from MARK 37 JARVIS; JARVIS may consume a verified release later but is not the development workspace.
+## Mission and current truth
 
-## 2. Scope
-In scope: research, model/runtime comparison after owner approval, local text normalization, pronunciation/G2P, voice-reference handling, provider interfaces, reusable local audio utilities, reproducible benchmarks, offline runtime evaluation, model provenance, tests and eventual approved model artifacts.
+Build a genuine Hindi TTS model and private local inference path without hosted speech APIs or fallback voices. Preserve ASSET-007 identity and source rights. Do not claim completion from contracts, fake backends, metadata, or test WAVs.
 
-Out of scope: hosted TTS, cloud inference, online speech-generation services, silent system-TTS fallback, unreviewed speaker cloning, private voice media in Git, Android app features unrelated to speech synthesis, and claims of a custom-trained model before one exists.
+Current facts:
+- Hindi-only text frontend, diagnostic G2P, VoiceKit/inference contracts, prosody metadata, WAV diagnostics, private VAD helper, Rasa integrity gate, VITS training entrypoint and local Coqui VITS adapter/CLI are in source.
+- DEC-019 selects VITS from random initialization for a Hindi-female-neutral **Rasa baseline**. Its gated data have not been imported; training has not run; no baseline checkpoint exists.
+- DEC-020 provides optional local Coqui TTS 0.22.0 adapter software for a **separate ASSET-007 checkpoint**. The adapter, private model-pack helper and synthesis CLI exist; no target checkpoint or model pack is present.
+- No genuine CHITRA WAV has been generated. Current adapter tests inject a fake synthesizer and test-only checkpoint bytes.
+- ASSET-007's private R5 pilot has four phrase-level reviews but 101 estimated word times, one session and only 34.29 seconds of VAD speech. It is not training-ready.
+- The owner's latest preflight reports Windows 11, Python 3.12.10 tools venv, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free storage, no NVIDIA GPU/`nvidia-smi`, no PyTorch in the current venv and no CUDA.
+- Coqui TTS 0.22.0 requires a separate Python 3.10/3.11 environment; native Windows installation remains unverified and CPU training unbenchmarked.
 
-**Current backend state:** No active model candidate, adapter, model downloader or inference runtime exists in active CHITRA source. IndicF5 was retired by owner decision on 2026-12-26. No alternative is selected.
+## Non-negotiable rules
 
-## 3. Development sequence
+1. No hosted TTS API, cloud inference or silent Android/system-voice fallback.
+2. Do not download or add unapproved model weights/source/dependencies. No automatic model acquisition.
+3. Never present the Rasa female-neutral baseline as ASSET-007.
+4. Owner permission flags and evidence hashes are software gates only; they do not independently prove consent, legal rights or biometric identity.
+5. Keep recordings, exact transcripts, embeddings, permission evidence, tokens, checkpoints and generated private speech outside Git.
+6. Hindi-only product means Devanagari hi-IN. English, Hinglish and Romanized Hindi remain deferred.
+7. Only claim features supported by the selected model; the current VITS adapter rejects pitch, non-neutral emotion, breathing audio and streaming.
+8. Preserve completed source/history; maintain current requirements, registries, tree, changelog, audit and testing evidence.
+9. MARK 38 VAANI S2S and MARK 39 CHITRA TTS must never share code, data, weights, dependencies, private media or runtime services.
 
-### M0 — Repository and evidence baseline
-Preserve the source JARVIS TTS research pack and provenance. Maintain project rules, requirements, architecture, registries, logs and CI. Keep only TTS-specific contracts and reusable local utilities in active source.
-Exit: file tree and provenance are complete; no private media or model weights are present.
+## Milestones and gates
 
-### M1 — Reproduce portable contract and utility tests
-Compile the CHITRA Python package. Run unit tests for the voice contract, fail-closed provider facade, reference-audio helper, WAV diagnostics and generic evaluation runner. Fake backends must remain labelled as test doubles, not synthesizers.
-Exit: CI passes on the supported Python matrix; tests do not require model weights or network access.
+### M0 — Repository and evidence foundation
+State: IMPLEMENTED / TESTED. Maintain provenance, requirements, project rules, private-asset exclusions, branch/test history and repository separation.
 
-### M2 — Select a future local model candidate
-This milestone is **BLOCKED pending a separate owner-approved decision**. Compare potential candidates against Hindi quality, reference-conditioning capability, complete local/offline inference, model/code/dataset terms, speaker rights, dependency closure, artifact size, desktop feasibility and Android feasibility. Do not restore IndicF5 or automatically substitute another provider.
-Exit: a written decision names one candidate, source revision, licence/provenance gates, exact requirements and explicit owner approval. No downloads before this gate.
+### M1 — Hindi frontend and provider contracts
+State: TESTED / PARTIAL. Maintain the dependency-free Hindi normalizer, G2P, fail-closed VoiceKit, inference contracts, WAV diagnostics, prosody metadata and fake-provider tests. Exit requires native-speaker G2P review and held-out pronunciation coverage.
 
-### M3 — Controlled artifact acquisition and first offline inference
-Begin only after M2 approval. Verify source, access terms, model/code/data permissions, dependency closure, exact artifact revisions and SHA-256. Acquire artifacts deliberately, then demonstrate cold-start and synthesis with network disabled. Keep reference media/transcripts/outputs private.
-Exit: repeatable valid Hindi WAV generation in offline mode. This proves candidate inference only, not speaker similarity or release quality.
+### M1.5 — ASSET-007 private intake
+State: PARTIAL. Keep the R5 source private. Complete human word-level alignment/forced alignment, record additional clean sessions, verify exact transcripts and review training/adaptation-specific permission. The present pilot cannot be split session-safely or used for training.
 
-### M4 — Voice identity and speech-quality review
-Run the frozen Hindi corpus, blind listening and supporting objective diagnostics. Evaluate speaker identity separately from intelligibility, pronunciation and naturalness. Reject the candidate if identity or quality thresholds are not met.
-Exit: reviewed comparison report with fixed criteria and owner acceptance.
+### M2 — Rasa Hindi-female-neutral baseline data
+State: BLOCKED. Owner accepts gated AI4Bharat Rasa terms in their own Hugging Face account and authenticates locally. Import the pinned revision, reject partial imports and verify manifest, source hashes, transcript, license and train/validation/test isolation.
 
-### M5 — Hindi text front end
-Implement Unicode normalization, number/date/time expansion, punctuation segmentation, pronunciation dictionary and G2P. Build regression tests for conjuncts, schwa deletion, nukta, nasalization and mixed Hindi-English text.
-Exit: frozen Hindi pronunciation corpus passes.
+### M3 — VITS baseline training
+State: RECIPE/SCRIPT IMPLEMENTED; NOT RUN. Install-test isolated Python 3.10/3.11 Coqui TTS 0.22.0 + matching PyTorch/TorchAudio. Keep Python 3.12 tools venv unchanged. Confirm hardware/runtime compatibility, rights and explicit experiment authorization before training. Save logs/checkpoints privately. Rasa output is a baseline speaker only.
 
-### M6 — Robustness and prosody
-Measure duration, pauses, chunk continuity, cancellation support, memory and thermal behavior. Add only controls that the selected backend genuinely supports.
-Exit: robustness and quality error budgets pass.
+### M4 — ASSET-007 target-speaker training/adaptation
+State: BLOCKED. Define and implement a separate target-speaker adaptation/training workflow only after rights-cleared multi-session ASSET-007 recordings and exact labels exist. Preserve held-out sessions and evaluate identity separately from intelligibility/naturalness.
 
-### M7 — Runtime/mobile feasibility
-Profile target hardware and Android version before selecting ONNX or another runtime. Check the complete selected model graph, operators, ABI, packaging, memory, latency, thermal and offline startup. Quantize only after measuring quality changes.
-Exit: real target-device offline tests pass. Desktop tests do not satisfy this gate.
+### M5 — Local inference and model pack
+State: ADAPTER SOFTWARE IMPLEMENTED; REAL PACK BLOCKED. The Coqui adapter loads only a local ASSET-007 hi-IN Devanagari VITS pack with permission declaration and SHA-256 manifest. Create metadata/manifest only after a genuine authorized checkpoint exists. Validate metadata/manifest revision match, hashes, sample rate and runtime version before load.
 
-### M8 — Optional speaker adaptation or custom training
-Consider only when a separately approved pretrained baseline demonstrably fails agreed thresholds. Obtain sufficient permission-cleared, transcribed and correctly split data. Preserve train/validation/held-out sets, checkpoint provenance and rollback.
-Exit: held-out tests show improvement without identity drift or reduced intelligibility. Training is never assumed or automatic.
+### M6 — Real speech and offline acceptance
+State: BLOCKED. Run real Coqui inference locally, generate non-empty PCM-16 WAV, verify network-disabled cold start, run Hindi corpus tests and owner listening. Current fake synthesizer tests are not evidence of real speech.
 
-### M9 — Release and downstream integration
-Complete licences, privacy/security checks, provenance, reproducibility, benchmarks and rollback. Publish approved CHITRA model artifacts only after every release gate passes. Integrate into JARVIS only through its documented provider boundary and a separate reviewed change.
-Exit: owner-approved versioned model release and reproducible downstream integration.
+### M7 — Natural voice controls
+State: PARTIAL. Rate scaling, pause insertion and loudness gain are implemented in the adapter. Pitch shift, emotion conditioning, breath synthesis and streaming are currently rejected/unsupported. Add only after model support and objective/listening validation.
 
-## 4. State and reporting
-Every feature uses PLANNED, IMPLEMENTED, TESTED, VERIFIED, BLOCKED or RETIRED. Distinguish source contracts from actual inference. Record exact evidence; never convert missing data into a success claim.
+### M8 — Native Android tester
+State: BLOCKED / PLANNED. Native Kotlin + Jetpack Compose; Liquid Glass only. Start after desktop model/inference passes. Prove complete graph portability, artifact integrity, airplane-mode cold start, memory/latency/thermal performance and physical POCO M6 5G playback. No fake audio.
 
-## 5. Native Android application plan
-The Android tester is a delivery surface for a future approved model, not a substitute for one. The app may be developed as a native Kotlin + Jetpack Compose shell using the mandatory Liquid Glass visual design. Until a backend receives separate owner approval and is proven end-to-end, Generate must remain unavailable; do not create fake audio or use another voice.
+### M9 — Security and model release
+State: PLANNED. Verify code/model/data licences, speaker rights, privacy, provenance, reproducibility, model hashes, human quality, rollback and owner approval before any artifact release or JARVIS integration.
 
-Android work package:
-1. Build a native Kotlin + Jetpack Compose application; no web wrapper or WebView.
-2. Implement Liquid Glass-only UI for Hindi text, locked ASSET-007 identity, local readiness, diagnostics and privacy.
-3. Maintain private reference selection/preparation with exact-crop transcript binding and source fingerprint invalidation.
-4. Do not add model downloads, weights or a model manager until a candidate and offline artifact format are approved.
-5. Add an inference engine interface, but do not implement a model-specific runtime before M2 approval.
-6. Build, lint and test the APK; UI build alone does not pass the model gate.
-7. Verify actual offline inference on the physical target phone only after a complete approved backend exists.
+## Testing and acceptance policy
 
-### Model completion definition
-CHITRA is not complete merely because an app builds or a provider interface exists. Completion requires repeatable local Hindi WAV generation from an approved pinned candidate, offline cold-start and synthesis, owner ASSET-007 listening/identity review, Hindi frontend and quality acceptance, reliability/performance evidence, and documented artifact provenance. A custom CHITRA-trained checkpoint is a separate optional milestone and cannot be claimed without actual training and held-out evaluation evidence.
+Main CI run #119 passed 168 dependency-free tests on Python 3.10 and 168 on Python 3.12. These tests verify source contracts, fake-synthesizer behavior, model-pack/path/hash gates and synthetic fixture handling. They do not install Coqui/PyTorch, import Rasa data, run VITS training, create a target checkpoint, verify speaker identity, or generate real speech.
 
-### Google AI Studio handoff
-Use Google AI Studio Build mode only as a code-generation/build environment. Do not upload private ASSET-007 audio or transcript. App inference must remain local/offline and disabled until the future backend approval gate is met.
-
-## 2026-12-26 — M5 language frontend foundation update
-
-A dependency-free, model-agnostic frontend has been added under prototype/python/chitra_tts/language. It provides Unicode normalization, conservative script detection, basic Hindi/English locale-aware number expansion, ISO date and clock-time expansion, common currency/percent/symbol handling, punctuation-preserving sentence segmentation, Hindi Devanagari IPA approximations, and a starter English pronunciation lexicon with explicit unknown-word reporting.
-
-State: IMPLEMENTED in source; automated CI verification pending. This is a partial M5 foundation, not completion of Hindi G2P, full English pronunciation, Romanized Hindi, broad multilingual support, native-speaker evaluation or TTS integration. The current no-approved-model/no-synthesis boundary remains unchanged. See LANGUAGE_FRONTEND.md and DEC-013.
-
-## M5 frontend CI verification — 2026-12-26
-
-The first language frontend source batch passed GitHub Actions run #28: compile checks plus 54 unit tests on each of Python 3.10 and 3.12. This confirms the current dependency-free frontend and existing contract tests. M5 remains PARTIAL: full Hindi G2P, reviewed English pronunciation coverage, Romanized Hindi, additional locale packs and native-speaker evaluation are not complete. The repository still has no approved TTS backend, so no speech inference is claimed.
-
-## M1-T — Training host and environment preparation (2026-12-26)
-
-A read-only host preflight and an isolated, candidate-neutral training-tools profile have been added. They report Python, CPU, RAM, storage, NVIDIA GPU, PyTorch and CUDA visibility without downloading or executing a model. The dependency-free base contract package remains unchanged.
-
-State: host inventory utility IMPLEMENTED; parser tests added; training environment not verified on the owner's computer. PyTorch/CUDA version selection, model-specific dependencies, training code and any training run remain BLOCKED until a new model/runtime and permission-cleared dataset receive separate approval. See TRAINING_INFRASTRUCTURE.md. This milestone does not change M2 or activate a model.
+The project is complete only when real Hindi audio is generated offline from a permitted target checkpoint, passes held-out and human review, and clears speaker/data/privacy/release checks.

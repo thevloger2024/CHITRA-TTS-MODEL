@@ -1,204 +1,118 @@
 # CHITRA TTS Architecture
 
+**Project:** MARK 39 — CHITRA TTS MODEL  
+**Product contract:** Devanagari Hindi (hi-IN) only; local/offline inference only.
+
 ## Current implementation boundary
 
-CHITRA currently contains dependency-free provider contracts, a fail-closed `VoiceKit`, local reference-audio utilities, WAV diagnostics and a Hindi text evaluation corpus. **No active synthesis backend or model candidate is selected.** The former IndicF5 integration has been removed from active source. No real CHITRA synthesis or Android inference is currently possible.
+CHITRA has a tested Hindi text frontend, diagnostic IPA/G2P, fail-closed VoiceKit, model-neutral inference orchestration, prosody metadata, WAV diagnostics, private dataset preparation, a Rasa corpus integrity gate, a VITS training entrypoint, and an optional local Coqui TTS 0.22.0 VITS adapter/CLI for a separate ASSET-007 model pack.
 
-## Target processing path
+**No trained checkpoint, target-speaker model pack, or genuine CHITRA-generated WAV exists.** The local adapter is code; its contract tests use fake synthesizers and test-only checkpoint bytes. The Rasa VITS trainer is for a separate female-neutral baseline speaker and has not run.
+
+## Intended local inference path
 
 ~~~text
-Text request
-   |
-   v
-Unicode / text normalization
-   |
-   v
-Language and pronunciation frontend
-   |
-   v
-TTS provider contract / VoiceKit
-   |
-   +------ verified local ASSET-007 reference + exact transcript
-   |
-   v
-MODEL SELECTION GATE — currently BLOCKED (no approved backend)
-   |
-   v
-Future owner-approved local model/runtime
-   |
-   v
-PCM/WAV validation and diagnostics
-   |
-   v
-Local playback or downstream application audio layer
+Hindi Devanagari text
+        |
+        v
+Hindi-only validation and normalization
+        |
+        v
+Diagnostic Hindi G2P / IPA metadata
+        |
+        v
+Prosody plan (rate, loudness, pause, intonation metadata)
+        |
+        v
+VoiceKit + InferenceEngine
+        |
+        +---- require ASSET-007 permission declaration
+        |
+        +---- verify local model metadata + artifact SHA-256 manifest
+        |
+        v
+Optional local Coqui VITS adapter (TTS 0.22.0)
+        |
+        v
+PCM-16 mono WAV validation
+        |
+        v
+Exclusive-create local WAV output
 ~~~
 
-The diagram describes a future target, not a working synthesis path. Only contracts and reusable utilities are currently implemented.
+This path is operational only after the owner supplies a permitted ASSET-007 model pack and installs a compatible local runtime. No hosted API, model downloader, system-voice fallback or alternate speaker is used.
+
+## Separate training paths
+
+### Rasa female-neutral baseline
+
+- DEC-019 selects VITS from random initialization using the gated AI4Bharat Rasa Hindi female-neutral subset.
+- The importer and integrity validator exist; owner acceptance/authentication and complete local import are pending.
+- The training script validates source revision, licence/filter metadata, complete import state, train/validation/test splits, held-out test isolation, Hindi-only transcripts, safe paths, WAV format and SHA-256 before loading the training stack.
+- No Rasa training has run and no Rasa checkpoint exists.
+- The Rasa studio voice is not ASSET-007.
+
+### ASSET-007 target-speaker model
+
+- The adapter accepts only a separate Hindi hi-IN Devanagari-character-input VITS pack whose metadata declares ASSET-007.
+- A target-speaker training/adaptation workflow, sufficient multi-session recordings, exact word-level alignment, and training-specific rights review remain blocked.
+- Never package or relabel the Rasa baseline as ASSET-007.
 
 ## Layers
 
-### Text frontend
-Future work includes Unicode normalization, punctuation, sentence boundaries, numbers, dates, time, currency, abbreviations, Hindi G2P, pronunciation overrides and code-switch routing. Do not claim a feature merely because a future model tokenizer accepts characters.
+### Hindi text frontend
 
-### Voice asset boundary
-Use a stable voice reference ID. Keep the original immutable; use verified working copies. Store only approved metadata and checksums publicly. Private audio and exact transcript stay in owner-controlled local storage. Speaker rights are independent of model and dataset licences. ASSET-007 is the sole target; no alternate speaker is permitted.
+- Strict Devanagari Hindi input; English, Hinglish, Romanized Hindi and other languages are rejected/deferred.
+- Unicode normalization and supported numeric/date/time/currency/punctuation expansion.
+- Curated Hindi lexicon plus conservative grapheme-to-IPA fallback.
+- IPA is diagnostic metadata only; the selected VITS character-input recipe uses Devanagari graphemes, not phoneme conditioning.
+- Native-speaker phonetics and held-out pronunciation review remain open.
 
-### Provider contract and model adapter
-The dependency-free `VoiceBackend` protocol declares status, synthesis, stop and close behavior. `VoiceKit` validates identity, offline-only status, rights, input bounds and audio output. There are currently **zero active backend implementations**. A future adapter must declare model/source revision, input/output formats, supported languages, reference conditioning, local-only loading, cancellation/close support and structured errors. It must be added only after a separate owner-approved model decision.
+### Prosody planner and current adapter behavior
 
-### Runtime and diagnostics
-The generic WAV diagnostics validate file format, sample rate, channels, finite sample values and signal properties. The generic Hindi evaluation runner accepts an injected backend and writes private local reports. CI runs it only with fake test backends; those tests do not perform speech synthesis or approve a model.
+The planner carries rate, pitch, loudness, emotion/style, punctuation pauses, intonation and optional breath-placement metadata. The Coqui adapter currently:
+- applies rate through VITS duration scaling;
+- adds planned pause intervals as digital silence;
+- applies loudness gain;
+- rejects pitch changes, non-neutral emotion and breathing markers;
+- does not implement streaming.
 
-### Offline boundary
-There is no model download or inference setup workflow in the current project. A future artifact acquisition must be explicit and separately approved. After artifacts are installed, inference must pass with network disabled. No hosted TTS endpoint, cloud inference, telemetry or fallback voice is permitted.
+Metadata tests do not prove audible naturalness or breath/emotion quality. Unsupported controls must remain explicit errors, not silent no-ops.
 
-### Failure policy
-Missing backend, model, reference, transcript, permission, licence acknowledgement, dependency or unsupported language must produce BLOCKED/UNAVAILABLE. Never switch to system TTS or another speaker to make the request appear successful. With no backend selected, generation remains unavailable.
+### Provider and artifact gates
 
-### Security and provenance
-For any future candidate, pin exact model and source revisions; record hashes and sizes; inspect model code and dependency closure. Model code, weights, training dataset and speaker reference require separate licences/provenance. Never package private voice material into Git or a public release.
+The optional Coqui adapter:
+- accepts only the ASSET-007 identity and Devanagari hi-IN character-input VITS configuration;
+- checks the owner-supplied permission declaration before model loading;
+- verifies model metadata and each listed file's size and SHA-256;
+- requires the manifest model ID/revision to match model metadata;
+- lazily imports Coqui only after pack preflight;
+- accepts explicit CPU or CUDA; CUDA requests fail if CUDA is unavailable, with no CPU fallback.
 
-### Android boundary
-Do not choose ONNX, LiteRT, ExecuTorch or another runtime from documentation alone. First approve a model and prove complete export/operator compatibility, then measure target-device load time, first-audio latency, real-time factor, peak RAM, storage, thermal behavior, battery and airplane-mode cold start. Device feasibility is BLOCKED until measured on a physical target.
+The permission flags and evidence-hash format are mechanically checked. They do **not** independently verify the underlying permission evidence, legal rights or voice identity. Keep the evidence private and require human/owner review.
 
-## CHITRA end-to-end model and Android architecture
+### Runtime, output and cancellation
 
-### 1. Model boundary and provenance
-No active model is selected. IndicF5 was the first historical proof-of-concept candidate and has been retired from active implementation. No replacement candidate is implied. Any future candidate must be approved separately before its source, code, weights or runtime are added.
+- Complete output is mono PCM-16 WAV at the sample rate declared by the local VITS config.
+- Existing output paths are not overwritten by the synthesis CLI.
+- The current Coqui call is synchronous; the adapter does not claim in-flight cancellation or streaming support.
+- WAV/metrics contract tests use fake providers. Actual inference latency and real-time factor have not been measured.
 
-A reference recording is not a trained model. Reference conditioning, speaker adaptation/fine-tuning and training from scratch are distinct processes. Never label an upstream checkpoint as CHITRA-trained.
+### Offline and failure policy
 
-### 2. Future processing architecture
-~~~text
-Hindi text input
-   |
-   v
-Local input validation and Unicode normalization
-   |
-   v
-Hindi frontend (planned)
-   |
-   +-------------------------------+
-   |                               |
-   v                               v
-ASSET-007 voice gate           Approved local model gate
-- owner-selected reference    - candidate decision approved
-- immutable original          - source/revision pinned
-- prepared working WAV        - local artifact verified
-- exact crop transcript       - runtime/dependencies checked
-- source/crop fingerprint    - licence and terms reviewed
-- explicit permission
-   |                               |
-   +---------------+---------------+
-                   |
-                   v
-          CHITRA TTS Orchestrator
-                   |
-                   v
-          Approved local backend
-                   |
-                   v
-       Validate non-empty finite audio
-                   |
-                   v
-       PCM/WAV serialization and diagnostics
-                   |
-             +-----+-----+
-             |           |
-             v           v
-        Local player  Private local WAV/history
-                      + diagnostics report
-~~~
+No runtime model download or network inference path exists. The adapter declares that inference does not require a network connection, but OS-level network denial/airplane-mode cold-start testing has not been performed with a real checkpoint.
 
-This is a future contract, not evidence that the stages are implemented. Generate must remain blocked until all model and voice gates pass.
+Missing model, corrupt hashes, unsupported language/control, invalid permission declaration, missing Coqui runtime or speaker mismatch must return unavailable/error. Never switch to Android system TTS, a Rasa speaker or another voice to make synthesis appear successful.
 
-### 3. Native Android application layers
+## Security and provenance
 
-**Presentation — Jetpack Compose / Liquid Glass only**
-- Focused speech-testing workspace: Hindi text editor, locked ASSET-007 identity, local readiness and compact diagnostics.
-- Show a clear “No approved model selected” state. Disable Generate and hide any misleading model download action until a candidate is approved.
-- Separate local reference preparation surfaces may be implemented without uploading private material.
-- Liquid Glass is the only permitted visual style: translucent layered surfaces, restrained blur, soft highlights, fine borders, calm neutral palette, clear contrast and accessible touch targets.
-- No futuristic, sci-fi, cyberpunk, neon, HUD, holographic, robot, particle, circuit or alternate flat/web theme.
-- Keep UI state separate from inference state. Show explicit loading, ready, blocked, failed and completed states.
+Keep recordings, exact transcripts, permission evidence, tokens, embeddings, model weights/checkpoints and generated private speech outside Git. Pin model revision, configuration and runtime; preserve the local manifest and private training metadata. Model/data/code licences and speaker permission are separate gates. Do not release model weights without privacy, provenance, quality and owner review.
 
-**Domain layer**
-- PrepareReferenceUseCase: create a private working copy; preserve the original.
-- CheckVoiceReadinessUseCase: check reference, exact transcript and permission when a future provider requires them.
-- SynthesizeHindiUseCase: validate text and call only an approved local engine; return structured errors.
-- EvaluateHindiCorpusUseCase: run the frozen 12-case corpus only after a backend is approved.
-- AnalyzeAudioUseCase: inspect WAV/file diagnostics without claiming voice identity.
+## Native Android direction
 
-**TTS engine boundary**
-- Define a Kotlin ChitraInferenceEngine contract with status, synthesize, optional cancel (only if genuinely supported) and close.
-- Do not implement a model-specific engine until a new candidate is separately approved and complete local portability is proven.
-- Evaluate ONNX Runtime Mobile, LiteRT or ExecuTorch only against the complete selected graph, tokenizer/frontend, reference conditioning and vocoder. These are not assumed-compatible runtimes.
-- Never make a partial export, fake audio, Android system TTS fallback, hosted API call or alternate-speaker substitution.
-- If no approved engine or complete runtime exists, return BLOCKED and keep Generate disabled.
-
-**Model/artifact layer**
-- No model pack, weights, downloader or model manager is currently active.
-- Add a versioned local artifact/import path only after a future candidate decision defines exact source, revision, files, sizes, checksums and licences.
-- No runtime model download or auto-update.
-- Keep private voice audio, transcript, speaker embeddings, keys and generated private speech outside Git and public model packs.
-
-**Voice-reference layer**
-- ASSET-007 is the only target; no voice picker.
-- Keep the original immutable. Prepare a separate mono 24 kHz PCM working clip using only approved trim/resample operations; no EQ, denoise, pitch shifting or timbre alteration.
-- Require the exact transcript spoken in the selected crop whenever the future selected backend needs it.
-- Bind the prepared clip and transcript to source/crop metadata and SHA-256; invalidate on any source/crop change.
-- Require explicit permission and any candidate-specific terms acknowledgement; keep actual private evidence locally.
-- Reference conditioning cannot guarantee an exact match. The owner must listen; mismatch is NOT ACCEPTED, never solved by switching voice.
-
-**Audio and storage layer**
-- Use app-private storage for reference working copy, outputs and diagnostics.
-- Validate actual output format before saving. Do not hardcode a model's sample rate before selection.
-- Provide local play/pause/stop/replay/delete and explicit export/share actions only for genuine generated audio.
-- Release model/audio resources across lifecycle changes and report cancellation limitations honestly.
-
-### 4. Offline and security architecture
-- Any future installed-app synthesis must work without network.
-- No Gemini API, hosted TTS, Cloud Run, Firebase, remote inference, telemetry, analytics, login, ads or runtime model downloads.
-- Audit AndroidManifest.xml, merged manifests and dependency graph. Remove INTERNET permission for the baseline app.
-- Verify cold start, model load and synthesis in airplane mode and OS-level network denial; capture evidence of no DNS/socket/HTTP requests.
-- Use system file-picker grants and app-private storage; no unnecessary broad storage permission.
-- Fail closed for missing backend, model, reference, transcript, permission, licence acknowledgement, dependency or unsupported language.
-
-### 5. Mandatory Liquid Glass design contract
-Liquid Glass is the sole approved UI:
-- Calm, restrained glass surfaces; layered translucency; subtle background blur; soft specular edge highlights; thin low-contrast borders; gentle depth and light refraction.
-- Quiet neutral palette (soft white, smoke, graphite, one restrained accent), readable typography and accessible controls.
-- Glass frames controls without obscuring them. Motion is subtle and respects reduced-motion settings.
-- When blur is too expensive, use a visually consistent translucent fallback, not a different design system.
-
-Strictly forbidden: futuristic/cyberpunk/sci-fi styling, neon glow, holograms, HUDs, fake telemetry, robot imagery, circuitry, particle effects, animated grids, extreme gradients, metallic sci-fi panels, excessive animation or alternate themes. Liquid Glass only.
-
-### 6. Android runtime acceptance gate
-No runtime is approved. Before Android completion, a future candidate must:
-1. Pass the written owner-approval and licence/provenance gate.
-2. Run the complete selected model graph and preserve any required reference conditioning.
-3. Produce output that passes the desktop baseline and listening review.
-4. Load from local storage without network access.
-5. Synthesize on a physical phone in airplane mode.
-6. Pass cold start, repeated generation, memory, thermal, latency and playback checks.
-7. Receive the owner's ASSET-007 identity review.
-
-Primary first device: POCO M6 5G. Record actual Android version, available RAM/storage and chipset from the phone; do not invent specifications. Broader Android compatibility remains unclaimed until tested.
-
-### 7. Release packaging boundary
-- Keep source and docs in Git. Do not commit model weights or private voice assets.
-- If a future model pack is needed, provide versioned checksum-verified offline import; APK must not download it automatically.
-- Build a debug APK only after real build/static checks. If the APK exceeds GitHub's ordinary single-file limit, use a Release asset or Actions artifact rather than forcing it into Git.
-- No public release until licence, provenance, privacy, security, offline and owner-acceptance gates pass.
-
-## Language frontend foundation (2026-12-26)
-
-A reusable, dependency-free language frontend now sits before the provider boundary as an optional preparation component. It returns normalized text and IPA metadata separately. It must not rewrite the TTS request automatically or pass IPA to a future model unless that model explicitly documents and passes tests for phoneme input. The current frontend implements basic Hindi/English normalization, script-based mixed-token routing and partial G2P; see LANGUAGE_FRONTEND.md for exact support and limitations. No TTS backend is currently approved, so synthesis remains unavailable.
-
-## Training infrastructure boundary
-
-Training preparation is separate from the inference/provider contract. The read-only host probe in prototype/python/chitra_tts/training_preflight.py inventories Python, CPU, RAM, selected-workspace storage, NVIDIA visibility and PyTorch/CUDA visibility. It never installs packages, downloads weights, reads private voice files or starts a training job.
-
-The optional prototype/python/requirements-training-tools.txt file contains candidate-neutral audio/data utilities only. It is not part of the dependency-free base package. PyTorch, TorchAudio and any model-specific library remain unpinned until a new local model/runtime is separately approved. Never add a hosted TTS client, model-hub downloader, cloud dataset client or telemetry as a shortcut.
-
-A passing preflight is host evidence only. It does not satisfy model selection, speaker permission, dataset provenance, model/code/data licence review, held-out evaluation or owner release approval. Custom training remains blocked until those gates are recorded.
+- Native Kotlin + Jetpack Compose.
+- Liquid Glass only; no sci-fi/HUD/cyberpunk alternate theme.
+- No Android source, APK, emulator or physical-device runtime exists yet.
+- Start only after desktop training and real inference are accepted.
+- No fake Generate path, hosted API, internet permission for speech inference, model auto-download or system-TTS fallback.
+- The first physical target is POCO M6 5G; capture actual device OS/chipset/RAM/storage, then measure load time, first-audio latency, RTF, memory, thermal/battery behavior and airplane-mode cold start.

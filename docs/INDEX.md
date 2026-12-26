@@ -1,15 +1,13 @@
 # CHITRA Documentation Index
 
-## Project baseline
-- MASTER_PLAN.md — purpose, stages and exit gates
-- ARCHITECTURE.md — local TTS pipeline and current no-backend boundary
-- REQUIREMENTS.md — traceable owner requirements and current states
-- ROADMAP.md — small incremental milestones
-- ../PROJECT_RULES.md — non-negotiable repository rules
+## Current project status and rules
+- PROJECT_STATUS_2026-12-26.md — current evidence, dataset gates, training and runtime blockers
+- ../PROJECT_RULES.md — non-negotiable project and privacy rules
 - ../AGENTS.md — repository-specific agent instructions
 
 ## Historical upstream research and provenance
 - RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md — ARCHIVED candidate research; superseded by DEC-011/DEC-012 and not active implementation guidance
+- RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md — DEC-018; owner-approved external candidate screen only; no download or integration
 - RESEARCH/UPSTREAM_SOURCE_INDEX.md — provenance and mapping of imported TTS-only material
 - RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md — original MARK 37 research-pack source snapshot
 - RESEARCH/JARVIS_TTS_RESEARCH_2026/01_RESEARCH_SUMMARY.md through 07_REFERENCES.md — preserved historical research
@@ -42,6 +40,7 @@
 - ../prototype/python/README.md — dependency-free contracts and reusable local utilities
 - ../prototype/python/chitra_tts/contracts.py — provider and voice data contracts
 - ../prototype/python/chitra_tts/kit.py — fail-closed provider facade; no default backend
+- ../prototype/python/chitra_tts/prosody.py — backend-independent natural-voice settings and metadata planner; no audio synthesis
 - ../prototype/python/chitra_tts/evaluation.py — generic local evaluation runner requiring an injected approved backend
 - ../prototype/python/chitra_tts/local_io.py — private transcript input and atomic local WAV helper
 - ../prototype/python/chitra_tts/audio_diagnostics.py — local objective PCM WAV checks
@@ -53,13 +52,130 @@
 - ARCHITECTURE.md — Android layers, voice boundary, offline rules and mandatory Liquid Glass design.
 - GOOGLE_AI_STUDIO_MASTER_PROMPT.md — single prompt for a native Kotlin/Compose app shell with speech generation disabled until a future backend is approved.
 
+## Private voice dataset preparation
+- VOICE/PRIVATE_DATASET_PREPARATION.md — local-only VAD dataset workflow, transcript gate and readiness status.
+- ../prototype/python/chitra_tts/private_dataset.py — private audio conversion, manifest generation and human-verified transcript gate.
+- ../prototype/python/scripts/prepare_private_voice_dataset.py — local-only CLI.
+- ../prototype/python/tests/test_private_dataset.py — manifest and transcript-safety unit tests.
 - LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
 - ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
 - ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests
 
-## Training infrastructure
+- Current local pilot update: provisional transcript is present but unverified; dataset and model training gates remain blocked.
+## Hindi-only TTS system
+- HINDI_ONLY_TTS_BLUEPRINT.md — the in-house Hindi-only TTS architecture, component status, dataset and training gates.
+- LANGUAGE_FRONTEND.md — strict Hindi-only text normalization, G2P and VoiceKit input contract.
 
-- TRAINING_INFRASTRUCTURE.md — interim CPU/RAM/GPU/storage targets, isolated Python environment, PyTorch/CUDA selection and training gates
+
+## Language frontend v2 and training preflight
+- LANGUAGE_FRONTEND.md — Hindi-first v2 frontend, partial Romanized Hindi and starter Indic packs, limitations and acceptance gates.
+- NATURAL_VOICE_FEATURES.md — prosody controls, natural-pause planning, emotion/intonation metadata and remaining acoustic gates.
+- TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
+- ../prototype/python/chitra_tts/language/romanized.py — conservative local Romanized-Hindi conversion.
+- ../prototype/python/chitra_tts/language/languages.py — locale capability/status registry.
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — text-only development seeds, not native-speaker gold labels.
+- ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
+- ../prototype/python/requirements-training-tools.txt — optional candidate-neutral training utilities, not installed in base package.
+
+
+## Hindi-female first-model training
+- VOICE/HINDI_FEMALE_MODEL_TRAINING.md — Hindi-only female VITS path, gated Rasa access and ASSET-007 identity boundary
+- ../prototype/python/training/README.md — local data import and scratch training instructions
+- ../prototype/python/scripts/import_rasa_hindi_female.py — authenticated female/neutral/Hindi corpus importer
+- ../prototype/python/scripts/train_hindi_female_vits.py — local VITS training from random initialization
+- ../prototype/python/scripts/generate_hindi_female_recording_script.py — vowel/consonant/matra/nukta/conjunct/barakhadi prompts
+- ../prototype/python/chitra_tts/language/hindi_inventory.py — Hindi grapheme inventory and coverage checks
+## Active Hindi language frontend
+- LANGUAGE_FRONTEND.md — Hindi-only frontend API, limitations and pronunciation acceptance gates.
+- ../prototype/python/chitra_tts/language/ — Hindi-only Devanagari normalization, registry and diagnostic IPA.
+- ../prototype/python/tests/test_language_frontend.py — Hindi normalization, numbers, punctuation, G2P and fail-closed unsupported-language tests.
+- ../prototype/python/tests/test_language_extended.py — Hindi schwa, conjunct, nukta, nasalization and scope regressions.
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — Hindi-only text development seed; not a gold standard.
+
+## Training host preflight
+- TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
+- ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
+- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools.
+- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa signal-analysis stack.
+- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard metrics.
+
+
+## Inference engine foundation
+- ../prototype/python/chitra_tts/inference.py — model-neutral complete-WAV and optional streaming orchestration, local runtime attestation and latency metrics; no model bundled
+- ../prototype/python/tests/test_inference_engine.py — fail-closed, WAV validation, streaming and lifecycle contract tests using test doubles only
+
+
+- [Local VITS backend](VOICE/LOCAL_VITS_BACKEND.md) — runtime adapter, local model-pack layout, permission/hash requirements and current synthesis blockers.
+- ../MARK_PROJECT_REGISTRY.md — canonical MARK 39 registry
+- REQUIREMENTS.md — unique canonical requirements IDs and current states
+- DECISIONS/DECISION_INDEX.md — current decision interpretation and historical duplicate-ID note
+- DECISIONS/DECISION_LOG.md — append-only historical decisions
+- MASTER_PLAN.md — milestones and acceptance gates
+- ROADMAP.md — incremental plan
+- ARCHITECTURE.md — local TTS and Android architecture
+
+## Language and natural voice
+- LANGUAGE_FRONTEND.md — active Hindi-only Devanagari frontend and limitations
+- NATURAL_VOICE_FEATURES.md — prosody settings and metadata planner; audible effects require a real backend
+- ../prototype/python/chitra_tts/language/ — Hindi-only normalization, language registry and diagnostic IPA
+- ../prototype/python/chitra_tts/prosody.py — pause/intonation/emotion/rate/pitch/loudness metadata
+- ../prototype/python/tests/test_language_frontend.py and test_language_extended.py — Hindi frontend regression tests
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — text development seeds, not gold pronunciation labels
+
+## Training and private dataset
+- TRAINING_INFRASTRUCTURE.md — host preflight, isolated dependencies and current training gate
+- VOICE/HINDI_FEMALE_MODEL_TRAINING.md — DEC-019 VITS baseline recipe, gated Rasa import and spoken-Hindi metadata normalization
+- VOICE/PRIVATE_DATASET_PREPARATION.md — R5 phrase review, word alignment, rights and data sufficiency
+- VOICE/ASSET-007_STATUS_RECONCILIATION.md — source permission/provenance note
+- RESEARCH/ASSET007_TTS_EXECUTION_R5_DISPOSITION.md — private R5 execution archive status
+- ../prototype/python/chitra_tts/rasa_dataset.py — fail-closed Rasa integrity validator
+- ../prototype/python/scripts/import_rasa_hindi_female.py — authenticated local Rasa importer
+- ../prototype/python/chitra_tts/training_text.py — spoken-Hindi transcript normalization before VITS metadata creation
+- ../prototype/python/chitra_tts/language/hindi_inventory.py — Devanagari-only VITS character inventory
+- ../prototype/python/scripts/train_hindi_female_vits.py — VITS scratch training entrypoint; not run
+- ../prototype/python/training/README.md — isolated local training instructions
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory
 - ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools\n- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa stack\n- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard
 - ../prototype/python/tests/test_training_preflight.py — parser tests for memory and NVIDIA inventory
+- ../prototype/python/requirements-training-tools.txt — optional minimal prep profile
+- ../prototype/python/requirements-training-audio.txt — optional audio-analysis profile
+- ../prototype/python/requirements-training-monitoring.txt — optional metrics profile
+- ../prototype/python/chitra_tts/hindi_inventory.py — Hindi training character inventory
+- ../prototype/python/scripts/generate_hindi_female_recording_script.py — barakhadi and phonetic recording prompts
+
+## Model and asset registries
+- REGISTRIES/MODEL_REGISTRY.md — VITS recipe selected; no active inference runtime
+- REGISTRIES/ASSET_REGISTRY.md — ASSET-007 and Rasa baseline separation
+- REGISTRIES/DEPENDENCY_REGISTRY.md — active base and optional training dependencies
+- TREES/PROJECT_TREE.md — current tracked file tree
+- LICENSES_AND_ATTRIBUTIONS.md and PROVENANCE.md — source/licence records
+
+## Python contracts and local utilities
+- ../prototype/python/chitra_tts/contracts.py — request/provider contracts
+- ../prototype/python/chitra_tts/kit.py — fail-closed Hindi VoiceKit
+- ../prototype/python/chitra_tts/inference.py — model-neutral complete/streaming orchestration contract
+- ../prototype/python/chitra_tts/evaluation.py — injected-backend evaluation; fake provider tests only
+- ../prototype/python/chitra_tts/audio_diagnostics.py — local WAV checks
+- ../prototype/python/chitra_tts/private_dataset.py and scripts/prepare_private_voice_dataset.py — local private VAD dataset helper
+- ../prototype/python/reference_audio.py — source/crop fingerprinted reference preparation
+- ../prototype/python/tests/ — dependency-free helper and contract suite
+
+## Testing and logs
+- TESTING_RUNBOOK.md — contract/helper checks; no real synthesis available
+- TESTING_LISTENING_REVIEW_TEMPLATE.md — blank future listening scorecard
+- LOGS/TESTING_HISTORY.md — test evidence and limitations
+- LOGS/CHANGELOG.md — user-facing milestones
+- LOGS/CHANGE_AUDIT.md — scope, security and verification audit
+- LOGS/GIT_SYNC_HISTORY.md — branch/commit history
+
+## Historical research only
+- RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md — archived candidate research
+- RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md — DEC-018 screen only; no adoption
+- RESEARCH/UPSTREAM_SOURCE_INDEX.md — imported research provenance
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/ — original upstream TTS research snapshot
+- RESEARCH/JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md — upstream specification snapshot
+
+## Local VITS backend
+- VOICE/LOCAL_VITS_BACKEND.md — local Coqui adapter, model-pack layout, permissions and current real-inference blockers
+- ../prototype/python/chitra_tts/backends/coqui_vits.py — ASSET-007-only local VITS adapter
+- ../prototype/python/tests/test_local_vits_backend.py — fake-synthesizer contract tests; no real model weights

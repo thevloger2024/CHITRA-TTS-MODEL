@@ -8,7 +8,7 @@
 | Python standard library | dataclasses, typing, hashlib, json, pathlib, wave, array, tempfile, unittest | Active; no model runtime required |
 | FFmpeg | Optional local reference-audio conversion to mono 24 kHz PCM WAV | Utility only; user-managed local install |
 | FFprobe | Optional local reference-source metadata/duration checks | Utility only; user-managed local install |
-| GitHub Actions | Python compile + dependency-free unit-test matrix | Active; current removal batch requires CI verification |
+| GitHub Actions | Python compile + dependency-free unit-test matrix | Active; run #90 PR validation passed Python 3.10 and 3.12, 139 tests each; main-branch assertion repair is being re-run in run #92 |
 
 ## Retired candidate-specific dependencies
 
@@ -30,18 +30,70 @@ No network model fetcher, Gemini API, hosted TTS, Firebase, analytics or cloud-i
 
 Do not add all candidate Android runtimes by default. Select one only after a future model is approved and complete graph compatibility is demonstrated.
 
-## Language frontend dependencies added 2026-12-26
+## Private dataset preparation utility
+- FFmpeg remains optional and user-managed; the private dataset helper uses it only for local conversion of VAD clips to mono 24 kHz PCM-16.
+- The helper uses Python standard-library modules (hashlib, json, pathlib, subprocess, tempfile, wave and shutil). It adds no hosted service, ASR or model runtime dependency.
+## Hindi-only language frontend — 2026-12-26
 
-| Component | Snapshot / constraint | Purpose | Approval state |
+| Component | Runtime dependency | Scope | State |
 |---|---|---|---|
-| Python standard library: unicodedata, re, dataclasses, typing | No added package; Python 3.10+ | Unicode NFC, script routing, locale-aware text expansion, sentence segmentation and lightweight frontend contracts | IMPLEMENTED in prototype; CI verification pending |
-| CHITRA language frontend | prototype/python/chitra_tts/language | Hindi Devanagari starter G2P, explicit English IPA lexicon, custom local lexicon registration | IMPLEMENTED as partial M5; native-language review and broader coverage pending |
+| Hindi frontend | Python standard library only | Devanagari normalization, Hindi number/date/time/currency wording, punctuation and diagnostic IPA | IMPLEMENTED in source; fresh CI pending |
+| Hindi G2P | Python standard library only | Curated word lexicon, conservative grapheme fallback and explicit warnings | PARTIAL; native-speaker review and held-out evaluation pending |
 
 No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.
+## Hindi-only frontend and model boundary
 
-## Candidate-neutral training preparation — 2026-12-26
+- The Hindi-only text/G2P frontend uses Python standard-library modules only; no new runtime package was added.
+- Indic NLP Library documentation was consulted as a functional reference for normalization/tokenization/syllabification; its code/resources are not imported.
+- No PyTorch/TorchAudio/CUDA build has been pinned for the owner's machine. Coqui TTS 0.22.0 and compatible local PyTorch/TorchAudio are optional training-only dependencies for DEC-019; installation waits for actual host/driver inspection and gated corpus access.
+- The backend contract receives normalized Hindi text and Hindi phoneme words in PreparedHindiRequest. IPA/G2P remains partial and must be reviewed before the token inventory is frozen.
 
-| Component | Constraint / purpose | Approval state |
+
+## Additional language frontend dependencies
+- Romanized-Hindi transliteration, locale routing and starter G2P packs use Python standard-library code only.
+- No online transliteration, pronunciation, ASR or TTS endpoint is called.
+- The language packs are partial frontend code; they do not imply model-level language support.
+
+## Candidate-neutral training utility profile
+- `prototype/python/requirements-training-tools.txt` is an optional, separate environment for local audio/data tools (NumPy, SciPy, SoundFile, librosa, PyYAML, TensorBoard, tqdm and psutil).
+The active language registry exposes only hi-IN. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred because their previous starter implementations did not meet the pronunciation-quality bar for the current Hindi-only milestone. No external transliteration/G2P API, package, runtime model or model download is used.
+
+## Candidate-neutral training utility profile
+- `prototype/python/requirements-training-tools.txt` is a minimal optional profile for NumPy, SoundFile, PyYAML, tqdm and psutil.
+- `prototype/python/requirements-training-audio.txt` holds optional SciPy/librosa signal-analysis tools.
+- `prototype/python/requirements-training-monitoring.txt` holds optional TensorBoard metrics.
+- The base package dependencies remain empty.
+- PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until the approved training recipe is matched to the real host and a separate deployable inference backend is approved.
+
+
+## Optional Hindi-female training dependencies (DEC-019)
+
+| Package | Purpose | Use / constraint |
+|---|---|---|
+| datasets 3.x + huggingface_hub | Authenticated retrieval of gated Rasa source files | Import-time only; owner accepts terms and supplies local HF_TOKEN |
+| NumPy, SciPy, SoundFile | Audio conversion, resampling, WAV writing | Local dataset preparation |
+| Coqui TTS 0.22.0 | VITS trainer/model implementation | Optional training-only dependency; Python 3.10/3.11 |
+| PyTorch + torchaudio | Tensor training/audio backend | Install a build matching the local CUDA/CPU machine |
+| VITS model weights/checkpoints | Trained model artifacts | Generated locally; never commit to Git |
+
+These packages do not add a hosted inference path or change VoiceKit. The actual dataset import and training execution remain pending.
+## Inference orchestration dependencies added 2026-12-26
+
+The provider-neutral inference layer uses only the existing Python standard library: `io`, `math`, `re`, `time`, `uuid`, `wave`, `dataclasses`, `enum` and `typing`. No new package, model runtime, download client, hosted API or network dependency was added. A future approved model adapter must be proposed and reviewed separately; do not pin PyTorch/CUDA or add model packages before M2 approval.
+
+## Optional local VITS inference dependency — DEC-020
+
+| Package | Role | Boundary |
+|---|---|---|
+| Coqui TTS | `TTS==0.22.0` local VITS loader/inference API | Isolated optional runtime profile; not installed by base tests |
+| PyTorch / TorchAudio | CPU/CUDA tensor and audio runtime | Owner-managed local installation matched to the host; no automatic installation |
+| ASSET-007 checkpoint | Target-speaker VITS weights | Must be trained/adapted locally with verified permission; never committed to Git |
+
+No dependency adds a hosted API, model-hub download, telemetry or online fallback.
+
+## Optional local VITS runtime dependency — 2026-12-26
+
+| Component | Version / role | State |
 |---|---|---|
 | requirements-training-tools.txt | Minimal NumPy, SoundFile, PyYAML, tqdm and psutil profile | OPTIONAL PREPARATION PROFILE; isolated venv |
 | requirements-training-audio.txt | SciPy and librosa for additional signal/audio analysis | OPTIONAL; separate install so compiled wheels do not block base setup |
@@ -50,5 +102,7 @@ No cloud language API, hosted pronunciation endpoint, online dictionary or runti
 | TorchAudio | Optional audio operations if required by the selected backend | NOT PINNED; choose the matching supported release/build with PyTorch |
 | CUDA runtime / NVIDIA driver | GPU compute path | NOT VERIFIED on owner host; choose through the official PyTorch platform selector after GPU/driver inventory |
 | training_preflight.py | Read-only host/GPU/CUDA inventory | IMPLEMENTED; 62 tests pass on Python 3.10/3.12; owner host still unverified |
+| Coqui TTS | TTS==0.22.0; local VITS checkpoint loader and waveform output | Optional isolated runtime profile; base tests do not install/import it |
+| PyTorch / TorchAudio | Matching CPU or CUDA runtime | Owner-managed local installation; exact compatible versions must be recorded on the target host |
 
-Keep the main CHITRA prototype dependency-free. The optional profile contains no model downloader, Transformers stack, hosted inference client, cloud dataset SDK or runtime model fetcher. Freeze exact versions only when the approved model's dependency closure is known.
+The adapter imports Coqui lazily after local bundle checks. It does not call a model hub, downloader, hosted TTS API or network fallback. Model weights are never stored in Git.

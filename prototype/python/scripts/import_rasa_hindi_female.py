@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Authenticated import of female, neutral Hindi Rasa speech to a private folder."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+try:
+    import numpy as np
+    import soundfile as sf
+    from datasets import Audio, load_dataset
+    from scipy.signal import resample_poly
+except ImportError as exc:
+    raise SystemExit("Install training/requirements-data.txt first.") from exc
+
+from chitra_tts.training_text import normalize_hindi_training_text
+
+DATASET = "ai4bharat/Rasa"
+CONFIG = "Hindi"
+REVISION = "632f55c7ac590219d41cd7adffce5b440e4604f5"
+SAMPLE_RATE = 22050
+
+def normal(value: object) -> str:
+    return str(value or "").strip().casefold()
+
+def filtered(row: dict) -> bool:
+    return (normal(row.get("gender")) in {"female", "f", "woman"}
+            and normal(row.get("language", "Hindi")) in {"hindi", "hi", "hin"}
+            and normal(row.get("style")) in {"neutral", "normal", "plain"})
+
+def clean_text(value: object) -> str:
+    """Normalize numbers and punctuation to spoken Hindi before writing metadata."""
+    return normalize_hindi_training_text(value)
+
+def mono_float(array) -> np.ndarray:
+    x = np.asarray(array, dtype=np.float32)
+    if x.ndim == 2:
+        x = x.mean(axis=1) if x.shape[0] >= x.shape[1] else x.mean(axis=0)
+    if x.ndim != 1 or not np.all(np.isfinite(x)):
+        raise ValueError("invalid audio array")
+    if x.size and float(np.max(np.abs(x))) > 1.5:
+        raise ValueError("audio not normalized")
+    return np.clip(x, -1, 1)
+
+def stream(split: str, token: str):
+    try:
+        ds = load_dataset(DATASET, CONFIG, split=split, revision=REVISION,
+                          streaming=True, token=token)
+        return ds.cast_column("audio", Audio(sampling_rate=SAMPLE_RATE))
+    except Exception as exc:
+        if any(word in str(exc).casefold() for word in ("401", "403", "gated", "access")):
+            raise RuntimeError(
+                "Rasa files are gated. Open https://huggingface.co/datasets/ai4bharat/Rasa, "
+                "accept the terms in your own account, set HF_TOKEN locally, then rerun."
+            ) from exc
+        raise
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output-dir", type=Path, default=Path("private_voice/rasa_hindi_female"))
+    p.add_argument("--max-samples", type=int, default=0, help="Partial smoke test only; cannot be trained.")
+    args = p.parse_args()
+    token = os.environ.get("HF_TOKEN", "").strip()
+    if not token:
+        raise SystemExit("HF_TOKEN missing. Accept dataset terms in Hugging Face and set token locally; never share it.")
+    if args.max_samples < 0:
+        raise SystemExit("--max-samples must be >= 0")
+    if args.output_dir.exists() and any(args.output_dir.iterdir()):
+        raise SystemExit("Output directory is non-empty; choose a fresh folder.")
+    wav_dir = args.output_dir / "wavs"
+    wav_dir.mkdir(parents=True, exist_ok=True)
+    rows = {"train": [], "validation": [], "test": []}
+    rejected, counts = Counter(), Counter()
+    limit = args.max_samples or None
+    manifest_path = args.output_dir / "manifest.jsonl"
+
+    def import_split(source_split: str, target_split: str, manifest) -> None:
+        for index, row in enumerate(stream(source_split, token)):
+            if not filtered(row):
+                rejected["gender_language_or_style"] += 1
+                continue
+            try:
+                text = clean_text(row.get("text"))
+                audio = row.get("audio")
+                if not isinstance(audio, dict) or audio.get("array") is None:
+                    raise ValueError("audio missing")
+                samples = mono_float(audio["array"])
+                source_rate = int(audio.get("sampling_rate") or SAMPLE_RATE)
+                if source_rate != SAMPLE_RATE:
+                    import math
+                    gcd = math.gcd(source_rate, SAMPLE_RATE)
+                    samples = resample_poly(samples, SAMPLE_RATE // gcd, source_rate // gcd).astype(np.float32)
+                if len(samples) < int(SAMPLE_RATE * 0.35):
+                    raise ValueError("clip shorter than 350ms")
+                source_name = str(row.get("filename") or row.get("wav_path") or index)
+                uid = hashlib.sha256((source_name + chr(0) + text).encode("utf-8")).hexdigest()[:20]
+                sample_id = "rasa_hi_f_" + uid
+                wav_path = wav_dir / (sample_id + ".wav")
+                sf.write(wav_path, samples, SAMPLE_RATE, subtype="PCM_16")
+                sha = hashlib.sha256(wav_path.read_bytes()).hexdigest()
+                final_split = target_split
+                if source_split == "train":
+                    final_split = "validation" if int(uid[:4], 16) % 20 == 0 else "train"
+                rows[final_split].append((sample_id, text))
+                counts[final_split] += 1
+                manifest.write(json.dumps({
+                    "id": sample_id, "text": text, "audio_path": "wavs/" + wav_path.name,
+                    "audio_sha256": sha, "split": final_split, "source_split": source_split,
+                    "source_filename": source_name, "speaker_gender": "female",
+                    "language": "Hindi", "style": "neutral", "sample_rate": SAMPLE_RATE,
+                    "dataset": DATASET, "revision": REVISION, "license": "CC-BY-4.0",
+                }, ensure_ascii=False) + chr(10))
+            except (ValueError, TypeError, OSError) as exc:
+                rejected[str(exc)] += 1
+                continue
+            if limit and sum(counts.values()) >= limit:
+                return
+
+    with manifest_path.open("w", encoding="utf-8", newline="") as manifest:
+        import_split("train", "train", manifest)
+        if not limit or sum(counts.values()) < limit:
+            import_split("test", "test", manifest)
+
+    for split_name, entries in rows.items():
+        with (args.output_dir / ("metadata_" + split_name + ".csv")).open(
+            "w", encoding="utf-8", newline=""
+        ) as f:
+            for sample_id, text in entries:
+                f.write(sample_id + "|" + text + "|" + text + chr(10))
+
+    complete = (limit is None and all(rows[key] for key in ("train", "validation", "test")))
+    summary = {
+        "dataset": DATASET, "config": CONFIG, "revision": REVISION, "license": "CC-BY-4.0",
+        "language_filter": "Hindi", "speaker_gender_filter": "female", "style_filter": "neutral",
+        "sample_rate": SAMPLE_RATE, "audio_format": "mono PCM-16 WAV",
+        "counts": dict(counts), "metadata_rows": {k: len(v) for k, v in rows.items()},
+        "rejected": dict(rejected), "complete_import": bool(complete),
+        "test_split_used_for_training": False, "imported_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    (args.output_dir / "import_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + chr(10), encoding="utf-8"
+    )
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    if not complete:
+        print("IMPORT PARTIAL/BLOCKED; trainer will refuse it.", file=sys.stderr)
+        return 2
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

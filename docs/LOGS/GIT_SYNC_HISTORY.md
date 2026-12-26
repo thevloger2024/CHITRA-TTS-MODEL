@@ -126,6 +126,15 @@
 - Generic provider contracts, fail-closed VoiceKit, local I/O, reference-audio helper, WAV diagnostics, Hindi corpus and fake-backend evaluation tests were retained.
 - Historical model research/source provenance remain archived; no replacement model was selected.
 - Only CHITRA-TTS-MODEL was changed. No other MARK repository was modified.
+## 2026-12-26 — Private voice dataset preparation PR #9
+- Target repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base main head at branch creation: `dbf9e53ae70481fba7e1ac3c366a0801fd4eedf5`.
+- Feature branch: `feat/private-voice-dataset-prep-20261226`.
+- Implementation commit: `67f59f5b01d1194385082b866fb51c931ebf209c`; newline-format correction commit: `3072c26240896ebc3883a5339f1af30ca3f7b509`; verification-log corrections followed on the same branch.
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/9 (OPEN, not merged).
+- Sync used normal sequential commits and non-force branch updates. No force-push or destructive ref update was used.
+- No private source/derived audio, exact transcript, dataset media, private audio hashes, embeddings, generated speech, credentials or model weights were committed. Those remain in the owner's local private dataset archive.
+- Local focused unit tests and compile checks passed; GitHub Actions verification is pending.
 
 ## 2026-12-26 — Language frontend v1 feature branch
 - Target: thevloger2024/CHITRA-TTS-MODEL.
@@ -147,7 +156,102 @@
 - Pull request #8 remains OPEN and unmerged. Current code change is available for review at https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
 - No direct write or merge to main was made for this task.
 
-## 2026-12-26 — Training infrastructure preflight feature branch
+## 2026-12-26 — PR #9 transcript draft follow-up
+- Follow-up changes stay on `feat/private-voice-dataset-prep-20261226` and the existing PR #9.
+- The four private transcript drafts remain in the owner's private package only; no exact transcript text or recording was added to Git.
+- Updated code preserves draft text independently of verified label text. Training remains blocked and no model was selected or trained.
+- GitHub Actions must be checked against the latest PR head before merge.
+## 2026-12-26 — Hindi-only CHITRA pipeline feature branch
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Base main commit: a7825f4562c461e682b79dd721c62076c3b05d4d.
+- Feature branch: feat/hindi-only-tts-pipeline-20261226.
+- Source commits: 1df79509a939bb1053f71e602b569fad5a1fa899; 6b450af9ab3fdc8ae13c9a5d7da7f1a216fc3163; e01e969bee523084e01981599070fdbbbd011ffd.
+- Documentation/blueprint commit: bc82329aece7bac2d35e7455c096d9ea3bd4e889.
+- Scope: strict Devanagari Hindi-only input, Hindi normalization and G2P, VoiceKit integration via PreparedHindiRequest, and in-house Hindi acoustic-model/vocoder blueprint.
+- No third-party checkpoint, model weights, training data, private voice material, hosted service or multilingual fallback added.
+- No main-branch write or force update. CI and PR review are pending.
+
+## 2026-12-26 — Hindi-only CHITRA pipeline PR #13
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Feature branch: feat/hindi-only-tts-pipeline-20261226.
+- Base main at sync: 9ecf07cdaa9ba307aff4e0c69482310703fd12c3.
+- Feature history was preserved in a normal two-parent merge commit: 7840308da34ddb8316361d206e186fea465c851f; no force-push or direct main update was used.
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/13 (OPEN, not merged).
+- GitHub Actions run #49 passed compile and dependency-free tests on Python 3.10 and 3.12.
+- Repository tree audit found no audio files or private_voice dataset media paths. No private transcript, weights, checkpoints, keys or generated voice samples were committed.
+- No MARK 37 JARVIS or MARK 38 VAANI files/repositories were modified.
+
+
+## 2026-12-26 — Combined language v2 and training-preflight integration
+
+- Integrated the previously tested language v2 source revision and training-preflight source revision on top of main after the private-dataset batch.
+- The two feature revisions are preserved as additional Git parents in the integration commit; no force-push or history rewrite was used.
+- Private voice data remains excluded from Git. The separate local v0.4 correction archive was not uploaded.
+
+## 2026-12-26 — Natural voice prosody integration status
+
+- Target: thevloger2024/CHITRA-TTS-MODEL only; no VAANI repository or file was modified.
+- Feature branch: feat/natural-voice-prosody-20261226.
+- Work adds metadata-only natural voice planning and tests; no model/backend or new runtime dependency.
+- PR #12 remains open and unmerged for review: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/12.
+- Final 12-test code revision e6bb6806c93762faa29ebe3e651a7457dbf6bb19 passed GitHub Actions run #54 on Python 3.10 and 3.12.
+- This branch is being synchronized with current main commit bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b to preserve concurrent language-v2 and training-preflight work. Main was not modified directly.
+
+## 2026-12-26 — Natural Voice synchronization completed
+
+- Synchronized merge commit: d68ae4d3fc6641fe2ddcc1e8d8d2beef8e440188; latest main parent: bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b.
+- PR #12 base is current main, head is the synchronized feature branch, changed file count is 19, and GitHub reports mergeable/clean.
+- GitHub Actions run #56 passed Python 3.10 and Python 3.12.
+- PR #12 remains OPEN and unmerged for review. No direct write to main was made.
+
+## 2026-12-26 — Hindi-female VITS training preparation branch
+
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Branch: feat/hindi-female-vits-from-scratch-20261226.
+- Source commit: 56b04541e23bb75add1b5a753899f81ca6704f9b.
+- Follow-up documentation, governance and CI changes are on the same feature branch.
+- No main-branch write or force-push. No private audio, transcript, Hugging Face token, dataset media or model checkpoint committed.
+- Rasa file import and VITS training are blocked/pending gated data acceptance; no inference or release claimed.
+## 2026-12-26 — Hindi-only language scope PR
+
+- Built on current main commit bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b to preserve the latest private-dataset and training-preflight work.
+- New branch: feat/hindi-only-language-scope-20261226.
+- Active language: Hindi hi-IN, Devanagari input only. Removed the active Romanized-Hindi module and disabled English, Hinglish, Marathi, Bengali and Tamil packs after identifying incomplete pronunciation/transliteration coverage.
+- Updated source, regression tests, Hindi-only pronunciation corpus, README, API guide, dependency registry, requirements, decision and history docs.
+- No force-push or direct main-branch write. Fresh Python 3.10/3.12 PR CI is required before this change is considered tested.
+## 2026-12-26 — Inference engine PR #14 and main synchronization
+
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14.
+- Feature branch: `feat/model-neutral-inference-engine-20261226`.
+- Initial implementation base: `a7825f4562c461e682b79dd721c62076c3b05d4d`.
+- PR was opened while main had advanced to `bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b`; branch synchronization preserves the newer main history and overlays only the inference-engine files and append-only documentation.
+- No merge to main, release or deployment was performed by this task. CI and final review remain separate acceptance gates.
+- Only CHITRA-TTS-MODEL is in scope; MARK 37 JARVIS and MARK 38 VAANI were not modified.
+
+
+## 2026-12-26 — PR #14 synchronized with main and CI verified
+
+- Branch: `feat/model-neutral-inference-engine-20261226`.
+- Synchronization commit: `33803f0e276317fe40e9fd3bf6cb1ee0adcbc9ba`, with current main as first parent and the inference feature branch as second parent.
+- PR #14: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14; branch is mergeable; PR remains open and has not been merged by this task.
+- GitHub Actions run #59 passed on Python 3.10 and 3.12.
+- This remains a model-neutral interface change; no provider or model weights were added.
+
+
+## 2026-12-26 — PR #14 merge completion
+
+- PR #14 (model-neutral inference engine): MERGED by squash after the PR became clean/mergeable.
+- Main-branch merge commit: `d06778b83f18a13fa363511749688a1cce98bb37`.
+- Validation: GitHub Actions run #59 passed Python 3.10 and 3.12 compile/test jobs on the unchanged inference source.
+- The earlier PR #14 entry above records its status before merge; this entry supersedes the then-open state.
+- No TTS model, provider, weights, generated audio or private voice data was added. M2 model approval and M3 real inference remain BLOCKED.
+
+
+## 2026-12-26 — Main-branch post-merge CI confirmation
+
+GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce98bb37` completed successfully on Python 3.10 and Python 3.12. The inference engine remains an interface foundation only; real model inference is still blocked.
+
+## 2026-12-26 — Training package profile correction branch
 
 - Target: thevloger2024/CHITRA-TTS-MODEL only.
 - Base: main at a7825f4562c461e682b79dd721c62076c3b05d4d.
@@ -171,3 +275,60 @@
 - Separated minimal preparation packages from optional SciPy/librosa audio-analysis and TensorBoard monitoring dependencies.
 - Added troubleshooting instructions for verifying SciPy against official PyPI without disabling TLS verification.
 - No main-branch update, model install, data transfer, training or cross-MARK change occurred in this correction.
+- Branch: fix/training-package-profiles-20261226 from current main.
+- Split minimal preparation dependencies from optional SciPy/librosa audio analysis and TensorBoard monitoring after the owner's Windows pip report.
+- Added official PyPI index diagnostics; no TLS-verification bypass, secret or credential handling was introduced.
+- No model install, dataset transfer, training run or MARK 38 change occurred.
+
+## 2026-12-26 — Maya 2 Native research-only evaluation branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Branch: `research/maya2-native-evaluation-20261226`.
+- Base: main commit `e65c1f82ae6de10c72ff173d55f14aadef03f18c`.
+- Scope: DEC-018 and documentation/registry/roadmap/requirements/log updates for candidate evaluation only.
+- Review branch commit: `cb1b4dc70909c09d6a0d65720a014aaa8b85382e`.
+- PR #21: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/21; open for review and 1 commit ahead of main, 0 behind at creation.
+- Main was not modified directly; no merge or deployment was performed.
+- No model source/weights/dependencies, private audio/transcript, generated speech or other MARK project material was added.
+
+
+## 2026-12-26 — Hindi pipeline retry and repair reconciliation
+
+- Current main commit: `0e0b7867027cd87c093ec798baa5ab91010ecf71`.
+- Newer main-branch repairs aligned package exports, Hindi frontend validation and VoiceKit contracts.
+- GitHub Actions run #85 on main passed the Python 3.10 and 3.12 compile + unit-test matrix.
+- PR #20 (the older repair branch `fix/repair-hindi-pipeline-merge-syntax-20261226`) was closed as superseded; its stale snapshot was not merged.
+- The Hindi-female VITS training assets from merged PR #16 remain on main. No private recordings, data, tokens or checkpoint were committed. Dataset import and training remain pending gated Rasa access.
+
+
+## 2026-12-26 — Local ASSET-007 VITS backend branch
+
+Created feature branch feat/local-vits-backend-20261226 from main. After main advanced with syntax repairs and further Hindi frontend updates, merged the latest main source into this feature branch without reverting the new Hindi work. Added local backend source, model-pack metadata/manifest helper, permission template, fake-synthesizer tests and backend documentation. Open pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/25
+
+Latest recorded feature docs commit before the testing-history update: ffc44ce8581d9c451cabd01bcf73e7e505abc255. No private audio, transcripts, speaker embeddings, model weights, generated sample, credentials or local caches were committed. PR remains separate from main pending CI/review; do not report a merge until the repository confirms it.
+## 2026-12-26 — Rasa dataset integrity preflight branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base: main commit `0e0b7867027cd87c093ec798baa5ab91010ecf71`.
+- Branch: `feat/rasa-dataset-integrity-guard-20261226`.
+- Added the local Rasa manifest/audio/transcript verifier, connected it to the VITS training preflight, and added Hindi-only transcript enforcement.
+- New generated-WAV unit tests and Python 3.10/3.12 CI are pending. No gated audio, credentials, checkpoint or private voice samples were accessed.
+
+## 2026-12-26 — Hindi-only VITS training text hardening
+
+- Base: main commit `43355f65ac7599f9344353ea2009ab2893e6c93c`.
+- Branch: `fix/hindi-only-training-text-20261226-refresh`.
+- Added spoken-form Hindi transcript normalization and integrated it into the private Rasa importer; removed Latin letters/ASCII digits from the VITS character inventory; added regression tests and updated training documentation/registries.
+- PR #37: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/37.
+- No dataset import, checkpoint training, generated audio, local token, or private speaker material was used. MARK 38 VAANI was not touched.
+- PR CI was queued at this log entry; do not mark the change tested until the Python 3.10 and 3.12 jobs finish.
+
+
+## 2026-12-26 — Spoken-Hindi training text normalization and CI
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Source commit: `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`; adds spoken-Hindi training transcript normalization, Devanagari-only character inventory and regression tests.
+- GitHub Actions run #123: Python 3.10 and 3.12 compile PASS; 175/175 tests PASS on each.
+- Follow-up documentation commit: `fdfa35a74ab81e7815ca84bc5d44629f7403b1d5`; replaces duplicated requirements register with 78 unique canonical IDs and reconciles README/status/roadmap/local backend docs.
+- No private audio, transcript, HF token, model weights, checkpoint or generated speech were committed.
+- MARK 38 VAANI S2S and MARK 37 JARVIS repositories were not modified by the CHITRA source commit.

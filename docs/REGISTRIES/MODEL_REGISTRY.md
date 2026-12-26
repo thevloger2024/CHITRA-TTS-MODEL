@@ -1,23 +1,45 @@
-# Model Registry
+# CHITRA Model and Runtime Registry
 
-## Active model selection
-**None.** No model, checkpoint, runtime or synthesis backend is currently approved or active in CHITRA. Do not download or invoke a replacement model until a separate owner-approved model-selection decision is recorded.
+**Project:** MARK 39 — CHITRA TTS MODEL  
+**Snapshot:** 2026-12-26
 
-| Model / runtime | Historical purpose | Current state |
+## Active product/model scope
+
+- Input: Hindi (hi-IN), Devanagari only.
+- First baseline recipe: VITS from random initialization, female-neutral Hindi, using gated Rasa data.
+- Target voice: ASSET-007, a separate future target-speaker training/adaptation path.
+- Inference software: optional local Coqui TTS 0.22.0 adapter exists for an ASSET-007 VITS pack.
+- Active loaded model/checkpoint: **NONE**.
+- Generated real CHITRA speech WAV: **NONE**.
+
+## Registry
+
+| Component | Purpose | Current state |
 |---|---|---|
-| AI4Bharat IndicF5 | Former first Hindi reference-conditioned proof-of-concept candidate | RETIRED from active CHITRA implementation by DEC-011 on 2026-12-26. No backend, downloader, active dependency or Android integration remains. Historical details are retained in the archived reassessment and original changelog. |
-| Bodhan AI / AI4Bharat Indic-Speak | Historical comparison candidate | NOT SELECTED. Not an automatic replacement or fallback. |
-| Piper / F5-TTS / XTTS and alternatives | Earlier research comparisons | NOT SELECTED. No runtime dependency or active integration. |
+| Hindi-only frontend/G2P | Normalize Hindi and supply diagnostic pronunciation metadata | IMPLEMENTED / TESTED; broader phonetics review remains |
+| VITS training recipe | First Rasa female-neutral baseline from random initialization | SELECTED; script exists; gated data import and training not run |
+| AI4Bharat Rasa Hindi female-neutral corpus | Baseline training data | GATED; owner acceptance/authentication/import pending |
+| Rasa baseline checkpoint | A distinct female-neutral baseline speaker | NOT CREATED |
+| ASSET-007 private training/adaptation corpus | Target-speaker model | BLOCKED; R5 pilot insufficient, word times estimated, rights review incomplete |
+| ASSET-007 VITS checkpoint/model pack | Target-speaker inference artifact | NOT PRESENT |
+| Coqui TTS 0.22.0 adapter | Local ASSET-007 VITS loader and waveform output | IMPLEMENTED; contract tests use fake synthesizer only |
+| Model-pack creator and CLI | Local metadata/hash manifest and Hindi WAV command | IMPLEMENTED; requires existing permitted checkpoint and runtime |
+| Coqui/PyTorch runtime on owner PC | Actual local inference | NOT INSTALLED/VERIFIED |
+| Android inference runtime | Later offline deployment | NOT SELECTED / NOT BUILT |
 
-## Future candidate acceptance record
-Before any model is added, record:
-- exact model and source repository, commit/revision and publisher;
-- Hindi text and pronunciation support;
-- target-speaker reference-conditioning contract, if required for ASSET-007;
-- model/code/dataset/voice licences, gated-access terms and redistribution limits separately;
-- dependency/runtime closure, supported Python/device platforms and offline operation;
-- artifact file list, exact sizes and SHA-256 values;
-- model quality and owner listening acceptance plan;
-- explicit owner approval and rollback strategy.
+## Separate speakers and training paths
 
-Model weights and local manifests must never be stored in normal Git history. Never infer speaker rights from a model licence.
+Rasa is the first Hindi-female-neutral baseline speaker. It is not ASSET-007. Do not relabel a Rasa checkpoint as ASSET-007 or use it as an automatic substitute.
+
+ASSET-007 requires its own sufficient, permission-cleared recordings, exact word-level labels and separate adaptation/training evidence. No ASSET-007 checkpoint exists.
+
+## Retired/research-only candidates
+
+- AI4Bharat IndicF5: RETIRED from active implementation by DEC-011. Do not restore its downloader/runtime/GUI.
+- Maya 2 Native: documentation research only under DEC-018; no acquisition or integration.
+- Indic-Speak, Piper, F5-TTS, XTTS and other alternatives: not selected, not fallback providers.
+- Android system TTS and hosted TTS: prohibited as fallback.
+
+## Rights and release boundary
+
+Model code, weights, training dataset and target-speaker recording each have separate provenance/licence/permission requirements. The owner permission declaration is an attestation gate; the adapter cannot independently verify legal consent or biometric speaker identity. Keep private evidence and all model artifacts outside Git. Publish nothing until owner approval, quality, privacy, security and reproducibility gates pass.

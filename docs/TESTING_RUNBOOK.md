@@ -1,33 +1,58 @@
-# CHITRA — Contract and Utility Testing Runbook
+# CHITRA — Testing and Local Execution Runbook
 
-Snapshot: 2026-12-26  
-Target: dependency-free Python contracts and local audio utilities.
+**Project:** MARK 39 — CHITRA TTS MODEL  
+**Snapshot:** 2026-12-26  
+**Latest source verification:** GitHub Actions run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
 
-## Current capability boundary
-- Provider contracts and fail-closed VoiceKit remain.
-- Reference-audio preparation/fingerprinting and WAV diagnostics remain.
-- A frozen 12-case Hindi text-only corpus and a generic evaluation runner remain.
-- CI evaluation uses fake test backends only.
-- **No active synthesis model/backend is selected. Real TTS, ASSET-007 listening and offline model inference are unavailable.**
-- The former IndicF5 model, setup/download workflow, Windows synthesis GUI and candidate-specific launcher were retired by DEC-011.
+## What CI verifies
 
-## Run the dependency-free tests
+The dependency-free test matrix covers:
+- Hindi-only normalization, language/phoneme metadata and text contracts;
+- VoiceKit, inference request/lifecycle, WAV and streaming contracts;
+- prosody planning and unsupported-control rejection;
+- audio/reference/private-dataset helpers and Rasa dataset integrity checks;
+- local Coqui VITS adapter behavior using a fake synthesizer;
+- synthetic model-pack creation, permission gates, path safety, atomic metadata/manifest writing, artifact hashes and manifest identity/revision checks;
+- synthesis CLI input reading and exclusive-create WAV output behavior.
 
-From `prototype/python`:
+These tests do **not** install Coqui TTS/PyTorch, download/import gated Rasa audio, train VITS, load a real checkpoint, verify real speaker identity, produce a genuine voice sample or prove audible naturalness.
+
+## Run the suite from the repository root
 
 ~~~powershell
 python --version
-python -m compileall -q chitra_tts tests
-python -m unittest discover -s tests -v
+python -m compileall -q prototype/python/chitra_tts prototype/python/tests prototype/python/scripts prototype/python/reference_audio.py
+$env:PYTHONPATH = "prototype/python"
+python -m unittest discover -s prototype/python/tests -v
 ~~~
 
-Use Python 3.10 or newer. The supported CI matrix checks Python 3.10 and 3.12. These tests do not download a model, do not call a hosted TTS service and do not produce a real voice sample.
+The CI workflow checks Python 3.10 and 3.12. The optional Coqui TTS 0.22.0 model runtime/training recipe uses Python 3.10/3.11 in a separate environment; do not install it into the Python 3.12 tools environment.
 
-## Optional local reference preparation
-Use `docs/WINDOWS_TESTER_QUICKSTART.md` only for the standalone FFmpeg-based private reference conversion helper. Keep the original recording, prepared WAV and exact transcript local.
+## Local training prerequisites
 
-## Evaluation runner
-The generic `run_hindi_evaluation(voice)` function accepts an injected VoiceKit-compatible backend. CI passes fake backends to verify corpus validation, local report writing and failure handling. Do not interpret these tests as real speech generation, Hindi pronunciation quality or ASSET-007 similarity.
+1. Accept the gated Rasa dataset terms in the owner's own Hugging Face account.
+2. Configure `HF_TOKEN` only in the local environment; never paste it into chat or commit it.
+3. Run the pinned Rasa importer to a private output folder and reject partial imports.
+4. Run the dataset integrity validator and retain its private import summary/manifest.
+5. Verify licence, exact transcript, split counts, held-out test isolation, source hashes and female/neutral/Hindi filter results.
+6. Install-test Python 3.10/3.11 plus Coqui TTS 0.22.0 and a matching PyTorch/TorchAudio build in a separate `.venv-vits`.
+7. Confirm device readiness. The latest owner-PC report showed no NVIDIA GPU/`nvidia-smi`, no PyTorch in the current tools venv and no CUDA. CPU training remains unbenchmarked.
+8. Obtain explicit experiment authorization before starting VITS training.
 
-## Future inference gate
-Do not download or run a model until a separate candidate decision is approved and the implementation, licences, exact source revision, local runtime and rights gates are recorded. The future runbook must then specify exact commands, environment, output checks, offline verification and listening acceptance. Do not reuse the retired candidate-specific steps.
+The Rasa baseline speaker is not ASSET-007. The target-speaker pilot remains insufficient and not training-ready.
+
+## Local ASSET-007 model pack
+
+The local inference adapter requires a separate, approved ASSET-007 checkpoint, VITS config, permission declaration, metadata and SHA-256 manifest. The pack creator creates metadata and manifest around existing files; it does not train or download weights. The permission declaration is owner-attested and mechanically checked, not independent rights verification.
+
+After an approved pack and compatible local Coqui runtime exist, see [Local VITS Backend](VOICE/LOCAL_VITS_BACKEND.md) for CLI usage. The CLI:
+- accepts one Hindi text input or UTF-8 text file;
+- accepts an explicit CPU/CUDA device;
+- writes a new WAV without overwriting an existing path;
+- uses local files only and does not call hosted TTS.
+
+## Private dataset integrity
+
+The current ASSET-007 R5 intake passed ZIP integrity and 23/23 listed checksums. Four VAD phrases are marked phrase-reviewed. Its 101 word timestamps remain estimates/not-for-training and all train/validation/test splits remain excluded. Do not pass estimated timings to a trainer.
+
+All source/working audio, transcripts, permission evidence, embeddings, model weights/checkpoints, tokens and generated voice samples must stay in owner-controlled private storage.
