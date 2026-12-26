@@ -324,3 +324,10 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - PR #62 merged as `e0e7e0ab38e959d589652772757da2266e5b88ce`; CI #157 and post-merge main CI #158 passed 210 tests on Python 3.10 and Python 3.12.
 - CI used a Coqui-compatible fake tokenizer. No real Coqui/corpus preflight, Rasa import, model training, checkpoint or speech generation was performed.
 
+## 2026-12-26 — CHI-080 negative INR precision correction
+
+- Fixed duplicate negative-marker output for currency values with more than two fractional digits by applying the sign once at the INR formatter boundary.
+- Added regression cases for `₹-1.234` and `₹-0.005`; all fractional digits remain preserved without rounding.
+- Updated the frontend guide, requirement CHI-080, plan, roadmap, architecture, registries, decision clarification, project tree, audit, testing and Git sync records.
+- No new runtime dependency, model, checkpoint, private audio/transcript or generated speech was added.
+- PR CI was pending when this entry was written; only a successful CI result will be recorded as PASS.
