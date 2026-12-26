@@ -7,6 +7,7 @@ module never selects a provider, downloads weights, or supplies a fallback voice
 from __future__ import annotations
 
 import io
+import math
 import re
 import time
 import uuid
@@ -15,7 +16,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Iterator, Protocol
 
-from .contracts import VoiceAudio, VoiceBackend, VoiceRequest, VoiceUnavailableError
+from .contracts import SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend, VoiceRequest, VoiceUnavailableError
 from .kit import VoiceKit
 
 
@@ -277,6 +278,22 @@ class InferenceEngine:
     def _validate_request(request: InferenceRequest) -> None:
         if not isinstance(request, InferenceRequest):
             raise TypeError("request must be an InferenceRequest")
+        if not isinstance(request.text, str) or not request.text.strip():
+            raise ValueError("text must not be empty")
+        if len(request.text) > 12_000:
+            raise ValueError("text exceeds the configured character limit")
+        if not isinstance(request.language, str) or request.language not in SUPPORTED_LANGUAGES:
+            raise ValueError(f"unsupported language tag: {request.language}")
+        if request.output_format != "wav":
+            raise ValueError("version 1 supports WAV output only")
+        if isinstance(request.rate, bool) or not isinstance(request.rate, (int, float)):
+            raise ValueError("rate must be a finite number")
+        if not math.isfinite(request.rate) or not 0.6 <= request.rate <= 1.6:
+            raise ValueError("rate must be finite and between 0.6 and 1.6")
+        if isinstance(request.pitch, bool) or not isinstance(request.pitch, (int, float)):
+            raise ValueError("pitch must be a finite number")
+        if not math.isfinite(request.pitch) or not 0.7 <= request.pitch <= 1.4:
+            raise ValueError("pitch must be finite and between 0.7 and 1.4")
         if not isinstance(request.request_id, str) or not request.request_id.strip():
             raise ValueError("request_id must be a non-empty string")
         if len(request.request_id) > 128:
