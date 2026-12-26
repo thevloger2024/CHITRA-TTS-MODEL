@@ -604,3 +604,17 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No dataset import, training run, checkpoint or hosted inference was started.
 - Only MARK 39 CHITRA was modified; MARK 38 VAANI was not touched.
 
+
+
+## 2026-12-26 — Current-main documentation reconciliation
+
+### Changed
+- Updated current main/source commit references following PR #63 and the later docs-only CHI-079 requirement/tree sync.
+- Synced README, project status, master plan, roadmap, requirement register, tracked tree and append-only evidence logs.
+
+### Verification
+- Source CI run #160 on `3faa75155e56763763ddb2fc9373e45d8de9fcdf`: Python 3.10 and 3.12 each passed editable package installation, compile and 214/214 dependency-free tests.
+- Current main commit `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` is docs-only and does not alter the Python source covered by run #160.
+
+### Evidence boundary
+- No actual Coqui model load, Rasa import, neural training, checkpoint, genuine WAV or human listening review was performed.
