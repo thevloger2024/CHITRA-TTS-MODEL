@@ -142,6 +142,7 @@ class RasaDatasetIntegrityTests(unittest.TestCase):
             summary = json.loads((root / "import_summary.json").read_text(encoding="utf-8"))
             summary["test_split_used_for_training"] = True
             (root / "import_summary.json").write_text(json.dumps(summary), encoding="utf-8")
+            with self.assertRaisesRegex(RasaDatasetValidationError, "(?i)held-out test") as caught:
             with self.assertRaisesRegex(RasaDatasetValidationError, "(?i)held-out test"):
                 validate_rasa_hindi_female_dataset(root)
 
