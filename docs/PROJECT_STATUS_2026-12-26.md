@@ -23,9 +23,10 @@
 | Area | State | Evidence boundary |
 |---|---|---|
 | Project identity | MARK 39 CHITRA TTS; MARK 38 belongs to VAANI S2S | Separate repositories and histories |
-| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #160 passed package install, compile and 214 tests on Python 3.10 and Python 3.12 |
+| Python package | Main package metadata is valid; editable-install smoke check is part of CI | Run #163 passed package install, compile and 216 tests on Python 3.10 and Python 3.12 |
 | Hindi frontend | Hindi-only normalization, number/date/time/currency, INR paise, leading-zero identifiers, punctuation and strict Devanagari input checks | Text/IPA processing only; PR #63 tests text behavior, not acoustic quality |
 | Hindi pronunciation | Curated Hindi word lexicon and conservative grapheme fallback | Partial; schwa, lexicon and native-speaker review remain |
+| Hindi numeric/currency normalization | INR rupees/paise, preserved long decimal precision, single negative marker, leading-zero identifiers and padded date/time wording | Text regression tests pass; native-speaker evaluation and acoustic quality remain pending |
 | Hindi numeric normalization | INR rupees/paise, precision-preserving decimals, leading-zero identifiers and padded date/time wording | Implemented and regression-tested in PR #63; native-speaker review remains |
 | VoiceKit/inference | Fail-closed provider, prepared-request, WAV, lifecycle and metrics contracts | Fake provider tests only; no trained checkpoint or real model execution |
 | Natural voice features | Rate, pitch, loudness/emotion settings and pause/intonation/breath metadata | Metadata only; no audible effects verified |
