@@ -1,19 +1,8 @@
 # Authoritative status — 2026-12-26
 
-**Latest main verification:** commit `c53ae533357fba3dcb1f58119644bcf371412d00`; main CI run #158 passed editable package installation, compile and 210 tests on each of Python 3.10 and 3.12. CHI-079's Coqui tokenizer preflight is merged (PR #62 / `e0e7e0a`) and checks approved Hindi vocabulary, OOVs, blank IDs and token bounds before model construction. Unit tests use a fake tokenizer; actual Coqui 0.22.0 validation against the gated owner's corpus has not yet run. No Rasa import, neural training, checkpoint or genuine speech output exists.
+**Latest main:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`. **CI run #160** passed editable package installation, compile and 214 dependency-free tests on each of Python 3.10 and 3.12. PR #63 added Hindi INR/paise wording, leading-zero identifier pronunciation and natural zero-padded time/date normalization. CHI-079's Coqui tokenizer preflight is merged (PR #62 / `e0e7e0a`) and validates the approved Hindi vocabulary, OOVs, blank IDs and token bounds before VITS construction.
 
-
-- Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and 191 on Python 3.12. These are source/contract tests; no neural model weights are loaded in CI.
-- Hindi-only Devanagari frontend, spoken-Hindi training normalizer, Rasa integrity importer, duplicate source/sample/audio guards, single-pass PreparedHindiRequest inference orchestration, local I/O, VITS baseline training script and local Coqui VITS adapter/model-pack/CLI source exist.
-- The Coqui adapter is software only. There is no trained ASSET-007 checkpoint/model pack loaded and no genuine CHITRA Hindi WAV has been produced. The adapter rejects unsupported pitch, emotion, breathing and streaming.
-- DEC-019's gated Rasa Hindi-female-neutral baseline has not been imported or trained; it is not ASSET-007.
-- ASSET-007 R5 pilot: one session, 34.29 seconds of VAD speech; four phrase reviews are recorded, 101 word times are estimates/not-for-training, and permission is user-attested only.
-- Owner PC: Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free storage, no NVIDIA GPU/nvidia-smi and no PyTorch/CUDA in tools venv. Coqui 0.22 requires separate Python 3.10/3.11; native Windows install not verified.
-- EthioDeploy is status/health only. It has no text/audio/model/synthesis route and always reports synthesis unavailable; owner authorization and live project creation remain pending.
-- Android app/APK/POCO M6 5G inference remain not implemented.
-- MARK 38 VAANI S2S and MARK 39 CHITRA TTS remain strictly separate.
-
----
+The tokenizer suite uses a Coqui-compatible fake; the actual TTS 0.22.0 tokenizer has not yet run against the owner's gated corpus. No Rasa import, neural training, checkpoint, loaded model or genuine speech output exists. The Coqui adapter is local software only and does not stream. The 34.29-second ASSET-007 pilot remains insufficient for training/adaptation.
 
 # MARK 39 — CHITRA TTS MODEL Master Plan
 
