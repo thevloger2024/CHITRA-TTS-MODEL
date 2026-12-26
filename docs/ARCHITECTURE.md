@@ -211,3 +211,8 @@ A repository-root `main.py` may run the standard-library status service in `depl
 - Start only after desktop training and real inference are accepted.
 - No fake Generate path, hosted API, internet permission for speech inference, model auto-download or system-TTS fallback.
 - The first physical target is POCO M6 5G; capture actual device OS/chipset/RAM/storage, then measure load time, first-audio latency, RTF, memory, thermal/battery behavior and airplane-mode cold start.
+
+
+## Hindi currency normalization edge case — 2026-12-26
+
+For INR values with more than two fractional digits, the generic decimal formatter receives the unsigned numeric portion; the currency layer applies the negative marker exactly once. All fractional digits remain spoken without rounding. Regression coverage includes `₹-1.234` and `₹-0.005`. This is deterministic text preprocessing, not an acoustic-model change.
