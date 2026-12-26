@@ -19,14 +19,43 @@ if (-not (Test-Path -LiteralPath $DownloadScript -PathType Leaf)) {
     throw "CHITRA model download script is missing: $DownloadScript"
 }
 
+$PyLauncher = Get-Command "py" -ErrorAction SilentlyContinue
+if (-not $PyLauncher) {
+    throw "Python Launcher py.exe is missing. Install Python 3.10 x64; keep existing Python versions."
+}
+$PythonVersion = & $PyLauncher.Source -3.10 -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
+if ($LASTEXITCODE -ne 0 -or $PythonVersion.Trim() -ne "3.10") {
+    throw "Python 3.10 x64 is required. Install it side-by-side; do not replace your existing Python."
+}
+$PythonBits = & $PyLauncher.Source -3.10 -c "import struct; print(struct.calcsize('P') * 8)"
+if ($LASTEXITCODE -ne 0 -or $PythonBits.Trim() -ne "64") {
+    throw "64-bit Python 3.10 is required."
+}
+if (-not (Get-Command "git" -ErrorAction SilentlyContinue)) {
+    throw "Git for Windows is missing. Install it before running the pinned upstream package setup."
+}
+foreach ($ToolName in @("ffmpeg", "ffprobe")) {
+    if (-not (Get-Command $ToolName -ErrorAction SilentlyContinue)) {
+        throw "$ToolName is missing from PATH. It is required to prepare and inspect the private reference clip."
+    }
+}
+$DriveRoot = [System.IO.Path]::GetPathRoot($ProjectRoot)
+$DriveInfo = New-Object System.IO.DriveInfo($DriveRoot)
+$MinimumFreeBytes = 8GB
+if ($DriveInfo.AvailableFreeSpace -lt $MinimumFreeBytes) {
+    $FreeGiB = [math]::Round($DriveInfo.AvailableFreeSpace / 1GB, 2)
+    throw "Only $FreeGiB GiB is free on $DriveRoot. CHITRA setup requires at least 8 GiB free for the isolated runtime and model files."
+}
+
 Write-Host ""
 Write-Host "==============================================="
 Write-Host " CHITRA TTS — FIRST-TIME LOCAL SETUP"
 Write-Host "==============================================="
 Write-Host "Project folder: $ProjectRoot"
-Write-Host "This creates an isolated Python 3.10 environment."
+Write-Host "This creates an isolated Python 3.10 x64 environment."
 Write-Host "It does not change your system Python installation."
-Write-Host "The pinned public IndicF5 model download is about 1.4 GB."
+Write-Host "Git, FFmpeg, FFprobe and at least 8 GiB free disk space were checked."
+Write-Host "The pinned IndicF5 model download is about 1.31 GiB."
 Write-Host "Synthesis remains local; no hosted TTS service is used."
 Write-Host ""
 
