@@ -129,6 +129,9 @@
 - TRAINING_INFRASTRUCTURE.md — host preflight, isolated dependencies and current training gate
 - VOICE/HINDI_FEMALE_MODEL_TRAINING.md — DEC-019 VITS baseline recipe, gated Rasa import and spoken-Hindi metadata normalization
 - VOICE/PRIVATE_DATASET_PREPARATION.md — R5 phrase review, word alignment, rights and data sufficiency
+- ../prototype/python/chitra_tts/asset007_archive.py — local R5 ZIP CRC/SHA/inventory/WAV/alignment/rights/split checks; emits aggregate-only sanitized report.
+- ../prototype/python/scripts/validate_asset007_r5_archive.py — local-only R5 ZIP preflight CLI; does not extract or upload and never authorizes training.
+- ../prototype/python/tests/test_asset007_archive.py — synthetic archive integrity, path safety, readiness and privacy tests.
 - VOICE/ASSET-007_STATUS_RECONCILIATION.md — source permission/provenance note
 - RESEARCH/ASSET007_TTS_EXECUTION_R5_DISPOSITION.md — private R5 execution archive status
 - ../prototype/python/chitra_tts/rasa_dataset.py — fail-closed Rasa integrity validator
