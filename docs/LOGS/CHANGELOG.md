@@ -293,3 +293,14 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Linked the archive from README, documentation index, master plan, requirements, decision index, model registry, project tree and roadmap.
 - The archive is explicitly scoped to records available for this repository task; unavailable times are not guessed and it is not represented as a full account-wide export.
 - Documentation-only change. No code, model weights, checkpoints, private recordings/transcripts, credentials, runtime, or MARK 38 VAANI material was added.
+
+
+## 2026-12-26 — Frontend merge regression restoration and status reconciliation
+
+- Restored the four Hindi frontend/VoiceKit files that caused a syntax failure after PR #55.
+- Main run #153 passed editable package installation, compile and 191 tests on Python 3.10 and 191 tests on Python 3.12.
+- Reconciled README, current status, roadmap, backend/training guides and canonical requirements register.
+- Collapsed the active requirements state into one unique register CHI-001 through CHI-081; historical duplicates remain in older append-only entries only.
+- Updated the project tree, documentation index, dependency registry and append-only logs to state the current source/CI boundaries.
+- No private audio, transcript, HF token, permission evidence, model weights, checkpoint or generated speech was committed.
+- EthioDeploy remains health/status only and does not host TTS.

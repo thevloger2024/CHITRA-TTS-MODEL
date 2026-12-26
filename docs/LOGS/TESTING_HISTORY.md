@@ -435,3 +435,13 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - `python -m unittest discover -s tests -v`: 133 tests ran in 0.878 seconds; result `OK`. Temporary-directory ResourceWarning messages did not fail the run.
 - This is user-provided terminal evidence, not a fresh rerun for this documentation change. It is distinct from GitHub Actions run #123 (175/175 on Python 3.10 and 175/175 on Python 3.12).
 - Preflight reported Python contracts PASS, PyTorch runtime BLOCKED and CUDA training BLOCKED. No real model inference or speech generation was established.
+
+
+## 2026-12-26 — PR #55 frontend merge regression and restoration
+
+- PR #55 merge introduced malformed duplicate/incomplete blocks in `kit.py`, `language/__init__.py`, `language/normalization.py` and `language/phonemizer.py`; the main compile step failed before unit tests.
+- Restored those four files to the known-good source snapshot `4de4c1b14ebe64ad2b03a286ef3d70fa3a369423`; no source behavior was intentionally changed by the restore.
+- Main GitHub Actions run #153: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51974680213.
+- Python 3.10: editable package install PASS, compile PASS, 191/191 tests PASS.
+- Python 3.12: editable package install PASS, compile PASS, 191/191 tests PASS.
+- These tests cover package/source contracts and generated fixtures. No Rasa import, VITS training, real Coqui model load, genuine CHITRA WAV or ASSET-007 identity/listening test was performed.

@@ -391,3 +391,14 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR head at creation: `eaf29c7feb00a07c62668fe14b2625619518525e`.
 - The PR is open and has not been merged. Review the current comparison with `main` before merging.
 - No source code, private voice media/transcripts, credentials, embeddings, model weights or MARK 38 VAANI material were added.
+
+
+## 2026-12-26 — Frontend restore and status/documentation sync
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Restored four malformed frontend/VoiceKit files after PR #55 caused main compile failure.
+- Known-good source snapshot for restored files: `4de4c1b14ebe64ad2b03a286ef3d70fa3a369423`.
+- Main verification run #153: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51974680213 — editable package install, compile and 191 tests passed on Python 3.10 and 191 on Python 3.12.
+- Follow-up documentation sync records the single CHI-001..CHI-081 requirements register, EthioDeploy status-only deployment boundary, owner-PC preflight, adapter limitation and tracked tree.
+- No private media, consent evidence, token, embedding, model weight, checkpoint or generated WAV was committed.
+- VAANI (MARK 38) and JARVIS (MARK 37) repositories were not modified by these CHITRA-only commits.

@@ -544,3 +544,19 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No private voice media, exact private transcripts, credentials, embeddings, model weights or generated private samples were copied into the archive.
 - The archive is limited to records available in this task and is not claimed to be a complete account-wide export. Unknown timestamps remain marked unavailable.
 - No technical decision, model candidate, training authorization, runtime or product requirement was changed. MARK 38 VAANI and MARK 37 JARVIS repositories were not modified.
+
+
+## 2026-12-26 — PR #55 syntax regression and restoration
+
+### Finding
+- Main CI after PR #55 failed during compile because four Hindi frontend/VoiceKit files contained malformed duplicate/incomplete source blocks.
+- This was a source syntax regression, not a test assertion issue. No neural runtime was loaded.
+
+### Correction and evidence
+- Restored `kit.py`, `language/__init__.py`, `normalization.py` and `phonemizer.py` from the previously verified main snapshot `4de4c1b14ebe64ad2b03a286ef3d70fa3a369423`.
+- Main run #153 then passed editable package install, compile and 191/191 tests on Python 3.10 and 191/191 on Python 3.12.
+
+### Remaining boundary
+- No gated Rasa import, VITS training, checkpoint, real Coqui weights, genuine Hindi WAV, ASSET-007 listening/identity review or Android build was performed.
+- EthioDeploy is status-only and has no speech endpoint.
+- No MARK 38 VAANI files, datasets or runtimes were changed.
