@@ -106,3 +106,13 @@
 ## 2026-12-26 — Language frontend v2 CI verification
 - V2 source passed GitHub Actions run #42: 70/70 tests on Python 3.10 and 3.12; compileall passed on both versions.
 - This is code-level verification only. The Hindi/Marathi/Bengali/Tamil pronunciation packs remain partial pending native-speaker review and held-out evaluation.
+
+
+## 2026-12-26 — Hindi-only language scope correction
+
+- Restricted the active language registry and normalizer to Hindi (hi-IN), Devanagari input.
+- Removed the active Romanized-Hindi module and removed English, Hinglish, Marathi, Bengali and Tamil packs from runtime support.
+- Preserved fail-closed handling: unsupported Latin tokens are reported instead of guessed.
+- Updated Hindi-only corpus, tests, API exports and project documentation.
+- Previous multilingual v2 test results are historical only; fresh Python 3.10/3.12 CI is required for this new source state.
+- No TTS backend, hosted API, model weights, private voice data or audio synthesis was added.
