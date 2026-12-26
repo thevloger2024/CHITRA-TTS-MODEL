@@ -421,3 +421,12 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Recorded the distinction between passing software tests and unperformed acoustic model training.
 - Expanded Python CI path filters so README, governance and documentation changes on main also run the Python 3.10/3.12 contract matrix.
 - No model, dataset, private voice asset, credential, checkpoint or generated audio was added. No MARK 38 VAANI files were accessed or changed.
+
+
+## 2026-12-27 — Mandatory no-pull contributor workflow
+
+- Added the owner-mandated Git workflow to `AGENTS.md` and `PROJECT_RULES.md`: no contributor/agent may run `git pull`, including IDE/GUI or automated pull/merge actions; contributors must use ordinary non-force `git push` after validation.
+- Defined the rejected-push procedure: stop, coordinate in the shared issue, preserve remote commits and resume only with a safe fast-forward push.
+- Opened [Issue #97](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/97) for all active contributors to announce owned files/tasks and acknowledge the rule.
+- Added connected developer-integration guidance while preserving repository privacy and MARK 38/39 separation.
+- Documentation/governance only; no source code, model, private data, weights or generated speech changed. No model-training or inference claim is made.

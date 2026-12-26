@@ -565,3 +565,10 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - GitHub Actions main run #181: Python 3.10 — editable install PASS, compile PASS, 255/255 tests PASS; Python 3.12 — editable install PASS, compile PASS, 255/255 tests PASS.
 - Regression coverage includes R5 manifest/transcript/alignment fixture checks and baseline evaluator private-text output suppression.
 - These tests do not import the private R5 archive/Rasa dataset, load real Coqui weights, train VITS or generate genuine CHITRA speech.
+
+
+## 2026-12-27 — Contributor Git workflow documentation change
+
+- Scope: documentation/governance only (`AGENTS.md`, `PROJECT_RULES.md`, contributor coordination issue #97 and project logs).
+- No Python, package, unit, model-runtime, training or inference tests were run; no application source changed.
+- Existing CI evidence remains attached to the source commits and CI runs recorded above; it is not new evidence for this governance change.
