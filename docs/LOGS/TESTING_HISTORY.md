@@ -454,3 +454,14 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - CI does not download/import the gated Rasa corpus, install the Coqui model runtime, train a checkpoint, load genuine weights or generate speech.
 - PR #55's malformed frontend merge was restored from the known-good snapshot before run #153; the compile and full suite then passed.
 - No real ASSET-007 checkpoint, genuine CHITRA Hindi WAV, speaker similarity or naturalness/listening result exists.
+
+
+## 2026-12-26 — CHI-079 tokenizer preflight validation
+
+- PR #62 test head: `4b0d3041c85030a16483bc3eaadfa0cedb18a6b4`; follow-up ownership-record head: `229360cf0e7ecd1dcd0202223ba197525e6e1274`.
+- PR CI run #157 passed on Python 3.10 and Python 3.12: source compile, editable installation with `--no-deps`, and 210 dependency-free tests on each version.
+- PR #62 merged as `e0e7e0ab38e959d589652772757da2266e5b88ce`.
+- Main post-merge CI run #158 passed on Python 3.10 and Python 3.12: 210 tests on each version.
+- Coverage includes OOV detection, private transcript output suppression, exact vocabulary checks, duplicate/unexpected/missing symbols, missing/out-of-range blank IDs, token-ID bounds, token-count checks and fail-closed train/validation/test/smoke paths.
+- Not tested: actual Coqui TTS 0.22.0 package execution against the gated local corpus, dataset import, GPU inference, VITS training, checkpoint generation, speech quality or speaker identity.
+
