@@ -110,3 +110,11 @@
 - Python 3.12: compile PASS; 62/62 unit tests PASS.
 - Tests cover memory/GPU output parsing and host inventory report assembly with mocked hardware, including missing-workspace rejection.
 - This does not verify the owner's GPU/driver, CUDA installation, real model, dataset or training run.
+
+
+## 2026-12-26 — Split optional training dependencies after Windows install report
+
+- Simplified requirements-training-tools.txt to NumPy, SoundFile, PyYAML, tqdm and psutil so basic preparation is not blocked by SciPy/librosa wheels.
+- Moved SciPy and librosa into requirements-training-audio.txt, and TensorBoard into requirements-training-monitoring.txt.
+- Added a PyPI index diagnostic and cautions against disabling TLS verification or sharing package-index credentials.
+- This is a dependency-profile/documentation correction; no PyTorch, CUDA, model, dataset or training loop was added.
