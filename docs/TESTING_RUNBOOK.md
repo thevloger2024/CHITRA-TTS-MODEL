@@ -2,13 +2,13 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main source verification:** GitHub Actions run #160 — Python 3.10 and 3.12 both PASS; 214 tests on each, including editable package installation and compile.
+**Latest source verification:** GitHub Actions [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755), testing source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` — Python 3.10 and 3.12 both PASS; 216 tests on each, including editable package installation and compile. PR #75 is documentation-only and does not trigger the Python workflow.
 
 ## What CI verifies
 
 The dependency-free test matrix covers:
 - Hindi-only normalization, language/phoneme metadata and text contracts;
-- INR rupees/paise wording, precision-preserving decimals, zero-padded identifiers, and zero-padded date/time normalization;
+- INR rupees/paise wording, precision-preserving decimals, exactly one negative marker for negative high-precision INR, zero-padded identifiers, and zero-padded date/time normalization;
 - VoiceKit, inference request/lifecycle, WAV and streaming contracts;
 - prosody planning and unsupported-control rejection;
 - audio/reference/private-dataset helpers and Rasa dataset integrity checks;
@@ -59,6 +59,10 @@ The current ASSET-007 R5 intake passed ZIP integrity and 23/23 listed checksums.
 
 All source/working audio, transcripts, permission evidence, embeddings, model weights/checkpoints, tokens and generated voice samples must stay in owner-controlled private storage.
 
+
+## Hindi INR correctness follow-up — CHI-081
+
+The currency normalizer strips the sign before generic decimal wording and applies the negative marker exactly once. Regression cases cover `₹-1.234` and `₹-0.005`. PR #72 and post-merge CI run #163 passed 216 tests on Python 3.10/3.12. This verifies text normalization only, not audible TTS quality.
 
 ## Prepared Hindi request consistency
 
