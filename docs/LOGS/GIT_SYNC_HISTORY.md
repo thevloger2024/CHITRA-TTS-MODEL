@@ -187,3 +187,12 @@
 - PR #14: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14; branch is mergeable; PR remains open and has not been merged by this task.
 - GitHub Actions run #59 passed on Python 3.10 and 3.12.
 - This remains a model-neutral interface change; no provider or model weights were added.
+
+
+## 2026-12-26 — PR #14 merge completion
+
+- PR #14 (model-neutral inference engine): MERGED by squash after the PR became clean/mergeable.
+- Main-branch merge commit: `d06778b83f18a13fa363511749688a1cce98bb37`.
+- Validation: GitHub Actions run #59 passed Python 3.10 and 3.12 compile/test jobs on the unchanged inference source.
+- The earlier PR #14 entry above records its status before merge; this entry supersedes the then-open state.
+- No TTS model, provider, weights, generated audio or private voice data was added. M2 model approval and M3 real inference remain BLOCKED.
