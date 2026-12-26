@@ -7,6 +7,7 @@ from .contracts import (
     DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, PreparedHindiRequest,
     VoiceAudio, VoiceBackend, VoiceRequest, VoiceStatus, VoiceUnavailableError,
 )
+from .prosody import ProsodyPlan, ProsodySettings, plan_prosody
 from .language import FrontendResult, HindiOnlyFrontend
 
 
@@ -52,6 +53,12 @@ class VoiceKit:
             unknown = ", ".join(result.phonemes.unsupported_tokens)
             raise ValueError("हिन्दी उच्चारण तैयार नहीं हुआ: " + unknown)
         return result
+
+    def plan_prosody(self, request: VoiceRequest) -> ProsodyPlan:
+        """Validate and plan prosody metadata; this method does not generate audio."""
+        self._validate(request)
+        return plan_prosody(request.text, rate=request.rate, pitch=request.pitch,
+                             settings=request.prosody)
 
     def synthesize(self, request: VoiceRequest) -> VoiceAudio:
         self._validate(request)
@@ -102,3 +109,5 @@ class VoiceKit:
             raise ValueError("rate must be finite and between 0.6 and 1.6")
         if not math.isfinite(request.pitch) or not 0.7 <= request.pitch <= 1.4:
             raise ValueError("pitch must be finite and between 0.7 and 1.4")
+        if not isinstance(request.prosody, ProsodySettings):
+            raise TypeError("prosody must be a ProsodySettings instance")

@@ -16,6 +16,7 @@
 ├── .gitattributes
 ├── docs/
 │   ├── INDEX.md
+│   ├── NATURAL_VOICE_FEATURES.md
 │   ├── WINDOWS_TESTER_QUICKSTART.md
 │   ├── TESTING_RUNBOOK.md
 │   ├── TESTING_LISTENING_REVIEW_TEMPLATE.md
@@ -51,6 +52,7 @@
     │   ├── local_io.py
     │   ├── contracts.py
     │   ├── kit.py
+    │   ├── prosody.py
     │   └── backends/__init__.py (no active provider)
     ├── reference_audio.py
     ├── scripts/prepare_reference_audio.ps1
@@ -62,7 +64,8 @@
     │   ├── test_hindi_evaluation.py
     │   ├── test_local_io.py
     │   ├── test_reference_audio.py
-    │   └── test_voice_kit.py
+    │   ├── test_voice_kit.py
+    │   └── test_prosody.py
     ├── models/README.md
     ├── private_voice/README.md
     └── output/README.md
@@ -128,6 +131,13 @@ Romanized-Hindi and other-language runtime packs are not present in the active t
 
 These additions are local/offline utilities only. They do not add a synthesizer or training loop.
 
+## Natural voice / prosody additions (2026-12-26)
+
+    prototype/python/chitra_tts/prosody.py
+    prototype/python/tests/test_prosody.py
+    docs/NATURAL_VOICE_FEATURES.md
+
+These are dependency-free request and timing/modulation metadata utilities only. No active model, backend, voice sample or synthesized audio is added.
 
 ## Hindi-female training additions (2026-12-26)
 

@@ -5,6 +5,7 @@ The Python package currently contains model-independent contracts and reusable l
 ## Contents
 - `chitra_tts/contracts.py`: dependency-free request, audio, status and backend protocol types.
 - `chitra_tts/kit.py`: fail-closed VoiceKit facade. With no injected backend it reports unavailable; it never chooses a fallback.
+- `chitra_tts/prosody.py`: dependency-free prosody settings, sentence/intonation metadata, pause planning and optional breath-placement markers; no audio is synthesized.
 - `chitra_tts/local_io.py`: exact reference-transcript input helper and atomic local WAV writer.
 - `chitra_tts/audio_diagnostics.py`: objective WAV format/signal checks; it does not score pronunciation or speaker similarity.
 - `chitra_tts/evaluation.py`: generic Hindi corpus runner that accepts an injected VoiceKit-compatible backend. Current tests use fake backends only.
@@ -75,6 +76,9 @@ python -m chitra_tts.training_preflight --workspace . --json
 
 The optional `requirements-training-tools.txt` profile belongs in a separate virtual environment. It does not install PyTorch, TorchAudio, a TTS model, or a provider. Training remains blocked until candidate, rights, data and actual hardware gates pass. See `../../docs/TRAINING_INFRASTRUCTURE.md`.
 
+## Natural voice / prosody foundation
+
+`VoiceRequest` retains its existing rate and pitch controls and also accepts validated `ProsodySettings`. Use `VoiceKit().plan_prosody(request)` to inspect exact-text-preserving sentence segments, punctuation-based intonation, pause timings and optional breath markers without a backend. This method creates metadata only; it does not generate audio. See `../../docs/NATURAL_VOICE_FEATURES.md` for limits and remaining model/listening gates.
 
 ## Hindi-female VITS training (DEC-014)
 
