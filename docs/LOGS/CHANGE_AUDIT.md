@@ -653,6 +653,24 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No source-code, private voice-data, dataset, checkpoint, model-weight or credential path was changed.
 - The PR was documentation-only. The Python workflow is path-filtered to `prototype/python/**` and its workflow file, so no new CI run was triggered for PR #67.
 
+## 2026-12-26 — CHI-080 negative INR precision correction
+
+### Before
+- `_currency_words()` passed a negative raw value to `_number_words()`, which already emitted `ऋण`; the INR formatter prefixed a second negative marker.
+
+### Changed
+- The currency formatter now passes the unsigned numeric portion into the generic decimal formatter and adds the negative marker once.
+- Regression tests cover `₹-1.234` and `₹-0.005` and verify the complete phrase, digit preservation and single marker.
+- Source/test fix merged via PR #72; PR #68 carries the corresponding plan, requirement, registry and audit documentation.
+
+### Verification
+- GitHub Actions run #161: Python 3.10 and Python 3.12 both passed editable package install, compile and 216/216 dependency-free tests.
+- This validates text normalization only. No real Coqui runtime, model load, speech generation, speaker similarity or acoustic quality was tested.
+
+### Safety and isolation
+- No private audio, transcript, credentials, embeddings, model weights or generated speech entered Git.
+- No new dependency, network inference path or hosted TTS service was added.
+- Only MARK 39 CHITRA was changed; MARK 37 JARVIS and MARK 38 VAANI were not modified.
 
 ## 2026-12-26 — CHI-080 negative INR precision fix
 

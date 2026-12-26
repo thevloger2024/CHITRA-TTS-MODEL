@@ -123,6 +123,9 @@ Main run #163 passed 216 dependency-free tests on Python 3.10 and 216 on Python 
  
 The Coqui VITS adapter is source software for a future ASSET-007 checkpoint; no target checkpoint is supplied or loaded. Rasa baseline import/training remains gated. EthioDeploy is health/status only and is not a hosted TTS service.
 
+## CHI-080 Hindi currency formatter correction — 2026-12-26
+
+The negative-INR precision fix uses the existing Python standard library only. No package, runtime, model downloader, network client or hosted inference dependency was added. Base-package and offline boundaries are unchanged.
 
 ## Hindi number/currency normalization — PR #63
 
