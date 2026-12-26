@@ -9,7 +9,7 @@ $PythonRoot = Join-Path $ProjectRoot "prototype\python"
 $SetupScript = Join-Path $PythonRoot "scripts\setup_indicf5_windows.ps1"
 $DownloadScript = Join-Path $PythonRoot "scripts\download_indicf5_model.ps1"
 
-if (-not $IsWindows -and $env:OS -ne "Windows_NT") {
+if ($env:OS -ne "Windows_NT") {
     throw "CHITRA's current desktop tester setup is Windows-only."
 }
 if (-not (Test-Path -LiteralPath $SetupScript -PathType Leaf)) {
