@@ -198,7 +198,7 @@ class ChitraTester:
         else:
             self.model_status_label.config(
                 text="Model missing. पहले SETUP-CHITRA-TEST.ps1 चलाएँ; official pinned model "
-                     "लगभग 1.4 GiB weights download करेगा।"
+                     "लगभग 1.4 GB (करीब 1.31 GiB) weights download करेगा।"
             )
 
     def _generate(self) -> None:
