@@ -62,3 +62,10 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Added three static contract tests for root setup/start path resolution, Windows PowerShell 5.1 compatibility, no execution-policy bypass/admin elevation, and GUI launch without a pre-existing model/reference WAV.
 - CI status: pending for this change set at the time of this entry.
 - Actual Windows execution and first IndicF5 inference remain NOT TESTED.
+
+
+## 2026-12-26 — First PR #2 CI assertion correction
+- Workflow run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51912436455.
+- Python 3.12: compile PASS; 32 tests PASS, one new static path assertion FAILED because the test expected a combined path literal while the PowerShell script intentionally composes it with nested Join-Path calls.
+- Corrected the static test to assert the actual two-step path construction; implementation behavior was not changed by this correction.
+- Python 3.10 run was still in progress when this correction was recorded; the rerun must pass both interpreter jobs before merge.
