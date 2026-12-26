@@ -8,11 +8,13 @@ An independent, local-first text-to-speech research and engineering project. CHI
 
 ## Current truthful status
 
+- Latest merged CI baseline: 33 tests pass on Python 3.10 and 3.12; a new audio-diagnostics batch is under review and must pass its own CI before merge.
+
 - The JARVIS Hindi/offline TTS research pack is being carried forward with its source provenance.
 - AI4Bharat IndicF5 is the first proof-of-concept candidate, not a final production selection.
 - The local reference-conditioned Python adapter is prototype code; it is not a model trained by CHITRA.
 - No new model has been trained or fine-tuned; no real CHITRA/ASSET-007 synthesis result or Android inference has been verified.
-- A minimal Windows test GUI, root-level PowerShell setup/start entrypoints and private-reference preparation helper are implemented; actual local IndicF5 synthesis still awaits a successful Windows setup, exact reference transcript and first real run.
+- A minimal Windows test GUI, root-level PowerShell setup/start entrypoints, private-reference preparation helper and local WAV diagnostics are implemented. The WAV diagnostics measure file/audio properties only; the first real IndicF5 inference and ASSET-007 listening review are still pending.
 - Hindi is the initial prototype scope. English and Hinglish are not claimed as working in this prototype.
 - Model weights, private voice recordings, exact private reference transcripts, generated voice samples, unlock keys and credentials do not belong in this public repository.
 
@@ -35,6 +37,8 @@ An independent, local-first text-to-speech research and engineering project. CHI
 - [Requirements](docs/REQUIREMENTS.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Documentation index](docs/INDEX.md)
+- [Current model-candidate reassessment](docs/RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md)
+- [Frozen Hindi evaluation corpus](prototype/python/evaluation/hindi_baseline_corpus.json)
 - [Imported JARVIS research pack](docs/RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md)
 - [ASSET-007 status reconciliation](docs/VOICE/ASSET-007_STATUS_RECONCILIATION.md)
 - [Windows tester quick start](docs/WINDOWS_TESTER_QUICKSTART.md)
