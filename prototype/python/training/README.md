@@ -70,7 +70,21 @@ Every imported transcript is normalized into spoken Hindi before metadata is wri
 
 Before training, the trainer runs the dependency-free local dataset validator. It checks the pinned source/license/filter scope, manifest/metadata consistency, safe local paths, WAV properties, duplicate IDs/source files, exact audio hashes, Hindi-only text and nonempty train/validation/test splits. Do not edit imported files after validation; re-import to restore a trusted dataset if anything changes.
 
-## 4. Train only after the gates pass
+## 4. Run the real Coqui tokenizer preflight before training
+
+After the private corpus has been imported locally and its integrity validator passes, run the tokenizer-only check in the isolated Python 3.10/3.11 environment. From `prototype/python`:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice\rasa_hindi_female --validate-tokenizer-only
+~~~
+
+This checks all train, validation and held-out test transcripts and the four fixed Hindi evaluation prompts against the installed, pinned `TTS==0.22.0` tokenizer. It also verifies that the vocabulary is unique and contains exactly the approved Hindi graphemes and special symbols, that the blank token ID is inside the vocabulary, and that every generated token ID is in range. OOV diagnostics report split/line and Unicode code points only; Coqui's transcript-printing diagnostic is suppressed.
+
+This mode reads and integrity-checks the local corpus but does not pass audio samples into the model, create the training output directory, build VITS, or start training. It requires the gated corpus to already be present locally and never downloads it. A passing dependency-free fake-tokenizer test is not a substitute for running this command with the real Coqui package and the owner-approved local corpus.
+
+The VITS character configuration keeps punctuation inside the single Hindi character inventory (`punctuations=""`) and sets an explicit `blank="<BLNK>"` while `add_blank=True`. Before model construction, `model_args.num_chars` is set from the actual validated tokenizer vocabulary size rather than Coqui's generic default.
+
+## 5. Train only after the gates pass
 
 Training requires a full integrity-verified import, human review of corpus quality/transcripts, confirmed intended-use rights, a reproducible environment and a separately authorized experiment.
 
@@ -89,7 +103,7 @@ After all dataset, permission, and run-approval gates pass, launch on a compatib
 A CPU-only run is an explicit experimental option, not a performance-ready path. It requires a CPU PyTorch/TorchAudio build and `--allow-cpu`; no CPU training-speed benchmark has been completed on the owner's computer. Start only with a one-epoch, batch-size-one smoke run after the full dataset is approved and imported. A CPU run does not make the CUDA gate pass.
 
 The trainer fails closed on incomplete data, incorrect scope, unsupported characters, missing splits or an existing output path. Test data is never passed to the trainer.
-## 5. Speaker identity boundary
+## 6. Speaker identity boundary
 
 The Rasa studio voice is not ASSET-007. A trained Rasa baseline must not be called the owner's voice. ASSET-007 adaptation needs substantially more clean, same-speaker recordings, exact human-verified transcripts, multiple recording sessions, a leakage-safe held-out split and explicit training-use rights. The existing short one-session pilot is insufficient.
 
