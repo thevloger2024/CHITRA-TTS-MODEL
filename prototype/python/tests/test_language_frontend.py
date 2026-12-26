@@ -26,8 +26,11 @@ class HindiTextNormalizerTests(unittest.TestCase):
         self.assertIn("पच्चीस", result.normalized_text)
         self.assertNotIn("२५", result.normalized_text)
 
-    def test_numeric_only_input_uses_hindi_locale(self):
-        self.assertEqual(self.normalizer.normalize("25").language, "hi-IN")
+    def test_numeric_only_input_uses_hindi_locale_and_spoken_words(self):
+        result = self.normalizer.normalize("25")
+        self.assertEqual(result.language, "hi-IN")
+        self.assertIn("पच्चीस", result.normalized_text)
+        self.assertFalse(any(char.isascii() and char.isdigit() for char in result.normalized_text))
 
     def test_currency_uses_indian_number_words(self):
         result = self.normalizer.normalize("कुल राशि ₹1,25,000 है।")
