@@ -83,6 +83,11 @@ The metadata planner is not proof that a sound is naturally expressive. Actual a
 
 ## Test and runtime evidence
 
-Main GitHub Actions run #119 passed 168/168 dependency-free tests on Python 3.10 and 168/168 on Python 3.12. Tests include fake Coqui synthesizers and synthetic model-pack fixtures. They verify code contracts only; they do not import the real Coqui package, load trained weights, prove speaker identity, test offline network denial or demonstrate natural speech.
+Main GitHub Actions run #123 passed 175/175 dependency-free tests on Python 3.10 and 175/175 on Python 3.12. Tests include fake Coqui synthesizers and synthetic model-pack fixtures. They verify code contracts only; they do not import the real Coqui package, load trained weights, prove speaker identity, test offline network denial or demonstrate natural speech.
 
 The latest recorded owner-PC preflight reports Windows 11, Python 3.12.10 tools environment, 12 logical CPU cores, 31.59 GiB RAM, 169.99 GiB free space, no NVIDIA GPU/`nvidia-smi`, no PyTorch in the current venv and no CUDA. Coqui TTS 0.22.0 requires a separate Python 3.10/3.11 environment. Windows installation and CPU performance remain unverified.
+
+
+## Spoken-Hindi training text
+
+The Rasa importer now calls `normalize_hindi_training_text()` before creating metadata. Supported numerals, dates, times, currency and punctuation are converted into spoken Devanagari Hindi. Latin/Hinglish text, other scripts and unsupported graphemes are rejected. The VITS training alphabet excludes Latin letters and ASCII digits. CI covers representative text cases; this does not prove complete spoken-form coverage or acoustic pronunciation quality.

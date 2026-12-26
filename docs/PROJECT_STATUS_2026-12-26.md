@@ -2,8 +2,8 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Audit date:** 2026-12-26  
-**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
-**CI evidence:** run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
+**Source commit audited:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` (latest source commit; current main also contains a docs-only update)  
+**CI evidence:** run #123 — Python 3.10: 175/175 PASS; Python 3.12: 175/175 PASS.
 
 ## Verified implementation
 
@@ -64,3 +64,8 @@ Supported by this adapter: VITS duration-scale speech-rate control, prosody-plan
 ## Project boundary
 
 MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice media, transcripts, checkpoints, dependencies, runtime services, private assets or development logs.
+
+
+## Latest spoken-Hindi training-text change
+
+Source commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` adds a deterministic training-text normalizer that expands supported numerals, dates, times, currency and punctuation into spoken Hindi before VITS metadata is written. It rejects Latin/Hinglish/other scripts rather than transliterating or dropping them. The training character inventory is explicitly Devanagari. This is text-preparation logic; it does not prove that the model has acoustically learned every grapheme.

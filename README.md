@@ -4,12 +4,12 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
 **Snapshot:** 2026-12-26  
-**Audited source commit:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
-**Latest source CI:** GitHub Actions run #119 — Python 3.10: **168/168 PASS**; Python 3.12: **168/168 PASS**.
+**Audited source commit:** `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`  
+**Latest source CI:** GitHub Actions run #123 — Python 3.10: **175/175 PASS**; Python 3.12: **175/175 PASS**
 
 ## Current truthful status
 
-- Hindi text normalization, diagnostic G2P, VoiceKit contracts, inference orchestration, prosody metadata, WAV diagnostics and private dataset helpers are implemented and covered by dependency-free tests.
+- Hindi text normalization, spoken-Hindi training-text normalization, Devanagari training inventory, diagnostic G2P, VoiceKit contracts, inference orchestration, prosody metadata, WAV diagnostics and private dataset helpers are implemented and covered by dependency-free tests.
 - The first baseline training recipe is Hindi-female-neutral VITS from random initialization using gated AI4Bharat Rasa Hindi female-neutral data. The importer and trainer exist; Rasa access has not been accepted/imported and no training job or checkpoint exists.
 - A local Coqui TTS 0.22.0 VITS adapter, model-pack manifest creator and Hindi synthesis CLI now exist for a **separate ASSET-007 checkpoint**. They use local files only, enforce identity/config/permission declarations and verify SHA-256 manifests. This is adapter software, not a trained model.
 - **No ASSET-007 checkpoint/model pack is present. No Coqui model has been loaded and no genuine CHITRA speech WAV has been generated.** Adapter tests use a fake synthesizer and test-only checkpoint bytes.
