@@ -4,7 +4,6 @@
 2. The project is Hindi-first and local-first. Model research may use public documentation; inference must remain local/offline.
 3. No hosted TTS provider, cloud inference, online speech-generation service, silent system-TTS fallback, telemetry or hidden inference request.
 4. There is no trained/approved model pack or active synthesis runtime. The DEC-020 Coqui VITS adapter is runtime software only; it must fail closed until a complete local ASSET-007 checkpoint, permission evidence, checksums and compatible runtime are supplied.
-4. There is currently no trained TTS checkpoint or active synthesis runtime. The local Coqui VITS adapter is approved software infrastructure for ASSET-007, but no valid target model pack exists; no model download workflow is permitted.
 5. IndicF5 is retired from active CHITRA use by owner decision dated 2026-12-26. Do not restore its adapter, downloads, dependency chain or Android implementation.
 6. Do not silently replace IndicF5 with Indic-Speak, Piper, Android system TTS or another model/voice. A future candidate requires a separate written owner-approved decision.
 7. ASSET-007 remains the sole target speaker-reference identity. Never substitute another voice. When a future provider is not ready, return BLOCKED/UNAVAILABLE.
@@ -31,3 +30,5 @@
 
 
 27. **Local Hindi VITS backend boundary (DEC-020):** The optional Coqui TTS 0.22.0 adapter may load only an explicitly supplied local, checksum-verified, Devanagari character-input VITS pack for hi-IN and ASSET-007. A separate local permission declaration must attest the applicable training and inference rights. The Rasa baseline voice is not ASSET-007 and must never be substituted. No hosted inference, model download, system TTS, silent output or alternate voice fallback is permitted. Adapter implementation is not a trained model or proof of generation readiness.
+
+28. **Rasa baseline isolation:** a local evaluation WAV from the Rasa female-neutral baseline must be labelled "Rasa baseline (not ASSET-007)". It must use a separate local-only evaluator and must never be routed through the ASSET-007 production adapter, VoiceKit default provider or JARVIS. No baseline output may be represented as the owner's target voice.

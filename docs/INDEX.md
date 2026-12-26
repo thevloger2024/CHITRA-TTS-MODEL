@@ -216,3 +216,11 @@
 
 
 - ASSET-007 R5 private archive preflight: docs/VOICE/PRIVATE_DATASET_PREPARATION.md — local ZIP/checksum/inventory/readiness validator and actual R5 blockers.
+
+## Local training resume and Rasa baseline evaluation
+
+- ../prototype/python/scripts/train_hindi_female_vits.py — local VITS-from-scratch trainer with dataset-fingerprint resume guard.
+- ../prototype/python/tests/test_vits_training_script.py — deterministic dataset/run-resume contract tests; does not run Coqui or training.
+- ../prototype/python/scripts/synthesize_rasa_baseline.py — separate local WAV evaluator for a completed Rasa run; explicitly not ASSET-007.
+- ../prototype/python/tests/test_synthesize_rasa_baseline.py — synthetic-run and fake-synthesizer tests; no real model weights or speech quality claim.
+- ../prototype/python/training/README.md — isolated environment, Rasa import, tokenizer preflight, training, resume and baseline listening commands.
