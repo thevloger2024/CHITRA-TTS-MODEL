@@ -1,8 +1,8 @@
 # CHITRA Repository Tree — Current Main
 
 Snapshot: 2026-12-26  
-Main commit at tree capture: 2925474637fa8c6914ff61874eef5e2e720e4d0d  
-Tracked file blobs: 128. Private media, credentials, permissions, embeddings, model weights and generated speech remain outside Git.
+Main commit at tree capture: c277f4f749d0421dd64e350cfdd9258ee40add07  
+Tracked file blobs: 128. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
 
 ## Tracked paths
 
@@ -137,13 +137,12 @@ prototype/python/training/requirements-data.txt
 prototype/python/training/requirements-training.txt
 ~~~
 
-## Scope notes
+## Current project boundaries
 
 - MARK 39 CHITRA accepts Devanagari Hindi (hi-IN) only.
-- Source includes spoken-Hindi transcript normalization, Devanagari VITS inventory, Rasa importer/validator, duplicate-audio safeguards, VITS baseline training script and local ASSET-007 Coqui adapter.
+- Main source includes spoken-Hindi transcript normalization, Devanagari VITS inventory, Rasa import/validation/duplicate-audio safeguards, a Rasa VITS trainer, local Coqui VITS adapter/model-pack helper and Hindi CLI.
 - Inference reuses one PreparedHindiRequest across complete and provider-streaming interfaces; Coqui itself does not stream.
-- EthioDeploy is health/status only; synthesis remains unavailable.
+- EthioDeploy service is health/status only; speech synthesis is permanently unavailable.
 - Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and Python 3.12.
-- No trained ASSET-007 checkpoint or genuine CHITRA-generated Hindi WAV exists.
-- Rasa gated baseline has not been imported/trained and is not ASSET-007.
-- MARK 38 VAANI S2S is separate and must not be merged into CHITRA.
+- No trained ASSET-007 checkpoint or genuine CHITRA-generated WAV exists. Rasa baseline has not been imported/trained and is not ASSET-007.
+- MARK 38 VAANI S2S is a separate repository and must not be merged into CHITRA.
