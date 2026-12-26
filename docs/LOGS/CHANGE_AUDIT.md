@@ -141,3 +141,14 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - This is documentation/handoff work only. No Kotlin/Gradle source, Android model export, Android inference, APK build or device test was performed.
 - Android status remains PLANNED/BLOCKED until complete runtime and physical-device offline evidence exists.
 - Only CHITRA-TTS-MODEL was modified; MARK 37 JARVIS and other MARK projects remain untouched.
+
+
+## 2026-12-26 — Canonical project-number correction
+
+- **Before:** The current CHITRA identity documents used MARK 38, colliding with VAANI S2S MODEL's explicit MARK 38 assignment.
+- **After:** CHITRA TTS MODEL is registered as MARK 39; VAANI S2S MODEL remains MARK 38.
+- **Evidence:** Owner's explicit project mapping; VAANI README + MARK-38-MASTER-PLAN.md; CHITRA project identity documents. The previous bootstrap entry is retained as history and marked as an original numbering error by this addendum.
+- **Files:** README.md, AGENTS.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, docs/MASTER_PLAN.md, docs/REQUIREMENTS.md, docs/DECISIONS/DECISION_LOG.md, docs/LOGS/CHANGELOG.md, docs/LOGS/CHANGE_AUDIT.md, docs/LOGS/TESTING_HISTORY.md.
+- **Isolation:** Only `thevloger2024/CHITRA-TTS-MODEL` is in scope. MARK 37 JARVIS and MARK 38 VAANI were read for identity verification only; neither repository was modified.
+- **Runtime impact:** None. No application/runtime/model/media/CI/deployment change.
+- **Rollback:** Revert this documentation-only PR; keep the historical bootstrap entries unchanged.
