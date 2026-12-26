@@ -13,10 +13,6 @@ class VitsTrainingPythonCompatibilityTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "Python 3.10 or 3.11"):
             require_supported_python((3, 12, 10))
 
-
-if __name__ == "__main__":
-    unittest.main()
-
 class VitsTrainingResumeTests(unittest.TestCase):
     def _make_dataset(self, root):
         for name in (
@@ -105,3 +101,6 @@ class VitsTrainingResumeTests(unittest.TestCase):
             self._make_run(root, "a" * 64)
             with self.assertRaisesRegex(SystemExit, "batch_size must match"):
                 validate_resume_run(root, "a" * 64, {"batch_size": 4})
+
+if __name__ == "__main__":
+    unittest.main()

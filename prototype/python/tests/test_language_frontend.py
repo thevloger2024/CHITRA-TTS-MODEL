@@ -194,10 +194,6 @@ class HindiPhonemizerTests(unittest.TestCase):
         self.assertFalse(mixed.phonemes.complete)
         self.assertEqual(mixed.phonemes.unsupported_tokens, ("hello",))
 
-
-if __name__ == "__main__":
-    unittest.main()
-
 class HindiNormalizationReviewRegressionTests(unittest.TestCase):
     def setUp(self):
         self.normalizer = TextNormalizer()
@@ -231,3 +227,6 @@ class HindiNormalizationReviewRegressionTests(unittest.TestCase):
         result = self.normalizer.normalize("इसका वजन 100ग्रा है।")
         self.assertIn("एक सौ ग्राम", result.normalized_text)
         self.assertNotIn("100ग्रा", result.normalized_text)
+
+if __name__ == "__main__":
+    unittest.main()

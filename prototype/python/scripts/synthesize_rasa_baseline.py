@@ -19,8 +19,9 @@ from typing import Any, Callable
 from chitra_tts.local_io import write_file_exclusively
 from chitra_tts.training_compat import require_tts_022_python
 from chitra_tts.language.normalization import TextNormalizer
+from chitra_tts.rasa_dataset import DATASET, REVISION, LICENSE
 
-DATASET_ID = "ai4bharat/Rasa"
+DATASET_ID = DATASET
 RESUME_STATE_FILE = "chitra_training_state.json"
 TRAINING_RESULT_FILE = "training_result.json"
 
@@ -57,10 +58,16 @@ def _resolve_checkpoint(root: Path, checkpoint: str | None) -> Path:
             raise BaselineRunError("Checkpoint must be a .pth file inside the run folder.")
         return resolved
 
-    candidates = [
-        item for item in root.rglob("*.pth")
-        if item.is_file() and not item.is_symlink()
-    ]
+    candidates = []
+    for item in root.rglob("*.pth"):
+        if not item.is_file() or item.is_symlink():
+            continue
+        try:
+            resolved = item.resolve(strict=True)
+        except (OSError, RuntimeError):
+            continue
+        if root in resolved.parents and resolved.suffix == ".pth":
+            candidates.append(resolved)
     if not candidates:
         raise BaselineRunError("No local .pth checkpoint was found in the Rasa run.")
     # Prefer Coqui's best_model checkpoint, then the most recently modified file.
@@ -95,6 +102,10 @@ def validate_rasa_baseline_run(
         raise BaselineRunError("Unsupported CHITRA run-manifest version.")
     if state.get("dataset") != DATASET_ID or result.get("dataset") != DATASET_ID:
         raise BaselineRunError("This tool accepts only the AI4Bharat Rasa baseline dataset.")
+    if state.get("dataset_revision") != REVISION or result.get("dataset_revision") != REVISION:
+        raise BaselineRunError("The Rasa training run does not match the pinned dataset revision.")
+    if state.get("dataset_license") != LICENSE or result.get("dataset_license") != LICENSE:
+        raise BaselineRunError("The Rasa training run does not match the declared dataset licence.")
     if result.get("training") != "from_random_initialization":
         raise BaselineRunError("Only the CHITRA Rasa-from-scratch baseline is accepted.")
     if "not ASSET-007" not in str(result.get("voice_identity_note", "")):
@@ -205,6 +216,8 @@ def synthesize_rasa_baseline(
             raise BaselineRunError("Loaded output sample rate does not match the saved training config.")
         raw_audio = synthesizer.tts(text=normalized, split_sentences=False)
         samples = _to_float_samples(raw_audio)
+        if len(samples) > metadata["sample_rate_hz"] * 15 * 60:
+            raise BaselineRunError("The requested baseline output exceeds the 15-minute safety limit.")
         audio_data = _wav_bytes(samples, metadata["sample_rate_hz"])
     except BaselineRunError:
         raise

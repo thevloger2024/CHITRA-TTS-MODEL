@@ -5,8 +5,6 @@ import tempfile
 import unittest
 import wave
 from pathlib import Path
-from array import array
-from unittest.mock import patch
 
 from scripts.synthesize_rasa_baseline import (
     BaselineRunError,
@@ -37,6 +35,8 @@ class RasaBaselineSynthesisTests(unittest.TestCase):
             json.dumps({
                 "schema_version": 1,
                 "dataset": "ai4bharat/Rasa",
+                "dataset_revision": "632f55c7ac590219d41cd7adffce5b440e4604f5",
+                "dataset_license": "CC-BY-4.0",
                 "voice_identity": "Rasa Hindi female-neutral baseline; not ASSET-007",
             }),
             encoding="utf-8",
@@ -45,6 +45,8 @@ class RasaBaselineSynthesisTests(unittest.TestCase):
             json.dumps({
                 "training": "from_random_initialization",
                 "dataset": "ai4bharat/Rasa",
+                "dataset_revision": "632f55c7ac590219d41cd7adffce5b440e4604f5",
+                "dataset_license": "CC-BY-4.0",
                 "voice_identity_note": "Rasa source voice, not ASSET-007",
             }),
             encoding="utf-8",
