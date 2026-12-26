@@ -4,7 +4,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from reference_audio import ReferenceAudioError, prepare_reference_clip, probe_duration
+from reference_audio import (
+    ReferenceAudioError,
+    prepare_reference_clip,
+    probe_duration,
+    reference_selection_signature,
+)
 
 
 class ReferenceAudioTests(unittest.TestCase):
@@ -51,6 +56,34 @@ class ReferenceAudioTests(unittest.TestCase):
                 with self.assertRaises(ReferenceAudioError):
                     prepare_reference_clip(source, output)
             self.assertEqual(output.read_bytes(), b"existing")
+
+    def test_reference_signature_changes_when_crop_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "voice.ogg"
+            source.write_bytes(b"private source")
+            first = reference_selection_signature(source, start_seconds=0, clip_seconds=10)
+            second = reference_selection_signature(source, start_seconds=2, clip_seconds=10)
+            third = reference_selection_signature(source, start_seconds=0, clip_seconds=9)
+            self.assertNotEqual(first, second)
+            self.assertNotEqual(first, third)
+
+    def test_reference_signature_changes_when_source_file_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "voice.ogg"
+            source.write_bytes(b"first private source")
+            first = reference_selection_signature(source, start_seconds=0, clip_seconds=10)
+            source.write_bytes(b"second private source with new content")
+            second = reference_selection_signature(source, start_seconds=0, clip_seconds=10)
+            self.assertNotEqual(first, second)
+
+    def test_reference_signature_rejects_missing_or_non_finite_selection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "missing.ogg"
+            with self.assertRaises(ReferenceAudioError):
+                reference_selection_signature(source, start_seconds=0, clip_seconds=10)
+            source.write_bytes(b"private source")
+            with self.assertRaises(ReferenceAudioError):
+                reference_selection_signature(source, start_seconds=float("nan"), clip_seconds=10)
 
     def test_same_source_and_output_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
