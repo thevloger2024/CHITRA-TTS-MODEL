@@ -50,3 +50,9 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compile PASS; unittest PASS, 30 tests.
 - Both main-branch jobs completed successfully.
 - This does not substitute for a real IndicF5 model load, generated speech or owner listening evaluation.
+
+
+## 2026-12-26 — Final main-branch tester revision verification
+- Run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51909845707
+- Tester model-size display correction commit: b5d3884be9db1caceda0f15dc96e3ce14c1ba63d.
+- Python 3.10 and 3.12 both completed successfully; 30 tests PASS in each job.
