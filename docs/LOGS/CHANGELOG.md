@@ -82,3 +82,8 @@
 - Preserved prior IndicF5 research, upstream provenance and earlier changelog/audit entries as historical records; added a clear archival notice to the reassessment.
 - No model weights, private voice material, generated speech or credentials were present in the tracked repository tree. No replacement backend, cloud service or alternate voice was added.
 - CI for this removal batch: pending at the time of this log entry; no real inference was run.
+
+## 2026-12-26 — IndicF5 retirement merged to main
+- PR #7 merged by squash as main commit `8e2229a765b4f232e3abd0c7859aaf9b613cdd40`.
+- Post-merge GitHub Actions run 51958744562 passed compile and dependency-free tests on Python 3.10 and 3.12.
+- The active model registry now contains no selected model. Historical research remains archived; no replacement candidate was added.
