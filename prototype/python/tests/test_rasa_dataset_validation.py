@@ -199,7 +199,7 @@ class RasaDatasetIntegrityTests(unittest.TestCase):
                     else:
                         with self.assertRaisesRegex(
                             RasaDatasetValidationError,
-                            rf"(?i){field}\\.train.*non-negative JSON integer",
+                            rf"(?i){field}\.train.*non-negative JSON integer",
                         ):
                             validate_rasa_hindi_female_dataset(root)
 
