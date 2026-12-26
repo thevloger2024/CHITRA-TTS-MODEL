@@ -16,7 +16,7 @@ IMPLEMENTED = source or policy exists. TESTED = named source/contract/helper tes
 | CHI-045 | Run Hindi normalization and G2P through VoiceKit before every model-backend call | TESTED (fake-backend contract only) | VoiceKit.prepare_hindi_text and PreparedHindiRequest include normalized Hindi plus Hindi phoneme words |
 | CHI-046 | Provide Hindi pronunciation mapping for nukta, aspiration, retroflex/dental sounds, conjuncts, nasalization and schwa | PARTIAL | Word overrides and grapheme fallback exist; medial schwa, broad lexicon and native-speaker phonetics review remain required |
 | CHI-047 | Design an independent CHITRA-owned Hindi-only acoustic model and vocoder | PLANNED / design approved | docs/HINDI_ONLY_TTS_BLUEPRINT.md; no neural model or weights yet |
-| CHI-048 | Keep the in-house Hindi model local/offline and prohibit multilingual/pretrained fallback | PLANNED policy; no backend exists | Future adapter must pass offline network-denial, source/provenance and artifact-integrity checks |
+| CHI-048 | Keep the in-house Hindi model local/offline and prohibit multilingual/pretrained fallback | POLICY IMPLEMENTED; runtime acceptance BLOCKED | Coqui adapter code is local-only and validates a supplied pack; offline cold-start and real inference remain unverified |
 | CHI-044 | Accept text synthesis requests with request ID, locale, rate, pitch, output mode and strict input validation | IMPLEMENTED in provider-neutral contract | Unit tests for both complete and streaming request validation; CI pending |
 | CHI-045 | Produce a complete PCM-16 WAV and structurally validate framing, duration, sample rate and channels before returning it | IMPLEMENTED as an orchestration contract; real output BLOCKED | Deterministic malformed-WAV and metadata-mismatch tests; real model artifact and listening review still required |
 | CHI-046 | Offer optional ordered PCM-16LE streaming with bounded chunks, stable format checks, stop-on-error and no silent complete-mode fallback | IMPLEMENTED as an optional provider contract | Sequence, chunk-format, partial-frame, cancellation and no-fallback tests; no real streaming provider exists |
@@ -28,7 +28,7 @@ These requirements describe a model-neutral interface. They do not change CHI-03
 
 ## Inference engine verification update — 2026-12-26
 
-CHI-044 through CHI-048 passed the model-neutral contract compile/unit-test matrix in GitHub Actions run #59 on Python 3.10 and 3.12. State: TESTED at the orchestration-contract level. This is not evidence of actual TTS synthesis, first-audio latency on hardware, streaming audio quality or offline model execution; the corresponding real-provider acceptance remains BLOCKED.
+The earlier model-neutral contract suite passed in GitHub Actions run #59 on Python 3.10 and 3.12. The later base-main run #115 passed compile and 162 tests on each of Python 3.10 and 3.12. State: TESTED at the orchestration-contract level. This is not evidence of actual TTS synthesis, first-audio latency on hardware, streaming audio quality or offline model execution; the corresponding real-provider acceptance remains BLOCKED.
 
 ## External candidate research — DEC-018
 
@@ -59,7 +59,7 @@ A local CLI must accept Hindi Devanagari text or a UTF-8 text file, load only th
 | CHI-006 | IndicF5 active integration | RETIRED | Backend, downloader, integrity checker and GUI removed. |
 | CHI-007 | Preserve upstream research and audit trail | IMPLEMENTED | JARVIS TTS research/provenance and append-only logs retained. |
 | CHI-008 | Dependency-free Python compile/unit test baseline | TESTED | Current main tests will be reconciled to run #91; PR run #90 passed 139 tests on 3.10 and 3.12. |
-| CHI-009 | Real Hindi WAV from an approved local model | BLOCKED | No active backend/checkpoint or genuine output. |
+| CHI-009 | Real Hindi WAV from an approved local model | BLOCKED | Adapter software exists, but no trained ASSET-007 checkpoint/model pack or genuine output is available. |
 | CHI-010 | Separate intelligibility, pronunciation, naturalness and speaker similarity measures | PLANNED | Needs generated samples and human listening. |
 | CHI-011 | Hindi Unicode, punctuation and numeric/date/time/currency normalization | TESTED | Hindi-only source tests pass; documented formats only. |
 | CHI-012 | Long-form, chunk-seam, cancellation and soak tests | BLOCKED | Contracts exist; real audio runtime absent. |
@@ -137,4 +137,4 @@ MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Code, datasets, recordings, transcr
 
 ## Prepared Hindi request consistency repair — 2026-12-26
 
-InferenceEngine now delegates normalization/G2P to `VoiceKit.prepare_request()` exactly once and passes `PreparedHindiRequest` to complete, sync-stream and async-stream providers. This aligns the streaming protocol with `VoiceBackend.synthesize()`. Coqui VITS remains complete-WAV only; its stream status is false and stream requests fail closed. CI for this repair is pending.
+InferenceEngine now delegates normalization/G2P to `VoiceKit.prepare_request()` exactly once and passes `PreparedHindiRequest` to complete, sync-stream and async-stream providers. This aligns the streaming protocol with `VoiceBackend.synthesize()`. Coqui VITS remains complete-WAV only; its stream status is false and stream requests fail closed. Feature-branch CI for this repair is pending.
