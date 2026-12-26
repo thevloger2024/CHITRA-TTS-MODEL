@@ -227,3 +227,8 @@ Boundary review: no MARK 38 VAANI source or data touched; no active model select
 ## 2026-12-26 — Training infrastructure CI evidence
 
 The final code head for PR #11 is 3d2430689a4f34ab07497c469797ebd2b03f6cca. GitHub Actions run #44 (51961992163) passed compile and 62/62 unit tests on both Python 3.10 and 3.12. The additional tests exercise report assembly with mocked resources and invalid workspace handling. No live GPU or PyTorch CUDA hardware verification is implied.
+
+
+## 2026-12-26 — Optional dependency installability correction
+
+The owner's Windows Python 3.12 setup reported that its configured package source exposed no SciPy candidate. Official PyPI metadata confirms a Windows x86-64 CPython 3.12 wheel exists for SciPy 1.11.2; this indicates an index/network resolution issue is plausible and Python 3.12 incompatibility is not established. The minimal tools profile has therefore been separated from optional SciPy/librosa audio analysis and TensorBoard monitoring. No package source credentials were requested or exposed.
