@@ -19,3 +19,6 @@
 ## Historical ID collision
 
 The append-only DECISION_LOG.md reuses numeric headers DEC-014 and DEC-015 for different same-day decision titles. Historical text is retained unchanged. Use full decision titles and scope rather than a bare numeric ID. Do not reuse a legacy number for a new decision; allocate the next unused unique ID and add it to this index.
+
+## Conversation traceability
+- `../CHAT_HISTORY/INDEX.md` indexes the dated CHITRA conversation/evidence archive. This is an archival documentation pointer, not a new technical decision and does not supersede the decision log.
