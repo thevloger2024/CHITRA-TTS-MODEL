@@ -99,3 +99,11 @@ Maya is not selected or integrated. The in-house Hindi-female VITS training dire
 - [ ] Revisit pronunciation lexicon/G2P coverage using reviewed held-out Hindi material.
 - [ ] Add pitch, emotion conditioning, natural breath modeling and streaming only after model support and separate validation.
 For step-by-step training prerequisites, see [TRAINING_INFRASTRUCTURE.md](TRAINING_INFRASTRUCTURE.md) and [prototype/python/training/README.md](../prototype/python/training/README.md).
+
+
+## EthioDeploy status-only service — DEC-021
+
+- Source: IMPLEMENTED on a review branch; uses only the Python standard library.
+- Local verification: seven HTTP/security tests PASS on Python 3.13.5 (health, status, no synthesis route, rejected POST, HEAD, no request-target echo and port validation).
+- Hosted deployment: BLOCKED pending PR review/merge and owner sign-in, GitHub App authorization and project creation in EthioDeploy.
+- Explicit boundary: status/health only; no cloud TTS, model load, text/audio upload or user-content storage. The EthioDeploy Free container is not a VITS training or inference host.
