@@ -837,3 +837,11 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 ### Scope
 - Documentation/governance only. No source code, model, training, inference, private dataset, credentials or audio was changed.
 - This policy does not claim a local Git CLI push was performed by the assistant.
+
+## 2026-12-27 — connected developer tool boundaries
+
+- Recorded the assistant-visible integrations: GitHub connector, Context7, Replit and Coder.
+- Defined their non-overlapping purposes and prohibited treating Replit/Coder app-builder work as a committed change to the CHITRA GitHub repo.
+- Preserved one canonical CHITRA repository and owner approval before creating a separate workspace/source of truth.
+- Shared issue #94 now contains the owner's no-pull / branch-only push rule and asks each contributor to acknowledge it.
+- No external Replit App was modified; no source/model/training/inference code or private dataset was changed.
