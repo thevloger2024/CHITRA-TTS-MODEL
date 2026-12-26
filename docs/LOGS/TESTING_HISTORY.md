@@ -128,3 +128,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Android build/device checks: NOT RUN (no Android source or APK changed).
 - IndicF5 model inference / ASSET-007 listening review / offline inference: NOT RUN; this task changes numbering documentation only.
 - GitHub Actions: pending PR checks; no CI pass is inferred from prior runs.
+
+
+## 2026-12-26 — Post-edit identity documentation read-back
+- Confirmed the current project identity is MARK 39 in README.md, AGENTS.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, docs/MASTER_PLAN.md and requirement CHI-001.
+- Confirmed MARK 38 remains assigned to VAANI S2S MODEL in its separate repository.
+- Documentation read-back from branch `docs/correct-chitra-mark39-identity-20261226`: PASS.
+- Python compile/unit tests, Android build/device tests, IndicF5 inference and ASSET-007 listening: NOT RUN / NOT APPLICABLE to a documentation-only numbering correction. No source or model files were changed.
+- PR #6 remains open and unmerged; no release or deployment occurred.
