@@ -447,3 +447,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Squash merge commit: `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - Read-after-merge verified main points to the merge commit and the tracked tree contains 130 files, including the tokenizer module and tests.
 - No force-push or direct write to main was used.
+
+## 2026-12-26 — CHI-081 documentation branch and PR #73
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA) only.
+- Source/test fix already merged through PR #72 as `66f3126f98bfef346f8310c0d40fbbf12894285f`; Actions run #161 passed 216 tests on Python 3.10 and 216 on Python 3.12.
+- PR #68 became redundant after the same source fix landed in PR #72 and was closed without merge.
+- CHI-080 remains assigned to PR #63's INR/identifier normalization milestone. The follow-up precision bug is recorded as CHI-081 to preserve unique requirement IDs.
+- PR #73 carries the documentation, registry, project-tree and audit trail only. No source/test changes, private assets or model weights are included.
+- No force-push or direct main write was used; MARK 37 JARVIS and MARK 38 VAANI were not modified.

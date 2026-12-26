@@ -149,3 +149,7 @@ prototype/python/training/requirements-training.txt
 - Latest main CI at tree capture: run #160 passed editable package install, compile and 214 tests on Python 3.10 and Python 3.12.
 - No trained ASSET-007 checkpoint or genuine CHITRA-generated WAV exists. The Rasa baseline has not been imported/trained and is not ASSET-007.
 - MARK 38 VAANI S2S is a separate repository and must not be merged into CHITRA.
+
+## CHI-081 tracked-path note — 2026-12-26
+
+The source/test correction is contained in existing paths `prototype/python/chitra_tts/language/normalization.py` and `prototype/python/tests/test_language_frontend.py`, already merged through PR #72. This documentation PR introduces no new source or private asset paths. The tracked-file inventory remains governed by the latest main snapshot.

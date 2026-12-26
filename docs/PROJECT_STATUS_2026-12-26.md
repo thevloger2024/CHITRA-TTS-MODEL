@@ -194,3 +194,11 @@ Main commit audited: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`.
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 The package CI now installs the project in editable mode without runtime dependencies, compiles source/tests, then runs the complete dependency-free suite on Python 3.10 and 3.12. This verifies package metadata and software contracts only. It does not verify Coqui runtime installation, trained weights, speech naturalness, ASSET-007 identity or Android playback.
+
+## CHI-081 — Negative INR precision correction (2026-12-26)
+
+A review of the INR formatter found that negative amounts with more than two fractional digits could receive the negative marker twice. The fix passes the unsigned portion to the generic decimal formatter and applies the sign once in the INR layer. Regression tests cover `₹-1.234` and `₹-0.005`.
+
+- Source/test fix: merged via PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- CI: run #161 passed editable installation, compile and 216/216 dependency-free tests on Python 3.10 and 3.12.
+- Scope: Hindi text normalization only. No model checkpoint, real speech output or acoustic-quality result is claimed.
