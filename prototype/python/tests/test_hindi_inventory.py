@@ -26,9 +26,13 @@ class HindiInventoryTests(unittest.TestCase):
         self.assertIn("कि", matrix)
         self.assertIn("कौ", matrix)
         self.assertIn("फ़ी", matrix)
-    def test_digits_and_latin(self):
+    def test_training_alphabet_is_devanagari_only(self):
         self.assertIn("०", HINDI_TRAINING_CHARACTERS)
-        self.assertIn("A", HINDI_TRAINING_CHARACTERS)
+        self.assertNotIn("0", HINDI_TRAINING_CHARACTERS)
+        self.assertNotIn("A", HINDI_TRAINING_CHARACTERS)
+        self.assertNotIn("z", HINDI_TRAINING_CHARACTERS)
+        self.assertEqual(missing_training_characters("नमस्तेA"), ("A",))
+        self.assertEqual(missing_training_characters("नमस्ते1"), ("1",))
     def test_unsupported_not_dropped(self):
         self.assertEqual(missing_training_characters("नमस्ते☃"), ("☃",))
     def test_coverage(self):
