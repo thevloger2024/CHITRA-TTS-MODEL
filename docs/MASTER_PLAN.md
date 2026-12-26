@@ -93,3 +93,10 @@ The language frontend now adds a curated Hindi pronunciation layer for common me
 ## M5 v2 frontend verification — 2026-12-26
 
 The expanded frontend passed GitHub Actions run #42: compileall and 70/70 unit tests on both Python 3.10 and 3.12. This verifies the text/phoneme code paths covered by regression tests, including Romanized Hindi and starter Marathi/Bengali/Tamil packs. It does not establish native-speaker pronunciation accuracy, broad multilingual completeness, TTS model compatibility or synthesized-audio quality. Keep M5 PARTIAL until the documented human-review and held-out evaluation gates pass.
+
+
+## 2026-12-26 — Owner scope correction: Hindi only (supersedes v2 language expansion)
+
+The active CHITRA language frontend is now **Hindi (hi-IN) only**, accepting Devanagari script. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil have been removed from the active language registry and are deferred. The prior English dictionary was narrow and the Romanized-Hindi fallback was approximate; their quality risks are not justified for this Hindi-first milestone. Keep Latin-script tokens in mixed input fail-closed and report them as unsupported. Prior v2 expansion notes above are historical records, not current support claims.
+
+M5 now focuses on Hindi normalization, lexicon coverage, schwa behavior, conjuncts, nukta, nasalization, native-speaker review and held-out pronunciation evaluation. The latest code changes require a fresh CI run; the earlier v2 70-test CI result does not validate this reduced Hindi-only source state.
