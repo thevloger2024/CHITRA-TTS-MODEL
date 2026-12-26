@@ -76,6 +76,20 @@ class ReferenceAudioTests(unittest.TestCase):
             second = reference_selection_signature(source, start_seconds=0, clip_seconds=10)
             self.assertNotEqual(first, second)
 
+    def test_reference_signature_detects_same_size_content_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "voice.ogg"
+            source.write_bytes(b"first-content")
+            before_stat = source.stat()
+            first = reference_selection_signature(source, start_seconds=0, clip_seconds=10)
+            source.write_bytes(b"other-content")
+            import os
+            os.utime(source, ns=(before_stat.st_atime_ns, before_stat.st_mtime_ns))
+            second = reference_selection_signature(source, start_seconds=0, clip_seconds=10)
+            self.assertEqual(first[1], second[1])
+            self.assertEqual(first[2], second[2])
+            self.assertNotEqual(first[3], second[3])
+
     def test_reference_signature_rejects_missing_or_non_finite_selection(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "missing.ogg"
