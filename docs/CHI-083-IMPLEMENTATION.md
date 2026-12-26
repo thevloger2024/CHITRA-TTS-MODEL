@@ -62,3 +62,7 @@ References:
 This implementation does **not** import the gated Rasa corpus, start training, create a checkpoint or generate a real WAV. The Rasa corpus still requires the owner to accept the Hugging Face access conditions and run the local import with a private token. Training still requires a compatible isolated Coqui/PyTorch environment and a suitable GPU/cloud session or a measured CPU smoke run. The ASSET-007 path has separate, stronger prerequisites: a corrected private archive, exact human-verified word alignment, sufficient clean multi-session audio, and independently reviewed training/inference permission.
 
 No private recording, transcript, access token, checkpoint, model weight or generated audio was committed.
+
+### Private-text output handling
+
+The baseline evaluator redirects the pinned Coqui Synthesizer's stdout/stderr during the synthesis call. Coqui TTS 0.22.0 prints its sentence list from `Synthesizer.tts()`; this guard prevents private evaluation text and third-party diagnostics from entering terminal/CI logs. A regression test injects a deliberately noisy fake synthesizer and asserts that the sentence and diagnostic are not emitted.

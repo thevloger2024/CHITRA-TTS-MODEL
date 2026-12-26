@@ -9,10 +9,12 @@ from __future__ import annotations
 import argparse
 import array
 import importlib.metadata
+import io
 import json
 import math
 import sys
 import wave
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable
 
@@ -214,7 +216,10 @@ def synthesize_rasa_baseline(
         )
         if int(getattr(synthesizer, "output_sample_rate", 0)) != metadata["sample_rate_hz"]:
             raise BaselineRunError("Loaded output sample rate does not match the saved training config.")
-        raw_audio = synthesizer.tts(text=normalized, split_sentences=False)
+        # Coqui 0.22.0 prints the sentence list from Synthesizer.tts().
+        # Keep private evaluation text out of terminal and CI logs.
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            raw_audio = synthesizer.tts(text=normalized, split_sentences=False)
         samples = _to_float_samples(raw_audio)
         if len(samples) > metadata["sample_rate_hz"] * 15 * 60:
             raise BaselineRunError("The requested baseline output exceeds the 15-minute safety limit.")
