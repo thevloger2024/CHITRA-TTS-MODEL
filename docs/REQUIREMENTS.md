@@ -84,3 +84,8 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-048 | Permit local execution only when a pinned runtime reports loaded state, verified artifact manifest SHA-256 and no network dependency | IMPLEMENTED as a fail-closed attestation contract; real local inference BLOCKED | Adapter must verify every artifact hash and pass cold-start/airplane-mode tests; no current model/provider is selected |
 
 These requirements describe a model-neutral interface. They do not change CHI-038's owner-approval gate, authorize a model, or establish that speech has been generated.
+
+
+## Inference engine verification update — 2026-12-26
+
+CHI-044 through CHI-048 passed the model-neutral contract compile/unit-test matrix in GitHub Actions run #59 on Python 3.10 and 3.12. State: TESTED at the orchestration-contract level. This is not evidence of actual TTS synthesis, first-audio latency on hardware, streaming audio quality or offline model execution; the corresponding real-provider acceptance remains BLOCKED.

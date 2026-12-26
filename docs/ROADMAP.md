@@ -49,3 +49,8 @@ The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Acti
 Added the model-neutral inference contract beneath M1: validated text/control requests; complete PCM-16 WAV validation; synthesis/audio-duration/real-time-factor metrics; optional ordered raw-PCM streaming with first-audio latency timing; bounded chunk validation; and local runtime load/unload/stop hooks. Streaming never falls back to complete generation, and local readiness requires a checksum-attested offline runtime.
 
 State: source implemented; CI pending. M1's new tests must pass on Python 3.10 and 3.12. M2 remains BLOCKED because no replacement model is approved; M3 remains BLOCKED because no real local inference backend or playable Hindi WAV exists. Do not report latency targets, real generation or streaming as verified from fake-provider tests.
+
+
+## 2026-12-26 — Inference engine contract CI result
+
+GitHub Actions run #59 passed compilation and the full dependency-free test suite for Python 3.10 and 3.12. The model-neutral inference contract is TESTED. M2 model selection and M3 real local inference remain BLOCKED; no speech-generation, Android, speaker-identity or hardware latency claims are made.

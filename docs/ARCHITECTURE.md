@@ -224,3 +224,8 @@ A dependency-free orchestration layer has been added at `prototype/python/chitra
 - **Lifecycle:** optional provider `load()` / `unload()` hooks manage only the injected local model. No download, provider selection, cloud endpoint, system-TTS path or alternate speaker is added.
 
 **State boundary:** the orchestration contracts and deterministic test doubles are IMPLEMENTED in source; verification is pending CI. There is still no approved provider, model checkpoint or real speech output in CHITRA. The interface does not unblock M2 model selection or M3 offline inference.
+
+
+## Inference engine CI verification update (2026-12-26)
+
+The model-neutral inference contract and its deterministic tests passed GitHub Actions run #59 on Python 3.10 and 3.12. Both compile and dependency-free test steps succeeded. This moves the orchestration source contract to TESTED. It does not test or verify a real synthesis backend, model-file hashing, real-time performance, ASSET-007 voice identity, device execution or Android playback; those gates remain blocked.
