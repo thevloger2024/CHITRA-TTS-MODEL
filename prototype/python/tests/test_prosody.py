@@ -86,3 +86,9 @@ class ProsodyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_windows_crlf_counts_logical_lines_not_characters(self):
+        line = plan_prosody("पहली पंक्ति।\r\nदूसरी पंक्ति।")
+        paragraph = plan_prosody("पहला वाक्य।\r\n\r\nदूसरा वाक्य।")
+        self.assertEqual(line.segments[0].pause_after_ms, 280)
+        self.assertEqual(paragraph.segments[0].pause_after_ms, 560)

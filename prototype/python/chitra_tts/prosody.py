@@ -127,7 +127,13 @@ def _split_text(text: str) -> list[tuple[str, str]]:
             end = index
             while end < len(text) and text[end] in "\r\n":
                 end += 1
-            break_kind = "paragraph" if end - index >= 2 else "line"
+            break_sequence = text[index:end]
+            logical_breaks = (
+                break_sequence.count("\\n")
+                + break_sequence.count("\\r")
+                - break_sequence.count("\\r\\n")
+            )
+            break_kind = "paragraph" if logical_breaks >= 2 else "line"
             if text[start:index].strip():
                 pieces.append((text[start:end], break_kind))
                 start = end
