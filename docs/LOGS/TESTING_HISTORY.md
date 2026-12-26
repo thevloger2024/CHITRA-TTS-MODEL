@@ -467,6 +467,14 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 
 
 
+## 2026-12-26 — Hindi INR/identifier normalization and current main verification
+
+- PR #63 tested commit `5fb09c1c5f7ac051eb7ec90a8e5427ccc3ccde89`; GitHub Actions run #159 passed Python 3.10 and Python 3.12.
+- PR #63 merge commit / current main at this verification: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Post-merge main CI run #160 passed both matrix jobs: editable package install, compile, and 214 dependency-free tests on Python 3.10 and 214 on Python 3.12.
+- Coverage includes rupees/paise conversion, extra decimal precision preservation, negative INR, leading-zero numeric identifiers, ordinary-number grouping, and padded time/date normalization.
+- This does not test native-speaker linguistic quality, real Coqui tokenizer against gated data, model training, checkpoint inference or generated speech.
+
 ## 2026-12-26 — PR #63 post-merge main verification
 
 - Main commit: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.

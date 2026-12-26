@@ -326,6 +326,14 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 
 
 
+## 2026-12-26 — Hindi INR and identifier pronunciation (PR #63)
+- Added direct-digit reading for standalone numeric identifiers with leading zeroes (for example, `007` -> `शून्य शून्य सात`), while ordinary quantities and years retain grouped Hindi number wording.
+- Added INR decimals of up to two fractional digits as rupees/paise; fractions with greater precision retain every decimal digit and are not rounded/discarded.
+- Preserved negative INR values and normalized zero-padded clock times and valid ISO dates to natural spoken Hindi.
+- Added focused regression cases and updated the Hindi frontend guide.
+- PR #63 merged as `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; PR run #159 and post-merge main run #160 passed 214 tests each on Python 3.10 and 3.12.
+- This is text normalization only. Native-speaker review and real acoustic TTS evaluation remain pending; no model weights, private data or generated speech were added.
+
 ## 2026-12-26 — PR #63 Hindi INR and identifier normalization
 
 - Merged PR #63 `Improve Hindi INR and identifier pronunciation` at `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.

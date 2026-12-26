@@ -2,11 +2,12 @@
 
 This register assigns bounded work before implementation to prevent overlapping agent edits. Update status and PR/commit references as the task progresses. Completed entries remain as history.
 
-## Active task
+## Completed task register
 
 | Task ID | Responsibility | Assigned owner | Branch | Status | Reserved implementation paths | Recorded |
 |---|---|---|---|---|---|---|
 | CHI-079 | Fail-closed validation of the pinned Coqui TTS 0.22.0 character tokenizer against all approved Hindi VITS text splits and fixed smoke sentences | Independent AI/ML development engineer (ChatGPT session, acting under owner authorization) | `fix/chi079-token-count-and-blank-guard-20261226` | DONE — PR #62 merged (`e0e7e0a`); CI #157 and post-merge #158 passed, 210 tests on Python 3.10 and 3.12 | `prototype/python/chitra_tts/tokenizer_validation.py`; `prototype/python/tests/test_tokenizer_validation.py`; integration in `prototype/python/scripts/train_hindi_female_vits.py`; this task's documentation/log entries | 2026-12-26 |
+| CHI-080 | Improve Hindi speech normalization for INR currency, standalone leading-zero identifiers, extra decimal precision and padded time/date values | Merged contributor change (PR #63) | `improve/hindi-number-and-currency-pronunciation` | DONE — PR #63 merged as `3faa751`; CI #159 and post-merge #160 passed 214 tests on Python 3.10 and 3.12 | `prototype/python/chitra_tts/language/normalization.py`; `prototype/python/tests/test_language_frontend.py`; `docs/LANGUAGE_FRONTEND.md` | 2026-12-26 |
 
 ### CHI-079 scope and boundaries
 
@@ -16,6 +17,8 @@ This register assigns bounded work before implementation to prevent overlapping 
 - Use no pretrained weights, external model, network inference, new runtime dependency or private dataset access.
 - This is tokenizer/code-path validation only. It does not authorize or perform corpus import, training, checkpoint creation or speech synthesis.
 - Do not modify files reserved by other active PRs: package metadata/CI (#41), inference request preparation (#39/#36), status-only deployment (#38), or current documentation lifecycle work (#43). Shared append-only logs should receive a separate clearly delimited entry.
+
+No active implementation task remains in this register. Real Coqui/corpus validation, model training and real speech inference remain owner-environment gates.
 
 ## Ownership rules
 

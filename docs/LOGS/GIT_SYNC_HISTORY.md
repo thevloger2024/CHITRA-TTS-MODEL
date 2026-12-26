@@ -423,6 +423,14 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 
 
 
+## 2026-12-26 — Hindi INR and identifier pronunciation merge (PR #63)
+- Repository: `thevloger2024/CHITRA-TTS-MODEL`.
+- PR #63 `Improve Hindi INR and identifier pronunciation` merged to main as `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Scope: rupees/paise wording, no-rounding precision preservation, leading-zero identifiers and padded time/date normalization; only the Hindi normalization module, tests and frontend documentation changed.
+- CI run #159 passed on Python 3.10/3.12; post-merge main run #160 passed 214 tests on both versions.
+- Stale duplicate CHI-079 PR #66 was closed unmerged because its older branch snapshot was superseded by PR #62 and the final corrections. No force-push was used.
+- No private media, HF token, model weights or generated audio was committed. MARK 38 VAANI was not accessed or modified.
+
 ## 2026-12-26 — PR #63 Hindi normalization update
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39) only.

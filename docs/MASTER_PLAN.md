@@ -1,5 +1,8 @@
 # Authoritative status — 2026-12-26
 
+**Latest main:** `3faa75155e56763763ddb2fc9373e45d8de9fcdf`. **CI run #160** passed editable package installation, compile and 214 dependency-free tests on each of Python 3.10 and 3.12. PR #63 added Hindi INR/paise wording, leading-zero identifier pronunciation and natural zero-padded time/date normalization. CHI-079's Coqui tokenizer preflight is merged (PR #62 / `e0e7e0a`) and validates the approved Hindi vocabulary, OOVs, blank IDs and token bounds before VITS construction.
+
+The tokenizer suite uses a Coqui-compatible fake; the actual TTS 0.22.0 tokenizer has not yet run against the owner's gated corpus. No Rasa import, neural training, checkpoint, loaded model or genuine speech output exists. The Coqui adapter is local software only and does not stream. The 34.29-second ASSET-007 pilot remains insufficient for training/adaptation.
 **Latest main verification:** commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf` (PR #63 merged). Main CI [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) passed editable package installation, compile and **214 tests on each of Python 3.10 and 3.12**. PR #63 improves Hindi INR rupees/paise and leading-zero identifier normalization without rounding away precision. CHI-079's Coqui 0.22.0 tokenizer preflight remains merged (PR #62); its unit tests use a fake tokenizer. The pinned real Coqui tokenizer has not yet been run against the gated owner's corpus. No Rasa import, neural training, checkpoint or genuine speech output exists.
 
 ### Historical verification notes
@@ -20,12 +23,7 @@
 
 **Snapshot:** 2026-12-26  
 **Product:** Hindi (hi-IN), Devanagari only, local/offline synthesis.  
-**Source commit audited:** `43355f65ac7599f9344353ea2009ab2893e6c93c`  
-**Source CI:** run #119 — Python 3.10 168/168 PASS; Python 3.12 168/168 PASS.
-Snapshot: 2026-12-26  
-Audited main commit: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`  
-Current verified status: Hindi-only text/frontend and inference contracts, Rasa data-integrity gate, local Coqui VITS adapter/CLI, and Python package installation checks are implemented. No gated Rasa audio has been imported; training has not run; no trained checkpoint, real synthesized WAV or Android build exists.  
-CI evidence: GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
+Historical baseline snapshot: initial project/status evidence is retained in the append-only logs. Current main commit and current CI evidence are listed in the authoritative status block above.
 
 ## 1. Mission
 Build a maintainable Hindi-first TTS engine that can run locally without hosted inference, has measurable speech quality, preserves the selected speaker identity only with required permission, and can later be evaluated for offline Android deployment. CHITRA is independent from MARK 37 JARVIS; JARVIS may consume a verified release later but is not the development workspace.
@@ -39,7 +37,7 @@ Out of scope: hosted TTS, cloud inference, online speech-generation services, si
 ## Current source/runtime status — authoritative snapshot (2026-12-26)
 
 - Hindi language scope: `hi-IN` Devanagari only; English, Romanized Hindi and Hinglish remain unsupported.
-- Text and inference software: normalization, Hindi G2P metadata, one-pass prepared-request handling, fail-closed provider contracts and WAV CLI are in main.
+- Text and inference software: normalization (including INR rupees/paise and leading-zero identifiers), Hindi G2P metadata, one-pass prepared-request handling, fail-closed provider contracts and WAV CLI are in main.
 - Baseline training: DEC-019 selects VITS from random initialization for the separate Hindi-female-neutral Rasa baseline. Rasa audio is gated and has not been imported; training has not run.
 - Target-speaker inference software: DEC-020's local Coqui TTS 0.22.0 VITS adapter is implemented. It validates a local ASSET-007 pack, permission declaration and artifact hashes before loading.
 - Active speech runtime: **NONE**. No trained Rasa checkpoint or ASSET-007 checkpoint is present; no real model WAV has been generated or listened to.
@@ -47,7 +45,7 @@ Out of scope: hosted TTS, cloud inference, online speech-generation services, si
 - Supported adapter controls are limited to rate scaling, planned pauses and loudness gain. Pitch shift, non-neutral emotion, breath synthesis and streaming are rejected/unsupported.
 - Android: no native app, APK or offline-device test. Work begins after desktop model and real-inference acceptance.
 
-GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
+GitHub Actions run #160: Python 3.10 — 214/214 PASS; Python 3.12 — 214/214 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 Historical milestone notes below are retained for audit. Where an older appended note says that no adapter/provider source exists, use this current snapshot and the Model Registry as the current state.
 

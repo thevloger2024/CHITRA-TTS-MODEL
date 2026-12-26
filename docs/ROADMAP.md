@@ -3,6 +3,8 @@
 **Snapshot:** 2026-12-26  
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
+**Latest source CI:** run #160 — Python 3.10: 214/214 PASS; Python 3.12: 214/214 PASS. Editable package install and compile steps also passed.
+Earlier source CI runs #119 and #123 are retained as historical milestones; the current evidence is run #160 above.
 **Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) — editable package installation and compile PASS; Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**.
 **Latest merged text improvement:** PR #63 — INR rupees/paise, leading-zero identifiers, zero-padded date/time normalization; text-only improvement, not an acoustic model milestone.
 
@@ -13,6 +15,7 @@ Earlier CI runs #119, #123 and #147 are historical milestones.
 | M0 | Repository governance, privacy, provenance, logs and CI | IMPLEMENTED / TESTED | Maintain MARK 38/39 separation and keep private assets out of Git. |
 | M1 | Hindi frontend, spoken-Hindi training text, Devanagari inventory, G2P, VoiceKit, inference contracts, WAV and dataset helpers | TESTED / PARTIAL | Training text normalization is tested; native-speaker G2P review, more held-out cases and real-audio tests remain. |
 | M1.5 | Private ASSET-007 reference intake | PARTIAL | Four phrase reviews recorded; 101 estimated word times remain not-for-training; multi-session data and rights review required. |
+| M1.1 | Hindi number/currency/identifier normalization | IMPLEMENTED / TESTED | INR rupees/paise, preservation of high decimal precision, leading-zero identifiers, and zero-padded dates/times are covered by regression tests; native-speaker validation remains. |
 | M2 | First Hindi-female-neutral Rasa baseline recipe | RECIPE SELECTED; NOT RUN | Accept gated access, authenticate locally, import complete Rasa corpus and verify splits/rights. |
 | M3 | VITS baseline training | BLOCKED | Install Coqui TTS 0.22.0 in isolated Python 3.10/3.11 environment; validate corpus; obtain explicit run authorization. No checkpoint exists. |
 | M4 | Local ASSET-007 inference adapter software | IMPLEMENTED / TESTED with fake synthesizer | Supply a separate permitted ASSET-007 checkpoint/model pack and compatible local Coqui runtime. |
