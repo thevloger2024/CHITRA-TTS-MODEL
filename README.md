@@ -34,6 +34,7 @@ See [CHI-083 implementation details](docs/CHI-083-IMPLEMENTATION.md).
 - [Hindi frontend](docs/LANGUAGE_FRONTEND.md) · [Training infrastructure](docs/TRAINING_INFRASTRUCTURE.md)
 - [Rasa VITS training runbook](prototype/python/training/README.md)
 - [ASSET-007 private dataset and alignment status](docs/VOICE/PRIVATE_DATASET_PREPARATION.md)
+- [ASSET-007 R5 ZIP preflight CLI](prototype/python/scripts/validate_asset007_r5_archive.py) — local-only, aggregate-only output; never authorizes training.
 - [Local ASSET-007 VITS adapter](docs/VOICE/LOCAL_VITS_BACKEND.md)
 - [Changelog](docs/LOGS/CHANGELOG.md) · [Testing history](docs/LOGS/TESTING_HISTORY.md)
 
