@@ -1,10 +1,11 @@
 # MARK 39 — CHITRA TTS MODEL
 
-Independent, local-first **Hindi-only Text-to-Speech** project. The active product contract accepts Devanagari Hindi (`hi-IN`) only. English, Hinglish, Romanized Hindi and other languages are deferred.
+Independent, local-first **Hindi-only Text-to-Speech** project. The product contract accepts Devanagari Hindi (`hi-IN`) only. English, Hinglish, Romanized Hindi and other languages are deferred.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
-**Current main:** `93a886b750fd1a38ee825a5b397be1ade4563f58`  
-**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**; editable package installation and compile passed.
+**Current main at this branch base:** `cda59b31e3ba31317993ae3c04952a110bc484a7` (includes PR #83 / CHI-083).  
+**Latest main source CI:** [run #174](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51983807547) — editable package install and compile passed; Python 3.10 and 3.12 each passed **241 tests**.  
+**R5 preflight follow-up:** branch `fix/asset007-r5-preflight-current-main-20261226`; its new fail-closed tests/CI are pending.
 
 ## Current truthful status
 
