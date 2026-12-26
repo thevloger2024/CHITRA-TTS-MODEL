@@ -100,3 +100,18 @@ During the 2026-12-27 audit, the assistant found the CI documentation path-filte
 ## Change log
 
 - 2026-12-27: Charter established; issue #94 created as the shared contributor communication thread. Third human contributor identity remains unconfirmed.
+
+## Strict Git operating rule — no pull
+
+This is the team's required workflow:
+
+- **Do not run `git pull` or `git pull --rebase` in this project.** This rule applies to all contributors and all CHITRA branches.
+- Contributors publish work with `git push` to their own named feature/coordination branch, for example `git push -u origin feat/chi-XXX-short-description`.
+- **Do not push directly to shared `main`** and do not force-push. "Push-only" means push your own branch, not overwrite the shared release branch.
+- Before starting, inspect the latest `main`, open PRs and changed-file lists in GitHub. This is a read-only coordination check; it is not a pull.
+- If `main` moves while a task is active, do not pull or overwrite. Pause, comment in issue #94, and agree a safe handoff. When necessary, create a fresh branch from the latest `main` and replay only your own commits after reviewing the diff; never copy stale files over newer main content.
+- Merge to `main` only through a reviewed PR after checks and owner approval. A green CI result is not permission to bypass review.
+- Never use `git push --force`, `--force-with-lease`, `git reset --hard` or destructive history rewrites on shared work.
+- Contributors must acknowledge this policy in issue #94. The repository owner retains final control of merges.
+
+This rule avoids the pull workflow that has caused friction while preserving isolated work, review and protection from overwriting another contributor's commits.
