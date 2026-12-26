@@ -916,3 +916,10 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - GitHub Actions run #195 passed editable installation, compile and 264/264 tests on Python 3.10 and 3.12.
 - Greptile's PR security summary reported no security concern. PR #99 remains open pending owner review/approval.
 - No real Coqui runtime, corpus import, training, checkpoint, inference or speech-quality claim is made.
+
+## 2026-12-27 — CHI-087 Codex review and owner handoff
+
+- Codex source review of commit `39891aaae3` completed with no major issues and no unresolved findings.
+- The PR was marked ready for review after both Python CI matrix jobs passed on the latest documentation-sync head.
+- PR #100 remains unmerged; only the repository owner may approve/merge it.
+- The code review did not test Coqui runtime, data import, actual training, checkpoint creation or real speech generation.
