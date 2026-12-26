@@ -134,3 +134,9 @@
 - Change: dependency-free, model-agnostic language normalization and partial G2P foundation plus documentation and tests.
 - Write method: GitHub Git database objects on a new feature branch; no main-branch write or force update.
 - CI and pull-request review status: pending.
+
+## 2026-12-26 — PR #8 synchronized with latest main
+- Feature commit: 4fe9557f44003ec5fcce382af9d86cc5377c5e27.
+- Preserved the four newer main-branch log updates by creating merge commit 4abce973c424b60110b48e047dcc7d1c1ade5057 with first parent main dbf9e53ae70481fba7e1ac3c366a0801fd4eedf5 and second parent the feature commit.
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
+- Current PR state: open, not merged; GitHub reports mergeable=true. Main has not been changed by this task.
