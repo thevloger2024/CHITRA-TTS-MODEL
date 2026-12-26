@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import asyncio
+import gc
 import hashlib
 import io
 import json
 import tempfile
 import unittest
 import wave
+import weakref
 from array import array
 from dataclasses import replace
 from pathlib import Path
@@ -36,6 +38,9 @@ class FakeBackend:
 
     def __init__(self, *, stream_enabled=True, chunks=None, audio=None, network_required=False):
         self._temporary = tempfile.TemporaryDirectory()
+        # Tie explicit temporary-directory cleanup to the fake backend lifetime.
+        # TemporaryDirectory's own finalizer warns when cleanup is only implicit.
+        self._temporary_cleanup = weakref.finalize(self, self._temporary.cleanup)
         root = Path(self._temporary.name)
         weights = b"deterministic test-only model bytes"
         config = b'{"language":"hi-IN","test_only":true}'
@@ -110,6 +115,7 @@ class FakeBackend:
 
     def close(self):
         self.close_calls += 1
+        self._temporary_cleanup()
 
 
 class AsyncFakeBackend(FakeBackend):
@@ -328,6 +334,22 @@ class InferenceEngineTests(unittest.TestCase):
         self.assertFalse(engine.status().ready)
         self.assertEqual(backend.load_calls, 1)
         self.assertEqual(backend.unload_calls, 1)
+
+    def test_fake_backend_close_removes_temporary_artifacts(self):
+        backend = FakeBackend()
+        root = Path(backend.runtime.artifact_root)
+        self.assertTrue(root.is_dir())
+        backend.close()
+        self.assertFalse(root.exists())
+        self.assertEqual(backend.close_calls, 1)
+
+    def test_fake_backend_release_removes_temporary_artifacts(self):
+        backend = FakeBackend()
+        root = Path(backend.runtime.artifact_root)
+        self.assertTrue(root.is_dir())
+        del backend
+        gc.collect()
+        self.assertFalse(root.exists())
 
     def test_prosody_planning_does_not_require_backend_or_generate_audio(self):
         engine = InferenceEngine()
