@@ -187,3 +187,14 @@ A review of the INR formatter found that negative amounts with more than two fra
 - Source/test fix: merged via PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
 - CI: run #161 passed editable installation, compile and 216/216 dependency-free tests on Python 3.10 and 3.12.
 - Scope: Hindi text normalization only. No model checkpoint, real speech output or acoustic-quality result is claimed.
+
+
+## ASSET-007 R5 archive inventory audit — 2026-12-26
+
+A local-only archive preflight was added at prototype/python/chitra_tts/asset007_archive.py and prototype/python/scripts/validate_asset007_r5_archive.py, with synthetic fixture tests. It distinguishes ZIP CRC/SHA integrity from the separate dataset-manifest completeness and training-readiness gates.
+
+The private Library R5 ZIP passed CRC and all 23 entries in SHA256SUMS_R5.txt. However, its package inventory failed: 28 declared paths, 22 actual data files, 15 declared-but-missing paths, 9 unlisted archive paths, and one present README.md size/SHA mismatch. The four VAD WAVs pass 24 kHz mono PCM-16 technical checks.
+
+Other blockers from the sanitized report: one source recording / 34.29 seconds; 101 estimated word-time rows with zero verified boundaries; four transcript-disagreement rows; 13 Latin-script tokens under the Devanagari-only training contract; one-session data with no session-disjoint split evidence; user-attested permission only, with no signed consent or independent identity/rights check; and all splits excluded. The preflight returns BLOCKED (exit code 2). No private archive, transcript or audio was added to Git.
+
+The new validator does not correct the ZIP, fill missing files, rewrite transcripts, align words, infer speaker identity, grant permission, or train a model. ASSET-007 training/adaptation remains blocked.
