@@ -117,7 +117,7 @@ class VoiceKitHindiOnlyTests(unittest.TestCase):
 
     def test_supported_language_registry_is_hindi_only(self):
         from chitra_tts.contracts import SUPPORTED_LANGUAGES
-        self.assertEqual(SUPPORTED_LANGUAGES, frozenset({"auto", "hi-IN"}))
+        self.assertEqual(SUPPORTED_LANGUAGES, frozenset({"hi-IN"}))
 
 if __name__ == "__main__":
     unittest.main()
