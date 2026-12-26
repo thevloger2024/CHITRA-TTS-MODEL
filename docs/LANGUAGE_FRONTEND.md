@@ -176,5 +176,10 @@ No English, Hinglish, Romanized Hindi or multilingual support is planned.
 The frontend preserves leading zeroes in integer tokens by reading those digits individually (for example, `007` becomes `शून्य शून्य सात`). Ordinary quantities and years keep Hindi number-grouping behavior.
 
 INR values with up to two fractional digits are spoken as rupees and paise (for example, `₹12.50` becomes `बारह रुपये पचास पैसे`). Values with more than two fractional digits keep every decimal digit spoken; the normalizer does not round or silently discard precision. Negative INR values retain exactly one negative marker, including the greater-than-two-digit precision path.
+INR values with up to two fractional digits are spoken as rupees and paise (for example, `₹12.50` becomes `बारह रुपये पचास पैसे`). Values with more than two fractional digits keep every decimal digit spoken; the normalizer does not round or silently discard precision. Negative INR values retain exactly one negative marker, including the greater-than-two-digit precision path (regressions: `₹-1.234` and `₹-0.005`).
 
 These transformations improve text preparation only. They do not establish acoustic model quality or native-speaker pronunciation accuracy.
+
+## Negative INR precision — 2026-12-26
+
+For currency values with more than two fractional digits, all decimal digits remain spoken without rounding. Negative values receive exactly one negative marker, including extended-precision values such as `₹-1.234` and `₹-0.005`. This behavior is covered by regression tests and merged in PR #72. It is a deterministic text-normalization change, not an acoustic model change.
