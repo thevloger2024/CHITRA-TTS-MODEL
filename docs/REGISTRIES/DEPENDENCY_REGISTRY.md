@@ -120,3 +120,7 @@ The Coqui VITS adapter and Hindi CLI are source implementations for a local ASSE
 Main run #153 passed editable package installation, compile and 191 dependency-free tests on Python 3.10 and 191 on Python 3.12. The job does not install Coqui TTS/PyTorch/TorchAudio model-runtime dependencies.
  
 The Coqui VITS adapter is source software for a future ASSET-007 checkpoint; no target checkpoint is supplied or loaded. Rasa baseline import/training remains gated. EthioDeploy is health/status only and is not a hosted TTS service.
+
+## CHI-080 Hindi currency formatter correction — 2026-12-26
+
+The negative-INR precision fix uses the existing Python standard library only. No package, runtime, model downloader, network client or hosted inference dependency was added. Base-package and offline boundaries are unchanged.

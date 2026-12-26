@@ -432,3 +432,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Squash merge commit: `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - Read-after-merge verified main points to the merge commit and the tracked tree contains 130 files, including the tokenizer module and tests.
 - No force-push or direct write to main was used.
+
+## 2026-12-26 — PR #68 CHI-080 correction branch synchronization
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA) only.
+- PR #68 branch: `fix/inr-negative-sign-and-project-history-20261226`.
+- The branch was synchronized with the latest main snapshot `4301d925fd60c7fb445335b0db776347fbc46f78` using a normal two-parent merge commit; no force-push or direct main write was used.
+- CHI-080 fixes duplicate negative-marker output for extended-precision negative INR values and adds two regression cases.
+- PR #68 remains open; CI verification is pending.
+- No private voice assets, model weights, credentials or generated audio were committed; MARK 37 and MARK 38 were not modified.

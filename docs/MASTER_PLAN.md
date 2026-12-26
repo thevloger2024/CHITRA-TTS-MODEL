@@ -334,3 +334,9 @@ The project is complete only when real Hindi audio is generated offline from a p
 ## 2026-12-26 — Conversation and evidence archive
 
 Added `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md` as an evidence-labelled index of available CHITRA TTS conversation summaries, dated source metadata, user-provided setup/test transcripts, existing research/decision references, source-code map and next-step plan. This is documentation only: no model, training recipe, runtime, candidate or product requirement is changed. Missing timestamps remain explicitly unavailable; MARK 38 VAANI remains outside this repository.
+
+## CHI-080 — Negative INR precision correctness (2026-12-26)
+
+The Hindi frontend now applies a negative INR marker exactly once when a currency value has more than two fractional digits. The currency path removes the sign before calling the generic decimal-number formatter, then applies the sign at the currency layer. Regression cases cover `₹-1.234` and `₹-0.005`, with all decimal digits preserved.
+
+State: IMPLEMENTED on `fix/inr-negative-sign-and-project-history-20261226`; PR CI pending at this documentation revision. This is a deterministic text-normalization correction only. No acoustic model, model weights, runtime dependency, training state or speaker asset changes.

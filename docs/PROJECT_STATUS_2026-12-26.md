@@ -176,3 +176,7 @@ Main commit audited: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`.
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 The package CI now installs the project in editable mode without runtime dependencies, compiles source/tests, then runs the complete dependency-free suite on Python 3.10 and 3.12. This verifies package metadata and software contracts only. It does not verify Coqui runtime installation, trained weights, speech naturalness, ASSET-007 identity or Android playback.
+
+## Hindi INR normalization review follow-up — 2026-12-26
+
+A review of the merged numeric/currency frontend identified duplicate negative-marker output for INR values with more than two fractional digits. CHI-080 corrects sign ownership in the currency formatter and adds regression coverage for `₹-1.234` and `₹-0.005`. The fix is proposed in PR #68; CI is pending. No neural model, trained checkpoint, local runtime or real speech output is added or claimed.
