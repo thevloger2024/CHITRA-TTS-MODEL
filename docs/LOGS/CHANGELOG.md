@@ -127,3 +127,11 @@
 - Added explicit local runtime attestation and load/unload hooks; no download, provider selection, model dependency or fallback voice.
 - Added deterministic inference-engine tests with test doubles only; CI result pending at this log entry.
 - M2 model approval and M3 real local inference remain BLOCKED. No model weights, private audio/transcript, generated audio or credentials were added.
+
+## 2026-12-26 — Split optional training dependencies after Windows install report
+
+- Simplified requirements-training-tools.txt to NumPy, SoundFile, PyYAML, tqdm and psutil so basic preparation is not blocked by SciPy/librosa wheels.
+- Moved SciPy and librosa into requirements-training-audio.txt, and TensorBoard into requirements-training-monitoring.txt.
+- Added a PyPI index diagnostic and cautions against disabling TLS verification or sharing package-index credentials.
+- This is a dependency-profile/documentation correction; no PyTorch, CUDA, model, dataset or training loop was added.
+
