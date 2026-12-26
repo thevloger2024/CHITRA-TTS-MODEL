@@ -120,3 +120,8 @@ python scripts/synthesize_hindi.py --model-dir "D:\private\chitra\ASSET-007-vits
 ~~~
 
 Use --text for short direct input or --text-file for a UTF-8 transcript. Output is exclusive-create: an existing file is never overwritten. Only local model files are loaded; absent permissions, weights or runtime cause an error.
+
+
+## Inference contract clarification — 2026-12-26
+
+InferenceEngine and VoiceKit now share one canonical Hindi preparation call: input is normalized and phonemized once, then represented as `PreparedHindiRequest` for the backend. The optional generic stream contracts use the same prepared type. This Coqui VITS adapter remains complete-WAV only and defines no `stream()` or `astream()`; its reported streaming capabilities remain false, and low-latency stream requests fail closed. No real model pack or speech run was available for this source change.
