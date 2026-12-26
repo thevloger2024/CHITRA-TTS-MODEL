@@ -293,6 +293,14 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Added the local Rasa manifest/audio/transcript verifier, connected it to the VITS training preflight, and added Hindi-only transcript enforcement.
 - New generated-WAV unit tests and Python 3.10/3.12 CI are pending. No gated audio, credentials, checkpoint or private voice samples were accessed.
 
+## 2026-12-26 — Hindi-only VITS training text hardening
+
+- Base: main commit `43355f65ac7599f9344353ea2009ab2893e6c93c`.
+- Branch: `fix/hindi-only-training-text-20261226-refresh`.
+- Added spoken-form Hindi transcript normalization and integrated it into the private Rasa importer; removed Latin letters/ASCII digits from the VITS character inventory; added regression tests and updated training documentation/registries.
+- PR #37: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/37.
+- No dataset import, checkpoint training, generated audio, local token, or private speaker material was used. MARK 38 VAANI was not touched.
+- PR CI was queued at this log entry; do not mark the change tested until the Python 3.10 and 3.12 jobs finish.
 
 ## 2026-12-26 — EthioDeploy status-only deployment branch
 
