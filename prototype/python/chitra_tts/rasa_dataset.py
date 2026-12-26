@@ -158,6 +158,7 @@ def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any
 
     seen_ids: set[str] = set()
     seen_audio: set[Path] = set()
+    seen_audio_hashes: set[str] = set()
     seen_sources: set[tuple[str, str]] = set()
     manifest_by_split = {split: set() for split in SPLITS}
     durations: list[float] = []
@@ -212,8 +213,14 @@ def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any
             if audio in seen_audio:
                 raise RasaDatasetValidationError(f"{sample_id}: audio path duplicate है.")
             seen_audio.add(audio)
-            if _digest(audio) != digest:
+            actual_digest = _digest(audio)
+            if actual_digest != digest:
                 raise RasaDatasetValidationError(f"{sample_id}: WAV SHA-256 manifest से match नहीं करता.")
+            if actual_digest in seen_audio_hashes:
+                raise RasaDatasetValidationError(
+                    f"{sample_id}: byte-identical audio content is duplicated across dataset rows/splits."
+                )
+            seen_audio_hashes.add(actual_digest)
             durations.append(_wav_duration(audio, sample_id))
             manifest_by_split[split].add(sample_id)
 
