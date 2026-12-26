@@ -160,3 +160,20 @@ All private audio, local manifests, dataset copies, HF tokens and checkpoints re
         test_inference_engine.py              # deterministic provider-contract tests only
 
 No model adapter, model weights, private voice data or generated audio is included by these additions.
+
+
+## Local VITS backend additions — 2026-12-26
+
+- prototype/python/chitra_tts/backends/coqui_vits.py — explicit local ASSET-007 Coqui VITS runtime adapter.
+- prototype/python/chitra_tts/backends/__init__.py — backend export.
+- prototype/python/scripts/create_local_vits_model_pack.py — local metadata and SHA-256 manifest creator.
+- prototype/python/templates/voice-permission.template.json — blank permission declaration template.
+- prototype/python/requirements-runtime-coqui-vits.txt — optional pinned runtime profile.
+- prototype/python/tests/test_local_vits_backend.py — fake-synthesizer contract tests.
+- docs/VOICE/LOCAL_VITS_BACKEND.md — backend setup, API and blocker documentation.
+
+
+## Local synthesis CLI addition — 2026-12-26
+
+- prototype/python/scripts/synthesize_hindi.py — local-only Hindi WAV generation command.
+- prototype/python/tests/test_synthesize_hindi_cli.py — text-file input and no-overwrite output tests.

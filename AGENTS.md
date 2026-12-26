@@ -50,3 +50,7 @@ Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED, plus BLOCK
 
 ## Hindi-female first model exception (DEC-019)
 The owner has approved a Hindi-only female neutral VITS training path from random initialization using the gated AI4Bharat Rasa Hindi corpus. This authorizes the recipe and private data importer only. The owner must accept Hugging Face dataset access conditions and authenticate locally. Do not claim a completed import or checkpoint until verified. Rasa's female speaker is not ASSET-007. Keep the target voice private and use a separate later adaptation stage.
+
+
+### Local VITS runtime adapter boundary (DEC-020)
+The local Coqui TTS 0.22.0 adapter is approved as runtime infrastructure only for a fully trained/adapted, permission-cleared, local ASSET-007 Hindi hi-IN VITS checkpoint. It must validate a local owner permission declaration and SHA-256 manifest before model load. The Rasa female-neutral baseline is a different speaker; never load, rename or represent it as ASSET-007. No remote model fetch, network inference, alternate-speaker fallback or automatic runtime selection is allowed. Adapter code does not mean a model checkpoint exists or that generation is ready.
