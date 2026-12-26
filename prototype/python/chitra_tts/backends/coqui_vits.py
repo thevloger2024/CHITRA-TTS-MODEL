@@ -35,6 +35,7 @@ _SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 def _safe_relative_path(value: object, field_name: str) -> PurePosixPath:
     if not isinstance(value, str) or not value or "\\" in value:
+        raise VoiceUnavailableError(f"{field_name} must be a safe relative path.")
         raise VoiceUnavailableError(f"{field_name} must be a safe POSIX relative path.")
     if value.startswith("/") or any(part in ("", ".", "..") for part in value.split("/")):
         raise VoiceUnavailableError(f"{field_name} contains an unsafe path.")
