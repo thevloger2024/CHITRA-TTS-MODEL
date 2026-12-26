@@ -266,3 +266,6 @@ MARK 38 is VAANI S2S; MARK 39 is CHITRA TTS. Never share code, datasets, recordi
 ## Documentation evidence archive — 2026-12-26
 
 The available CHITRA TTS conversation summaries and user-provided terminal evidence are indexed in `docs/CHAT_HISTORY/`. This archive is a traceability aid, not a new functional requirement and not a full account-wide chat export. It does not change the Hindi-only, local/offline, speaker-rights, privacy or model-acceptance requirements. Dates/times are included only when supported by conversation or file metadata; otherwise marked unavailable.
+
+
+| CHI-082 | Audit the private ASSET-007 R5 ZIP independently for CRC, checksum coverage, complete manifest inventory, segment WAV format, word-time structure, speaker rights and session-disjoint split readiness | IMPLEMENTED / TESTED with synthetic ZIP fixtures; actual R5 audit BLOCKED | Local validate_asset007_r5_archive.py reports CRC and 23/23 SHA256 list PASS but inventory FAIL: 28 declared, 22 archive data files, 15 missing, 9 unlisted, one size/hash mismatch. Actual R5 remains quarantined; 101 timestamps are estimated, rights are user-attested only, one source session and four transcript review rows remain. No private data committed. |

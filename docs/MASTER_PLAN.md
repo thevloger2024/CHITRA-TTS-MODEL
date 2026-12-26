@@ -336,3 +336,8 @@ Added `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md` as an evidence-labelled
 A review found duplicate negative-marker output for negative INR values with more than two fractional digits. The fix passes the unsigned numeric portion to the generic number formatter, then applies the marker once at the currency layer. Regression coverage verifies `₹-1.234` and `₹-0.005` and preserves every fractional digit.
 
 Implementation merged to main via PR #72 (`66f3126`). CI run #161 passed 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12. This corrects text normalization only; no acoustic model, weights, runtime or speaker asset changed.
+
+
+## ASSET-007 R5 archive audit — 2026-12-26
+
+Implemented a local-only ZIP preflight and synthetic fixture tests. It separates the archive CRC/checksum list from the R5 internal file inventory and the downstream rights/transcript/session gates. The actual private Library R5 ZIP passed CRC and 23/23 checksum entries but failed its declared inventory (28 declared files; 22 archive data files; 15 declared paths missing; 9 unlisted files; one present README size/SHA mismatch). Four VAD WAVs passed technical format checks; 101 word-time values remain estimates with zero verified boundaries; the transcript disagreement file has four rows; 13 Latin tokens conflict with the Devanagari-only training contract; only one source recording/34.29 seconds is present; permission remains user-attested; splits remain quarantined. This source-only validator does not repair the archive or authorize training. The target-voice training milestone remains BLOCKED.

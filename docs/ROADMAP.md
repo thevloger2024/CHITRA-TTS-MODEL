@@ -119,3 +119,17 @@ The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It r
 - [x] Pass GitHub Actions run #161: 216/216 tests on Python 3.10 and 216/216 on Python 3.12.
 - Source fix merged through PR #72; project-history traceability is recorded in documentation PR #75.
 - No acoustic model, runtime dependency, voice data or checkpoint changed.
+
+
+## ASSET-007 R5 dataset integrity milestone — 2026-12-26
+
+- [x] Add a private ZIP CRC/SHA256 and declared-file-inventory preflight (no extraction/upload).
+- [x] Add WAV format, word-time structure, Latin-token, consent and session-split gates.
+- [x] Add synthetic ZIP tests for valid package, checksum tampering, inventory mismatch, unsafe paths, session overlap, rights and transcript privacy.
+- [x] Run the preflight against the private R5 archive without exposing transcript/audio content.
+- [ ] Rebuild R5 package so declared file inventory exactly matches included files and checksums.
+- [ ] Resolve four transcript disagreement rows and confirm 13 Latin-script tokens against exact speech under Hindi-only spelling.
+- [ ] Obtain human-verified word-level boundaries; current 101 estimates are not training labels.
+- [ ] Independently verify speaker identity and explicit training/inference rights.
+- [ ] Collect enough clean multi-session recordings and create a session-disjoint train/validation/test split.
+- [ ] Re-run the preflight and clear every blocker before target-speaker training/adaptation.
