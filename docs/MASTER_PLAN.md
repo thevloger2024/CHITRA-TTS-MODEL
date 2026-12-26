@@ -368,5 +368,5 @@ The repository implementation is ready for the next owner-gated execution stage,
 - Source of truth: `docs/COORDINATION/CONTRIBUTOR_ROSTER.md` and `docs/COORDINATION/WORKSTREAM_BOARD.md`.
 - Enforced protocol: claim unique task ID and exact paths before editing; one active owner per path; dedicated branches/PRs; progress/blocker/handoff comments; no simultaneous shared-log writes.
 - Observed PR history contains two distinct author logins (`thevloger2024`, `kgsvideo2025-star`). C3 is transparently the ChatGPT coordination role; no separate third GitHub login is invented.
-- Existing `fix/chi085-cpu-smoke-only-guard-20261227` branch points at the inspected main SHA. Its creator/scope are unconfirmed, so no other contributor may duplicate or touch it until registered.
+- CHI-085 is now confirmed as C1's draft PR #91. Its path list is recorded in the workstream board; Codex review has an unresolved finding that an epoch over the full dataset is not necessarily a bounded smoke test. C1 owns and must resolve that finding; C2/C3 do not edit its paths.
 - Model execution remains gated exactly as before: owner-side Rasa access/import, isolated Coqui environment and real resume smoke, then separate baseline and ASSET-007 rights/data gates, real offline speech acceptance, and only then Android work.
