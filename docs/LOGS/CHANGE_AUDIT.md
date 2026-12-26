@@ -821,3 +821,19 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No model/training/inference code, private audio/transcript, credentials, weights, checkpoint or generated speech was changed.
 - No MARK 37 JARVIS or MARK 38 VAANI repository was accessed or modified.
 - This task is documentation/governance only; no software CI result is claimed.
+
+## 2026-12-27 — CHI-085 no-pull branch-push policy
+
+### Owner direction
+- Owner requested that all contributors avoid `git pull` and publish work using Git pushes.
+
+### Policy recorded
+- Ban `git pull` and `git pull --rebase` in CHITRA.
+- Require pushes only to each contributor's own feature branch.
+- Retain protections against direct main pushes, force-pushes and destructive history changes.
+- Use GitHub read-only inspection for latest main, branches and PR changed-file lists; pause and coordinate if main moves.
+- Keep main integration behind reviewed PRs and owner approval.
+
+### Scope
+- Documentation/governance only. No source code, model, training, inference, private dataset, credentials or audio was changed.
+- This policy does not claim a local Git CLI push was performed by the assistant.
