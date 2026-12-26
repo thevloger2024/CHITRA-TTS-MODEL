@@ -802,3 +802,22 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Updated current-state documentation and broadened workflow path filters to run the contract matrix when project documentation changes.
 - No private media, transcript, token, model weight, checkpoint or voice embedding was committed.
 - No other MARK project was touched.
+
+## 2026-12-27 — CHI-085 coordination charter
+
+### Reviewed
+- Latest main commit and recent contributor history.
+- Open PR and issue searches, branch list, ownership register, project index/tree and current CI workflow.
+- Latest documentation CI change on main.
+
+### Findings
+- Two GitHub accounts were visible in the latest 100 commit records; a third human contributor identity is not verifiable from repository evidence.
+- No open PRs or issues were returned at audit start.
+- The CI documentation path-filter update was already merged on main by `kgsvideo2025-star` in commit `6e4501d1ff8297e118eef31769a649f491de2515`; the assistant did not duplicate it.
+- Existing ownership register had completed CHI-079–CHI-084 but no shared contributor status protocol.
+
+### Change
+- Added the three-workstream coordination charter, shared issue #94, CHI-085 reservation and navigation/tree/log records.
+- No model/training/inference code, private audio/transcript, credentials, weights, checkpoint or generated speech was changed.
+- No MARK 37 JARVIS or MARK 38 VAANI repository was accessed or modified.
+- This task is documentation/governance only; no software CI result is claimed.
