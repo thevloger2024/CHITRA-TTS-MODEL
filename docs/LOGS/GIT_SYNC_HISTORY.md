@@ -351,6 +351,13 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - No private audio, transcript, HF token, model weights, checkpoint or generated speech were committed.
 - MARK 38 VAANI S2S and MARK 37 JARVIS repositories were not modified by the CHITRA source commit.
 
+
+## 2026-12-26 — Prepared Hindi inference contract consistency PR
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Initial branch `fix/inference-prepared-hindi-contract-20261226` was found behind concurrent main changes to the VITS backend and pack tooling; that PR branch is not the merge candidate.
+- Recreated the work on `fix/inference-prepared-hindi-current-main-20261226` from the refreshed main commit, preserving latest Coqui model-pack hardening and tests.
+- Change scope: canonical one-pass Hindi preparation and PreparedHindiRequest provider consistency, plus fail-closed Coqui streaming regression coverage and documentation/log reconciliation.
+- No force-push or destructive ref update was used. CI and final PR identifiers will be recorded after verification.
 ## 2026-12-26 — Rasa spoken-Hindi integrity follow-up
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` only; refreshed branch `fix/rasa-spoken-text-integrity-20261226-refresh` based on latest main at creation.

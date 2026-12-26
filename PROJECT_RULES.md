@@ -3,6 +3,7 @@
 1. Project identity is MARK 39 — CHITRA TTS MODEL. Keep it an independent repository.
 2. The project is Hindi-first and local-first. Model research may use public documentation; inference must remain local/offline.
 3. No hosted TTS provider, cloud inference, online speech-generation service, silent system-TTS fallback, telemetry or hidden inference request.
+4. There is no trained/approved model pack or active synthesis runtime. The DEC-020 Coqui VITS adapter is runtime software only; it must fail closed until a complete local ASSET-007 checkpoint, permission evidence, checksums and compatible runtime are supplied.
 4. There is currently no trained TTS checkpoint or active synthesis runtime. The local Coqui VITS adapter is approved software infrastructure for ASSET-007, but no valid target model pack exists; no model download workflow is permitted.
 5. IndicF5 is retired from active CHITRA use by owner decision dated 2026-12-26. Do not restore its adapter, downloads, dependency chain or Android implementation.
 6. Do not silently replace IndicF5 with Indic-Speak, Piper, Android system TTS or another model/voice. A future candidate requires a separate written owner-approved decision.

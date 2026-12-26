@@ -476,6 +476,28 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No training/checkpoint, genuine WAV, Coqui runtime installation, Android app/APK or phone test.
 - No MARK 38 VAANI files/data/runtime were changed.
 
+
+## 2026-12-26 — Prepared Hindi inference contract consistency
+
+### Before
+- InferenceEngine ran a second Hindi frontend/G2P pass instead of reusing VoiceKit's canonical preparation result.
+- Complete generation delegated an unprepared VoiceRequest through VoiceKit, while optional streaming protocols were typed as raw requests despite the backend requiring PreparedHindiRequest.
+
+### Changed
+- Added VoiceKit.prepare_request() and a shared prepared-request synthesis path with strict validation and existing audio-size/format checks.
+- Updated complete, sync-stream and async-stream orchestration/protocols to use PreparedHindiRequest; added regression coverage for exactly one frontend call and prepared payloads across the provider modes.
+- Added tests that keep the Coqui VITS adapter's streaming capability explicitly unavailable.
+- Updated the runbook, requirements, status and changelog to reflect the current contract boundary.
+
+### Verification boundary
+- Current main at PR base reported CI run #119 PASS: Python 3.10 and 3.12 each compiled and passed 168 tests.
+- This feature branch's new tests have not yet passed CI at the time of this audit entry.
+- No actual Coqui model/checkpoint, ASSET-007 WAV generation, speaker similarity, hardware latency or Coqui streaming was tested.
+
+### Safety and isolation
+- Only MARK 39 CHITRA-TTS-MODEL was changed. No MARK 38 VAANI or other MARK repository was modified.
+- No private recordings/transcripts, embeddings, model weights, credentials or generated personal audio were added to Git.
+- No hosted inference, model downloader, silent fallback, alternate speaker or hidden network call was added.
 ## 2026-12-26 — Rasa spoken-Hindi preflight and duplicate-source audit
 
 ### Changed
