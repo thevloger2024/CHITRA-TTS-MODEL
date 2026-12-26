@@ -68,3 +68,14 @@
 - GitHub main was advanced only with normal non-force commits; no force-push or destructive ref update was used.
 - No APK, upstream weights, private voice data, transcript, generated sample or credentials were added.
 - The current branch head is the authoritative final sync reference; this log records the batch scope and non-destructive sync method.
+
+
+## 2026-12-26 — Correct CHITRA identity to MARK 39 — PR #6
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/6 (OPEN; not merged).
+- Branch: `docs/correct-chitra-mark39-identity-20261226`.
+- PR head at creation: `da682258f72eb02751099d02efa802acf1ee1bb1`.
+- Documentation-only identity correction across README, AGENTS, PROJECT_RULES, MARK_PROJECT_REGISTRY, docs/MASTER_PLAN, docs/REQUIREMENTS, docs/DECISIONS/DECISION_LOG and docs/LOGS records.
+- Updated current project identity: MARK 39 CHITRA TTS MODEL; MARK 38 remains VAANI S2S MODEL.
+- Historical bootstrap entries and DEC-001 were retained; DEC-009 and append-only correction notes supersede the erroneous current label.
+- Verification: file read-back PASS. Application tests/build/model inference NOT RUN; no runtime source changed. PR CI/checks remain separate from this read-back.
+- Merge/deployment: NOT MERGED; no deployment or artifact release.
