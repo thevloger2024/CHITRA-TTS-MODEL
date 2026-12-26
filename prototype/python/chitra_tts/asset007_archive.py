@@ -56,6 +56,7 @@ def _read_checksums(raw: bytes, files: dict[str, zipfile.ZipInfo], zf: zipfile.Z
     except UnicodeDecodeError as exc:
         raise Asset007ArchiveError("SHA256SUMS_R5.txt UTF-8 नहीं है।") from exc
     expected: dict[str, str] = {}
+    seen_folded: set[str] = set()
     for line_no, raw_line in enumerate(lines, 1):
         line = raw_line.strip()
         if not line or line.startswith("#"):
@@ -65,8 +66,10 @@ def _read_checksums(raw: bytes, files: dict[str, zipfile.ZipInfo], zf: zipfile.Z
             raise Asset007ArchiveError("SHA256SUMS_R5.txt की line " + str(line_no) + " गलत format में है।")
         digest, relative = match.groups()
         normalized = _safe_path(relative).as_posix()
-        if normalized in expected:
-            raise Asset007ArchiveError("SHA256SUMS_R5.txt में duplicate path मिला।")
+        folded = normalized.casefold()
+        if folded in seen_folded:
+            raise Asset007ArchiveError("SHA256SUMS_R5.txt में case-insensitive duplicate path मिला।")
+        seen_folded.add(folded)
         expected[normalized] = digest.lower()
 
     archive_paths = {
@@ -119,6 +122,7 @@ def _word_alignment_info(raw: bytes, manifest: dict[str, Any]) -> dict[str, int]
     counts = {
         "rows": 0, "verified": 0, "time_errors": 0,
         "segment_errors": 0, "index_errors": 0, "empty_word_labels": 0,
+        "segments_without_word_rows": 0,
     }
     try:
         reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
@@ -175,6 +179,7 @@ def _word_alignment_info(raw: bytes, manifest: dict[str, Any]) -> dict[str, int]
     for values in indexes.values():
         if values != list(range(1, len(values) + 1)):
             counts["index_errors"] += 1
+    counts["segments_without_word_rows"] = sum(1 for segment_id in bounds if segment_id not in indexes)
     return counts
 
 
@@ -440,7 +445,8 @@ def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
             blockers.append("segment_wav_validation_failed")
         if phrase_reviewed < len(segments):
             blockers.append("phrase_level_transcript_review_incomplete")
-        if (consent.get("speaker_identity_independently_verified") is not True
+        if (consent.get("status") != "INDEPENDENTLY_VERIFIED"
+                or consent.get("speaker_identity_independently_verified") is not True
                 or consent.get("signed_consent_document_present") is not True):
             blockers.append("speaker_identity_or_signed_rights_evidence_missing")
         if speaker.get("permission_status") != "INDEPENDENTLY_VERIFIED" or speaker.get("permission_verified_independently") is not True:
@@ -452,11 +458,12 @@ def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
             word_stats["rows"] == 0
             or word_stats["verified"] < word_stats["rows"]
             or word_stats["empty_word_labels"] > 0
+            or word_stats["segments_without_word_rows"] > 0
             or segment_word_verified < len(segments)
             or not str(transcript.get("word_level_timestamps", "")).startswith("CREATED_AND_VERIFIED")
         ):
             blockers.append("true_word_level_alignment_missing")
-        if any(word_stats[k] for k in ("time_errors", "segment_errors", "index_errors", "empty_word_labels")):
+        if any(word_stats[k] for k in ("time_errors", "segment_errors", "index_errors", "empty_word_labels", "segments_without_word_rows")):
             blockers.append("word_timestamp_structure_invalid")
         if disagreement_review_error:
             blockers.append("transcript_disagreement_review_missing_or_unreadable")
@@ -513,6 +520,7 @@ def _validate_asset007_r5_archive_impl(archive_path: str) -> dict[str, Any]:
                 "outside_segment_time_range_count": word_stats["segment_errors"],
                 "word_index_sequence_errors": word_stats["index_errors"],
                 "empty_word_labels": word_stats["empty_word_labels"],
+                "segments_without_word_rows": word_stats["segments_without_word_rows"],
                 "transcript_disagreement_rows": disagreement_count,
                 "transcript_file_error": transcript_error,
                 "transcript_file_empty": transcript_empty,
