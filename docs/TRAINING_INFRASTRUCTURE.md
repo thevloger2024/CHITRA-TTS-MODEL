@@ -203,3 +203,14 @@ Coqui TTS 0.22.0 requires Python 3.10 or 3.11. A separate .venv-vits is not inst
 Main CI run #153 installed the editable package without runtime dependencies, compiled source and scripts, and passed 191 tests on Python 3.10 and 191 on Python 3.12. It does not install the Coqui/PyTorch model runtime or prove a checkpoint/training run.
 
 The gated Rasa baseline has not been imported/trained. The ASSET-007 R5 pilot remains one session with 34.29 seconds of VAD speech; its 101 word time values are estimated/not-for-training. Permission is user-attested only.
+
+ 
+## Current owner-PC and CI status — 2026-12-26
+ 
+Recorded preflight: Windows 11; Python 3.12.10 tools venv; Intel CPU with 12 logical cores; 31.59 GiB RAM; 15.79 GiB available RAM; 169.99 GiB free storage; no NVIDIA GPU/nvidia-smi; no PyTorch/CUDA in the tools venv.
+ 
+Coqui TTS 0.22.0 requires Python 3.10/3.11. A separate .venv-vits is not install-tested on native Windows. CPU training is unbenchmarked; do not install CUDA without compatible NVIDIA hardware/driver.
+ 
+Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and 191 on Python 3.12. This does not install Coqui/PyTorch model runtime, import gated data, train a checkpoint or generate speech.
+ 
+The Rasa baseline has not been imported or trained. ASSET-007's R5 pilot is one session/34.29 seconds; its 101 word times are estimates/not-for-training and permission is user-attested only.

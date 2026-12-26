@@ -201,3 +201,13 @@
 - prototype/python/tests/test_ethiodeploy_status_service.py — local HTTP/security contract tests.
 - docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md — no-synthesis deployment boundary.
 - Latest CI run #153: editable install, compile and 191/191 tests on Python 3.10 and Python 3.12.
+
+ 
+## Current main additions — 2026-12-26
+ 
+- deployment/ethiodeploy/README.md and status_service.py — status/health only; no text/audio or TTS.
+- prototype/python/chitra_tts/local_io.py — exact transcript input and exclusive local WAV creation.
+- prototype/python/chitra_tts/training_text.py — spoken-Hindi training transcript normalization.
+- prototype/python/tests/test_ethiodeploy_status_service.py — local HTTP/security contract tests.
+- docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md — status-only deployment decision.
+- Latest source CI run #153: editable package install, compile and 191 tests on Python 3.10 and Python 3.12.

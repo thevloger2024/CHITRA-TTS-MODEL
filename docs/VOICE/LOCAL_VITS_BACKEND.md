@@ -98,3 +98,10 @@ The Rasa importer now calls `normalize_hindi_training_text()` before creating me
 Main CI run #153 passed editable package installation, compile and 191/191 tests on Python 3.10 and 191/191 on Python 3.12. Backend tests use fake synthesizers and synthetic model-pack data; no real Coqui weights or ASSET-007 checkpoint were loaded. The adapter is source-complete for its declared controls but no target pack is available. Coqui VITS does not stream and rejects streaming requests. No genuine CHITRA Hindi WAV or speaker-similarity result exists.
 
 Do not confuse adapter software or a checksum manifest with a trained model. ASSET-007 permission metadata is a local attestation gate, not independent rights/identity verification.
+
+ 
+## Current verification boundary — 2026-12-26
+ 
+Main CI run #153 passed editable package installation, compilation and 191 tests on Python 3.10 and 191 on Python 3.12. Backend tests use fake synthesizers and synthetic model-pack data; no real Coqui weights or ASSET-007 checkpoint were loaded. The adapter is software only, no target pack is available, and Coqui VITS rejects streaming requests. No genuine CHITRA Hindi WAV or speaker-similarity result exists.
+ 
+The permission JSON is a local owner-attestation gate, not independent proof of consent, identity or legal rights. A SHA-256 reference to private evidence does not replace source review.
