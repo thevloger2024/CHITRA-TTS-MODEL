@@ -10,7 +10,13 @@ import random
 import sys
 from pathlib import Path
 
-from chitra_tts.training_compat import require_cpu_smoke_settings, require_tts_022_python
+from chitra_tts.training_compat import (
+    CPU_SMOKE_MAX_EVAL_SAMPLES,
+    CPU_SMOKE_MAX_TRAIN_SAMPLES,
+    limit_cpu_smoke_samples,
+    require_cpu_smoke_settings,
+    require_tts_022_python,
+)
 from chitra_tts.local_io import write_file_exclusively
 from chitra_tts.rasa_dataset import (
     RasaDatasetValidationError,
@@ -400,6 +406,21 @@ def main() -> int:
     train_samples, eval_samples = load_tts_samples(data_config, eval_split=True)
     if not train_samples or not eval_samples:
         raise SystemExit("Coqui could not load train and validation samples.")
+
+    cuda_available = torch.cuda.is_available()
+    train_samples, eval_samples = limit_cpu_smoke_samples(
+        train_samples,
+        eval_samples,
+        cuda_available=cuda_available,
+    )
+    if not train_samples or not eval_samples:
+        raise SystemExit("The selected training/validation smoke samples are empty.")
+    if not cuda_available:
+        print(
+            "CPU smoke sample cap applied:",
+            f"train={len(train_samples)}/{CPU_SMOKE_MAX_TRAIN_SAMPLES},",
+            f"validation={len(eval_samples)}/{CPU_SMOKE_MAX_EVAL_SAMPLES}",
+        )
 
     # New runs start from random initialization; resumed runs restore the
     # exact existing Trainer output directory via TrainerArgs.continue_path.
