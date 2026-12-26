@@ -1,6 +1,6 @@
 # CHITRA Python Contracts and Local Utilities
 
-The Python package currently contains model-independent contracts and reusable local utilities. **There is no active synthesis backend or model candidate.** The former IndicF5 implementation and its model-specific setup/download/Windows GUI workflows were removed by owner decision DEC-011.
+The Python package contains model-independent Hindi text/runtime contracts, reusable local utilities, and an optional Hindi-female VITS-from-random-initialization training recipe. **There is still no trained checkpoint, active synthesis backend, or working speech-generation runtime.** The VITS recipe is a training path, not an inference backend. IndicF5 remains retired by DEC-011.
 
 ## Contents
 - `chitra_tts/contracts.py`: dependency-free request, audio, status and backend protocol types.
@@ -11,6 +11,8 @@ The Python package currently contains model-independent contracts and reusable l
 - `chitra_tts/evaluation.py`: generic Hindi corpus runner that accepts an injected VoiceKit-compatible backend. Current tests use fake backends only.
 - `reference_audio.py`: local source/crop fingerprinting and reference-audio preparation helpers.
 - `scripts/prepare_reference_audio.ps1`: optional FFmpeg local conversion helper.
+- `scripts/import_rasa_hindi_female.py`: gated, pinned local import of the approved Hindi-female neutral Rasa baseline corpus.
+- `scripts/train_hindi_female_vits.py`: VITS from-random-initialization training entrypoint; it requires the dedicated training environment and a complete approved dataset.
 - `evaluation/hindi_baseline_corpus.json`: text-only 12-case Hindi evaluation inputs.
 
 ## Tests
@@ -95,3 +97,8 @@ Rasa's studio speaker is not ASSET-007. A later ASSET-007 adaptation requires su
 A provider must be injected; the module does not choose or download a model. Before use, the existing ASSET-007/offline/rights checks and a local runtime attestation are required. The provider adapter must pin its model revision and actually verify its local artifact files before reporting the manifest SHA-256 as verified. No network-dependent runtime is accepted. Streaming is opt-in and does not fall back to complete generation after a stream failure.
 
 This is an orchestration interface, **not an active TTS backend**. Test doubles in `tests/test_inference_engine.py` do not generate speech. No real local model, generated WAV, streaming provider or latency result is currently available; M2 model approval and M3 real inference remain BLOCKED.
+
+
+## VITS training environment
+
+The VITS recipe is pinned to Coqui TTS 0.22.0 and must run in a separate Python 3.10 or 3.11 environment. The existing Python 3.12 `.venv-training` is for contracts and preparation utilities; it is not the VITS environment. See `training/README.md` for the CPU/CUDA distinction, gated dataset import and training gates. CPU training is unbenchmarked and requires the trainer's explicit `--allow-cpu` flag. No real training or speech synthesis has been run.
