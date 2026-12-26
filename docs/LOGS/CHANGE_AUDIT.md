@@ -635,3 +635,17 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Read-back checks confirmed the CHI-079 requirement row, tokenizer links and 130-file tree.
 - No source-code, private voice-data, dataset, checkpoint, model-weight or credential path was changed.
 - The PR was documentation-only. The Python workflow is path-filtered to `prototype/python/**` and its workflow file, so no new CI run was triggered for PR #67.
+
+
+## 2026-12-26 — PR #72 negative high-precision INR sign fix
+
+### Changed
+- Corrected high-precision negative INR expansion to apply the negative marker exactly once.
+- Added regression coverage for `₹-1.234` and `₹-0.005`, retaining each fractional digit.
+
+### Verification
+- PR #72 source commit: `ca053d68c04f5350e50682a48bc580c22329679c`; main merge commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- Main CI run #163: editable install and compile PASS; 216/216 tests PASS on Python 3.10 and 216/216 on Python 3.12.
+
+### Evidence boundary
+- Text normalization only. No VITS training, checkpoint, model load or genuine CHITRA WAV was performed.
