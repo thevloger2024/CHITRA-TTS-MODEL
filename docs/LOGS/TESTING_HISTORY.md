@@ -548,3 +548,11 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.12: editable package install PASS, compile PASS, 224/224 dependency-free tests PASS.
 - The eight R5 preflight tests use generated synthetic ZIP fixtures. They do not include or open the private R5 archive; the actual archive audit is a separate local Library inspection.
 - No Coqui runtime, trained checkpoint, VITS training or speech generation was performed.
+
+
+## 2026-12-26 — CHI-082 hardened preflight regression suite
+- Added synthetic archive cases for readiness status `BLOCKED`, non-assigned splits, unrecognized consent, empty word labels, missing per-segment word rows, missing transcript/review file, malformed duration, case-insensitive duplicates, directory symlink/traversal, private path/consent-label redaction and no-training-authorization.
+- Baseline PR #77 run #166 passed 224 tests on Python 3.10 and Python 3.12; main PR #83 run #174 passed 241 tests on both versions.
+- This follow-up's own CI is pending; no test pass is claimed until its workflow completes.
+- Synthetic tests do not include private R5 files or train a model. The hardened source has not yet been rerun on the actual private archive.
+
