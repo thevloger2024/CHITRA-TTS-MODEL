@@ -255,7 +255,7 @@ class PhonemeGenerator:
         if not isinstance(entries, dict) or not entries:
             raise ValueError("गैर-खाली हिन्दी उच्चारण शब्दकोश आवश्यक है।")
         for word, ipa in entries.items():
-            if not isinstance(word, str) or not word.strip() or not _WORDS.fullmatch(word.strip()):
+            if not isinstance(word, str) or not word.strip() or not re.fullmatch(r"[\\u0900-\\u097f]+", word.strip()):
                 raise ValueError("शब्दकोश में केवल देवनागरी हिन्दी शब्द रखें।")
             if not isinstance(ipa, str) or not ipa.strip():
                 raise ValueError("हर हिन्दी शब्द के लिए IPA मान आवश्यक है।")
