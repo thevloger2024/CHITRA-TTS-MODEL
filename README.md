@@ -70,3 +70,7 @@ The current prosody module plans pause, intonation, emotion, rate, pitch, loudne
 - Liquid Glass only.
 - Local/offline model and audio path; no hosted speech runtime, Gemini runtime dependency, telemetry or online fallback.
 - Android follows desktop model/training and inference acceptance; no app is claimed today.
+
+## Local ASSET-007 VITS backend (software only)
+
+A local Coqui TTS 0.22.0 VITS adapter is available behind CHITRA's inference engine. It accepts only a checksum-verified, Devanagari Hindi hi-IN model pack explicitly attested for ASSET-007. It never downloads a model or calls hosted inference. The adapter is not a trained checkpoint: real speech generation remains blocked until the owner provides the permitted ASSET-007 model and a compatible local runtime. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).

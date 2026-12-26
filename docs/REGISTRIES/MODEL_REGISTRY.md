@@ -57,3 +57,14 @@ The new `InferenceEngine` is model-neutral orchestration code only. It is **not*
 Reviewed inference source revision: `MayaResearch/maya2-native` main at `c6b376868e268551d065c4206193e96257bef4a1`. Checkpoint release is listed as 1.0; its immutable Hugging Face revision and per-file hashes are not yet recorded. The model card declares Apache-2.0 for weights/code and lists Qwen3 (Apache-2.0), Mimi (CC-BY-4.0) and SpeechBrain ECAPA (Apache-2.0); full dependency/license and training-data provenance review remains open.
 
 The external candidate screen does not change the active synthesis runtime (**None**), the owner-approved in-house Hindi-only VITS training direction, DEC-015's prohibition on importing third-party checkpoints, or CHITRA's Hindi-only input/voice contract. See [Maya 2 Native evaluation](../RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md) and DEC-018. No acquisition or inference may begin before a separate written adoption decision.
+
+## Local inference adapter status — DEC-020
+
+| Component | State | Boundary |
+|---|---|---|
+| Coqui VITS adapter | Implemented as optional local provider | Hindi hi-IN, Devanagari character-input, ASSET-007 only |
+| Local permission + SHA-256 artifact gates | Implemented; fake-pack contract tests | Owner evidence must still be supplied and reviewed |
+| ASSET-007 checkpoint | Not supplied | No active real synthesis model |
+| Real speech generation / naturalness / speaker similarity | Blocked / not tested | Requires a permitted local checkpoint and real-audio review |
+
+The gated Rasa female-neutral baseline remains a separate speaker and must never be presented as ASSET-007.

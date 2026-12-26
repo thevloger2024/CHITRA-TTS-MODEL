@@ -356,3 +356,30 @@ The owner's Windows Python 3.12 setup reported that its configured package sourc
 - No HF_TOKEN was requested, read, saved or printed.
 - No gated Rasa audio was downloaded. No local training, checkpoint generation, ASSET-007 adaptation, real inference or Android integration was run.
 - No MARK 38 VAANI or MARK 37 JARVIS files were modified.
+
+
+## 2026-12-26 — Deterministic test cleanup and training compatibility guard
+
+### Before
+- Inference test-double instances relied on implicit TemporaryDirectory finalizers; the owner's unittest run emitted ResourceWarning messages even though assertions passed.
+- The VITS trainer depended on Coqui TTS 0.22.0 but did not stop early on Python 3.12. The owner uses a Python 3.12 contract/tools venv, distinct from the pinned trainer's supported interpreter range.
+- Active docs mixed earlier model-selection and multilingual states with the current Hindi-only/VITS training recipe.
+
+### Changed
+- Registered deterministic cleanup for fake-backend temp artifacts and added explicit-close/garbage-collection regression tests.
+- Added `chitra_tts.training_compat` and trainer startup check for Python 3.10/3.11, plus interpreter compatibility tests.
+- Corrected Python/training setup instructions, current owner-PC status, milestone roadmap and master-plan status. Added DEC-020 to reconcile current scope and explain legacy duplicate decision labels without rewriting history.
+
+### Not done / gates retained
+- No change to main has been made by this branch. The branch is based on the latest main that includes Rasa dataset integrity validation; pull request CI is pending.
+- No CUDA device/driver was added; no PyTorch was installed into the user's existing venv. CPU training is unbenchmarked.
+- No Rasa import, ASSET-007 adaptation, training run, checkpoint, inference backend, Android build or speech synthesis was performed.
+- MARK 38 VAANI S2S files/data/weights/configs were not touched.
+
+## 2026-12-26 — Local VITS adapter audit
+
+- Adapter accepts only a local ASSET-007 hi-IN Devanagari character-input VITS pack.
+- Local configuration, permission declaration, and model artifact manifest are required before model load; artifact checksums are verified before the runtime factory is invoked.
+- No model download, network inference, fallback voice or Rasa/ASSET-007 identity substitution is implemented.
+- Tests use a fake synthesizer and generated test-only checkpoint bytes. The Coqui runtime, a trained model, audio naturalness and speaker similarity have not been verified.
+- Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.
