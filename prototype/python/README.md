@@ -32,6 +32,18 @@ The tests use fake backends and temporary placeholder assets. They verify contra
 
 The actual model download and first inference have not been completed by this repository bootstrap. Keep reference audio, exact transcript, credentials and output WAV private. Never commit them.
 
+## Basic Windows test GUI
+
+A minimal GUI is available for the first owner listening test:
+
+1. Run `scripts/setup_indicf5_windows.ps1` and then `scripts/download_indicf5_model.ps1` once.
+2. Keep the source recording and exact transcript inside the private local `private_voice/` folder (never in Git). Prepare a short 3–14 second mono 24 kHz WAV reference clip; a helper exists at `reference_audio.py`.
+3. From this directory, run `scripts/run_chitra_tts_tester.ps1`.
+4. Listen to the prepared prompt, enter the **exact words spoken in that prompt**, enter new Devanagari Hindi text, confirm permitted use/model terms, then press Generate.
+5. The generated WAV is saved to `output/CHITRA-ASSET-007-basic-test.wav`.
+
+The GUI uses the existing `IndicF5Backend` and `VoiceKit`; it does not substitute another voice. The first setup needs a one-time model download. The GUI has not yet completed an actual synthesis run; a successful file write and a good ASSET-007 voice match remain unverified.
+
 ## Offline verification
 After model installation, disable networking and run the inference path. The model must load from local storage only. Record the network-denial method, model hash, environment, command, output metadata and result in the testing history. A model download is not a hosted TTS API call; synthesis itself must make no network request.
 
