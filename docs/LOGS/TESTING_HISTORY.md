@@ -120,3 +120,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - No Android source/build/test was run during the architecture and prompt documentation update.
 - No APK, ONNX/LiteRT/ExecuTorch export, model pack or device inference result was generated.
 - Android acceptance remains NOT TESTED; M7-A through M7-F must be evidenced separately.
+
+
+## 2026-12-26 — MARK 39 identity-documentation correction
+- Documentation read-back from the task branch: pending final branch verification.
+- Python compile/unit tests: NOT RUN (no Python source changed).
+- Android build/device checks: NOT RUN (no Android source or APK changed).
+- IndicF5 model inference / ASSET-007 listening review / offline inference: NOT RUN; this task changes numbering documentation only.
+- GitHub Actions: pending PR checks; no CI pass is inferred from prior runs.
