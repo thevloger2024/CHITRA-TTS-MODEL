@@ -11,6 +11,7 @@ An independent, local-first text-to-speech research and model-engineering projec
 - CHITRA has **no active TTS model candidate or synthesis backend**.
 - The former AI4Bharat IndicF5 prototype/backend, model downloader, model-integrity loader, Windows synthesis GUI and candidate-specific setup flow have been removed from the active project at the owner's request.
 - No replacement model has been selected. Do not automatically substitute another model, voice, operating-system TTS service or hosted API.
+- A candidate-neutral training host preflight and optional training-tools profile are documented; PyTorch/CUDA selection and actual training remain blocked pending model and dataset approval.
 - The project retains dependency-free TTS contracts and the fail-closed `VoiceKit`, a frozen 12-case Hindi text corpus, local reference-audio preparation, WAV diagnostics and a generic evaluation runner. The evaluation runner has only been exercised with fake test backends; it is not a real synthesizer.
 - No CHITRA model has been trained or fine-tuned. No real CHITRA/ASSET-007 synthesis, speaker-similarity result, Android inference or release is verified.
 - The prior IndicF5 reassessment and imported JARVIS research are retained as **historical research/provenance only**. They are not current implementation instructions or model approval.
@@ -30,6 +31,7 @@ An independent, local-first text-to-speech research and model-engineering projec
 
 ## Start here
 
+- [Training infrastructure](docs/TRAINING_INFRASTRUCTURE.md) — read-only host preflight and candidate-neutral training environment preparation
 - [Project rules](PROJECT_RULES.md)
 - [Agent instructions](AGENTS.md)
 - [Project plan](docs/MASTER_PLAN.md)

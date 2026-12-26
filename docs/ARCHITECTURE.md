@@ -194,3 +194,11 @@ Primary first device: POCO M6 5G. Record actual Android version, available RAM/s
 ## Language frontend foundation (2026-12-26)
 
 A reusable, dependency-free language frontend now sits before the provider boundary as an optional preparation component. It returns normalized text and IPA metadata separately. It must not rewrite the TTS request automatically or pass IPA to a future model unless that model explicitly documents and passes tests for phoneme input. The current frontend implements basic Hindi/English normalization, script-based mixed-token routing and partial G2P; see LANGUAGE_FRONTEND.md for exact support and limitations. No TTS backend is currently approved, so synthesis remains unavailable.
+
+## Training infrastructure boundary
+
+Training preparation is separate from the inference/provider contract. The read-only host probe in prototype/python/chitra_tts/training_preflight.py inventories Python, CPU, RAM, selected-workspace storage, NVIDIA visibility and PyTorch/CUDA visibility. It never installs packages, downloads weights, reads private voice files or starts a training job.
+
+The optional prototype/python/requirements-training-tools.txt file contains candidate-neutral audio/data utilities only. It is not part of the dependency-free base package. PyTorch, TorchAudio and any model-specific library remain unpinned until a new local model/runtime is separately approved. Never add a hosted TTS client, model-hub downloader, cloud dataset client or telemetry as a shortcut.
+
+A passing preflight is host evidence only. It does not satisfy model selection, speaker permission, dataset provenance, model/code/data licence review, held-out evaluation or owner release approval. Custom training remains blocked until those gates are recorded.

@@ -85,3 +85,9 @@ State: IMPLEMENTED in source; automated CI verification pending. This is a parti
 ## M5 frontend CI verification — 2026-12-26
 
 The first language frontend source batch passed GitHub Actions run #28: compile checks plus 54 unit tests on each of Python 3.10 and 3.12. This confirms the current dependency-free frontend and existing contract tests. M5 remains PARTIAL: full Hindi G2P, reviewed English pronunciation coverage, Romanized Hindi, additional locale packs and native-speaker evaluation are not complete. The repository still has no approved TTS backend, so no speech inference is claimed.
+
+## M1-T — Training host and environment preparation (2026-12-26)
+
+A read-only host preflight and an isolated, candidate-neutral training-tools profile have been added. They report Python, CPU, RAM, storage, NVIDIA GPU, PyTorch and CUDA visibility without downloading or executing a model. The dependency-free base contract package remains unchanged.
+
+State: host inventory utility IMPLEMENTED; parser tests added; training environment not verified on the owner's computer. PyTorch/CUDA version selection, model-specific dependencies, training code and any training run remain BLOCKED until a new model/runtime and permission-cleared dataset receive separate approval. See TRAINING_INFRASTRUCTURE.md. This milestone does not change M2 or activate a model.

@@ -56,3 +56,10 @@
 - LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
 - ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
 - ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests
+
+## Training infrastructure
+
+- TRAINING_INFRASTRUCTURE.md — interim CPU/RAM/GPU/storage targets, isolated Python environment, PyTorch/CUDA selection and training gates
+- ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory
+- ../prototype/python/requirements-training-tools.txt — optional candidate-neutral audio/data utilities, separate from base dependencies
+- ../prototype/python/tests/test_training_preflight.py — parser tests for memory and NVIDIA inventory

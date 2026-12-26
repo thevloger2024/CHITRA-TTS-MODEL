@@ -38,3 +38,15 @@ Do not add all candidate Android runtimes by default. Select one only after a fu
 | CHITRA language frontend | prototype/python/chitra_tts/language | Hindi Devanagari starter G2P, explicit English IPA lexicon, custom local lexicon registration | IMPLEMENTED as partial M5; native-language review and broader coverage pending |
 
 No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.
+
+## Candidate-neutral training preparation — 2026-12-26
+
+| Component | Constraint / purpose | Approval state |
+|---|---|---|
+| prototype/python/requirements-training-tools.txt | Optional NumPy, SciPy, SoundFile, librosa, PyYAML, TensorBoard, tqdm and psutil utilities in a separate virtual environment | PREPARATION PROFILE ONLY; not installed into the base package |
+| PyTorch | Tensor/autograd and model training | NOT PINNED; select a compatible build only after model approval and hardware inspection |
+| TorchAudio | Optional audio operations if required by the selected backend | NOT PINNED; choose the matching supported release/build with PyTorch |
+| CUDA runtime / NVIDIA driver | GPU compute path | NOT VERIFIED on owner host; choose through the official PyTorch platform selector after GPU/driver inventory |
+| training_preflight.py | Read-only host/GPU/CUDA inventory | IMPLEMENTED; parser tests added, CI pending |
+
+Keep the main CHITRA prototype dependency-free. The optional profile contains no model downloader, Transformers stack, hosted inference client, cloud dataset SDK or runtime model fetcher. Freeze exact versions only when the approved model's dependency closure is known.

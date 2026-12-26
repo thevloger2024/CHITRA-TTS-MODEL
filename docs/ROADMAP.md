@@ -32,3 +32,9 @@ M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now co
 ## 2026-12-26 — Language frontend CI result
 
 The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Actions run #28 passed compileall and 54/54 tests on Python 3.10 and 3.12. M5 remains PARTIAL IMPLEMENTATION because complete G2P, broader lexicons, Romanized Hindi, additional languages and native-speaker review have not passed their acceptance gates.
+
+## 2026-12-26 — Training infrastructure preparation
+
+M1-T is IMPLEMENTED at the host-diagnostics/scaffolding level: a read-only Python host preflight, parser tests and an optional candidate-neutral audio/data tools profile are present. The profile does not install PyTorch or select CUDA. Local host verification and CI are still pending at this log point.
+
+M2 remains BLOCKED: no model/runtime is approved. M8 custom training remains NOT STARTED until a candidate, speaker/data permissions, dataset split, exact dependency lock and resource feasibility are approved. A preflight pass cannot move either gate automatically.
