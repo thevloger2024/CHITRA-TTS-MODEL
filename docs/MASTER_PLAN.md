@@ -1,4 +1,4 @@
-# MARK 38 — CHITRA TTS MODEL Master Plan
+# MARK 39 — CHITRA TTS MODEL Master Plan
 
 Snapshot: 2026-12-26  
 Status: research, prototype and Windows test harness foundation; no new model trained
