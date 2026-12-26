@@ -18,13 +18,12 @@ try:
 except ImportError as exc:
     raise SystemExit("Install training/requirements-data.txt first.") from exc
 
-from chitra_tts.language.hindi_inventory import HINDI_TRAINING_CHARACTERS, normalize_hindi_text
+from chitra_tts.training_text import normalize_hindi_training_text
 
 DATASET = "ai4bharat/Rasa"
 CONFIG = "Hindi"
 REVISION = "632f55c7ac590219d41cd7adffce5b440e4604f5"
 SAMPLE_RATE = 22050
-ALLOWED = set(HINDI_TRAINING_CHARACTERS)
 
 def normal(value: object) -> str:
     return str(value or "").strip().casefold()
@@ -35,15 +34,8 @@ def filtered(row: dict) -> bool:
             and normal(row.get("style")) in {"neutral", "normal", "plain"})
 
 def clean_text(value: object) -> str:
-    text = normalize_hindi_text(str(value or "")).replace(chr(13), " ").replace(chr(10), " ").strip()
-    if not text or "|" in text or not any(0x0900 <= ord(c) <= 0x097F for c in text):
-        raise ValueError("empty/invalid Hindi transcript")
-    if any(("A" <= c <= "Z") or ("a" <= c <= "z") for c in text):
-        raise ValueError("Latin/English letters are outside the Hindi-only training scope")
-    missing = sorted({c for c in text if c not in ALLOWED})
-    if missing:
-        raise ValueError("unsupported graphemes: " + " ".join(repr(c) for c in missing))
-    return text
+    """Normalize numbers and punctuation to spoken Hindi before writing metadata."""
+    return normalize_hindi_training_text(value)
 
 def mono_float(array) -> np.ndarray:
     x = np.asarray(array, dtype=np.float32)
@@ -86,12 +78,15 @@ def main() -> int:
     rejected, counts = Counter(), Counter()
     limit = args.max_samples or None
     manifest_path = args.output_dir / "manifest.jsonl"
+    seen_sample_ids: set[str] = set()
+    seen_source_audio: set[tuple[str, str]] = set()
 
     def import_split(source_split: str, target_split: str, manifest) -> None:
         for index, row in enumerate(stream(source_split, token)):
             if not filtered(row):
                 rejected["gender_language_or_style"] += 1
                 continue
+            wav_path: Path | None = None
             try:
                 text = clean_text(row.get("text"))
                 audio = row.get("audio")
@@ -106,16 +101,23 @@ def main() -> int:
                 if len(samples) < int(SAMPLE_RATE * 0.35):
                     raise ValueError("clip shorter than 350ms")
                 source_name = str(row.get("filename") or row.get("wav_path") or index)
+                source_key = (source_split, source_name)
                 uid = hashlib.sha256((source_name + chr(0) + text).encode("utf-8")).hexdigest()[:20]
                 sample_id = "rasa_hi_f_" + uid
+                if source_key in seen_source_audio:
+                    rejected["duplicate_source_audio"] += 1
+                    continue
+                if sample_id in seen_sample_ids:
+                    rejected["duplicate_sample_id"] += 1
+                    continue
                 wav_path = wav_dir / (sample_id + ".wav")
+                if wav_path.exists():
+                    raise ValueError("output audio path already exists")
                 sf.write(wav_path, samples, SAMPLE_RATE, subtype="PCM_16")
                 sha = hashlib.sha256(wav_path.read_bytes()).hexdigest()
                 final_split = target_split
                 if source_split == "train":
                     final_split = "validation" if int(uid[:4], 16) % 20 == 0 else "train"
-                rows[final_split].append((sample_id, text))
-                counts[final_split] += 1
                 manifest.write(json.dumps({
                     "id": sample_id, "text": text, "audio_path": "wavs/" + wav_path.name,
                     "audio_sha256": sha, "split": final_split, "source_split": source_split,
@@ -123,7 +125,16 @@ def main() -> int:
                     "language": "Hindi", "style": "neutral", "sample_rate": SAMPLE_RATE,
                     "dataset": DATASET, "revision": REVISION, "license": "CC-BY-4.0",
                 }, ensure_ascii=False) + chr(10))
+                rows[final_split].append((sample_id, text))
+                counts[final_split] += 1
+                seen_sample_ids.add(sample_id)
+                seen_source_audio.add(source_key)
             except (ValueError, TypeError, OSError) as exc:
+                if wav_path is not None:
+                    try:
+                        wav_path.unlink(missing_ok=True)
+                    except OSError:
+                        pass
                 rejected[str(exc)] += 1
                 continue
             if limit and sum(counts.values()) >= limit:
