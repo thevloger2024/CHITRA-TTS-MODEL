@@ -89,8 +89,10 @@ The strict command must return exit code 2 when PyTorch cannot see CUDA. A GPU l
 |---|---|---|
 | PyTorch | Tensor/autograd/model training and inference | Not installed/pinned by this change; candidate-specific selection required |
 | TorchAudio | Audio transforms/datasets only where the selected backend requires it | Not installed/pinned by this change; must match the chosen PyTorch release |
-| NumPy | Numeric arrays and local signal data | Minimal training-tools profile |\n| SciPy | Scientific/signal-processing utilities | Optional training-audio profile |
-| SoundFile | Local audio read/write | Minimal training-tools profile |\n| librosa | Higher-level audio feature preparation | Optional training-audio profile |
+| NumPy | Numeric arrays and local signal data | Minimal training-tools profile |
+| SciPy | Scientific/signal-processing utilities | Optional training-audio profile |
+| SoundFile | Local audio read/write | Minimal training-tools profile |
+| librosa | Higher-level audio feature preparation | Optional training-audio profile |
 | PyYAML | Human-readable experiment configuration | Minimal training-tools profile |
 | TensorBoard | Local training metrics and experiment curves | Optional training-monitoring profile |
 | tqdm | Progress reporting | Minimal training-tools profile |
