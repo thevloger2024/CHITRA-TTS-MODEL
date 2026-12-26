@@ -5,7 +5,7 @@
 **Product contract:** Hindi (hi-IN), Devanagari input only, local/offline inference only.  
 **Latest source CI:** [run #160](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51978455567) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf` — editable package installation and compile PASS; Python 3.10: **214/214 PASS**; Python 3.12: **214/214 PASS**.
 **Latest merged text improvement:** PR #63 — INR rupees/paise, leading-zero identifiers, zero-padded date/time normalization; text-only improvement, not an acoustic model milestone.
-**Current main:** docs-only commit `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` follows the source commit above.
+**Main baseline audited:** docs-only commit `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` followed the source commit above; this update is documentation-only.
 
 Earlier CI runs #119, #123, #147 and #158 are historical milestones.
 
