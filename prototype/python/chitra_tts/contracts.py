@@ -2,13 +2,11 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
 
-from .prosody import ProsodySettings
 from typing import Protocol, runtime_checkable
 
 from .prosody import ProsodySettings
 
 DEFAULT_VOICE_ASSET_ID = "ASSET-007"
-SUPPORTED_LANGUAGES = frozenset({"auto", "hi-IN"})
 SUPPORTED_LANGUAGES = frozenset({"hi-IN"})
 
 

@@ -34,16 +34,15 @@ _SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 
 def _safe_relative_path(value: object, field_name: str) -> PurePosixPath:
+    """Accept only safe POSIX relative paths inside the model pack."""
     if not isinstance(value, str) or not value or "\\" in value:
-        raise VoiceUnavailableError(f"{field_name} must be a safe relative path.")
         raise VoiceUnavailableError(f"{field_name} must be a safe POSIX relative path.")
-    if value.startswith("/") or any(part in ("", ".", "..") for part in value.split("/")):
+    parts = value.split("/")
+    if value.startswith("/") or any(part in ("", ".", "..") for part in parts):
         raise VoiceUnavailableError(f"{field_name} contains an unsafe path.")
     path = PurePosixPath(value)
-    if path.is_absolute():
+    if path.is_absolute() or (path.parts and ":" in path.parts[0]):
         raise VoiceUnavailableError(f"{field_name} contains an unsafe path.")
-    if path.parts and ":" in path.parts[0]:
-        raise VoiceUnavailableError(f"{field_name} cannot contain a drive-qualified path.")
     return path
 
 
@@ -122,6 +121,8 @@ class CoquiVitsBackend:
                 manifest = verify_artifact_manifest(self.model_dir, MANIFEST_FILE)
             except (ArtifactManifestError, OSError) as exc:
                 raise VoiceUnavailableError(f"Local VITS files failed checksum verification: {exc}") from exc
+            if manifest.model_id != metadata["model_id"] or manifest.revision != metadata["revision"]:
+                raise VoiceUnavailableError("Model manifest identity/revision does not match model metadata.")
 
             required = {
                 MODEL_METADATA_FILE, PERMISSION_FILE,
