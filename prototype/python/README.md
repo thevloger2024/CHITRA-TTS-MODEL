@@ -52,3 +52,17 @@ Run its regression suite with the existing command:
     PYTHONPATH=. python -m unittest discover -s tests -v
 
 The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
+
+## Training host preflight
+
+Run the read-only host inventory from this directory:
+
+~~~powershell
+python -m chitra_tts.training_preflight --workspace .
+python -m chitra_tts.training_preflight --workspace . --json
+python -m chitra_tts.training_preflight --workspace . --require-cuda
+~~~
+
+The probe reports Python, CPU, RAM, workspace free storage, NVIDIA driver/GPU visibility and the installed PyTorch/CUDA status. It does not install anything, download a model, inspect private voice files or start training. A failed CUDA check is expected on a CPU-only host and is not evidence that model training is ready.
+
+Optional candidate-neutral audio/data tooling lives in requirements-training-tools.txt and should be installed only into a separate virtual environment. PyTorch, TorchAudio and CUDA wheels must be selected after a future model/runtime decision and a hardware/driver check. See ../../docs/TRAINING_INFRASTRUCTURE.md. The base pyproject remains dependency-free.

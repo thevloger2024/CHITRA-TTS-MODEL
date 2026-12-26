@@ -41,3 +41,7 @@ Do not replace IndicF5 with Indic-Speak, Piper, Android system TTS, a hosted pro
 ## DEC-013 — Keep v1 language frontend dependency-free and model-agnostic (2026-12-26)
 
 Implement text normalization and pronunciation metadata as an optional local Python component, with no hosted service, runtime download or mandatory third-party package. Return normalized grapheme text separately from IPA. Do not feed phones into a future model until its accepted input contract is explicitly verified. Use conservative script routing; use a limited reviewed English lexicon and report unknown words rather than guessing. Do not label Romanized Hindi or any additional language as supported until a locale-specific implementation and tests exist. APPROVED as the incremental M5 foundation.
+
+## DEC-014 — Candidate-neutral training infrastructure only (2026-12-26)
+
+Prepare an isolated, read-only host inventory and optional generic audio/data utility profile without selecting a model or installing model/runtime dependencies. Do not pin PyTorch, TorchAudio or CUDA, download weights, add model-specific training code, or begin a training run until a replacement local model/runtime receives a separate written owner-approved decision and speaker/data permissions, provenance, licence and resource checks pass. A successful host preflight is not a model, dataset, training or release approval. APPROVED as infrastructure preparation only.

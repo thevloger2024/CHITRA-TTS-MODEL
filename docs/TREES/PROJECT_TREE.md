@@ -81,3 +81,12 @@ The Hindi corpus is text-only. The remaining evaluation runner accepts an inject
     docs/LANGUAGE_FRONTEND.md
 
 This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
+
+## Training infrastructure additions (2026-12-26)
+
+    docs/TRAINING_INFRASTRUCTURE.md
+    prototype/python/requirements-training-tools.txt
+    prototype/python/chitra_tts/training_preflight.py
+    prototype/python/tests/test_training_preflight.py
+
+These additions provide read-only host inventory and optional generic tools only. No model, training data, checkpoint, active provider or CUDA wheel is added.

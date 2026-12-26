@@ -94,3 +94,11 @@
 - Added unit tests and a language frontend guide.
 - No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
 - Implementation is partial; CI and native-language quality review are required before stronger support claims.
+
+## 2026-12-26 — Training infrastructure preparation
+
+- Added a read-only host preflight for Python, CPU, RAM, workspace storage, NVIDIA GPU, PyTorch and CUDA visibility.
+- Added parser-only unit tests for Linux memory and nvidia-smi inventory parsing.
+- Added an isolated optional training-tools requirements profile without changing the base package dependencies.
+- Documented interim hardware planning targets, official PyTorch/CUDA selection, local privacy controls and blocked training gates.
+- No model, training loop, dataset, weight, PyTorch wheel, CUDA runtime or hosted service was added.

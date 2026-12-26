@@ -215,3 +215,11 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - IPA is diagnostic metadata only and is not passed to any model.
 - No hosted API, runtime network call, third-party package, model weight, private recording or transcript was added.
 - This is PARTIAL IMPLEMENTATION pending CI and language-quality review, not VERIFIED multilingual speech synthesis.
+
+## 2026-12-26 — Training infrastructure preparation
+
+Scope: MARK 39 CHITRA repository only, feature branch feat/training-infrastructure-preflight-20261226.
+
+Added the read-only training host inventory, its parser tests, a separate candidate-neutral requirements profile and training infrastructure documentation. Updated architecture, master plan, requirement/decision/dependency registries, roadmap, documentation index, repository tree, README and append-only history.
+
+Boundary review: no MARK 38 VAANI source or data touched; no active model selected; no training/inference started; no private audio, transcript, embeddings, weights, credentials or generated samples added; no hosted TTS or model-download service introduced. PyTorch/CUDA and actual owner-host capability remain unverified.

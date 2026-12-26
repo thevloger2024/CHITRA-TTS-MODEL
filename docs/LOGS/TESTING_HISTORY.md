@@ -180,3 +180,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compileall PASS; unittest PASS, 54 tests.
 - Both jobs and the complete workflow concluded SUCCESS. The 14 new language frontend tests passed on both versions.
 - This verifies Python source/contracts and deterministic frontend unit cases only. It does not establish native-speaker pronunciation quality, complete multilingual coverage, model compatibility, TTS inference, speaker similarity or Android support.
+
+## 2026-12-26 — Training host preflight addition
+
+- Added parser tests for Linux /proc/meminfo conversion, missing/malformed memory fields and valid/invalid nvidia-smi CSV rows.
+- Test source: prototype/python/tests/test_training_preflight.py.
+- Local compile/unit execution: pending in this change batch.
+- GitHub Actions Python 3.10/3.12 matrix: pending.
+- No GPU training, PyTorch CUDA validation on the owner's machine, model inference, dataset processing or speaker review was performed.

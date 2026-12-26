@@ -146,3 +146,11 @@
 - GitHub Actions run #28 completed SUCCESS on Python 3.10 and 3.12; see TESTING_HISTORY.md.
 - Pull request #8 remains OPEN and unmerged. Current code change is available for review at https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
 - No direct write or merge to main was made for this task.
+
+## 2026-12-26 — Training infrastructure preflight feature branch
+
+- Target: thevloger2024/CHITRA-TTS-MODEL only.
+- Base: main at a7825f4562c461e682b79dd721c62076c3b05d4d.
+- Branch: feat/training-infrastructure-preflight-20261226.
+- Added read-only host inventory, parser tests, optional candidate-neutral tooling requirements and documentation/registry updates.
+- No main-branch update, force-push, model download, training run or cross-MARK repository change was performed in this batch. CI/PR state will be recorded after verification.
