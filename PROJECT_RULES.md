@@ -14,3 +14,9 @@
 12. Update docs, registries, tree, changelog, audit and testing history with each meaningful change.
 13. Do not touch MARK 37 JARVIS or any other MARK project while implementing CHITRA.
 14. Publish approved model artifacts to Hugging Face only after all acceptance, privacy, provenance, licence and owner-release gates pass.
+
+15. The CHITRA Android tester must use native Kotlin + Jetpack Compose and the owner's mandatory Liquid Glass-only visual style. No futuristic/cyberpunk/HUD/neon redesigns.
+16. Google AI Studio may generate/build source, but the delivered app must have no cloud speech path, Gemini runtime dependency, network inference, telemetry or online fallback.
+17. ASSET-007 is the sole target voice. Never substitute Android system TTS, another prompt speaker or any alternate voice when prerequisites are unavailable.
+18. An APK is deliverable only after a real build, install and test. Never commit placeholders or claim a model is embedded when it is not.
+19. Keep the 1.4 GB-class upstream model artifact and all private reference audio/transcripts/outputs out of normal Git history; use a verified local model pack or external release artifact when needed.
