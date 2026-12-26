@@ -161,3 +161,12 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.10: compile PASS; dependency-free unit tests PASS.
 - Python 3.12: compile PASS; dependency-free unit tests PASS.
 - These tests validate retained contracts/helpers and fake-backend evaluation paths only. They do not prove model inference, speech quality, speaker similarity, Android build or on-device TTS.
+
+## 2026-12-26 — Private voice dataset helper
+- Environment: local Python 3.12 container runtime; FFmpeg available on PATH.
+- Command: `python -m unittest discover -s tests -p test_private_dataset.py -v`.
+- Result: PASS — 5 tests covering valid manifest ordering, path traversal rejection, duplicate segment rejection, human-verified transcript inclusion and unknown transcript rejection.
+- Command: `python -m compileall -q chitra_tts scripts tests`.
+- Result: PASS — changed Python source and tests compiled.
+- Local media smoke test: PASS — four VAD clips converted to mono 24 kHz signed PCM-16 WAV; total duration 34.29 seconds; output format validated; no clipping-threshold samples detected.
+- Full repository test suite and GitHub Actions: PENDING PR verification. No ASR, transcript accuracy, real model inference, training, speaker similarity or Android tests were performed.

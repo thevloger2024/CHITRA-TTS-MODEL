@@ -75,3 +75,8 @@ CHITRA is not complete merely because an app builds or a provider interface exis
 
 ### Google AI Studio handoff
 Use Google AI Studio Build mode only as a code-generation/build environment. Do not upload private ASSET-007 audio or transcript. App inference must remain local/offline and disabled until the future backend approval gate is met.
+
+## M1.5 — Private voice dataset curation foundation
+Implement a local-only intake helper that converts VAD segments into the current mono 24 kHz PCM-16 working format, records a local manifest and emits a human transcript template. Keep all media, exact transcripts and private hashes outside Git. The first pilot is four VAD windows totaling 34.29 seconds; it is unannotated, has no train/validation/test split and is not training-ready. Do not run ASR, adaptation or training automatically.
+
+Exit: local manifest/audio integrity checks pass; human transcripts, additional permission-cleared sessions, speaker-rights review and a future separately approved model remain independent gates.

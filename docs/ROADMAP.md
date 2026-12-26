@@ -24,3 +24,8 @@ Milestones are intentionally small. Do not skip a gate because a later phase is 
 - M7-F — Test APK: build, lint, install and capture logs/evidence. Keep weights and private voice artifacts out of Git.
 
 Passing M7-A does not imply M7-B through M7-F passed. The app must never play another voice when the engine is blocked.
+
+## M1.5 — Private voice dataset preparation
+- State: IMPLEMENTED / TESTED locally for preparation; annotation and training BLOCKED.
+- Scope: convert VAD clips to 24 kHz mono PCM-16, emit a private manifest and human transcript template, and validate local files.
+- Exit gates still open: exact transcripts, broader permission-cleared recordings, session-aware split, speaker-rights review and approved offline model selection.

@@ -69,3 +69,11 @@
 The IndicF5 backend, model-integrity loader, model downloader/setup scripts, model-bound synthesis example, candidate-specific Windows GUI/launchers and their tests were removed by DEC-011. They remain recoverable from Git history; no private voice media or model weights were deleted because none were present in the tracked repository tree.
 
 The Hindi corpus is text-only. The remaining evaluation runner accepts an injected backend, but current CI uses fake backends only; no real synthesis is available.
+
+## Additions in the private dataset preparation batch
+- `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`
+- `prototype/python/chitra_tts/private_dataset.py`
+- `prototype/python/scripts/prepare_private_voice_dataset.py`
+- `prototype/python/tests/test_private_dataset.py`
+
+Private runtime data is deliberately not part of this tree. `prototype/python/private_voice/*` remains ignored except for its README.

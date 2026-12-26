@@ -57,3 +57,11 @@ Build and verify one small foundation at a time. Keep the provider contract inde
 - The approved visual direction remains Liquid Glass only, using Kotlin + Jetpack Compose.
 - Do not implement or advertise speech generation until an approved local backend is integrated and verified.
 - Google AI Studio may be used as a code-generation/build environment only; it must not introduce a hosted speech runtime.
+
+## Private voice dataset preparation — 2026-12-26
+
+- Added a local-only dataset preparation utility for VAD audio segments. It creates mono 24 kHz PCM-16 WAV clips, a JSONL manifest and a blank transcript template.
+- The first private pilot contains four VAD windows totaling 34.29 seconds. Sample audio, cleaned master, transcript template and per-file hashes remain on the owner's machine and are not stored in Git.
+- Exact transcript annotation is pending. VAD windows are not sentence-aligned utterances, and the pilot is not training-ready.
+- No ASR model, training/fine-tuning, speaker embedding, TTS backend or replacement model was added. CHITRA's existing model-selection and speaker-rights gates remain in force.
+- See [Private Voice Dataset Preparation](docs/VOICE/PRIVATE_DATASET_PREPARATION.md).

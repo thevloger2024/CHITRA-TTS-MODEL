@@ -87,3 +87,10 @@
 - PR #7 merged by squash as main commit `8e2229a765b4f232e3abd0c7859aaf9b613cdd40`.
 - Post-merge GitHub Actions run 51958744562 passed compile and dependency-free tests on Python 3.10 and 3.12.
 - The active model registry now contains no selected model. Historical research remains archived; no replacement candidate was added.
+
+## 2026-12-26 — Local-only private voice dataset preparation
+- Added a model-independent dataset helper and CLI to convert VAD segments to mono 24 kHz PCM-16 WAV and write a local JSONL manifest, audio hashes and a transcript template.
+- Added validation for segment IDs, duration ranges, manifest-relative file paths and explicitly human-verified transcript entries; added five focused unit tests.
+- Prepared a first private pilot locally: four VAD windows totaling 34.29 seconds plus a cleaned master. Exact transcripts remain pending; no split or training readiness is claimed.
+- Added privacy, annotation, data-sufficiency and permission gates to documentation and registries. Private media, exact transcript text and per-file hashes were not committed.
+- No ASR model, hosted API, TTS model, training/fine-tuning, speaker embedding or synthesis backend was added.

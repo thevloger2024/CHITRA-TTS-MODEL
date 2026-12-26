@@ -42,3 +42,11 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-036 | Build and deliver a test APK without committing large/private model assets | PLANNED | Successful APK, size report and install evidence |
 | CHI-037 | Validate on POCO M6 5G and retain broad Android compatibility | PLANNED | Actual device/API/build/runtime, latency/RAM/storage/thermal and offline evidence |
 | CHI-038 | Select and approve a replacement local TTS candidate before adding implementation | BLOCKED pending owner decision | Written decision must review Hindi fit, speaker conditioning, licence/provenance, offline/runtime feasibility and resource needs |
+
+## Additional private-dataset requirements
+
+| ID | Requirement | Current state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-039 | Prepare a private local voice dataset from VAD segments with safe paths, manifest hashes and a human-verification transcript gate | TESTED (focused local unit suite) | `chitra_tts/private_dataset.py`; five focused tests; local FFmpeg preparation smoke test |
+| CHI-040 | Bind exact human-verified transcript text to each prepared clip; never invent ASR text | BLOCKED | Four transcript entries remain pending; VAD is not sentence alignment |
+| CHI-041 | Keep the one-session pilot out of training until data sufficiency, session splits, permission scope and model gates pass | BLOCKED | 34.29-second intake only; no split, no training authorization and no active backend |

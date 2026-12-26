@@ -37,3 +37,6 @@ At the owner's request, IndicF5 is removed from active CHITRA code and workflows
 
 ## DEC-012 — No automatic replacement model (2026-12-26)
 Do not replace IndicF5 with Indic-Speak, Piper, Android system TTS, a hosted provider or another model by default. The model-selection milestone remains BLOCKED until a separate written owner-approved decision records the new candidate's Hindi suitability, reference-speaker path, complete local/offline inference, source/code/data/model licences, speaker rights, artifact size, runtime dependencies and device feasibility. APPROVED.
+
+## DEC-013 — Local-only private voice dataset intake (2026-12-26)
+Owner request authorizes preparation of the supplied recording as a private local dataset intake only. The workflow may clean/segment/resample local working copies and produce a transcript template and manifest, but it must not publish private media/transcripts, call hosted ASR, train/fine-tune, create speaker embeddings or synthesize a likeness. Human transcript verification, recording/session coverage, rights re-review for the precise proposed use and a separately approved model remain mandatory gates. The first short pilot is not training-ready. APPROVED for local preparation only; training/adaptation/export remain BLOCKED.

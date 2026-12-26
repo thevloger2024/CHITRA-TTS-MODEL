@@ -21,3 +21,6 @@ Before any model is added, record:
 - explicit owner approval and rollback strategy.
 
 Model weights and local manifests must never be stored in normal Git history. Never infer speaker rights from a model licence.
+
+## Dataset preparation status
+The private voice dataset utility is model-independent and does not select, download or invoke a model. Preparing audio or a manifest does not approve a backend, conditioning, adaptation, fine-tuning or training. The active model selection remains **None**.

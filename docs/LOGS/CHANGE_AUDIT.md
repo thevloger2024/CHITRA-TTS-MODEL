@@ -196,3 +196,11 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Active Python source/tests/scripts were scanned for IndicF5/model-integrity/old GUI/download references; no matches were found.
 - No model weights or private voice files were present in tracked Git tree.
 - No alternate model/provider/system-TTS/cloud fallback was added. JARVIS, VAANI and all unrelated MARK repositories were not modified.
+
+## 2026-12-26 — Private voice dataset preparation foundation
+- Target: `thevloger2024/CHITRA-TTS-MODEL` only; branch `feat/private-voice-dataset-prep-20261226`.
+- Added `chitra_tts/private_dataset.py`, a CLI, focused tests and private dataset preparation documentation; updated the plan, architecture, requirements, roadmap, registries, tree, runbook and append-only logs.
+- The local pilot contains four VAD windows / 34.29 seconds of audio. The transcript is pending; VAD windows are not sentence-aligned. Data split, training readiness and training authorization remain false.
+- Safety review: private source/derived audio, exact transcript, private hashes, embeddings, generated speech and credentials are excluded from Git; existing `.gitignore` rules remain in place. No binary or private audio payload was added to the commit.
+- Local verification: five focused unit tests passed; local FFmpeg smoke preparation produced four mono 24 kHz PCM-16 WAVs with no samples at the digital clipping threshold.
+- Not performed: ASR, real TTS inference, speaker-similarity review, training/fine-tuning, model selection, Android build or physical-device tests. GitHub Actions status is pending until the PR run completes.

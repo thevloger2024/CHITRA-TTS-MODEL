@@ -29,3 +29,7 @@ No network model fetcher, Gemini API, hosted TTS, Firebase, analytics or cloud-i
 | Android Storage Access Framework | Explicit local reference import/export | PLANNED |
 
 Do not add all candidate Android runtimes by default. Select one only after a future model is approved and complete graph compatibility is demonstrated.
+
+## Private dataset preparation utility
+- FFmpeg remains optional and user-managed; the private dataset helper uses it only for local conversion of VAD clips to mono 24 kHz PCM-16.
+- The helper uses Python standard-library modules (hashlib, json, pathlib, subprocess, tempfile, wave and shutil). It adds no hosted service, ASR or model runtime dependency.
