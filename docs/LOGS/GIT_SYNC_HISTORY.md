@@ -540,3 +540,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - CI workflow was not edited because the other contributor's change was already present on main.
 - No force-push, reset, direct main write or other repository change was made.
 - No private dataset, audio, transcript, credential, model weight, checkpoint or generated WAV was added.
+
+## 2026-12-27 — CHI-085 no-pull policy update
+
+- Owner requested no `git pull` for all CHITRA contributors.
+- Added mandatory `git push -u origin <own-branch>` workflow to the coordination charter and task ownership register.
+- Explicitly prohibited direct main pushes, force-push and destructive history rewrites; main remains PR/owner-review only.
+- No pull command was run. The documentation files were updated on the CHI-085 coordination branch through the GitHub repository connector.
+- Shared issue #94 is the contributor acknowledgement channel.
