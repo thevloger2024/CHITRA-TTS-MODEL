@@ -98,3 +98,7 @@ Historical decision text is append-only, but this log contains repeated DEC-014 
 ## Decision ID reconciliation note — 2026-12-26
 
 A review found that legacy same-day entries reused numeric headers DEC-014 and DEC-015 for different decision titles. Their historical text remains unchanged. Use the full title and the canonical [Decision Index](DECISION_INDEX.md) to disambiguate. Do not cite a bare reused number as a unique decision reference.
+
+## DEC-020 — Local Coqui VITS backend adapter for ASSET-007 (2026-12-26)
+
+Approve implementation of a local-only adapter around Coqui TTS 0.22.0 for a fully trained/adapted and permission-cleared ASSET-007 Hindi hi-IN checkpoint. Acceptance is limited to an explicitly supplied local VITS pack with Devanagari character-input config, a separate local permission declaration, and SHA-256 artifact manifest. This decision does not authorize using the Rasa baseline speaker as ASSET-007, hosted inference, model downloads, automatic fallback, or training before the separate data/speaker-rights gates pass. Adapter implementation is not a trained model or verified real speech generation.

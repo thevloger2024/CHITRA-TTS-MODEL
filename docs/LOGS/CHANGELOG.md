@@ -206,3 +206,10 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Rewrote the Python and training guides to make the Hindi-only product boundary, approved Rasa/VITS recipe, data-integrity validation, Python environment split, and CPU-vs-CUDA status explicit.
 - Reconciled the training infrastructure, roadmap and master plan against latest main's Rasa manifest validator and the owner's actual preflight (no NVIDIA GPU/PyTorch in the contract venv).
 - No package was installed, dataset imported, private voice data accessed, model trained, checkpoint created or audio synthesized as part of these changes. Branch CI is pending.
+
+## 2026-12-26 — Local ASSET-007 VITS backend adapter
+
+- Added an optional local Coqui TTS 0.22.0 adapter, model-pack manifest creator and permission template.
+- Added fail-closed checks for ASSET-007 identity, Hindi character-input config, local permission declaration, model file hashes and offline-only inference.
+- Added fake-synthesizer tests for local WAV packaging, checksum/permission rejection and supported control boundaries.
+- No ASSET-007 checkpoint, private recordings, permission evidence or generated speech is included. Real model inference remains blocked.

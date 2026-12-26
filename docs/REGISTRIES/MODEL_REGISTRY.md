@@ -58,6 +58,16 @@ Reviewed inference source revision: `MayaResearch/maya2-native` main at `c6b3768
 
 The external candidate screen does not change the active synthesis runtime (**None**), the owner-approved in-house Hindi-only VITS training direction, DEC-015's prohibition on importing third-party checkpoints, or CHITRA's Hindi-only input/voice contract. See [Maya 2 Native evaluation](../RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md) and DEC-018. No acquisition or inference may begin before a separate written adoption decision.
 
+## Local inference adapter status — DEC-020
+
+| Component | State | Boundary |
+|---|---|---|
+| Coqui VITS adapter | Implemented as optional local provider | Hindi hi-IN, Devanagari character-input, ASSET-007 only |
+| Local permission + SHA-256 artifact gates | Implemented; fake-pack contract tests | Owner evidence must still be supplied and reviewed |
+| ASSET-007 checkpoint | Not supplied | No active real synthesis model |
+| Real speech generation / naturalness / speaker similarity | Blocked / not tested | Requires a permitted local checkpoint and real-audio review |
+
+The gated Rasa female-neutral baseline remains a separate speaker and must never be presented as ASSET-007.
 
 ## Local inference adapter status — 2026-12-26 (DEC-020)
 
