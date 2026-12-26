@@ -64,3 +64,8 @@ Supported by this adapter: VITS duration-scale speech-rate control, prosody-plan
 ## Project boundary
 
 MARK 38 VAANI S2S and MARK 39 CHITRA TTS must not share code, datasets, voice media, transcripts, checkpoints, dependencies, runtime services, private assets or development logs.
+
+
+## Prepared Hindi request consistency repair — 2026-12-26
+
+A follow-up source repair consolidates Hindi normalization/G2P in `VoiceKit.prepare_request()` so complete inference and optional sync/async stream providers receive the same `PreparedHindiRequest` contract. A regression test asserts one canonical frontend pass. The Coqui adapter remains complete-WAV only and does not expose streaming. This is source/contract work; no real model was loaded or speech generated.
