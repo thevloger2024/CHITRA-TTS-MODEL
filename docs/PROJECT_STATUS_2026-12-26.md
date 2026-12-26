@@ -194,3 +194,14 @@ Main commit audited: `6c2f8fd97e2618455b0ff11d0371bb5d1cf37896`.
 GitHub Actions run #147: Python 3.10 — 184/184 PASS; Python 3.12 — 184/184 PASS. Package metadata install, compile and dependency-free unit tests all succeeded.
 
 The package CI now installs the project in editable mode without runtime dependencies, compiles source/tests, then runs the complete dependency-free suite on Python 3.10 and 3.12. This verifies package metadata and software contracts only. It does not verify Coqui runtime installation, trained weights, speech naturalness, ASSET-007 identity or Android playback.
+
+
+## ASSET-007 R5 archive inventory audit — 2026-12-26
+
+A local-only archive preflight was added at prototype/python/chitra_tts/asset007_archive.py and prototype/python/scripts/validate_asset007_r5_archive.py, with synthetic fixture tests. It distinguishes ZIP CRC/SHA integrity from the separate dataset-manifest completeness and training-readiness gates.
+
+The private Library R5 ZIP passed CRC and all 23 entries in SHA256SUMS_R5.txt. However, its package inventory failed: 28 declared paths, 22 actual data files, 15 declared-but-missing paths, 9 unlisted archive paths, and one present README.md size/SHA mismatch. The four VAD WAVs pass 24 kHz mono PCM-16 technical checks.
+
+Other blockers from the sanitized report: one source recording / 34.29 seconds; 101 estimated word-time rows with zero verified boundaries; four transcript-disagreement rows; 13 Latin-script tokens under the Devanagari-only training contract; one-session data with no session-disjoint split evidence; user-attested permission only, with no signed consent or independent identity/rights check; and all splits excluded. The preflight returns BLOCKED (exit code 2). No private archive, transcript or audio was added to Git.
+
+The new validator does not correct the ZIP, fill missing files, rewrite transcripts, align words, infer speaker identity, grant permission, or train a model. ASSET-007 training/adaptation remains blocked.
