@@ -268,3 +268,8 @@ The adapter source and fake-synthesizer contract tests do not constitute a train
 ## Local Hindi VITS execution layer — 2026-12-26
 
 The inference path now has an explicit local Coqui VITS adapter behind InferenceEngine. It validates local model metadata, a separate permission declaration and the SHA-256 manifest before loading. The model pack must be Hindi hi-IN, Devanagari character-input, single-speaker ASSET-007 and pinned to Coqui TTS 0.22.0. The current Hindi IPA/G2P output is diagnostic metadata; the initial character-input VITS recipe does not consume it as model input. Real inference remains unavailable until a permitted ASSET-007 checkpoint is installed locally.
+
+
+## EthioDeploy public status surface — DEC-021
+
+A repository-root `main.py` may run the standard-library status service in `deployment/ethiodeploy/status_service.py`. Its public surface is limited to GET/HEAD health and non-sensitive project status. It has no synthesis, streaming, text, transcript, audio, upload, database or model-loading route. Write methods are rejected and application access logging is disabled. The status response must always say `synthesis_available=false`. This is a control/status surface only; it is not an inference runtime and does not receive user speech content. The acoustic model, voice pack and all speech generation remain local/offline on an owner-controlled machine. See DEC-021.
