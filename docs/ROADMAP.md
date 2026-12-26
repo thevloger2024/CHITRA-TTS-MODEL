@@ -110,3 +110,12 @@ Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalizati
 ## 2026-12-26 — Conversation/evidence traceability
 
 The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.
+
+## CHI-081 — Negative INR precision correction (2026-12-26)
+
+- [x] Preserve the negative marker exactly once for INR values with more than two fractional digits.
+- [x] Preserve all fractional digits without rounding.
+- [x] Add regression coverage for `₹-1.234` and `₹-0.005`.
+- [x] Pass GitHub Actions run #161: 216/216 tests on Python 3.10 and 216/216 on Python 3.12.
+- Source fix merged through PR #72; project-history traceability is recorded in documentation PR #75.
+- No acoustic model, runtime dependency, voice data or checkpoint changed.
