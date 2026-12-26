@@ -41,6 +41,9 @@
 └── prototype/python/
     ├── README.md
     ├── pyproject.toml
+    ├── requirements-training-tools.txt
+    ├── requirements-training-audio.txt
+    ├── requirements-training-monitoring.txt
     ├── chitra_tts/
     │   ├── __init__.py
     │   ├── audio_diagnostics.py
@@ -104,7 +107,9 @@ Romanized-Hindi and other-language runtime packs are not present in the active t
 
 ## Training host preflight
 - `prototype/python/chitra_tts/training_preflight.py`
-- `prototype/python/requirements-training-tools.txt` (optional isolated profile)
+- `prototype/python/requirements-training-tools.txt` (minimal isolated profile)
+- `prototype/python/requirements-training-audio.txt` (optional SciPy/librosa)
+- `prototype/python/requirements-training-monitoring.txt` (optional TensorBoard)
 - `prototype/python/tests/test_training_preflight.py`
 - `docs/TRAINING_INFRASTRUCTURE.md`
 

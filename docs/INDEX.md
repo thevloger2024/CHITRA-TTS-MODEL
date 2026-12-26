@@ -75,7 +75,9 @@
 ## Training host preflight
 - TRAINING_INFRASTRUCTURE.md — read-only host preflight and candidate-neutral optional environment.
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
-- ../prototype/python/requirements-training-tools.txt — optional candidate-neutral training utilities, not installed in base package.
+- ../prototype/python/requirements-training-tools.txt — minimal candidate-neutral preparation tools.
+- ../prototype/python/requirements-training-audio.txt — optional SciPy/librosa signal-analysis stack.
+- ../prototype/python/requirements-training-monitoring.txt — optional TensorBoard metrics.
 
 
 ## Inference engine foundation

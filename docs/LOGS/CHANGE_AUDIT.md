@@ -273,3 +273,8 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - The runtime attestation contract does not itself hash model files; any future adapter must perform and document the real checks before setting its verified flag.
 - Source is implemented; CI verification is pending. Real synthesis, real streaming, speaker similarity, measured performance and Android inference remain NOT TESTED/BLOCKED.
 - Only CHITRA-TTS-MODEL was changed; MARK 37 JARVIS and MARK 38 VAANI remain untouched.
+
+## 2026-12-26 — Optional dependency installability correction
+
+The owner's Windows Python 3.12 setup reported that its configured package source exposed no SciPy candidate. Official PyPI metadata confirms a Windows x86-64 CPython 3.12 wheel exists for SciPy 1.11.2; Python 3.12 incompatibility is therefore not established. The minimal tools profile is separated from optional SciPy/librosa audio analysis and TensorBoard monitoring. No package-source credentials were requested or exposed.
+

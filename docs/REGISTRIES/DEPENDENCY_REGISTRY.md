@@ -43,7 +43,9 @@ Do not add all candidate Android runtimes by default. Select one only after a fu
 The active language registry exposes only hi-IN. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred because their previous starter implementations did not meet the pronunciation-quality bar for the current Hindi-only milestone. No external transliteration/G2P API, package, runtime model or model download is used.
 
 ## Candidate-neutral training utility profile
-- `prototype/python/requirements-training-tools.txt` is an optional, separate environment for local audio/data tools (NumPy, SciPy, SoundFile, librosa, PyYAML, TensorBoard, tqdm and psutil).
+- `prototype/python/requirements-training-tools.txt` is a minimal optional profile for NumPy, SoundFile, PyYAML, tqdm and psutil.
+- `prototype/python/requirements-training-audio.txt` holds optional SciPy/librosa signal-analysis tools.
+- `prototype/python/requirements-training-monitoring.txt` holds optional TensorBoard metrics.
 - The base package dependencies remain empty.
 - PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until a model candidate is approved and the host is inspected.
 

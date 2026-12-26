@@ -248,3 +248,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - GitHub Actions push run #61 on merge commit `d06778b83f18a13fa363511749688a1cce98bb37`: SUCCESS.
 - Python 3.10 and Python 3.12: compile source/tests and dependency-free contract tests both SUCCESS.
 - This confirms the merged model-neutral inference contract on main. It does not test a real model/provider or claim generated speech.
+
+## 2026-12-26 — Training dependency profiles split
+
+- Simplified requirements-training-tools.txt to minimal local preparation packages.
+- Isolated SciPy/librosa and TensorBoard into separate optional requirements files.
+- This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by repository automation.
+- The earlier Python 3.10/3.12 CI evidence remains valid for unchanged source; this requirements split awaits the follow-up PR CI run.
+
