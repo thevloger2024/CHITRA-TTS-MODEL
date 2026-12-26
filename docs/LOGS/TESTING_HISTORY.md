@@ -56,3 +56,9 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51909845707
 - Tester model-size display correction commit: b5d3884be9db1caceda0f15dc96e3ce14c1ba63d.
 - Python 3.10 and 3.12 both completed successfully; 30 tests PASS in each job.
+
+
+## 2026-12-26 — Windows tester startup reliability change
+- Added three static contract tests for root setup/start path resolution, Windows PowerShell 5.1 compatibility, no execution-policy bypass/admin elevation, and GUI launch without a pre-existing model/reference WAV.
+- CI status: pending for this change set at the time of this entry.
+- Actual Windows execution and first IndicF5 inference remain NOT TESTED.
