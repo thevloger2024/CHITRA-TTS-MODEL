@@ -258,3 +258,13 @@ A dependency-free orchestration layer has been added at `prototype/python/chitra
 ## Inference engine CI verification update (2026-12-26)
 
 The model-neutral inference contract and its deterministic tests passed GitHub Actions run #59 on Python 3.10 and 3.12. Both compile and dependency-free test steps succeeded. This moves the orchestration source contract to TESTED. It does not test or verify a real synthesis backend, model-file hashing, real-time performance, ASSET-007 voice identity, device execution or Android playback; those gates remain blocked.
+
+## Local VITS backend adapter — DEC-020
+
+The optional Coqui TTS 0.22.0 adapter is an explicitly injected local provider. Before loading it validates the ASSET-007 identity, Hindi Devanagari character-input configuration, owner permission declaration and local artifact manifest. Model files are checksum-verified and no hosted API, model hub, downloader or alternate-speaker fallback is used.
+
+The adapter source and fake-synthesizer contract tests do not constitute a trained model or real synthesis verification. It rejects pitch shifting, non-neutral emotion and breathing audio until those features are implemented and tested acoustically. Real inference remains blocked pending a permitted ASSET-007 checkpoint and compatible local runtime.
+
+## Local Hindi VITS execution layer — 2026-12-26
+
+The inference path now has an explicit local Coqui VITS adapter behind InferenceEngine. It validates local model metadata, a separate permission declaration and the SHA-256 manifest before loading. The model pack must be Hindi hi-IN, Devanagari character-input, single-speaker ASSET-007 and pinned to Coqui TTS 0.22.0. The current Hindi IPA/G2P output is diagnostic metadata; the initial character-input VITS recipe does not consume it as model input. Real inference remains unavailable until a permitted ASSET-007 checkpoint is installed locally.

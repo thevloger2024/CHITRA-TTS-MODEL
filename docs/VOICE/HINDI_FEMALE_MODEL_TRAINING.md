@@ -37,6 +37,11 @@ Owner identifies the uploaded source as female Hindi. Its duration and unverifie
 - Real synthesis/listening/held-out metrics/Android offline inference: not tested.
 
 
+## Local inference backend status — 2026-12-26
+
+A local Coqui TTS 0.22.0 VITS adapter is available in the CHITRA feature branch. It is designed to load only a separately approved ASSET-007 Hindi checkpoint with a local permission declaration and verified artifact manifest. It does not load the Rasa female-neutral baseline as ASSET-007. The Rasa baseline training route and the ASSET-007 target-speaker route remain separate.
+
+The adapter's contract tests pass using a fake synthesizer. This is not a Rasa model training result, an ASSET-007 model checkpoint, or proof of real synthesis. The training process remains gated on the accepted gated-corpus access conditions, local import, complete train/validation/test split and successful trainer run. ASSET-007 adaptation remains blocked by insufficient verified same-speaker audio and rights evidence.
 ## Mandatory local dataset preflight
 
 Before Coqui/PyTorch is imported, the trainer now calls the dependency-free

@@ -40,6 +40,8 @@ class FakeBackend:
         self._temporary = tempfile.TemporaryDirectory()
         # Tie explicit temporary-directory cleanup to the fake backend lifetime.
         # TemporaryDirectory's own finalizer warns when cleanup is only implicit.
+        # Ensure TemporaryDirectory.cleanup() runs before its own finalizer can
+        # emit ResourceWarning when a test backend is garbage-collected.
         self._temporary_cleanup = weakref.finalize(self, self._temporary.cleanup)
         root = Path(self._temporary.name)
         weights = b"deterministic test-only model bytes"

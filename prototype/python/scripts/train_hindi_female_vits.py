@@ -7,6 +7,7 @@ import random
 import sys
 from pathlib import Path
 
+from chitra_tts.training_compat import require_tts_022_python
 from chitra_tts.rasa_dataset import (
     RasaDatasetValidationError,
     validate_rasa_hindi_female_dataset,
@@ -38,6 +39,10 @@ def require_supported_python(version_info: tuple[int, ...]) -> None:
 
 def main() -> int:
     require_supported_python(sys.version_info)
+    try:
+        require_tts_022_python(sys.version_info)
+    except RuntimeError as exc:
+        raise SystemExit(str(exc)) from exc
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dataset-dir", type=Path, default=Path("private_voice/rasa_hindi_female"))
     p.add_argument("--output-dir", type=Path, default=Path("training/output/chitra_hi_female_vits"))

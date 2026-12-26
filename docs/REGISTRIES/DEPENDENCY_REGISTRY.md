@@ -8,7 +8,7 @@
 | Python standard library | dataclasses, typing, hashlib, json, pathlib, wave, array, tempfile, unittest | Active; no model runtime required |
 | FFmpeg | Optional local reference-audio conversion to mono 24 kHz PCM WAV | Utility only; user-managed local install |
 | FFprobe | Optional local reference-source metadata/duration checks | Utility only; user-managed local install |
-| GitHub Actions | Python compile + dependency-free unit-test matrix | Active; current removal batch requires CI verification |
+| GitHub Actions | Python compile + dependency-free unit-test matrix | Active; run #90 PR validation passed Python 3.10 and 3.12, 139 tests each; main-branch assertion repair is being re-run in run #92 |
 
 ## Retired candidate-specific dependencies
 
@@ -45,7 +45,7 @@ No cloud language API, hosted pronunciation endpoint, online dictionary or runti
 
 - The Hindi-only text/G2P frontend uses Python standard-library modules only; no new runtime package was added.
 - Indic NLP Library documentation was consulted as a functional reference for normalization/tokenization/syllabification; its code/resources are not imported.
-- No PyTorch, torchaudio, vocoder, acoustic model or training dependency has been added in this milestone. Those dependencies require an approved in-house architecture, a sufficient permission-cleared dataset and a reproducible hardware plan.
+- No PyTorch/TorchAudio/CUDA build has been pinned for the owner's machine. Coqui TTS 0.22.0 and compatible local PyTorch/TorchAudio are optional training-only dependencies for DEC-019; installation waits for actual host/driver inspection and gated corpus access.
 - The backend contract receives normalized Hindi text and Hindi phoneme words in PreparedHindiRequest. IPA/G2P remains partial and must be reviewed before the token inventory is frozen.
 
 
@@ -63,7 +63,7 @@ The active language registry exposes only hi-IN. Romanized Hindi, Hinglish, Engl
 - `prototype/python/requirements-training-audio.txt` holds optional SciPy/librosa signal-analysis tools.
 - `prototype/python/requirements-training-monitoring.txt` holds optional TensorBoard metrics.
 - The base package dependencies remain empty.
-- PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until a model candidate is approved and the host is inspected.
+- PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until the approved training recipe is matched to the real host and a separate deployable inference backend is approved.
 
 
 ## Optional Hindi-female training dependencies (DEC-019)
@@ -80,3 +80,22 @@ These packages do not add a hosted inference path or change VoiceKit. The actual
 ## Inference orchestration dependencies added 2026-12-26
 
 The provider-neutral inference layer uses only the existing Python standard library: `io`, `math`, `re`, `time`, `uuid`, `wave`, `dataclasses`, `enum` and `typing`. No new package, model runtime, download client, hosted API or network dependency was added. A future approved model adapter must be proposed and reviewed separately; do not pin PyTorch/CUDA or add model packages before M2 approval.
+
+## Optional local VITS inference dependency — DEC-020
+
+| Package | Role | Boundary |
+|---|---|---|
+| Coqui TTS | `TTS==0.22.0` local VITS loader/inference API | Isolated optional runtime profile; not installed by base tests |
+| PyTorch / TorchAudio | CPU/CUDA tensor and audio runtime | Owner-managed local installation matched to the host; no automatic installation |
+| ASSET-007 checkpoint | Target-speaker VITS weights | Must be trained/adapted locally with verified permission; never committed to Git |
+
+No dependency adds a hosted API, model-hub download, telemetry or online fallback.
+
+## Optional local VITS runtime dependency — 2026-12-26
+
+| Component | Version / role | State |
+|---|---|---|
+| Coqui TTS | TTS==0.22.0; local VITS checkpoint loader and waveform output | Optional isolated runtime profile; base tests do not install/import it |
+| PyTorch / TorchAudio | Matching CPU or CUDA runtime | Owner-managed local installation; exact compatible versions must be recorded on the target host |
+
+The adapter imports Coqui lazily after local bundle checks. It does not call a model hub, downloader, hosted TTS API or network fallback. Model weights are never stored in Git.

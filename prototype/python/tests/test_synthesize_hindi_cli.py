@@ -1,0 +1,39 @@
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from synthesize_hindi import read_input_text, save_wav_exclusive
+
+
+class HindiSynthesisCliTests(unittest.TestCase):
+    def test_reads_utf8_text_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "input.txt"
+            source.write_text("नमस्ते।\nआज हिन्दी बोलिए।", encoding="utf-8")
+            self.assertEqual(read_input_text(None, source), "नमस्ते।\nआज हिन्दी बोलिए।")
+
+    def test_requires_exactly_one_input_source(self):
+        with self.assertRaises(ValueError):
+            read_input_text(None, None)
+        with self.assertRaises(ValueError):
+            read_input_text("नमस्ते", Path("input.txt"))
+
+    def test_writes_wav_without_overwriting(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "speech.wav"
+            self.assertEqual(save_wav_exclusive(b"RIFF-test", output), output.resolve())
+            self.assertEqual(output.read_bytes(), b"RIFF-test")
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                save_wav_exclusive(b"new", output)
+            self.assertEqual(output.read_bytes(), b"RIFF-test")
+
+    def test_rejects_non_wav_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, "end in .wav"):
+                save_wav_exclusive(b"audio", Path(folder) / "speech.mp3")
+
+
+if __name__ == "__main__":
+    unittest.main()
