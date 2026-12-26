@@ -170,7 +170,7 @@ class ChitraTester:
                 "Reference selection changed — फिर से Prepare & Listen करें और exact transcript जाँचें।"
             )
 
-    def _current_reference_signature(self) -> tuple[str, int, int, int, int]:
+    def _current_reference_signature(self) -> tuple[str, int, int, str, int, int]:
         return reference_selection_signature(
             self.reference_var.get(),
             start_seconds=float(self.start_var.get()),
