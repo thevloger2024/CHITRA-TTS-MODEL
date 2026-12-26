@@ -604,3 +604,20 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No dataset import, training run, checkpoint or hosted inference was started.
 - Only MARK 39 CHITRA was modified; MARK 38 VAANI was not touched.
 
+
+
+## 2026-12-26 — PR #67 documentation reconciliation
+
+### Changes
+
+- `docs/REQUIREMENTS.md`: added the canonical CHI-079 row and recorded the verified CI evidence boundary.
+- `docs/PROJECT_STATUS_2026-12-26.md`: synchronized the latest source snapshot and main CI run #160.
+- `docs/INDEX.md`: linked the tokenizer preflight module and its regression test file.
+- `docs/TREES/PROJECT_TREE.md`: regenerated the file list from the actual 130-blob main tree.
+
+### Verification
+
+- PR #67 was based on main `3faa75155e56763763ddb2fc9373e45d8de9fcdf`, contained one commit and four documentation paths, and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
+- Read-back checks confirmed the CHI-079 requirement row, tokenizer links and 130-file tree.
+- No source-code, private voice-data, dataset, checkpoint, model-weight or credential path was changed.
+- The PR was documentation-only. The Python workflow is path-filtered to `prototype/python/**` and its workflow file, so no new CI run was triggered for PR #67.
