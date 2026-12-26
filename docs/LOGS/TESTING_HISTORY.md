@@ -41,3 +41,12 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compile PASS; unittest PASS, 30 tests.
 - Added coverage includes reference-duration probing, reference-length bound, negative start rejection, source-duration boundary, overwrite protection and same-source/output protection.
 - These are source/contract/helper tests only. They do not perform IndicF5 inference or assert ASSET-007 speaker similarity.
+
+
+## 2026-12-26 — Post-merge main branch verification
+- Run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51909645808
+- Merged code commit: 6949f00de76e5df932abacb473ac6aa9587b7298.
+- Python 3.10: compile PASS; unittest PASS, 30 tests.
+- Python 3.12: compile PASS; unittest PASS, 30 tests.
+- Both main-branch jobs completed successfully.
+- This does not substitute for a real IndicF5 model load, generated speech or owner listening evaluation.
