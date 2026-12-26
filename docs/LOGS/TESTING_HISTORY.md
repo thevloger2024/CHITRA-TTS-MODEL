@@ -587,3 +587,10 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - The helper and trainer integration have now been added. A fresh post-implementation CI run on the PR head is required before the milestone can be marked TESTED.
 - No Coqui installation, private corpus import, training, checkpoint creation, real inference or audio generation occurred.
 
+## 2026-12-27 — CHI-087 bounded CPU sample correction (GREEN phase)
+
+- GitHub Actions PR #100 run #207 (`52004674636`), head `39891aaae35d00abc64a34d90e2143b2ffbbd6fc`.
+- Python 3.10: editable package install PASS, compileall PASS, dependency-free unittest suite PASS — 265/265.
+- Python 3.12: editable package install PASS, compileall PASS, dependency-free unittest suite PASS — 265/265.
+- All four new sample-limit regressions passed, including deterministic 8/2 CPU caps, unchanged full CUDA lists and empty sequence behavior.
+- This verifies source/contract behavior only. No private Rasa import, Coqui runtime install, VITS training, checkpoint creation, real synthesis or generated WAV was performed.
