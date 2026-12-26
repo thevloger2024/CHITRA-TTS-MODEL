@@ -332,3 +332,17 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Refreshed the project status snapshot, linked the tokenizer implementation/tests from the documentation index, and regenerated the tracked project tree from main (130 tracked files).
 - PR #67 merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`.
 - This was documentation-only; no implementation, dataset, voice asset, model artifact or runtime was changed.
+
+
+## 2026-12-26 — PR #63 Hindi numeric and INR normalization
+
+- PR #63 merged source commit: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Leading-zero identifiers retain every digit; INR decimal values up to two places are read as rupees/paise; precision beyond paise is retained without rounding; zero-padded dates and times are spoken naturally.
+- Main CI run #160 passed editable package install and compile, plus 214 tests on Python 3.10 and 214 on Python 3.12.
+- This is text normalization only; no neural model training, checkpoint or genuine audio was produced.
+
+## 2026-12-26 — Documentation status reconciliation after PR #67
+
+- Audited the current main baseline `4301d925fd60c7fb445335b0db776347fbc46f78`, preserving PR #67's CHI-079 register/tree changes.
+- Updated README, project status, master plan, roadmap, requirements, tracked-tree baseline and testing/audit/Git sync logs to distinguish latest source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf` from the docs-only main commit.
+- Recorded source CI run #160 as 214/214 tests on both Python 3.10 and 3.12; no new source workflow is triggered by this docs-only update.
