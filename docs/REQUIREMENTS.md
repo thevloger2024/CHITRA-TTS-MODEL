@@ -85,7 +85,7 @@ No training run has been started. These states must not be changed to TESTED/VER
 | ID | Requirement | Initial state | Evidence / acceptance |
 |---|---|---|---|
 | CHI-044 | Carry validated loudness and emotion controls in the model-independent voice request while preserving existing rate/pitch controls | IMPLEMENTED; full CI pending | ProsodySettings validation and VoiceRequest backward-compatible defaults |
-| CHI-045 | Produce deterministic sentence-level prosody metadata with exact source-text preservation and punctuation-aware intonation | IMPLEMENTED; full CI pending | 11 focused unit tests; Python 3.10/3.12 repository CI |
+| CHI-045 | Produce deterministic sentence-level prosody metadata with exact source-text preservation and punctuation-aware intonation | IMPLEMENTED; full CI pending | 12 focused unit tests; Python 3.10/3.12 repository CI |
 | CHI-046 | Plan adjustable natural pauses at commas, clauses, sentences, lines and paragraph breaks | IMPLEMENTED; full CI pending | Pause position/duration tests and pause-scale/disable tests |
 | CHI-047 | Provide opt-in breath-placement metadata without synthesizing or claiming natural breath audio | IMPLEMENTED; full CI pending | Disabled-by-default marker tests; actual breath audio remains BLOCKED |
 | CHI-048 | Verify human-like acoustic quality and audible pitch/speed/loudness/emotion control with an approved local backend and human review | BLOCKED | Approved backend, real offline Hindi WAV, listening review and reproducible quality evidence required |

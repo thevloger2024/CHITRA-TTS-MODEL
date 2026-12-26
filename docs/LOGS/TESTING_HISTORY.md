@@ -210,3 +210,9 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compile source/tests PASS; complete dependency-free unittest suite PASS.
 - The 11 new prosody tests passed on both Python versions as part of the full suite.
 - This verifies source/contracts and deterministic prosody metadata only. No speech WAV, real synthesis, ASSET-007 listening review, naturalness/emotion accuracy, breath audio or Android inference was performed.
+
+## 2026-12-26 — CRLF pause-boundary regression added
+
+- Added a 12th prosody regression test to distinguish a Windows CRLF line break (280 ms line pause) from a blank line/paragraph boundary (560 ms paragraph pause).
+- Updated the planner to count logical newline sequences rather than raw CR/LF characters.
+- Updated branch head: e6bb6806c93762faa29ebe3e651a7457dbf6bb19. GitHub Actions run #54 is the verification gate for the updated 12-test prosody module; result pending at log update time.

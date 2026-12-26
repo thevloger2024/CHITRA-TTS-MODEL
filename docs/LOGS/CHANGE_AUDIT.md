@@ -241,9 +241,15 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - VoiceRequest.prosody with a backward-compatible neutral default; existing rate/pitch fields remain unchanged.
 - plan_prosody() and VoiceKit.plan_prosody() for text-preserving segment, intonation and pause metadata.
 - Optional breath-placement markers that remain disabled by default and never synthesize breath audio.
-- 11 focused unit tests, natural-voice documentation, requirement entries and project-tree updates.
+- 12 focused unit tests, natural-voice documentation, requirement entries and project-tree updates.
 
 ### Boundaries
 - No synthesis backend, model candidate, hosted API, system-TTS fallback or alternative voice was added.
 - Audible controls, human-like quality and breath sounds are not verified and remain blocked.
 - The planner returns metadata only; no generated WAV or private voice data is introduced.
+
+## 2026-12-26 — Windows CRLF pause classification fix
+
+- Fixed newline classification to count logical CR, LF and CRLF sequences, so a single Windows CRLF is a line break rather than a paragraph break.
+- Added a regression test for both CRLF line and blank-line paragraph pauses. The prosody suite now contains 12 tests.
+- No backend, model or generated audio was added.
