@@ -46,3 +46,7 @@ Use the state ladder PLANNED → IMPLEMENTED → TESTED → VERIFIED, plus BLOCK
 - Do not claim Android inference until the complete selected model graph executes locally on a physical Android device in airplane mode and produces a reviewed sample.
 - Keep large upstream model weights and private voice material outside Git. A future app may consume an explicit checksum-verified local model pack only after approval.
 - Do not commit an APK or mark the app complete unless the APK was actually built, installed and tested. Record binary size; use a Release/Actions artifact if GitHub normal file limits prevent storage.
+
+
+## Hindi-female first model exception (DEC-014)
+The owner has approved a Hindi-only female neutral VITS training path from random initialization using the gated AI4Bharat Rasa Hindi corpus. This authorizes the recipe and private data importer only. The owner must accept Hugging Face dataset access conditions and authenticate locally. Do not claim a completed import or checkpoint until verified. Rasa's female speaker is not ASSET-007. Keep the target voice private and use a separate later adaptation stage.

@@ -119,6 +119,15 @@
 - Language packs remain partial; native-speaker reviews and held-out acceptance data are pending.
 
 
+## 2026-12-26 — Hindi-female VITS training path
+
+- Recorded owner scope: first model Hindi-only, female, neutral; English and other languages deferred.
+- Added Devanagari grapheme inventory and unit tests for vowels, consonants, matras, nukta, digits, conjuncts and barakhadi.
+- Added read-aloud prompts for additional same-speaker ASSET-007 recording coverage.
+- Added an authenticated importer for the pinned AI4Bharat Rasa Hindi corpus, female-neutral filter, local WAV conversion, SHA-256 manifest, deterministic validation and held-out test preservation.
+- Added a Coqui TTS 0.22.0 VITS trainer that initializes from random weights and refuses incomplete/mismatched dataset imports.
+- Added training instructions and DEC-014. Raw corpus import and model training have NOT run: Rasa files are gated and require the owner's Hugging Face terms acceptance and local token.
+- Rasa voice is a separate studio speaker, not ASSET-007. No checkpoint, real inference or voice-identity match is claimed.
 ## 2026-12-26 — Owner-requested Hindi-only language scope
 
 - Restricted the active CHITRA language registry and normalizer to Hindi (hi-IN), Devanagari input.

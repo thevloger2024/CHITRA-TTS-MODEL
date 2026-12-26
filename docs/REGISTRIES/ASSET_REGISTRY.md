@@ -11,3 +11,13 @@ A single private intake session has been prepared locally as four VAD windows to
 
 ## Transcript update — 2026-12-26
 A provisional Hindi/Hinglish transcript draft has been attached to the four clips in the owner's private local package from wording previously supplied by the owner. It has not been acoustically checked in this run; every entry remains unverified. The public repository contains neither the transcript text nor any recording media. Verified training-label text remains empty.
+
+
+## Hindi-female training source and target separation — DEC-014
+
+| Asset ID | Description | Storage / licence | Current use |
+|---|---|---|---|
+| DATASET-RASA-HI-F | AI4Bharat Rasa Hindi female neutral-speech subset, pinned revision 632f55c7ac590219d41cd7adffce5b440e4604f5 | Local-only after gated access acceptance; CC-BY-4.0 attribution required | First Hindi-female baseline corpus; not ASSET-007 |
+| ASSET-007 | Owner identifies uploaded reference as female Hindi; approximately 36.6 seconds | Private owner storage; never commit media/transcript/embeddings | Target identity for later separate adaptation; insufficient by itself for scratch training |
+
+The source speaker, ASSET-007 and their transcripts must remain separate speaker records. Dataset access is blocked until the owner accepts Rasa's gated conditions and authenticates locally.

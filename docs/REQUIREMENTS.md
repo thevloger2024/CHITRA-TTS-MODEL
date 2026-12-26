@@ -48,6 +48,10 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | ID | Requirement | Current state | Evidence / acceptance |
 |---|---|---|---|
 | CHI-039 | Provide deterministic Unicode text normalization and punctuation-preserving sentence segmentation without external runtime services | TESTED | Hindi/English and script-routing unit tests in the Python 3.10/3.12 CI matrix |
+| CHI-040 | Expand supported-locale common numbers, decimals, percentages, dates, times, currency markers and symbols | TESTED (documented formats only) | Regression cases; ambiguous formats and locale-specific gaps are explicit |
+| CHI-041 | Provide Hindi Devanagari G2P starter rules and curated pronunciation overrides | PARTIAL / TESTED | Lexicon and grapheme regression tests; full schwa/phonology and native-speaker review remain pending |
+| CHI-042 | Provide explicit starter English pronunciation lookup and report unknown words | PARTIAL / TESTED | Limited dictionary and unsupported-token cases; not full English G2P |
+| CHI-043 | Provide locale routing and custom lexicon extension without claiming unimplemented speech languages | TESTED (frontend only) | Locale-specific routing/normalization tests; no TTS synthesis claim |
 | CHI-040 | Expand Hindi common numbers, decimals, percentages, dates, times, currency markers and symbols | TESTED (documented formats only) | Regression cases for hi-IN; ambiguous formats remain explicit |
 | CHI-041 | Provide Hindi Devanagari G2P starter rules and curated pronunciation overrides | PARTIAL / TESTED | Lexicon and grapheme regression tests; full schwa/phonology and native-speaker review remain pending |
 | CHI-042 | Provide explicit starter English pronunciation lookup and report unknown words | DEFERRED (Hindi-only scope) | English starter dictionary removed from active runtime due incomplete pronunciation coverage |
@@ -57,6 +61,9 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-046 | Bind exact human-verified transcript text to each clip; never promote an unverified draft | BLOCKED for verified labels | Four draft entries remain unverified; phrase-level mapping is not word-level forced alignment |
 | CHI-047 | Keep the one-session pilot out of training until sufficient data, leakage-safe splits, permission and model gates pass | BLOCKED | 34.29 seconds from one session; no split, no training authorization, no active backend |
 | CHI-048 | Improve Hindi G2P regressions for schwa, conjuncts, nukta and nasalization | PARTIAL / TESTED | Lexical and rule regression tests pass; native-speaker and held-out gold review pending |
+| CHI-049 | Convert common Romanized Hindi conservatively and preserve ambiguous/unsupported tokens | PARTIAL / TESTED | Common-form lexicon and fallback tests; spellings remain ambiguous and approximate |
+| CHI-050 | Provide starter Marathi, Bengali and Tamil text-to-IPA packs with explicit partial status | PARTIAL / TESTED | Basic script/G2P regression tests; locale phonology, lexicons and native-speaker review incomplete |
+| CHI-051 | Prevent Hindi/English number verbalization from being borrowed for Marathi/Bengali/Tamil without locale rules | TESTED | Regression tests confirm unsupported locales preserve numeric forms and warn |
 | CHI-049 | Convert common Romanized Hindi conservatively and preserve ambiguous/unsupported tokens | DEFERRED (Hindi-only scope) | Romanized-Hindi transliterator removed from active runtime because fallback spellings were approximate |
 | CHI-050 | Provide starter Marathi, Bengali and Tamil text-to-IPA packs with explicit partial status | DEFERRED (Hindi-only scope) | No Marathi, Bengali or Tamil pack is exposed by the active runtime registry |
 | CHI-051 | Prevent Hindi/English number verbalization from being borrowed for Marathi/Bengali/Tamil without locale rules | DEFERRED (Hindi-only scope) | No non-Hindi locale is active in this milestone |
@@ -65,6 +72,25 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-054 | Keep optional audio/data/training utilities isolated from the dependency-free TTS contract package | IMPLEMENTED | Separate `requirements-training-tools.txt`; base `pyproject.toml` dependencies remain empty |
 | CHI-055 | Pin a compatible PyTorch/CUDA/TorchAudio stack only after model/runtime approval and host inspection | BLOCKED | Requires named candidate, OS/interpreter/driver compatibility and official version pairing |
 | CHI-056 | Verify permission-cleared dataset, data sufficiency, storage, reproducible splits and held-out evaluation before training | BLOCKED | Private owner-controlled multi-session corpus and explicit training rights/evaluation record required |
+
+## Verification and scope notes
+
+- The v2 language feature revision passed its Python 3.10 and 3.12 CI checks. This is code/unit-test evidence only; native-speaker quality, complete language coverage and generated speech are not verified.
+- The training-preflight feature revision passed its Python 3.10 and 3.12 CI checks. The owner's actual host/GPU was not inspected by this CI job.
+- No model candidate, synthesis backend, checkpoint, real TTS inference, speaker-similarity result, Android build or training run is claimed.
+
+
+## Hindi-female first-model requirements — 2026-12-26
+
+| ID | Requirement | Current state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-042 | First deliverable is Hindi-only female neutral-speech model; defer English and other languages | IMPLEMENTED as owner scope | DEC-014 and Hindi-female training document |
+| CHI-043 | Acquire only licence-cleared Hindi female neutral speech from pinned Rasa revision | BLOCKED | Importer exists; owner must accept gated Hugging Face conditions and authenticate |
+| CHI-044 | Keep train, validation and held-out test splits separate; record audio hashes and provenance | IMPLEMENTED in importer; execution pending | Local manifest and separate metadata files after full import |
+| CHI-045 | Train VITS from random initialization with grapheme coverage for Hindi script | IMPLEMENTED as training script; NOT RUN | Local Coqui recipe; checkpoint and held-out tests required |
+| CHI-046 | Cover vowels, consonants, matras, nukta forms, nasal marks, conjuncts and barakhadi prompts | IMPLEMENTED as inventory/script | Unit tests and real acoustic coverage still require verification |
+| CHI-047 | Keep Rasa baseline speaker separate from ASSET-007 and never claim identity equivalence | IMPLEMENTED as pipeline guard/documented gate | Separate speaker provenance and later target-speaker adaptation |
+| CHI-048 | Keep dataset files, transcripts, tokens, checkpoints and logs outside public Git | IMPLEMENTED as repository policy | Ignore rules plus repository/artifact scan |
 
 ## Verification and scope notes
 

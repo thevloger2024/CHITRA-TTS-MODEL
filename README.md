@@ -8,9 +8,9 @@ An independent, local-first text-to-speech research and model-engineering projec
 
 ## Current truthful status
 
-- CHITRA has **no active TTS model candidate or synthesis backend**.
+- CHITRA has **no trained checkpoint or active synthesis backend yet**. DEC-014 selects a Hindi-female VITS training path from random initialization; dataset import and training remain pending.
 - The former AI4Bharat IndicF5 prototype/backend, model downloader, model-integrity loader, Windows synthesis GUI and candidate-specific setup flow have been removed from the active project at the owner's request.
-- No replacement model has been selected. Do not automatically substitute another model, voice, operating-system TTS service or hosted API.
+- VITS is selected as the first local training architecture. It is not an active inference backend, and no checkpoint exists. Do not substitute another model, voice, operating-system TTS service or hosted API.
 - The project retains dependency-free TTS contracts and the fail-closed `VoiceKit`, a frozen 12-case Hindi text corpus, local reference-audio preparation, WAV diagnostics and a generic evaluation runner. The evaluation runner has only been exercised with fake test backends; it is not a real synthesizer.
 - No CHITRA model has been trained or fine-tuned. No real CHITRA/ASSET-007 synthesis, speaker-similarity result, Android inference or release is verified.
 - The prior IndicF5 reassessment and imported JARVIS research are retained as **historical research/provenance only**. They are not current implementation instructions or model approval.
@@ -71,6 +71,13 @@ Build and verify one small foundation at a time. Keep the provider contract inde
 A provisional Hindi/Hinglish text draft from wording previously supplied by the owner has been attached locally to the four VAD clips. It remains **unverified**: the text has not been independently acoustically checked or forced-aligned to the clips. It is retained as `transcript_draft`, never as a training label. The current pilot still has only 34.29 seconds from one session, four coarse VAD windows, no session-aware split and no active approved model candidate. Training readiness remains BLOCKED and no training run has been started. See [private dataset preparation](docs/VOICE/PRIVATE_DATASET_PREPARATION.md).
 
 
+## Language frontend v2 — partial multilingual foundation
+
+- Hindi G2P now has additional curated schwa, conjunct, nukta and nasalization regression cases.
+- Romanized-Hindi conversion has a common-word map and a conservative fallback; ambiguous tokens are preserved and reported.
+- Starter Marathi, Bengali and Tamil pronunciation packs and English starter routing are available as **partial text/IPA utilities only**.
+- These packs are not complete pronunciation systems and do not provide speech synthesis. Native-speaker review and held-out language-specific evaluation remain pending.
+- IPA remains diagnostic metadata and is not sent to a TTS backend.
 ## Language frontend status — Hindi only
 
 - **Active language: Hindi (India), hi-IN, Devanagari input.**
@@ -90,3 +97,12 @@ A provisional Hindi/Hinglish text draft from wording previously supplied by the 
 ## Private dataset v0.4 correction (local-only)
 
 The local owner-controlled pilot package was corrected to align its four provisional text drafts with the existing R4 phrase-level VAD mapping. All four remain unverified (`verified=false`; manifest `text=null`), word-level timestamps are not present, the split remains unassigned, and training remains blocked. The corrected archive is a private local artifact and is deliberately not stored in this public repository.
+
+
+## Hindi-female first model milestone — 2026-12-26
+
+The owner approved one first milestone: Hindi-only female neutral speech. A reproducible local VITS-from-random-initialization path now exists under prototype/python/training. Its initial public corpus is AI4Bharat Rasa Hindi, filtered to female + neutral rows only, CC-BY-4.0. The Hugging Face dataset is gated: the owner must accept its conditions and authenticate locally before audio import. The trainer refuses partial data and never consumes the held-out test split.
+
+The Rasa studio speaker is different from ASSET-007. This first checkpoint, when trained, is a Hindi-female baseline, not an ASSET-007 voice match. The owner's approximately 36.6-second ASSET-007 clip remains private and is insufficient for scratch training; target-speaker adaptation is a separate later stage requiring more verified same-speaker audio. See docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md.
+
+Training guide: docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md.

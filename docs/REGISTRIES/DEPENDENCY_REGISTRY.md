@@ -40,6 +40,16 @@ Do not add all candidate Android runtimes by default. Select one only after a fu
 | Hindi frontend | Python standard library only | Devanagari normalization, Hindi number/date/time/currency wording, punctuation and diagnostic IPA | IMPLEMENTED in source; fresh CI pending |
 | Hindi G2P | Python standard library only | Curated word lexicon, conservative grapheme fallback and explicit warnings | PARTIAL; native-speaker review and held-out evaluation pending |
 
+No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.
+
+
+## Additional language frontend dependencies
+- Romanized-Hindi transliteration, locale routing and starter G2P packs use Python standard-library code only.
+- No online transliteration, pronunciation, ASR or TTS endpoint is called.
+- The language packs are partial frontend code; they do not imply model-level language support.
+
+## Candidate-neutral training utility profile
+- `prototype/python/requirements-training-tools.txt` is an optional, separate environment for local audio/data tools (NumPy, SciPy, SoundFile, librosa, PyYAML, TensorBoard, tqdm and psutil).
 The active language registry exposes only hi-IN. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred because their previous starter implementations did not meet the pronunciation-quality bar for the current Hindi-only milestone. No external transliteration/G2P API, package, runtime model or model download is used.
 
 ## Candidate-neutral training utility profile
@@ -50,6 +60,17 @@ The active language registry exposes only hi-IN. Romanized Hindi, Hinglish, Engl
 - PyTorch, TorchAudio, Transformers and CUDA builds are intentionally not pinned or installed until a model candidate is approved and the host is inspected.
 
 
+## Optional Hindi-female training dependencies (DEC-014)
+
+| Package | Purpose | Use / constraint |
+|---|---|---|
+| datasets 3.x + huggingface_hub | Authenticated retrieval of gated Rasa source files | Import-time only; owner accepts terms and supplies local HF_TOKEN |
+| NumPy, SciPy, SoundFile | Audio conversion, resampling, WAV writing | Local dataset preparation |
+| Coqui TTS 0.22.0 | VITS trainer/model implementation | Optional training-only dependency; Python 3.10/3.11 |
+| PyTorch + torchaudio | Tensor training/audio backend | Install a build matching the local CUDA/CPU machine |
+| VITS model weights/checkpoints | Trained model artifacts | Generated locally; never commit to Git |
+
+These packages do not add a hosted inference path or change VoiceKit. The actual dataset import and training execution remain pending.
 ## Inference orchestration dependencies added 2026-12-26
 
 The provider-neutral inference layer uses only the existing Python standard library: `io`, `math`, `re`, `time`, `uuid`, `wave`, `dataclasses`, `enum` and `typing`. No new package, model runtime, download client, hosted API or network dependency was added. A future approved model adapter must be proposed and reviewed separately; do not pin PyTorch/CUDA or add model packages before M2 approval.

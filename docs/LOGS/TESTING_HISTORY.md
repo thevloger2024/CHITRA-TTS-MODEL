@@ -219,6 +219,13 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - No real model inference, generated WAV, speaker-similarity, Android, or training result is claimed.
 
 
+## 2026-12-26 — Hindi-female training preparation source verification
+
+- Added focused Hindi inventory tests and local importer/trainer scripts.
+- Static API reference checked against Coqui TTS v0.22.0 VITS recipe/config/data-loader source.
+- GitHub Actions for this feature commit: pending; update only with actual CI results.
+- Dataset import was not executed because the Hugging Face dataset files are gated and owner acceptance/token are not available in this session.
+- VITS training, generated audio, WER/CER, human pronunciation review, ASSET-007 similarity and Android offline inference: NOT RUN.
 ## 2026-12-26 — Hindi-only scope correction: fresh verification pending
 
 - Replaced multilingual frontend tests with Hindi-only tests for Devanagari routing, Hindi numbers/dates/currency, lexical schwa cases, conjunct/nukta/nasalization and explicit unsupported-token handling.

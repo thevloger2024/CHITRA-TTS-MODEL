@@ -170,6 +170,14 @@
 - Private voice data remains excluded from Git. The separate local v0.4 correction archive was not uploaded.
 
 
+## 2026-12-26 — Hindi-female VITS training preparation branch
+
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Branch: feat/hindi-female-vits-from-scratch-20261226.
+- Source commit: 56b04541e23bb75add1b5a753899f81ca6704f9b.
+- Follow-up documentation, governance and CI changes are on the same feature branch.
+- No main-branch write or force-push. No private audio, transcript, Hugging Face token, dataset media or model checkpoint committed.
+- Rasa file import and VITS training are blocked/pending gated data acceptance; no inference or release claimed.
 ## 2026-12-26 — Hindi-only language scope PR
 
 - Built on current main commit bf3e1b343fca3a398ea27fc1c69aef5a514b1e1b to preserve the latest private-dataset and training-preflight work.
