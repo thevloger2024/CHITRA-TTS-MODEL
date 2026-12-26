@@ -211,6 +211,14 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 
 ## 2026-12-26 — Language frontend v2 feature checks
 
+- PR: #11 — https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/11.
+- Tested commit: 3d2430689a4f34ab07497c469797ebd2b03f6cca.
+- GitHub Actions run #44 / 51961992163: SUCCESS.
+- Python 3.10: compile PASS; unittest PASS, 62 tests.
+- Python 3.12: compile PASS; unittest PASS, 62 tests.
+- Added coverage checks Linux memory parsing, nvidia-smi parsing, host-report aggregation with mocked hardware and missing workspace failure.
+- Actual owner PC GPU, NVIDIA driver, CUDA-enabled PyTorch, model training, data access and speech inference: NOT TESTED.
+
 - Tested feature revision: `d9f86ccffab81f5857fb1a168c16dac2467f87de`.
 - GitHub Actions run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51961924144.
 - Python 3.10 and Python 3.12 jobs completed successfully.
@@ -291,6 +299,8 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 
 - Simplified requirements-training-tools.txt to minimal local preparation packages.
 - Isolated SciPy/librosa and TensorBoard into separate optional requirements files.
+- This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by the repository automation.
+- The 62/62 Python 3.10/3.12 unit-test evidence from run #44 remains valid for source code; this profile split awaits the PR's subsequent CI run.
 - This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by repository automation.
 - The earlier Python 3.10/3.12 CI evidence remains valid for unchanged source; this requirements split awaits the follow-up PR CI run.
 
@@ -371,3 +381,21 @@ The full unit-test step failed in both matrix jobs: 149 tests ran, 147 passed an
 - Python 3.10: compile package/tests/scripts PASS; dependency-free contract tests PASS, 168/168.
 - Python 3.12: compile package/tests/scripts PASS; dependency-free contract tests PASS, 168/168.
 - This confirms current source, model-pack validation and test contracts compile and pass. The fake synthesizer fixtures do not load Coqui runtime or ASSET-007 checkpoint and do not demonstrate genuine neural speech generation, pronunciation, naturalness or speaker similarity.
+## GitHub Actions run #51971618503 — 2026-12-26 — Hindi-only VITS training text hardening
+
+Commit tested: `2171f8662e7af315146e07a20402aa54649bcd94` (PR #37 code changes).
+Python matrix: 3.10 and 3.12; both jobs passed compileall and the full dependency-free unittest suite.
+Coverage added for the Devanagari-only VITS character inventory, spoken-form normalization of numerals/dates/currency, numeric-only Hindi, Latin/Hinglish rejection, unsupported script/symbol rejection and importer preprocessing.
+These are source/contract tests only. No gated Rasa files were imported; no Coqui training, checkpoint creation, neural inference, generated WAV or voice-quality assessment was performed.
+
+
+## 2026-12-26 — Spoken-Hindi training text and VITS character inventory
+
+- Source commit: `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`.
+- Added `normalize_hindi_training_text()` for Rasa metadata creation: supported numerals, dates, time, currency and punctuation are normalized into spoken Devanagari Hindi.
+- Latin/Hinglish, other scripts, pipe delimiters and unsupported graphemes are rejected instead of transliterated or silently dropped.
+- Tightened the VITS training inventory to the configured Devanagari alphabet and allowed punctuation.
+- GitHub Actions run #123: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51971723181.
+- Python 3.10: compile PASS; unittest PASS, 175/175.
+- Python 3.12: compile PASS; unittest PASS, 175/175.
+- No gated Rasa data import, training, checkpoint creation, Coqui weight loading, real speech generation or ASSET-007 listening review was performed.

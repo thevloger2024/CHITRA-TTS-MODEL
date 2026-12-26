@@ -116,6 +116,12 @@
 
 ## 2026-12-26 — Language frontend v2 and training-host preflight integration
 
+- GitHub Actions PR run #44 / 51961992163: SUCCESS.
+- Python 3.10: compile PASS; 62/62 unit tests PASS.
+- Python 3.12: compile PASS; 62/62 unit tests PASS.
+- Tests cover memory/GPU output parsing and host inventory report assembly with mocked hardware, including missing-workspace rejection.
+- This does not verify the owner's GPU/driver, CUDA installation, real model, dataset or training run.
+
 - Added partial Hindi G2P regression coverage, cautious Romanized-Hindi conversion, English starter routing/lookup, and Marathi/Bengali/Tamil starter IPA packs.
 - Added a text-only language pronunciation development corpus; it contains no private audio and is not a native-speaker gold standard.
 - Added read-only training host preflight for Python, CPU, RAM, storage, NVIDIA and PyTorch/CUDA visibility.
@@ -218,3 +224,20 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 ## 2026-12-26 — Backend merged and CI stabilized
 
 Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manifest helper, permission template and offline Hindi text-to-WAV CLI. Fixed post-merge duplicate validation blocks and the malformed Rasa held-out dataset test assertion; compileall now covers standalone scripts as well as package/tests. Final main CI run #115 passed on Python 3.10 and 3.12 with 162/162 tests. This verifies software contracts only; no real ASSET-007 checkpoint or genuine WAV exists yet.
+## 2026-12-26 — Hindi-only VITS training transcript normalization
+
+- Added a dependency-free training-text normalizer so the Rasa importer writes spoken-form Hindi, not raw numeric notation, into VITS metadata.
+- Expanded Devanagari/ASCII numerals, supported dates, times, currency and percentages into Hindi words before character validation.
+- Removed Latin letters and ASCII digits from the VITS character inventory; the training alphabet is now Devanagari Hindi plus approved punctuation.
+- Added regression coverage for Hindi-only rejection, numeric expansion, currency/date normalization and alphabet boundaries.
+- No dataset was downloaded, no model was trained, no checkpoint/audio was created, and no MARK 38 VAANI project content was touched.
+
+
+## 2026-12-26 — Spoken-Hindi Rasa training text and Devanagari-only inventory
+
+- Added deterministic normalization of private Rasa transcripts into spoken Hindi before writing VITS metadata.
+- Expanded supported numerals, dates, time, currency and punctuation to Hindi words.
+- Rejected Latin/Hinglish/other scripts and unsupported graphemes; did not silently transliterate or drop text.
+- Restricted the VITS training alphabet to Devanagari characters and approved punctuation.
+- GitHub Actions run #123 passed compile and 175/175 tests on Python 3.10 and 175/175 on Python 3.12.
+- No Rasa audio import, VITS training, checkpoint, real Coqui inference or generated audio was performed.

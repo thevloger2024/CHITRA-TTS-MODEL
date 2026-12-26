@@ -18,13 +18,12 @@ try:
 except ImportError as exc:
     raise SystemExit("Install training/requirements-data.txt first.") from exc
 
-from chitra_tts.language.hindi_inventory import HINDI_TRAINING_CHARACTERS, normalize_hindi_text
+from chitra_tts.training_text import normalize_hindi_training_text
 
 DATASET = "ai4bharat/Rasa"
 CONFIG = "Hindi"
 REVISION = "632f55c7ac590219d41cd7adffce5b440e4604f5"
 SAMPLE_RATE = 22050
-ALLOWED = set(HINDI_TRAINING_CHARACTERS)
 
 def normal(value: object) -> str:
     return str(value or "").strip().casefold()
@@ -35,15 +34,8 @@ def filtered(row: dict) -> bool:
             and normal(row.get("style")) in {"neutral", "normal", "plain"})
 
 def clean_text(value: object) -> str:
-    text = normalize_hindi_text(str(value or "")).replace(chr(13), " ").replace(chr(10), " ").strip()
-    if not text or "|" in text or not any(0x0900 <= ord(c) <= 0x097F for c in text):
-        raise ValueError("empty/invalid Hindi transcript")
-    if any(("A" <= c <= "Z") or ("a" <= c <= "z") for c in text):
-        raise ValueError("Latin/English letters are outside the Hindi-only training scope")
-    missing = sorted({c for c in text if c not in ALLOWED})
-    if missing:
-        raise ValueError("unsupported graphemes: " + " ".join(repr(c) for c in missing))
-    return text
+    """Normalize numbers and punctuation to spoken Hindi before writing metadata."""
+    return normalize_hindi_training_text(value)
 
 def mono_float(array) -> np.ndarray:
     x = np.asarray(array, dtype=np.float32)

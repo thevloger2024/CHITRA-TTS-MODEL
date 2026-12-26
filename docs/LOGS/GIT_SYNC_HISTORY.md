@@ -254,6 +254,27 @@ GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce
 ## 2026-12-26 — Training package profile correction branch
 
 - Target: thevloger2024/CHITRA-TTS-MODEL only.
+- Base: main at a7825f4562c461e682b79dd721c62076c3b05d4d.
+- Branch: feat/training-infrastructure-preflight-20261226.
+- Added read-only host inventory, parser tests, optional candidate-neutral tooling requirements and documentation/registry updates.
+- No main-branch update, force-push, model download, training run or cross-MARK repository change was performed in this batch. CI/PR state will be recorded after verification.
+
+## 2026-12-26 — PR #11 training infrastructure preflight verification
+
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/11 (OPEN; not merged at this record).
+- Branch: feat/training-infrastructure-preflight-20261226.
+- Final code head tested: 3d2430689a4f34ab07497c469797ebd2b03f6cca.
+- Latest GitHub Actions run #44 / 51961992163: Python 3.10 and Python 3.12 compile + 62/62 unit tests both SUCCESS.
+- No direct local host GPU/CUDA test, model download, training run or speech inference occurred.
+- Main branch was not modified; only the CHITRA feature branch was updated.
+
+
+## 2026-12-26 — PR #11 optional package profile correction
+
+- Updated feature branch feat/training-infrastructure-preflight-20261226 after the owner's Windows Python 3.12 pip output.
+- Separated minimal preparation packages from optional SciPy/librosa audio-analysis and TensorBoard monitoring dependencies.
+- Added troubleshooting instructions for verifying SciPy against official PyPI without disabling TLS verification.
+- No main-branch update, model install, data transfer, training or cross-MARK change occurred in this correction.
 - Branch: fix/training-package-profiles-20261226 from current main.
 - Split minimal preparation dependencies from optional SciPy/librosa audio analysis and TensorBoard monitoring after the owner's Windows pip report.
 - Added official PyPI index diagnostics; no TLS-verification bypass, secret or credential handling was introduced.
@@ -301,3 +322,21 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #34 merged the Rasa held-out test context-manager correction.
 - Latest verified main commit at documentation reconciliation start: f7a786e66508078580e05afb776f206109cc5568. Current test evidence: GitHub Actions run #115 passed 162/162 tests on Python 3.10 and 3.12.
 - No private recordings, exact transcripts, embeddings, model weights, credentials or generated speech were added to public Git. No trained ASSET-007 checkpoint was produced.
+## 2026-12-26 — Hindi-only VITS training text hardening
+
+- Base: main commit `43355f65ac7599f9344353ea2009ab2893e6c93c`.
+- Branch: `fix/hindi-only-training-text-20261226-refresh`.
+- Added spoken-form Hindi transcript normalization and integrated it into the private Rasa importer; removed Latin letters/ASCII digits from the VITS character inventory; added regression tests and updated training documentation/registries.
+- PR #37: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/37.
+- No dataset import, checkpoint training, generated audio, local token, or private speaker material was used. MARK 38 VAANI was not touched.
+- PR CI was queued at this log entry; do not mark the change tested until the Python 3.10 and 3.12 jobs finish.
+
+
+## 2026-12-26 — Spoken-Hindi training text normalization and CI
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Source commit: `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`; adds spoken-Hindi training transcript normalization, Devanagari-only character inventory and regression tests.
+- GitHub Actions run #123: Python 3.10 and 3.12 compile PASS; 175/175 tests PASS on each.
+- Follow-up documentation commit: `fdfa35a74ab81e7815ca84bc5d44629f7403b1d5`; replaces duplicated requirements register with 78 unique canonical IDs and reconciles README/status/roadmap/local backend docs.
+- No private audio, transcript, HF token, model weights, checkpoint or generated speech were committed.
+- MARK 38 VAANI S2S and MARK 37 JARVIS repositories were not modified by the CHITRA source commit.

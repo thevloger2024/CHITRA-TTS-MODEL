@@ -251,6 +251,12 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Preserved the local-only dataset boundary; no private audio, transcript, reference candidate, weights or generated speech was added to the repository.
 - CI source evidence is from the tested feature commits noted in TESTING_HISTORY; current combined main commit will receive its own CI run.
 
+The final code head for PR #11 is 3d2430689a4f34ab07497c469797ebd2b03f6cca. GitHub Actions run #44 (51961992163) passed compile and 62/62 unit tests on both Python 3.10 and 3.12. The additional tests exercise report assembly with mocked resources and invalid workspace handling. No live GPU or PyTorch CUDA hardware verification is implied.
+
+
+## 2026-12-26 — Optional dependency installability correction
+
+The owner's Windows Python 3.12 setup reported that its configured package source exposed no SciPy candidate. Official PyPI metadata confirms a Windows x86-64 CPython 3.12 wheel exists for SciPy 1.11.2; this indicates an index/network resolution issue is plausible and Python 3.12 incompatibility is not established. The minimal tools profile has therefore been separated from optional SciPy/librosa audio analysis and TensorBoard monitoring. No package source credentials were requested or exposed.
 ## 2026-12-26 — Natural voice / prosody metadata foundation
 
 ### Added
@@ -411,3 +417,34 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 ## 2026-12-26 — Latest model-pack hardening verification
 
 The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extra validation of local VITS pack creation and manifest model identity. GitHub Actions run #119 passed compile plus 168/168 contract tests on Python 3.10 and 3.12. This remains fake-provider/source verification only; no real ASSET-007 checkpoint was loaded or voice audio generated.
+## 2026-12-26 — Hindi-only VITS transcript normalization audit
+
+### Changed
+- Introduced a dependency-free `normalize_hindi_training_text` preprocessing boundary for private Rasa training imports.
+- Normalized numeric notation into Hindi spoken words before metadata creation and strict character validation.
+- Removed Latin letters and ASCII digits from `HINDI_TRAINING_CHARACTERS`; added tests to prevent their reintroduction.
+- Updated the importer and training documentation to describe the preprocessing contract.
+
+### Not done / gates retained
+- This change does not download gated Rasa audio, satisfy access acceptance, establish new speaker rights, authorize a training run, create a VITS checkpoint or demonstrate speech generation.
+- No secrets, private audio/transcripts, model weights or generated speech were added to Git.
+- MARK 38 VAANI remains untouched and separate.
+
+
+## 2026-12-26 — Spoken-Hindi training text normalization
+
+### Changed
+- Added a shared training-text normalizer so importer metadata uses spoken Devanagari Hindi rather than raw digits or non-spoken punctuation.
+- Rejected Latin/Hinglish and unsupported scripts/graphemes instead of dropping or transliterating them.
+- Restricted the training character inventory to the configured Hindi Devanagari set and punctuation.
+- Updated canonical CHITRA requirements to 78 unique IDs and reconciled README/status/roadmap/local-backend docs with main CI run #123.
+
+### Verified
+- Source commit: `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7`.
+- Main CI run #123 passed compile and 175 tests on Python 3.10 and 175 on Python 3.12.
+- The tests cover text normalization and code contracts only; they do not prove acoustic pronunciation, training, real inference, target-speaker identity or naturalness.
+
+### Not done
+- No private/gated Rasa or ASSET-007 audio was imported/used by this change.
+- No training/checkpoint, genuine WAV, Coqui runtime installation, Android app/APK or phone test.
+- No MARK 38 VAANI files/data/runtime were changed.
