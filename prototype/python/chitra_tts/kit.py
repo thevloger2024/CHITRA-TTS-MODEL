@@ -75,23 +75,57 @@ class VoiceKit:
             settings=request.prosody,
         )
 
-    def synthesize(self, request: VoiceRequest) -> VoiceAudio:
+    def prepare_request(self, request: VoiceRequest) -> tuple[FrontendResult, PreparedHindiRequest]:
+        """Validate and prepare text exactly once for any local backend operation."""
         self._validate(request)
-        prepared = self.prepare_hindi_text(request.text)
-        status = self.status()
-        if not status.ready:
-            raise VoiceUnavailableError(status.message or "Selected voice is unavailable.")
-        assert self._backend is not None
-
+        frontend = self.prepare_hindi_text(request.text)
         model_request = PreparedHindiRequest(
-            text=prepared.normalized.normalized_text,
-            phoneme_words=tuple(word.ipa for word in prepared.phonemes.words),
+            text=frontend.normalized.normalized_text,
+            phoneme_words=tuple(word.ipa for word in frontend.phonemes.words),
             language="hi-IN",
             rate=request.rate,
             pitch=request.pitch,
             output_format="wav",
             prosody=request.prosody,
         )
+        return frontend, model_request
+
+    def synthesize(self, request: VoiceRequest) -> VoiceAudio:
+        """Prepare Hindi once, then pass only the stable model request to the provider."""
+        _, model_request = self.prepare_request(request)
+        return self._synthesize_prepared(model_request)
+
+    def _synthesize_prepared(self, model_request: PreparedHindiRequest) -> VoiceAudio:
+        """Synthesize a request produced by prepare_request without re-running G2P."""
+        if not isinstance(model_request, PreparedHindiRequest):
+            raise TypeError("model_request must be a PreparedHindiRequest")
+        if (
+            not isinstance(model_request.text, str)
+            or not model_request.text.strip()
+            or len(model_request.text) > self.max_text_chars
+            or model_request.language != "hi-IN"
+            or model_request.output_format != "wav"
+            or isinstance(model_request.rate, bool)
+            or not isinstance(model_request.rate, (int, float))
+            or not math.isfinite(model_request.rate)
+            or not 0.6 <= model_request.rate <= 1.6
+            or isinstance(model_request.pitch, bool)
+            or not isinstance(model_request.pitch, (int, float))
+            or not math.isfinite(model_request.pitch)
+            or not 0.7 <= model_request.pitch <= 1.4
+            or not isinstance(model_request.prosody, ProsodySettings)
+        ):
+            raise ValueError("Prepared Hindi model request is invalid")
+        if (
+            not isinstance(model_request.phoneme_words, tuple)
+            or any(not isinstance(word, str) or not word for word in model_request.phoneme_words)
+        ):
+            raise ValueError("Prepared Hindi phoneme metadata is invalid")
+
+        status = self.status()
+        if not status.ready:
+            raise VoiceUnavailableError(status.message or "Selected voice is unavailable.")
+        assert self._backend is not None
         audio = self._backend.synthesize(model_request)
         if not isinstance(audio, VoiceAudio) or not isinstance(audio.data, bytes) or not audio.data:
             raise VoiceUnavailableError("Provider returned empty or invalid audio.")
