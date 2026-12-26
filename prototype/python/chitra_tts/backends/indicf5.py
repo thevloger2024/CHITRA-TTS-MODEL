@@ -85,10 +85,17 @@ class IndicF5Backend:
         rights_ok = self.speaker_permission_verified and self.model_license_accepted
 
         if not self._model_files_ready():
-            message = (
-                "Local IndicF5 model files are missing. Download the official "
-                "ai4bharat/IndicF5 repository into the configured model directory."
-            )
+            required_files = ("config.json", "model.py", "model.safetensors")
+            if self.model_dir.is_dir() and all((self.model_dir / name).is_file() for name in required_files):
+                _valid, integrity_message = verify_model_manifest(
+                    self.model_dir, verify_hashes=False
+                )
+                message = f"Local IndicF5 model integrity is not verified: {integrity_message}"
+            else:
+                message = (
+                    "Local IndicF5 model files are missing. Download the official "
+                    "ai4bharat/IndicF5 repository into the configured model directory."
+                )
         elif not self.reference_audio_path.is_file():
             message = "The private reference WAV file is missing."
         elif not self.reference_text:
@@ -157,6 +164,8 @@ class IndicF5Backend:
                 if hasattr(model, "eval"):
                     model.eval()
                 self._model = model
+            except VoiceUnavailableError:
+                raise
             except Exception as exc:
                 raise VoiceUnavailableError(
                     f"Could not load local IndicF5 model: {type(exc).__name__}: {exc}"
