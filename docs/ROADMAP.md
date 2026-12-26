@@ -45,4 +45,4 @@ CHI-085 adds a fail-closed CPU policy: without CUDA, only an explicit one-epoch,
 
 ## 2026-12-27 — CHI-087 bounded CPU smoke
 
-The CPU-only VITS pipeline smoke path is now capped at 8 training and 2 validation samples in addition to the existing explicit one-epoch/batch-size-one opt-in. CUDA runs keep the full loaded splits. PR #100 adds deterministic sample-selection tests; its 3.10/3.12 CI is pending. This does not remove owner-side dataset acceptance, speaker-rights or suitable-compute gates, and does not claim that VITS training has run.
+The CPU-only VITS pipeline smoke path is now capped at 8 training and 2 validation samples in addition to the existing explicit one-epoch/batch-size-one opt-in. CUDA runs keep the full loaded splits. PR #100 run #207 passed package installation, compileall and 265/265 dependency-free tests on Python 3.10 and 3.12. This does not remove owner-side dataset acceptance, speaker-rights or suitable-compute gates, and does not claim that VITS training has run.
