@@ -15,10 +15,19 @@ Bash: export HF_TOKEN="hf_your_read_token"
 
 ## Install
 
-Use Python 3.10 or 3.11. Install matching local PyTorch/torchaudio CUDA wheels first, then from prototype/python:
-    python -m venv .venv-chitra-tts
-    python -m pip install --upgrade pip
-    python -m pip install -r training/requirements-training.txt
+Use a dedicated Python 3.10 or 3.11 environment. The pinned `TTS==0.22.0` recipe does not support Python 3.12; do not reuse the `.venv-training` environment used for Python 3.12 contract tests.
+
+PowerShell, from `prototype/python`:
+
+    py -0p
+    py -3.11 -m venv .venv-vits
+    .\.venv-vits\Scripts\python.exe -m pip install --upgrade pip
+
+Install the matching PyTorch and TorchAudio builds using the official PyTorch selector. Choose **CPU** on a computer without an NVIDIA CUDA GPU; choose a CUDA build only when a compatible NVIDIA GPU and driver are present. Then install this recipe:
+
+    .\.venv-vits\Scripts\python.exe -m pip install -r training/requirements-training.txt
+
+Keep `.venv-vits` separate from `.venv-training`. Do not paste Hugging Face tokens into chat or commit them.
 
 ## Import neutral Hindi-female files
 
@@ -34,8 +43,11 @@ This creates vowel/consonant/nukta/matra/conjunct/barakhadi and natural-sentence
 
 ## Train from scratch
 
-On a CUDA workstation after successful full import:
+After all dataset, permission, and run-approval gates pass, launch on a compatible CUDA workstation:
+
     python scripts/train_hindi_female_vits.py --dataset-dir private_voice/rasa_hindi_female --output-dir training/output/chitra_hi_female_vits --epochs 1000 --batch-size 12
+
+A CPU-only run is an explicit experimental option, not a performance-ready path. It requires a CPU PyTorch/TorchAudio build and `--allow-cpu`; no CPU training-speed benchmark has been completed on the owner's computer. Start only with a one-epoch, batch-size-one smoke run after the full dataset is approved and imported. A CPU run does not make the CUDA gate pass.
 
 The trainer fails closed on incomplete data, incorrect scope, unsupported characters, missing splits or an existing output path. Test data is never passed to the trainer.
 
