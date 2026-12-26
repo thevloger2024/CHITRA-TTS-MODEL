@@ -100,3 +100,9 @@
 - Added unit tests and a language frontend guide.
 - No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
 - Implementation is partial; CI and native-language quality review are required before stronger support claims.
+
+## 2026-12-26 — Provisional transcript retention and training-gate correction
+- Added the owner-supplied Hindi/Hinglish wording as a private provisional draft attached to the four VAD windows; it is not claimed to be acoustically verified.
+- Updated the local dataset helper to preserve unverified draft text separately from the verified `text` field; verified training labels remain blank until explicitly checked.
+- Added a focused unit test proving draft text is retained without being promoted to verified text.
+- Confirmed training readiness remains BLOCKED for the 34.29-second one-session pilot; no TTS training or fine-tuning was initiated and no model candidate was selected.
