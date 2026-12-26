@@ -314,3 +314,13 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Reconciled status, README, roadmap, architecture, master plan, local backend, training environment, decision index, dependency registry, documentation index and tracked tree.
 - Documented EthioDeploy as status-only and local Coqui VITS as adapter software that still requires a genuine ASSET-007 checkpoint.
 - No private audio, transcript, token, consent evidence, weights, checkpoint or generated audio was committed.
+
+
+## 2026-12-26 — CHI-079 Coqui Hindi tokenizer preflight
+- Added a fail-closed wrapper for the pinned Coqui TTS 0.22.0 tokenizer. It checks OOV tracking, exact approved Hindi vocabulary, unique symbols, explicit blank token configuration, token-ID bounds and expected grapheme/blank sequence length.
+- Captures Coqui stdout/stderr so its OOV diagnostics cannot print private transcript text; failures identify split/line and Unicode code points only.
+- Added `--validate-tokenizer-only` to check local train/validation/test metadata and fixed Hindi prompts before VITS construction, without starting training.
+- Corrected VITS character configuration: punctuation is included only once, `blank="<BLNK>"` is explicit with `add_blank=True`, and `model_args.num_chars` follows the verified vocabulary size.
+- PR #62 merged as `e0e7e0ab38e959d589652772757da2266e5b88ce`; CI #157 and post-merge main CI #158 passed 210 tests on Python 3.10 and Python 3.12.
+- CI used a Coqui-compatible fake tokenizer. No real Coqui/corpus preflight, Rasa import, model training, checkpoint or speech generation was performed.
+

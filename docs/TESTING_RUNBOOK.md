@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest source verification:** GitHub Actions run #119 — Python 3.10: 168/168 PASS; Python 3.12: 168/168 PASS.
+**Latest main source verification:** GitHub Actions run #158 — Python 3.10 and 3.12 both PASS; 210 tests on each, including editable package installation and compile.
 
 ## What CI verifies
 
@@ -12,6 +12,7 @@ The dependency-free test matrix covers:
 - prosody planning and unsupported-control rejection;
 - audio/reference/private-dataset helpers and Rasa dataset integrity checks;
 - local Coqui VITS adapter behavior using a fake synthesizer;
+- Coqui 0.22.0 tokenizer preflight contracts: OOV reporting, exact Hindi vocabulary, duplicate/extra/missing symbols, blank-token bounds, token-ID bounds and transcript-output suppression;
 - synthetic model-pack creation, permission gates, path safety, atomic metadata/manifest writing, artifact hashes and manifest identity/revision checks;
 - synthesis CLI input reading and exclusive-create WAV output behavior.
 
@@ -61,3 +62,15 @@ All source/working audio, transcripts, permission evidence, embeddings, model we
 ## Prepared Hindi request consistency
 
 InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exactly once. Complete generation and optional sync/async PCM stream providers receive `PreparedHindiRequest`, matching the stable `VoiceBackend` contract. Coqui VITS remains complete-WAV only; its stream capabilities are false and stream requests fail closed. This change is tested with fake providers, not a real model.
+
+
+## Real local tokenizer preflight (gated corpus required)
+
+After the owner has accepted the AI4Bharat Rasa dataset terms and completed the private local import, run the real preflight from `prototype/python` in the isolated Python 3.10/3.11 environment with `TTS==0.22.0` installed:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice\rasa_hindi_female --validate-tokenizer-only
+~~~
+
+This checks train, validation and held-out test metadata plus the four fixed Hindi smoke prompts with the actual pinned Coqui tokenizer. It does not construct VITS, pass audio into a trainer, create a training output directory or start training. The normal CI suite uses a fake tokenizer and does not install Coqui or access the gated corpus; do not treat CI as a real local-tokenizer run.
+
