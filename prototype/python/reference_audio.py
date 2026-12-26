@@ -122,13 +122,18 @@ def prepare_reference_clip(
             f"Prepared WAV पहले से मौजूद है: {output_path}\nइसे हटाएँ या नया output चुनें।"
         )
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    _run([
+    command = [
         "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
         "-ss", f"{start_seconds:.3f}", "-i", str(source_path),
         "-af", "apad=pad_dur=0.25", "-t", f"{clip_seconds + 0.25:.3f}",
         "-vn", "-ac", "1", "-ar", str(OUTPUT_SAMPLE_RATE),
         "-c:a", "pcm_s16le", "-f", "wav", str(output_path),
-    ])
+    ]
+    try:
+        _run(command)
+    except Exception:
+        output_path.unlink(missing_ok=True)
+        raise
     if not output_path.is_file() or output_path.stat().st_size < 44:
         output_path.unlink(missing_ok=True)
         raise ReferenceAudioError("Prepared WAV सही तरह नहीं बनी।")
