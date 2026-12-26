@@ -163,3 +163,11 @@
 - Latest GitHub Actions run #44 / 51961992163: Python 3.10 and Python 3.12 compile + 62/62 unit tests both SUCCESS.
 - No direct local host GPU/CUDA test, model download, training run or speech inference occurred.
 - Main branch was not modified; only the CHITRA feature branch was updated.
+
+
+## 2026-12-26 — PR #11 optional package profile correction
+
+- Updated feature branch feat/training-infrastructure-preflight-20261226 after the owner's Windows Python 3.12 pip output.
+- Separated minimal preparation packages from optional SciPy/librosa audio-analysis and TensorBoard monitoring dependencies.
+- Added troubleshooting instructions for verifying SciPy against official PyPI without disabling TLS verification.
+- No main-branch update, model install, data transfer, training or cross-MARK change occurred in this correction.
