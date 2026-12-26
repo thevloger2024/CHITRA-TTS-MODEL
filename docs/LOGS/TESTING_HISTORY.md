@@ -188,3 +188,9 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compileall PASS; unittest PASS, 54 tests.
 - Both jobs and the complete workflow concluded SUCCESS. The 14 new language frontend tests passed on both versions.
 - This verifies Python source/contracts and deterministic frontend unit cases only. It does not establish native-speaker pronunciation quality, complete multilingual coverage, model compatibility, TTS inference, speaker similarity or Android support.
+
+## 2026-12-26 — Provisional transcript retention safety test
+- Added a test that an unverified owner-supplied draft is preserved in annotation metadata but omitted from the verified transcript map.
+- Local verification against the working patch: 6 focused private-dataset unit tests PASS; compileall PASS; local FFmpeg conversion generated four valid 24 kHz mono PCM-16 WAVs and retained all four draft entries as unverified.
+- GitHub Actions for the new PR head: pending at the time of this log entry. The CI result must be checked before marking the branch fully tested.
+- No acoustic transcript verification, real TTS inference, training/fine-tuning, speaker similarity or Android tests were performed.
