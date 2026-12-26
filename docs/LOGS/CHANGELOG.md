@@ -106,3 +106,9 @@
 - Updated the local dataset helper to preserve unverified draft text separately from the verified `text` field; verified training labels remain blank until explicitly checked.
 - Added a focused unit test proving draft text is retained without being promoted to verified text.
 - Confirmed training readiness remains BLOCKED for the 34.29-second one-session pilot; no TTS training or fine-tuning was initiated and no model candidate was selected.
+## 2026-12-26 — Strict Hindi-only frontend and model input boundary
+- Narrowed the active CHITRA input contract to Devanagari Hindi (hi-IN); English, Hinglish, Romanized Hindi and other locales/scripts are rejected.
+- Added Hindi-only number/date/time/INR/unit/symbol normalization and strengthened Devanagari phoneme handling for nukta, aspiration, conjunct aksharas and nasalization; medial schwa and broad lexicon coverage remain partial.
+- Connected the Hindi-only frontend to VoiceKit. The model boundary now receives PreparedHindiRequest containing normalized Hindi text and word-level Hindi phoneme strings.
+- Added an in-house Hindi-only acoustic-model/vocoder blueprint for the owner-approved direction. No third-party model/checkpoint or runtime dependency was added; no model training or real inference was performed.
+- Preserved strict MARK 38/39 separation and all existing offline, privacy, ASSET-007 and IndicF5-retirement rules.

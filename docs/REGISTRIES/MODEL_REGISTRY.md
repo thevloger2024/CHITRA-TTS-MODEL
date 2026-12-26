@@ -27,3 +27,8 @@ The private voice dataset utility is model-independent and does not select, down
 
 ## Training status — 2026-12-26
 No training job was started. The active model candidate remains **None**; IndicF5 remains retired and no replacement has been selected. A one-session, 34.29-second pilot with unverified labels is not a meaningful TTS training/fine-tuning corpus. Do not infer readiness from the presence of four WAV files.
+## In-house Hindi model direction — 2026-12-26
+
+The owner has approved **designing a CHITRA-owned Hindi-only acoustic model and vocoder**. This is approval for the in-house engineering direction, not for a third-party model candidate. It has no active checkpoint, weights, training script, runtime adapter or generated sample yet. The proposed stages are a Hindi phone encoder, duration/prosody module, acoustic decoder and waveform vocoder; see docs/HINDI_ONLY_TTS_BLUEPRINT.md.
+
+The actual architecture and training run remain blocked until the Hindi phone inventory/G2P is reviewed, the private corpus is sufficiently large and accurately transcribed, a session-aware held-out split exists, and ASSET-007 training-use permission/provenance is rechecked. IndicF5 stays RETIRED; no Indic-TTS, Indic-Speak, Piper, Android system TTS or multilingual fallback is integrated.

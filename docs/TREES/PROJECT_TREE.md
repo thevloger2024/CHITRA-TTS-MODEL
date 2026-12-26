@@ -88,3 +88,7 @@ Private runtime data is deliberately not part of this tree. `prototype/python/pr
     docs/LANGUAGE_FRONTEND.md
 
 This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
+## Hindi-only model blueprint addition
+- docs/HINDI_ONLY_TTS_BLUEPRINT.md — owner-approved monolingual Hindi model plan, data requirements and training gates.
+
+The existing prototype/python/chitra_tts/language/ package is now Hindi-only. Its VoiceKit integration constructs PreparedHindiRequest with normalized Hindi text and word-level Hindi phoneme strings. No acoustic model/vocoder files or weights are present.

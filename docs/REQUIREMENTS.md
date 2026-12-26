@@ -79,3 +79,12 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-041 — Training-ready permission-cleared corpus | BLOCKED | One 34.29-second session, four coarse VAD windows, no session split, no training-specific rights re-review and no approved model candidate |
 
 No training run has been started. These states must not be changed to TESTED/VERIFIED based solely on draft text or audio-file format checks.
+## Hindi-only product requirements
+
+| ID | Requirement | Current state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-044 | Accept Devanagari Hindi only; reject English, Hinglish, Romanized Hindi and other scripts/locales | IMPLEMENTED in source; CI pending | HindiOnlyFrontend, strict hi-IN contract and negative-script unit tests |
+| CHI-045 | Run Hindi normalization and G2P through VoiceKit before every model-backend call | IMPLEMENTED in source; CI pending | VoiceKit.prepare_hindi_text and PreparedHindiRequest include normalized Hindi plus Hindi phoneme words |
+| CHI-046 | Provide Hindi pronunciation mapping for nukta, aspiration, retroflex/dental sounds, conjuncts, nasalization and schwa | PARTIAL | Word overrides and grapheme fallback exist; medial schwa, broad lexicon and native-speaker phonetics review remain required |
+| CHI-047 | Design an independent CHITRA-owned Hindi-only acoustic model and vocoder | PLANNED / design approved | docs/HINDI_ONLY_TTS_BLUEPRINT.md; no neural model or weights yet |
+| CHI-048 | Keep the in-house Hindi model local/offline and prohibit multilingual/pretrained fallback | PLANNED policy; no backend exists | Future adapter must pass offline network-denial, source/provenance and artifact-integrity checks |

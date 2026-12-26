@@ -228,3 +228,10 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Updated `private_dataset.py` to store `transcript_draft` separately, reserving `text` for entries explicitly human-verified. Added a unit test for this fail-closed behaviour.
 - Training remains BLOCKED: one 34.29-second session, four VAD windows, transcript acoustic verification pending, no session-safe split, no training-specific rights review and no active approved model candidate.
 - No ASR, TTS inference, training/fine-tuning, embeddings or speaker-similarity testing performed.
+## 2026-12-26 — Hindi-only CHITRA pipeline
+- Target: thevloger2024/CHITRA-TTS-MODEL, branch feat/hindi-only-tts-pipeline-20261226.
+- Added strict Hindi script/language validation, Hindi-only text normalization, G2P/akshara metadata and a prepared model request contract.
+- Connected the processing path to VoiceKit; no backend is installed, so no real synthesis is claimed.
+- Added an in-house Hindi-only acoustic-model/vocoder blueprint under owner direction. No third-party model code/checkpoint/weights, multilingual runtime or external API was added.
+- Private audio/transcripts/embeddings/weights remain outside Git. MARK 38 VAANI and MARK 37 JARVIS were not modified.
+- Unit tests and GitHub Actions are pending verification for this branch head. Pronunciation quality remains PARTIAL; no acoustic model, vocoder, training or inference exists.

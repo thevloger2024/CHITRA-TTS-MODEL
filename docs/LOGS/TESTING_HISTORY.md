@@ -194,3 +194,8 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Local verification against the working patch: 6 focused private-dataset unit tests PASS; compileall PASS; local FFmpeg conversion generated four valid 24 kHz mono PCM-16 WAVs and retained all four draft entries as unverified.
 - GitHub Actions for the new PR head: pending at the time of this log entry. The CI result must be checked before marking the branch fully tested.
 - No acoustic transcript verification, real TTS inference, training/fine-tuning, speaker similarity or Android tests were performed.
+## 2026-12-26 — Hindi-only pipeline source tests (pending CI)
+- Added tests for strict rejection of English/Hinglish/other scripts, Hindi number/date/time/currency/unit normalization, Hindi G2P/akshara mapping and VoiceKit integration.
+- The fake backend test double checks that the prepared backend request carries normalized Devanagari Hindi and a non-empty Hindi phone sequence.
+- Local execution and GitHub Actions for this new head: PENDING. Do not mark TESTED until both Python 3.10 and 3.12 jobs pass.
+- No neural model, vocoder, real inference, training, speaker similarity or Android build was run.
