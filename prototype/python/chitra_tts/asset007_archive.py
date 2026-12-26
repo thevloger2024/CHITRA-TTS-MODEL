@@ -398,6 +398,7 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
 
         wav_errors: list[str] = []
         wav_checked = 0
+        actual_audio_seconds = 0.0
         for item in segments:
             if not isinstance(item, dict) or not isinstance(item.get("audio_file"), str):
                 wav_errors.append("malformed_segment_audio_path")
@@ -409,8 +410,15 @@ def validate_asset007_r5_archive(archive_path: str) -> dict[str, Any]:
             try:
                 info = _wav_info(zf.read(wav_name))
                 wav_checked += 1
+                actual_audio_seconds += info["duration_seconds"]
                 if (info["sample_rate_hz"], info["channels"], info["sample_width_bytes"]) != (24_000, 1, 2):
                     wav_errors.append("segment_audio_format_mismatch")
+                try:
+                    declared_duration = float(item.get("duration_seconds"))
+                    if not math.isfinite(declared_duration) or abs(info["duration_seconds"] - declared_duration) > 0.05:
+                        wav_errors.append("segment_duration_mismatch")
+                except (TypeError, ValueError, OverflowError):
+                    wav_errors.append("segment_duration_metadata_invalid")
             except Asset007ArchiveError:
                 wav_errors.append("corrupt_segment_audio")
 
