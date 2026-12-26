@@ -292,3 +292,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Branch: `feat/rasa-dataset-integrity-guard-20261226`.
 - Added the local Rasa manifest/audio/transcript verifier, connected it to the VITS training preflight, and added Hindi-only transcript enforcement.
 - New generated-WAV unit tests and Python 3.10/3.12 CI are pending. No gated audio, credentials, checkpoint or private voice samples were accessed.
+
+
+## 2026-12-26 — Prepared Hindi inference contract consistency PR
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Branch: fix/inference-prepared-hindi-contract-20261226; created from main.
+- Change scope: canonical one-pass Hindi preparation and PreparedHindiRequest provider consistency, plus fail-closed Coqui streaming regression coverage and documentation reconciliation.
+- No force-push or destructive ref update was used; commits were written sequentially to the feature branch.
+- CI and PR identifiers will be appended after GitHub reports them. No merge is recorded here before acceptance.
