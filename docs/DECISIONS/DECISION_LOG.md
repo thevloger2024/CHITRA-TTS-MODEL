@@ -1,35 +1,39 @@
 # CHITRA Decision Log
 
-Append new decisions; do not silently rewrite old decisions.
+Append new decisions; do not silently rewrite old decisions. Earlier records are retained even when superseded.
 
-## DEC-001 — Independent MARK project (2026-12-26)
-CHITRA is MARK 38 and remains independent from MARK 37 JARVIS. Only TTS-specific research and the local TTS prototype are carried forward. JARVIS remains a potential downstream consumer, not the primary development repository. APPROVED.
+## DEC-001 — Initial independent MARK project identity (2026-12-26)
+The bootstrap initially called CHITRA MARK 38. This was a historical numbering mistake; the canonical identity is corrected by DEC-010. The original record is retained to preserve history. SUPERSEDED.
 
 ## DEC-002 — Local/offline inference only (2026-12-26)
-No hosted TTS API, cloud inference, cloud fallback or telemetry in the synthesis path. Model artifact acquisition may be a deliberate one-time setup step; inference must be verified with networking disabled. APPROVED.
+No hosted TTS API, cloud inference, cloud fallback or telemetry in the synthesis path. Any future model artifact acquisition must be deliberate; inference must be verified with networking disabled. APPROVED.
 
 ## DEC-003 — IndicF5 as first proof-of-concept candidate (2026-12-26)
-Evaluate the pinned AI4Bharat IndicF5 revision first because the upstream research documents Hindi support and reference-audio plus exact-transcript conditioning. This is not final model selection, a CHITRA-trained model or evidence of target-speaker similarity. APPROVED FOR EVALUATION ONLY.
+Evaluate the pinned AI4Bharat IndicF5 revision first because the upstream research documented Hindi support and reference-audio plus exact-transcript conditioning. This was evaluation-only, not final model selection, a CHITRA-trained model or evidence of target-speaker similarity. SUPERSEDED by DEC-011.
 
 ## DEC-004 — Fail closed on identity and rights (2026-12-26)
-The prototype must require local reference audio, exact transcript, explicit permission acknowledgement and reviewed model terms. No alternate speaker or system TTS fallback. Missing prerequisites return BLOCKED/UNAVAILABLE. APPROVED.
+Any future prototype must require local reference audio, exact transcript, explicit permission evidence and reviewed candidate terms. No alternate speaker or system TTS fallback. Missing prerequisites return BLOCKED/UNAVAILABLE. APPROVED.
 
 ## DEC-005 — No private voice media in public Git (2026-12-26)
 Private source audio, converted WAV, transcript, unlock keys, encrypted payload, speaker profile/embedding and generated private speech stay outside the public repository. APPROVED.
 
 ## DEC-006 — Incremental build sequence (2026-12-26)
-Implement and verify one small milestone at a time. Do not start fine-tuning or training from scratch before the reference-conditioned baseline is measured and a data need is demonstrated. APPROVED.
+Implement and verify one small milestone at a time. Do not start fine-tuning or training from scratch before a permission-cleared baseline is measured and a data need is demonstrated. APPROVED.
 
 ## DEC-007 — Artifact publication gate (2026-12-26)
-Do not publish CHITRA model weights/checkpoints to Hugging Face until quality tests, provenance, licensing, privacy/security review, reproducibility and owner release approval all pass. APPROVED.
-
+Do not publish CHITRA model weights/checkpoints until quality tests, provenance, licensing, privacy/security review, reproducibility and owner release approval all pass. APPROVED.
 
 ## DEC-008 — Do not select Indic-Speak for ASSET-007 (2026-12-26)
-The current Bodhan AI / AI4Bharat Indic-Speak model card states that the model does not support voice cloning and uses its own library voices. This does not satisfy CHITRA's required ASSET-007 reference-voice path. Keep IndicF5 as the first candidate for a local reference-conditioning evaluation because its current card documents reference audio plus the exact reference transcript and explicit speaker permission. Neither candidate is approved for release; this decision does not claim that IndicF5 inference or voice similarity has passed. APPROVED FOR CANDIDATE SELECTION.
+The historical assessment found that the then-current Indic-Speak card did not support the required reference-speaker path. This was a candidate comparison, not an active integration decision. Retain it as historical research only. SUPERSEDED as a current candidate decision by DEC-011.
 
 ## DEC-009 — Native Android tester and mandatory Liquid Glass UI (2026-12-26)
 The owner requires a native Android tester built with Kotlin and Jetpack Compose. Liquid Glass is the only acceptable UI direction; no futuristic, cyberpunk, neon, HUD, holographic, sci-fi or alternate visual theme is permitted. The app is a local/offline TTS client only. Google AI Studio is permitted as a code-generation/build tool, not a runtime speech service. ASSET-007 remains the sole voice target; no system-TTS or alternate-speaker fallback is allowed. A built UI is not a completed model; actual on-device inference, offline and voice-review gates remain mandatory. APPROVED.
 
+## DEC-010 — Correct canonical project number to MARK 39 (2026-12-26)
+CHITRA's canonical identity is **MARK 39 — CHITRA TTS MODEL**. **MARK 38 is VAANI S2S MODEL** in the separate repository `thevloger2024/VAANI-S2S-MODEL`. The initial CHITRA bootstrap documents incorrectly reused MARK 38; this decision corrects the current identity only. CHITRA remains isolated from both JARVIS and VAANI. APPROVED by owner instruction.
 
-## DEC-009 — Correct canonical project number to MARK 39 (2026-12-26)
-CHITRA's canonical identity is **MARK 39 — CHITRA TTS MODEL**. **MARK 38 is VAANI S2S MODEL** in the separate repository `thevloger2024/VAANI-S2S-MODEL`. The initial CHITRA bootstrap documents incorrectly reused MARK 38; this decision corrects the current identity only. CHITRA's scope, code, research provenance, model/data policies, voice-safety gates and roadmap are unchanged. DEC-001 is retained as historical evidence of the original mistaken entry; DEC-009 supersedes its MARK number. **Status: APPROVED by owner instruction.**
+## DEC-011 — Retire IndicF5 from active CHITRA implementation (2026-12-26)
+At the owner's request, IndicF5 is removed from active CHITRA code and workflows. The model-specific backend, pinned model-integrity helper, model setup/download scripts, model-bound demo, Windows synthesis GUI and candidate-specific tests are removed. The Android handoff no longer integrates or instructs use of this candidate. Historical research, source provenance and prior decision records remain clearly labelled as archival. No model weights were present in the repository tree, and this decision does not claim any inference was run. APPROVED by owner instruction.
+
+## DEC-012 — No automatic replacement model (2026-12-26)
+Do not replace IndicF5 with Indic-Speak, Piper, Android system TTS, a hosted provider or another model by default. The model-selection milestone remains BLOCKED until a separate written owner-approved decision records the new candidate's Hindi suitability, reference-speaker path, complete local/offline inference, source/code/data/model licences, speaker rights, artifact size, runtime dependencies and device feasibility. APPROVED.

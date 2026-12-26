@@ -87,3 +87,12 @@
 - Branch head verified immediately before this sync-log update: `54fdd1b615303e2f2c3abd529e8271c9b39ecd7b`.
 - The post-edit identity read-back verification was appended to docs/LOGS/TESTING_HISTORY.md in this PR.
 - Status remains documentation-only; runtime tests were NOT RUN and no inference/release is claimed.
+
+
+## 2026-12-26 — PR #6 expanded with owner-requested model retirement
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Updated the existing identity-correction branch `docs/correct-chitra-mark39-identity-20261226` rather than creating another PR.
+- Base branch head before this batch: 307275a8b8930cb9ade261286f27a18e9bf47e2c.
+- Scope: retire active IndicF5 code/workflows, retain generic contracts and local utilities, update active docs/registries/tests, preserve archival research and append audit records.
+- Sync method: one normal Git tree commit and non-force branch ref update. The new commit SHA and CI run are verified after the GitHub response.
+- Only CHITRA-TTS-MODEL was modified; no other MARK repository was written.

@@ -1,19 +1,5 @@
-# Hindi Baseline Evaluation Corpus
+# Hindi Evaluation Corpus
 
-This directory contains a frozen neutral Hindi text set for future local evaluation.
+`hindi_baseline_corpus.json` is a frozen, text-only 12-case Hindi (hi-IN) evaluation input set. It contains no recordings or generated speech.
 
-- Language: `hi-IN` (Devanagari)
-- Cases: 12
-- Coverage: basic speech, aspirated consonants, conjuncts, nukta, nasalization, punctuation, dates, time, long sentences and paragraph continuity.
-
-This is a **test input set only**. It is not a generated audio set and it does not certify model quality.
-
-Once M3 local inference is working:
-1. Generate each case with the same pinned model and the same permitted local reference.
-2. Keep WAV outputs in the ignored private output directory, never in Git.
-3. Review words and pronunciation for intelligibility.
-4. Review naturalness/prosody.
-5. Review target-speaker similarity separately.
-6. Record failures and rerun after any candidate/model change.
-
-Do not publish reference transcripts, recordings, outputs, speaker embeddings, or private listening notes.
+The generic Python evaluation runner accepts an injected VoiceKit-compatible backend. Current CI uses fake backends only to test corpus validation, local report creation and error handling. No real speech synthesis, Hindi pronunciation score or ASSET-007 voice-match result is claimed.

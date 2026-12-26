@@ -13,8 +13,9 @@ dist/
 .venv-*/
 venv/
 
-# Local model artifacts and caches
-prototype/python/models/IndicF5/
+# Local model artifacts and caches (all future model names)
+prototype/python/models/*
+!prototype/python/models/README.md
 prototype/python/models/**/model.safetensors
 prototype/python/models/**/*.bin
 prototype/python/models/**/*.pt

@@ -136,3 +136,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Documentation read-back from branch `docs/correct-chitra-mark39-identity-20261226`: PASS.
 - Python compile/unit tests, Android build/device tests, IndicF5 inference and ASSET-007 listening: NOT RUN / NOT APPLICABLE to a documentation-only numbering correction. No source or model files were changed.
 - PR #6 remains open and unmerged; no release or deployment occurred.
+
+
+## 2026-12-26 — IndicF5 active integration retirement batch
+- Removed model-specific backend, model-integrity code, setup/download scripts, synthesis example, Windows GUI/launchers and their model-bound tests.
+- Retained generic provider/VoiceKit, local I/O, reference helper, audio diagnostics, corpus and fake-backend evaluation tests.
+- Updated evaluation runner to remove Hugging Face-specific offline environment setup; future backends must enforce their own offline-only contract and pass VoiceKit validation.
+- New GitHub Actions result: PENDING. Do not report this change as tested until both Python matrix jobs complete.
+- No model was downloaded and no speech synthesis was run.

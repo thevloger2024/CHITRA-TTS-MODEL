@@ -2,29 +2,24 @@
 
 ## Project baseline
 - MASTER_PLAN.md — purpose, stages and exit gates
-- ARCHITECTURE.md — local TTS pipeline and boundaries
+- ARCHITECTURE.md — local TTS pipeline and current no-backend boundary
 - REQUIREMENTS.md — traceable owner requirements and current states
 - ROADMAP.md — small incremental milestones
 - ../PROJECT_RULES.md — non-negotiable repository rules
+- ../AGENTS.md — repository-specific agent instructions
 
-## Imported upstream research
-- RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md — current IndicF5 / Indic-Speak fit and release-gate review
-- RESEARCH/UPSTREAM_SOURCE_INDEX.md — provenance and mapping
-- RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md — original MARK 37 research pack source snapshot
-- RESEARCH/JARVIS_TTS_RESEARCH_2026/01_RESEARCH_SUMMARY.md
-- RESEARCH/JARVIS_TTS_RESEARCH_2026/02_MODEL_ASSESSMENT.md
-- RESEARCH/JARVIS_TTS_RESEARCH_2026/03_TARGET_ARCHITECTURE.md
-- RESEARCH/JARVIS_TTS_RESEARCH_2026/04_DEVELOPMENT_ROADMAP.md
-- RESEARCH/JARVIS_TTS_RESEARCH_2026/05_RISKS_BUGS_AND_ERRORS.md
-- RESEARCH/JARVIS_TTS_RESEARCH_2026/06_TEST_AND_ACCEPTANCE_PLAN.md
-- RESEARCH/JARVIS_TTS_RESEARCH_2026/07_REFERENCES.md
-- RESEARCH/JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md — original provider contract specification
+## Historical upstream research and provenance
+- RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md — ARCHIVED candidate research; superseded by DEC-011/DEC-012 and not active implementation guidance
+- RESEARCH/UPSTREAM_SOURCE_INDEX.md — provenance and mapping of imported TTS-only material
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md — original MARK 37 research-pack source snapshot
+- RESEARCH/JARVIS_TTS_RESEARCH_2026/01_RESEARCH_SUMMARY.md through 07_REFERENCES.md — preserved historical research
+- RESEARCH/JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md — original provider-contract specification
 
 ## Decisions and registries
 - DECISIONS/DECISION_LOG.md
-- REGISTRIES/MODEL_REGISTRY.md
+- REGISTRIES/MODEL_REGISTRY.md — no active model selected
 - REGISTRIES/ASSET_REGISTRY.md
-- REGISTRIES/DEPENDENCY_REGISTRY.md
+- REGISTRIES/DEPENDENCY_REGISTRY.md — active dependency/toolchain record
 - VOICE/ASSET-007_STATUS_RECONCILIATION.md
 - TREES/PROJECT_TREE.md
 
@@ -34,24 +29,26 @@
 - LOGS/TESTING_HISTORY.md
 - LOGS/GIT_SYNC_HISTORY.md
 
-## Windows tester
-- WINDOWS_TESTER_QUICKSTART.md — root PowerShell setup/start flow and local testing steps
-- TESTING_RUNBOOK.md — complete owner testing sequence: single Hindi paragraph, 12-case corpus, local output and offline/release gates
-- TESTING_LISTENING_REVIEW_TEMPLATE.md — blank scorecard; copy to the ignored local output directory before entering private listening notes
+## Current owner utilities and testing
+- WINDOWS_TESTER_QUICKSTART.md — local reference-audio preparation only; former synthesis GUI and model setup are retired
+- TESTING_RUNBOOK.md — contract, helper and CI test steps; no real synthesis is currently available
+- TESTING_LISTENING_REVIEW_TEMPLATE.md — blank scorecard for a future separately approved backend
 
 ## Evaluation assets
 - ../prototype/python/evaluation/README.md
-- ../prototype/python/evaluation/hindi_baseline_corpus.json — frozen Hindi text-only evaluation inputs
+- ../prototype/python/evaluation/hindi_baseline_corpus.json — frozen Hindi text-only evaluation inputs, not generated speech
 
-## Prototype
-- ../prototype/python/README.md — isolated desktop prototype setup and test commands
-- ../prototype/python/tester_app.py — minimal Windows ASSET-007 test GUI
-- ../prototype/python/reference_audio.py — private reference clip trim/resample helper with source/crop fingerprinting
-- ../prototype/python/chitra_tts/model_integrity.py — pinned local model manifest and SHA-256 validation
-- ../prototype/python/chitra_tts/audio_diagnostics.py — local objective PCM WAV checks only
-- ../prototype/python/chitra_tts/ — provider contract, fail-closed facade and IndicF5 adapter
-- ../.github/workflows/python-tests.yml — dependency-free CI contract tests
+## Python foundation
+- ../prototype/python/README.md — dependency-free contracts and reusable local utilities
+- ../prototype/python/chitra_tts/contracts.py — provider and voice data contracts
+- ../prototype/python/chitra_tts/kit.py — fail-closed provider facade; no default backend
+- ../prototype/python/chitra_tts/evaluation.py — generic local evaluation runner requiring an injected approved backend
+- ../prototype/python/chitra_tts/local_io.py — private transcript input and atomic local WAV helper
+- ../prototype/python/chitra_tts/audio_diagnostics.py — local objective PCM WAV checks
+- ../prototype/python/reference_audio.py — source/crop fingerprinting and private reference preparation
+- ../prototype/python/scripts/prepare_reference_audio.ps1 — optional local FFmpeg conversion helper
+- ../prototype/python/tests/ — dependency-free contract and utility tests
 
 ## Native Android app handoff
-- ARCHITECTURE.md — full local TTS pipeline, Android layers, model/voice boundaries, offline rules and mandatory Liquid Glass design.
-- GOOGLE_AI_STUDIO_MASTER_PROMPT.md — single copy-paste instruction for native Kotlin/Compose app generation and on-device IndicF5 integration.
+- ARCHITECTURE.md — Android layers, voice boundary, offline rules and mandatory Liquid Glass design.
+- GOOGLE_AI_STUDIO_MASTER_PROMPT.md — single prompt for a native Kotlin/Compose app shell with speech generation disabled until a future backend is approved.

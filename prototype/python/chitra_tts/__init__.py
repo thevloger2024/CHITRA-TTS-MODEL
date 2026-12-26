@@ -1,4 +1,4 @@
-"""CHITRA local TTS contracts and prototype backends."""
+"""CHITRA dependency-free TTS contracts and local utilities; no backend is bundled."""
 
 from .contracts import (
     DEFAULT_VOICE_ASSET_ID,
@@ -10,7 +10,6 @@ from .contracts import (
     VoiceUnavailableError,
 )
 from .kit import VoiceKit
-from .backends import IndicF5Backend
 
 __all__ = [
     "DEFAULT_VOICE_ASSET_ID",
@@ -21,5 +20,4 @@ __all__ = [
     "VoiceRequest",
     "VoiceStatus",
     "VoiceUnavailableError",
-    "IndicF5Backend",
 ]
