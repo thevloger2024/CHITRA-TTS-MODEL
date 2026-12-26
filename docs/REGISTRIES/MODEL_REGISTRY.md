@@ -24,3 +24,6 @@ Model weights and local manifests must never be stored in normal Git history. Ne
 
 ## Dataset preparation status
 The private voice dataset utility is model-independent and does not select, download or invoke a model. Preparing audio or a manifest does not approve a backend, conditioning, adaptation, fine-tuning or training. The active model selection remains **None**.
+
+## Training status — 2026-12-26
+No training job was started. The active model candidate remains **None**; IndicF5 remains retired and no replacement has been selected. A one-session, 34.29-second pilot with unverified labels is not a meaningful TTS training/fine-tuning corpus. Do not infer readiness from the presence of four WAV files.
