@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main commit at this snapshot:** 3faa75155e56763763ddb2fc9373e45d8de9fcdf
+**Latest main commit at this snapshot:** 2c767427d9b9cefbc2c60178574f8ebb0f7ae71f
 
 ## Status definitions
 
@@ -241,7 +241,7 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 
 ## Current engineering truth
 
-- Latest main snapshot at this register update: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`. GitHub Actions push run #160 (`51978455567`) passed editable package metadata installation, compile and 214/214 dependency-free tests on Python 3.10 and 214/214 on Python 3.12.
+- Latest main snapshot at this register update: `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f` (documentation-only commit after source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`). GitHub Actions source run #160 (`51978455567`) on `3faa75155e56763763ddb2fc9373e45d8de9fcdf` passed editable package installation, compile and 214/214 dependency-free tests on Python 3.10 and 214/214 on Python 3.12.
 
 - The Hindi-only frontend, training-text normalizer, G2P metadata, VoiceKit, prosody planner, local audio helpers, Rasa importer/integrity gate, VITS baseline trainer, local Coqui VITS adapter, model-pack creator and CLI source exist.
 - Main CI run #123 passed compile and 175 unit/contract tests on Python 3.10 and 175 on Python 3.12. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
