@@ -70,3 +70,12 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 - CHI-042 language routing/custom lexicon extension: basic routing tests pass. Additional language packs are not implemented or claimed.
 - CHI-043 model/voice independence: IMPLEMENTED in the optional frontend API; IPA is not implicitly passed to a TTS backend.
 - Evidence: GitHub Actions run #28, 54/54 tests passed on Python 3.10 and 3.12. See LOGS/TESTING_HISTORY.md.
+
+## Transcript and training status — 2026-12-26
+
+| Requirement | Updated state | Evidence |
+|---|---|---|
+| CHI-040 — Exact transcript for each clip | BLOCKED for verified labels; provisional owner-supplied draft preserved | Private dataset stores draft separately; `text` remains null and all four `verified` flags remain false |
+| CHI-041 — Training-ready permission-cleared corpus | BLOCKED | One 34.29-second session, four coarse VAD windows, no session split, no training-specific rights re-review and no approved model candidate |
+
+No training run has been started. These states must not be changed to TESTED/VERIFIED based solely on draft text or audio-file format checks.
