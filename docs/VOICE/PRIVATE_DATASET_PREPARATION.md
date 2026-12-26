@@ -115,7 +115,7 @@ Exit code 0 means the archive and dataset-readiness preflight gates pass. Exit c
 
 ### Independent R5 preflight result
 
-The Library copy of ASSET_007_VOICE_DATASET_STAGING_R5.zip was checked locally using the new preflight:
+The Library copy of ASSET_007_VOICE_DATASET_STAGING_R5.zip was checked locally during the initial R5 audit. The result below was independently recorded before the current fail-closed hardening follow-up; rerunning the hardened CLI against the owner ZIP is still required:
 
 | Gate | Result |
 |---|---|
@@ -137,7 +137,7 @@ The Library copy of ASSET_007_VOICE_DATASET_STAGING_R5.zip was checked locally u
 | Speaker/rights evidence | User-attested only; no signed consent or independent identity/rights check |
 | Train/validation/test | Excluded/quarantined; no session-disjoint split evidence |
 
-The archive's own SHA-256 list is internally valid, but that does not repair the inconsistent package inventory: the inventory explicitly says it covers all package files other than the manifest and checksum list. The report therefore returns BLOCKED and exit code 2. The report does not disclose the mismatching member's filename or any other private ZIP member path.
+The archive's own SHA-256 list is internally valid, but that does not repair the inconsistent package inventory: the inventory explicitly says it covers all package files other than the manifest and checksum list. The initial report therefore returned BLOCKED and exit code 2. The hardened follow-up report omits all archive/member filenames and paths; the new implementation has not yet been run against the real private ZIP.
 
 The word-time CSV has estimated boundaries only. The validator checks numeric structure and containment within the VAD windows, but cannot turn estimated boundaries into human-verified alignment. It does not repair or infer the missing files, transcript words, speaker identity, or legal rights.
 
@@ -149,7 +149,7 @@ The word-time CSV has estimated boundaries only. The validator checks numeric st
 4. Obtain exact word alignment through a permitted local aligner and human verification; never promote the existing 101 estimates.
 5. Collect more permission-cleared recording sessions, independently verify intended training/inference rights, and only then prepare session-disjoint splits.
 
-Training remains blocked. The current ZIP is not a complete canonical archive, is not transcript-ready, is not rights-cleared to an independent standard, and is not sufficient multi-session training data. The validator is a preflight safeguard; it does not import data, create a model, train VITS or generate speech.
+Training remains blocked. The current ZIP is not a complete canonical archive, is not transcript-ready, is not rights-cleared to an independent standard, and is not sufficient multi-session training data. The validator is a preflight safeguard; it does not import data, create a model, train VITS or generate speech. The current hardened code also always returns `training_authorized=false` and `rights_human_review_required=true`, even when the mechanical archive/readiness checks pass.
 
 
 ### Hardened report semantics — follow-up
