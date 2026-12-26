@@ -607,3 +607,10 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Actions run #195 passed editable install, compile and 264/264 tests on Python 3.10 and 3.12.
 - C3 appended this handoff on its already reserved documentation/log branch in the shared coordinator PR #100; the C2 code branch was not modified. PR #99 remains open for owner review/approval.
 - The update used the connected GitHub repository integration on an isolated branch. No local `git pull`, `git pull --rebase`, force-push, direct-main write, reset or history rewrite was run. No private audio, transcripts, credentials, checkpoints, weights or other MARK repositories were included.
+
+## 2026-12-27 — CHI-087 ready-for-review handoff
+
+- PR #100 was transitioned from draft to ready for review after run #208 passed 265/265 dependency-free tests on Python 3.10 and Python 3.12.
+- Codex review of source commit `39891aaae3` completed with no major issues or unresolved findings.
+- PR #100 remains open and unmerged on branch `fix/chi087-bounded-cpu-smoke-sample-main-20261227`; current task requires owner review/approval.
+- The update changed only the review/coordination records. No other MARK repository, private material, checkpoint, model weight or generated speech was touched.
