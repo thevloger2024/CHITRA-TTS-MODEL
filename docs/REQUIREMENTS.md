@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main commit:** 65f07f0ba034fe9cf81f3a2c11b146874790b422
+**Latest main commit at this snapshot:** 3faa75155e56763763ddb2fc9373e45d8de9fcdf
 
 ## Status definitions
 
@@ -237,8 +237,11 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 | CHI-076 | Normalize Rasa training transcripts into spoken Hindi before metadata creation | IMPLEMENTED / TESTED by training-text regression suite |
 | CHI-077 | Restrict VITS training alphabet to Devanagari and allowed Hindi punctuation | IMPLEMENTED / TESTED; held-out acoustic coverage pending |
 | CHI-078 | Keep canonical status, requirements and latest CI evidence synchronized | IMPLEMENTED as this update |
+| CHI-079 | Validate the pinned Coqui TTS 0.22.0 Hindi grapheme tokenizer for OOV symbols, exact vocabulary, blank configuration and token IDs across train/validation/held-out test text and fixed smoke prompts before VITS construction | TESTED (dependency-free Coqui-compatible fake-tokenizer CI); real Coqui/corpus execution BLOCKED | PR #62 merged as `e0e7e0a`; PR run #157 and post-merge run #158 each passed 210 tests on Python 3.10 and 3.12. Transcript output is suppressed/redacted; no dataset import/training/checkpoint/speech was performed. |
 
 ## Current engineering truth
+
+- Latest main snapshot at this register update: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`. GitHub Actions push run #160 (`51978455567`) passed editable package metadata installation, compile and 214/214 dependency-free tests on Python 3.10 and 214/214 on Python 3.12.
 
 - The Hindi-only frontend, training-text normalizer, G2P metadata, VoiceKit, prosody planner, local audio helpers, Rasa importer/integrity gate, VITS baseline trainer, local Coqui VITS adapter, model-pack creator and CLI source exist.
 - Main CI run #123 passed compile and 175 unit/contract tests on Python 3.10 and 175 on Python 3.12. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
