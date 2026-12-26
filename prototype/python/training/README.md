@@ -41,7 +41,7 @@ Install a matching PyTorch/TorchAudio build using the official selector: https:/
 .\.venv-vits\Scripts\python.exe -m pip install -r training/requirements-training.txt
 ~~~
 
-The trainer checks the Python version before loading Coqui dependencies. Python 3.12 is valid for CHITRA contracts but not for this pinned TTS 0.22.0 recipe.
+The trainer checks the Python version before loading Coqui dependencies. Python 3.12 is valid for CHITRA contracts but not for this pinned TTS 0.22.0 recipe. **Windows training installation is not yet verified by CHITRA CI.** Upstream Coqui TTS 0.22.0 documents Ubuntu testing and its PyPI classifiers list POSIX/Linux; a successful Python venv alone does not prove the full Windows training stack installs. First perform an install-only smoke check in the disposable .venv-vits environment. Do not import the whole dataset or start training until that succeeds. WSL2 Ubuntu is a possible separate environment to evaluate, not something configured by this repository.
 
 ## 3. Import the baseline corpus
 
