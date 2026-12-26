@@ -194,3 +194,13 @@ Primary first device: POCO M6 5G. Record actual Android version, available RAM/s
 ## Language frontend foundation (2026-12-26)
 
 A reusable, dependency-free language frontend now sits before the provider boundary as an optional preparation component. It returns normalized text and IPA metadata separately. It must not rewrite the TTS request automatically or pass IPA to a future model unless that model explicitly documents and passes tests for phoneme input. The current frontend implements basic Hindi/English normalization, script-based mixed-token routing and partial G2P; see LANGUAGE_FRONTEND.md for exact support and limitations. No TTS backend is currently approved, so synthesis remains unavailable.
+
+## Language frontend v2 expansion (2026-12-26)
+
+The optional language frontend now includes:
+- Hindi lexicon-first IPA for common schwa/conjunct/nukta/nasal cases, with conservative rule fallback and warnings for uncovered words.
+- A local Romanized-Hindi converter that preserves known English tokens and reports unresolved spellings.
+- Starter Marathi (shared Devanagari mapping + limited lexicon), Bengali and Tamil script-to-IPA packs.
+- Locale guard: Marathi/Bengali/Tamil do not inherit Hindi/English number expansion.
+
+These are partial frontend packs only. They do not provide complete multilingual G2P or audio synthesis. IPA remains separate from the provider contract. See docs/LANGUAGE_FRONTEND.md.

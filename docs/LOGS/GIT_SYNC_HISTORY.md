@@ -146,3 +146,9 @@
 - GitHub Actions run #28 completed SUCCESS on Python 3.10 and 3.12; see TESTING_HISTORY.md.
 - Pull request #8 remains OPEN and unmerged. Current code change is available for review at https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/8.
 - No direct write or merge to main was made for this task.
+
+## 2026-12-26 — Language frontend v2 expansion branch update
+- Branch: feat/language-frontend-v1; pull request #8.
+- Added Romanized-Hindi conversion, Hindi lexicon-first G2P improvements, Marathi/Bengali/Tamil starter packs and expanded regression tests.
+- New change is additive; no main-branch direct write or force update.
+- CI for the v2 head is pending; v1 run #28 is not evidence for these latest files.

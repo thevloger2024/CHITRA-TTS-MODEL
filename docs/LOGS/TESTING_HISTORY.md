@@ -180,3 +180,9 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compileall PASS; unittest PASS, 54 tests.
 - Both jobs and the complete workflow concluded SUCCESS. The 14 new language frontend tests passed on both versions.
 - This verifies Python source/contracts and deterministic frontend unit cases only. It does not establish native-speaker pronunciation quality, complete multilingual coverage, model compatibility, TTS inference, speaker similarity or Android support.
+
+## 2026-12-26 — Language frontend v2 regression tests added
+- Added tests for Romanized-Hindi lexical and rule-based conversion, ambiguity-preserving behavior, English token preservation, Hindi schwa/nukta/conjunct/nasal lexicon regressions, and Bengali/Tamil/Marathi starter routes.
+- Added `evaluation/language_pronunciation_corpus.json` as a text-only development seed; entries are not a native-reviewed gold standard.
+- CI result for this expansion: pending. The prior run #28 verified the v1 source only; do not carry its PASS result forward to these new changes.
+- Native speaker review, held-out G2P accuracy and real TTS listening remain pending; there is still no active synthesis backend.

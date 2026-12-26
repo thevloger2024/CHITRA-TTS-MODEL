@@ -63,3 +63,13 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 - CHI-042 language routing/custom lexicon extension: basic routing tests pass. Additional language packs are not implemented or claimed.
 - CHI-043 model/voice independence: IMPLEMENTED in the optional frontend API; IPA is not implicitly passed to a TTS backend.
 - Evidence: GitHub Actions run #28, 54/54 tests passed on Python 3.10 and 3.12. See LOGS/TESTING_HISTORY.md.
+
+## Language frontend v2 expansion — 2026-12-26
+
+| ID | Requirement | Initial state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-044 | Improve Hindi IPA with curated schwa, conjunct, nukta and nasalization regressions | PARTIAL IMPLEMENTATION | Lexical overrides and conservative fallback tests; native-speaker review and a held-out gold corpus remain required |
+| CHI-045 | Convert common Romanized Hindi into Devanagari without silently altering ambiguous/unsupported tokens | IMPLEMENTED; CI pending | Lexicon + longest-match fallback; explicit unsupported-token reporting and mixed-English preservation |
+| CHI-046 | Add local Bengali and Tamil starter G2P packs and explicit Marathi Devanagari pack | PARTIAL IMPLEMENTATION; CI pending | Script routing, basic grapheme inventories and regression tests; locale-specific phonology remains incomplete |
+| CHI-047 | Prevent Hindi/English number-word rules from being applied to Marathi/Bengali/Tamil without locale data | IMPLEMENTED; CI pending | New packs preserve digits/date/time/currency forms and emit an explicit warning |
+| CHI-048 | Keep all language processing dependency-free/offline and keep IPA separate from TTS provider requests | IMPLEMENTED by design | Standard-library-only modules; no external API, model, download or backend added |

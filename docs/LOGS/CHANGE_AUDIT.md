@@ -215,3 +215,16 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - IPA is diagnostic metadata only and is not passed to any model.
 - No hosted API, runtime network call, third-party package, model weight, private recording or transcript was added.
 - This is PARTIAL IMPLEMENTATION pending CI and language-quality review, not VERIFIED multilingual speech synthesis.
+
+## 2026-12-26 — Language frontend v2 expansion
+
+### Added
+- Offline Romanized Hindi to Devanagari conversion with common-form lexicon, approximate grapheme fallback and explicit ambiguity reporting.
+- Expanded Hindi lexical G2P cases for schwa, conjuncts, nukta and nasalization.
+- Starter Bengali, Tamil and Marathi pronunciation routes.
+- Additional language regression tests and a public text-only pronunciation seed corpus.
+
+### Guardrails
+- No universal medial-schwa deletion rule; known word exceptions take precedence and uncovered G2P is marked conservative.
+- Marathi/Bengali/Tamil preserve numbers rather than borrowing Hindi/English number reading.
+- No third-party dependency, network call, TTS model, backend or private voice asset is included.

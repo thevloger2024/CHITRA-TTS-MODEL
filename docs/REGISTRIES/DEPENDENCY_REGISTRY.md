@@ -38,3 +38,15 @@ Do not add all candidate Android runtimes by default. Select one only after a fu
 | CHITRA language frontend | prototype/python/chitra_tts/language | Hindi Devanagari starter G2P, explicit English IPA lexicon, custom local lexicon registration | IMPLEMENTED as partial M5; native-language review and broader coverage pending |
 
 No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.
+
+## Additional language frontend packs — 2026-12-26
+
+| Component | Runtime dependency | Scope | State |
+|---|---|---|---|
+| Romanized Hindi converter | Python standard library only | Common spelling lexicon + longest-match fallback, preserving ambiguous tokens | IMPLEMENTED; CI pending |
+| Hindi lexicon-first G2P | Python standard library only | Common schwa/conjunct/nukta/nasal overrides + conservative final-schwa rule | PARTIAL; native-speaker review pending |
+| Marathi starter pack | Python standard library only | Shared Devanagari IPA map + small Marathi lexicon | PARTIAL; locale-specific G2P pending |
+| Bengali starter pack | Python standard library only | Bengali grapheme-to-IPA inventory | PARTIAL; lexical/dialect rules pending |
+| Tamil starter pack | Python standard library only | Tamil grapheme-to-IPA inventory | PARTIAL; context-sensitive allophones pending |
+
+No external transliteration/G2P API or runtime model was added. AI4Bharat IndicXlit is documented as external research only, not a CHITRA dependency.

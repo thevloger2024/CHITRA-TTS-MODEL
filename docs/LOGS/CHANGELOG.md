@@ -94,3 +94,11 @@
 - Added unit tests and a language frontend guide.
 - No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
 - Implementation is partial; CI and native-language quality review are required before stronger support claims.
+
+## 2026-12-26 — Language frontend v2 expansion
+- Added an explicit Romanized-Hindi lexicon and conservative longest-match converter; common Hinglish words convert while English tokens remain Latin and unresolved forms are reported.
+- Expanded the Hindi pronunciation lexicon for schwa, conjunct, nukta and nasalization cases; uncovered words use conservative final-schwa rules with uncertainty warnings.
+- Added starter Marathi, Bengali and Tamil language-pack metadata and IPA paths.
+- Added a text-only pronunciation regression seed corpus and an extended language test suite.
+- No hosted API, external package, model download, TTS backend, private recording or transcript was introduced.
+- All new packs remain PARTIAL pending CI and native-speaker review.

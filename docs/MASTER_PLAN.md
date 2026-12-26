@@ -85,3 +85,7 @@ State: IMPLEMENTED in source; automated CI verification pending. This is a parti
 ## M5 frontend CI verification — 2026-12-26
 
 The first language frontend source batch passed GitHub Actions run #28: compile checks plus 54 unit tests on each of Python 3.10 and 3.12. This confirms the current dependency-free frontend and existing contract tests. M5 remains PARTIAL: full Hindi G2P, reviewed English pronunciation coverage, Romanized Hindi, additional locale packs and native-speaker evaluation are not complete. The repository still has no approved TTS backend, so no speech inference is claimed.
+
+## 2026-12-26 — Language frontend v2 expansion
+
+The language frontend now adds a curated Hindi pronunciation layer for common medial/final schwa and lexical exceptions, Romanized Hindi-to-Devanagari transliteration with uncertainty reporting, mixed Hindi-English preservation, and starter Marathi, Bengali and Tamil IPA packs. Locale number expansion stays disabled for Marathi/Bengali/Tamil until their own verbalization rules exist. This remains a frontend-only partial implementation: native-speaker accuracy review and held-out pronunciation evaluation are not yet available. See LANGUAGE_FRONTEND.md and DEC-014.
