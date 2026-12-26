@@ -76,3 +76,6 @@
 ~~~
 
 This is the current source tree. Model weights, model integrity manifest, private voice files, transcripts, embeddings and generated WAVs are intentionally absent from GitHub. The manifest is created only in the local ignored model directory after the pinned download.
+
+## New documentation file
+- docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md — single native Android app + offline IndicF5 integration instruction for AI Studio. No Android application source or APK has been added by this documentation change.
