@@ -292,3 +292,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Branch: `feat/rasa-dataset-integrity-guard-20261226`.
 - Added the local Rasa manifest/audio/transcript verifier, connected it to the VITS training preflight, and added Hindi-only transcript enforcement.
 - New generated-WAV unit tests and Python 3.10/3.12 CI are pending. No gated audio, credentials, checkpoint or private voice samples were accessed.
+
+
+## 2026-12-26 — Backend integration and follow-up CI fixes
+
+- PR #25 merged the local Coqui VITS adapter, ASSET-007 model-pack integrity/permission gates and local Hindi WAV CLI.
+- PR #33 merged syntax and duplicate-validation repairs for the backend/model-pack helper, plus compileall coverage for standalone scripts.
+- PR #34 merged the Rasa held-out test context-manager correction.
+- Latest verified main commit at documentation reconciliation start: f7a786e66508078580e05afb776f206109cc5568. Current test evidence: GitHub Actions run #115 passed 162/162 tests on Python 3.10 and 3.12.
+- No private recordings, exact transcripts, embeddings, model weights, credentials or generated speech were added to public Git. No trained ASSET-007 checkpoint was produced.
