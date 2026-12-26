@@ -465,3 +465,10 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Coverage includes OOV detection, private transcript output suppression, exact vocabulary checks, duplicate/unexpected/missing symbols, missing/out-of-range blank IDs, token-ID bounds, token-count checks and fail-closed train/validation/test/smoke paths.
 - Not tested: actual Coqui TTS 0.22.0 package execution against the gated local corpus, dataset import, GPU inference, VITS training, checkpoint generation, speech quality or speaker identity.
 
+## 2026-12-26 — CHI-080 negative INR precision regression
+
+- Added dependency-free regression tests for `₹-1.234` and `₹-0.005`.
+- Assertions verify that all fractional digits remain present and exactly one `ऋण` marker is emitted.
+- Main post-merge run #160 for PR #63 completed successfully on Python 3.10 and Python 3.12. The new CHI-080 test raises the expected suite count from 214 to 215 per interpreter.
+- The new branch's CI is pending; this record does not mark CHI-080 as PASS until its jobs complete.
+- These are normalization unit tests only; no Coqui runtime, checkpoint, real WAV, speaker identity or acoustic quality is tested.

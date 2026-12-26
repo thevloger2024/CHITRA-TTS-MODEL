@@ -604,3 +604,22 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No dataset import, training run, checkpoint or hosted inference was started.
 - Only MARK 39 CHITRA was modified; MARK 38 VAANI was not touched.
 
+## 2026-12-26 — CHI-080 negative INR precision correction
+
+### Before
+- `_currency_words()` called `_number_words(raw)` for negative values with more than two fractional digits.
+- `_number_words()` already emitted `ऋण`, after which the currency formatter prefixed a second `ऋण`.
+
+### Changed
+- Pass the unsigned numeric portion to `_number_words()`; apply the negative marker once in the currency formatter.
+- Add regression cases for `₹-1.234` and `₹-0.005`, checking the complete spoken phrase and exactly one negative marker.
+- Record the frontend-only change across the plan, requirement register, roadmap, architecture, relevant registries and append-only histories.
+
+### Verification
+- PR CI: PENDING at this revision. Do not mark tested/PASS until both supported Python jobs finish successfully.
+- No real model load, speech generation, speaker similarity or acoustic-quality evaluation was performed.
+
+### Safety and isolation
+- No private audio, transcript, credentials, embeddings, model weights or generated speech entered Git.
+- No new dependency, network inference path or hosted TTS service was added.
+- Only MARK 39 CHITRA was changed; MARK 37 JARVIS and MARK 38 VAANI were not modified.

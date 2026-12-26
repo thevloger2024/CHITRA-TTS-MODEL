@@ -59,6 +59,18 @@ class HindiTextNormalizerTests(unittest.TestCase):
         result = self.normalizer.normalize("बकाया ₹-12.50 है।")
         self.assertIn("ऋण बारह रुपये पचास पैसे", result.normalized_text)
 
+    def test_negative_inr_precision_beyond_paise_has_one_negative_marker(self):
+        cases = {
+            "₹-1.234": "ऋण एक दशमलव दो तीन चार रुपये",
+            "₹-0.005": "ऋण शून्य दशमलव शून्य शून्य पाँच रुपये",
+        }
+        for amount, expected in cases.items():
+            with self.subTest(amount=amount):
+                result = self.normalizer.normalize(f"बकाया {amount} है।")
+                self.assertIn(expected, result.normalized_text)
+                self.assertEqual(result.normalized_text.count("ऋण"), 1)
+                self.assertNotIn("ऋण ऋण", result.normalized_text)
+
     def test_leading_zeroes_are_preserved_for_numeric_identifiers(self):
         cases = {
             "007": "शून्य शून्य सात",

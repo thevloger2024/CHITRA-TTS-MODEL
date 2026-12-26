@@ -421,3 +421,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #64 recorded CHI-079 as complete in the development ownership register; merge commit `c53ae533357fba3dcb1f58119644bcf371412d00`.
 - No force-push or private asset upload was used. No MARK 38 VAANI repository was accessed or modified.
 
+## 2026-12-26 — PR #63 merge reconciliation and CHI-080 correction branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39 CHITRA) only.
+- PR #63, `Improve Hindi INR and identifier pronunciation`, is merged to `main` as `3faa75155e56763763ddb2fc9373e45d8de9fcdf`.
+- Post-merge GitHub Actions run #160 completed successfully on Python 3.10 and Python 3.12.
+- Follow-up correction branch: `fix/inr-negative-sign-and-project-history-20261226`, head at this log entry `c597e16f37f96f7d51781e2693286741e7e0f790`, descended normally from the merge commit. No force-push or direct main write was used.
+- CHI-080 adds the single-negative-marker fix and complete project-history coverage. PR creation and CI verification are pending at this entry.
+- No private media, transcript, credentials, embeddings, model weights or generated speech were committed; MARK 37 JARVIS and MARK 38 VAANI were not modified.
