@@ -34,3 +34,20 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Added the original TTS provider contract specification as a source snapshot.
 - Verified GitHub Actions run #2: compile and 24 unit tests pass on Python 3.10 and 3.12.
 - Recorded the first-run workflow matrix error and its correction; the initial failure is not hidden.
+
+
+## 2026-12-26 — Basic tester implementation
+
+### Added
+- Minimal Windows Tkinter test UI at prototype/python/tester_app.py.
+- Local reference prompt trim/resample helper and six unit tests.
+- PowerShell launch entry point; CI compile scope includes the GUI/helper.
+
+### Privacy and preservation
+- No private source voice, prepared reference WAV, transcript, model weights or generated audio was committed.
+- A private personal test archive is delivered separately from the public repository.
+- Existing JARVIS and all unrelated MARK repositories remain untouched.
+
+### Verification boundary
+- GUI/helper Python syntax passed; six helper unit tests passed; local FFmpeg sample conversion passed.
+- No IndicF5 weights were downloaded in this environment and no real speech synthesis or voice similarity was verified.
