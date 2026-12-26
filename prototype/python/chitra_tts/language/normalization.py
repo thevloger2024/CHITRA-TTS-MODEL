@@ -32,7 +32,7 @@ ALLOWED_SYMBOLS = set(",.;:!?।॥-—–()[]{}'’\"/%₹+=&@#_*°")
 
 _DATE = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
 _TIME = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d)(?:\s*(पूर्वाह्न|अपराह्न))?(?!\d)")
-_CURRENCY = re.compile(r"₹\s*(\d[\d,]*(?:\.\d+)?)(?!\w)")
+_CURRENCY = re.compile(r"₹\s*(-?\d[\d,]*(?:\.\d+)?)(?!\w)")
 _NUMBER = re.compile(r"(?<![\w])(-?\d[\d,]*(?:\.\d+)?)(%?)(?![\w])")
 
 
@@ -107,17 +107,55 @@ def _integer_words(number: int) -> str:
     return _under_1000(number)
 
 
+def _digit_words(digits: str) -> str:
+    """Speak every digit separately, preserving leading zeroes in identifiers."""
+    return " ".join(HI_NUMBERS[int(digit)] for digit in digits)
+
+
 def _number_words(raw: str) -> str:
     negative = raw.startswith("-")
     value = (raw[1:] if negative else raw).replace(",", "")
     whole, dot, fraction = value.partition(".")
     number = int(whole or "0")
-    if number <= 999_999_999:
+    # A leading zero usually carries meaning in codes, OTPs and identifiers.
+    # Do not silently turn values such as 007 into the quantity seven.
+    if len(whole) > 1 and whole.startswith("0"):
+        phrase = _digit_words(whole)
+    elif number <= 999_999_999:
         phrase = _integer_words(number)
     else:
-        phrase = " ".join(HI_NUMBERS[int(digit)] for digit in str(number))
+        phrase = _digit_words(whole)
     if dot:
-        phrase += " दशमलव " + " ".join(HI_NUMBERS[int(digit)] for digit in fraction)
+        phrase += " दशमलव " + _digit_words(fraction)
+    return ("ऋण " if negative else "") + phrase
+
+
+def _currency_words(raw: str) -> str:
+    """Read INR decimals as rupees and paise when precision is at most 2 digits."""
+    negative = raw.startswith("-")
+    value = (raw[1:] if negative else raw).replace(",", "")
+    whole, dot, fraction = value.partition(".")
+    rupees = int(whole or "0")
+
+    if dot and len(fraction) <= 2:
+        paise = int(fraction.ljust(2, "0") or "0")
+        parts: list[str] = []
+        if rupees:
+            unit = "रुपया" if rupees == 1 else "रुपये"
+            parts.append(f"{_integer_words(rupees)} {unit}")
+        elif paise == 0:
+            parts.append("शून्य रुपये")
+        if paise:
+            unit = "पैसा" if paise == 1 else "पैसे"
+            parts.append(f"{_integer_words(paise)} {unit}")
+        phrase = " ".join(parts)
+    elif dot:
+        # Preserve precision beyond paise rather than rounding or discarding digits.
+        phrase = f"{_number_words(raw)} रुपये"
+    else:
+        unit = "रुपया" if rupees == 1 else "रुपये"
+        phrase = f"{_integer_words(rupees)} {unit}"
+
     return ("ऋण " if negative else "") + phrase
 
 
@@ -163,7 +201,7 @@ class TextNormalizer:
             year, month, day = int(year_s), int(month_s), int(day_s)
             try:
                 date(year, month, day)
-                return f"{_number_words(day_s)} {MONTHS_HI[month]} {_number_words(year_s)}"
+                return f"{_number_words(str(day))} {MONTHS_HI[month]} {_number_words(str(year))}"
             except ValueError:
                 warnings.append(f"अमान्य ISO तारीख {match.group(0)!r} को अंकों के हिन्दी उच्चारण में बदला गया।")
                 return " ".join(_number_words(part) for part in (year_s, month_s, day_s))
@@ -175,15 +213,13 @@ class TextNormalizer:
             hour, minute = int(hour_s), int(minute_s)
             if hour > 23:
                 warnings.append(f"अमान्य समय {match.group(0)!r} मिला।")
-            result = f"{_number_words(hour_s)} बजकर {_number_words(minute_s)} मिनट"
+            result = f"{_number_words(str(hour))} बजकर {_number_words(str(minute))} मिनट"
             return result + (f" {period}" if period else "")
 
         text = _TIME.sub(expand_time, text)
 
         def expand_currency(match: re.Match[str]) -> str:
-            amount = match.group(1)
-            unit = "रुपया" if amount.replace(",", "") in ("1", "1.0") else "रुपये"
-            return f"{_number_words(amount)} {unit}"
+            return _currency_words(match.group(1))
 
         text = _CURRENCY.sub(expand_currency, text)
 

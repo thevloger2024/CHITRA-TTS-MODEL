@@ -36,6 +36,45 @@ class HindiTextNormalizerTests(unittest.TestCase):
         result = self.normalizer.normalize("कुल राशि ₹1,25,000 है।")
         self.assertIn("एक लाख पच्चीस हज़ार रुपये", result.normalized_text)
 
+    def test_inr_decimals_are_spoken_as_rupees_and_paise(self):
+        cases = {
+            "₹12.50": "बारह रुपये पचास पैसे",
+            "₹1.05": "एक रुपया पाँच पैसे",
+            "₹0.50": "पचास पैसे",
+            "₹0.01": "एक पैसा",
+            "₹1.00": "एक रुपया",
+            "₹12.5": "बारह रुपये पचास पैसे",
+        }
+        for amount, expected in cases.items():
+            with self.subTest(amount=amount):
+                result = self.normalizer.normalize(f"कुल राशि {amount} है।")
+                self.assertIn(expected, result.normalized_text)
+                self.assertNotIn("दशमलव", result.normalized_text)
+
+    def test_inr_precision_beyond_paise_is_preserved_without_rounding(self):
+        result = self.normalizer.normalize("राशि ₹1.234 है।")
+        self.assertIn("एक दशमलव दो तीन चार रुपये", result.normalized_text)
+
+    def test_negative_inr_amount_is_spoken(self):
+        result = self.normalizer.normalize("बकाया ₹-12.50 है।")
+        self.assertIn("ऋण बारह रुपये पचास पैसे", result.normalized_text)
+
+    def test_leading_zeroes_are_preserved_for_numeric_identifiers(self):
+        cases = {
+            "007": "शून्य शून्य सात",
+            "0123": "शून्य एक दो तीन",
+            "००७": "शून्य शून्य सात",
+            "000123456789": "शून्य शून्य शून्य एक दो तीन चार पाँच छह सात आठ नौ",
+        }
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                result = self.normalizer.normalize(value)
+                self.assertEqual(result.normalized_text, expected)
+
+        # Ordinary quantities and years retain Hindi number-grouping behavior.
+        self.assertEqual(self.normalizer.normalize("2026").normalized_text, "दो हज़ार छब्बीस")
+        self.assertEqual(self.normalizer.normalize("25").normalized_text, "पच्चीस")
+
     def test_decimal_and_percent_expand(self):
         result = self.normalizer.normalize("मूल्य 3.14 है और छूट 25% है।")
         self.assertIn("तीन दशमलव एक चार", result.normalized_text)
@@ -45,6 +84,11 @@ class HindiTextNormalizerTests(unittest.TestCase):
         result = self.normalizer.normalize("आज 2026-12-26 को 5:30 अपराह्न बजे।")
         self.assertIn("छब्बीस दिसंबर दो हज़ार छब्बीस", result.normalized_text)
         self.assertIn("पाँच बजकर तीस मिनट अपराह्न", result.normalized_text)
+
+        zero_padded = self.normalizer.normalize("मीटिंग 05:03 बजे और 2026-01-05 को है।")
+        self.assertIn("पाँच बजकर तीन मिनट", zero_padded.normalized_text)
+        self.assertIn("पाँच जनवरी दो हज़ार छब्बीस", zero_padded.normalized_text)
+        self.assertNotIn("शून्य पाँच बजकर", zero_padded.normalized_text)
 
     def test_invalid_date_is_spoken_and_warned(self):
         result = self.normalizer.normalize("2026-15-45 को")

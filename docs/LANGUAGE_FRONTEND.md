@@ -169,3 +169,12 @@ No English, Hinglish, Romanized Hindi or multilingual support is planned.
 - Measure word-level pronunciation error and coverage separately for lexicon and fallback paths.
 - Do not claim complete Hindi G2P until the documented human-review and held-out evaluation gates pass.
 - Approve a TTS model/backend separately; verify its actual input contract before any IPA integration.
+
+
+## Numeric and INR speech-normalization improvement
+
+The frontend preserves leading zeroes in integer tokens by reading those digits individually (for example, `007` becomes `शून्य शून्य सात`). Ordinary quantities and years keep Hindi number-grouping behavior.
+
+INR values with up to two fractional digits are spoken as rupees and paise (for example, `₹12.50` becomes `बारह रुपये पचास पैसे`). Values with more than two fractional digits keep every decimal digit spoken; the normalizer does not round or silently discard precision. Negative INR values retain the negative marker.
+
+These transformations improve text preparation only. They do not establish acoustic model quality or native-speaker pronunciation accuracy.
