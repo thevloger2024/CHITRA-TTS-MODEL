@@ -713,3 +713,27 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Main Actions run #170 passed Python 3.10 and 3.12 editable package installation, source/test/script compilation and 224/224 tests on each interpreter.
 - The actual Library R5 ZIP is checksum-valid but the internal inventory fails. Transcript, word alignment, rights and session-split gates remain blocked. No private file or transcript content was committed.
 - The merge changes repository code/docs/tests only; it does not train the model, load Coqui or produce a speech sample.
+
+
+## 2026-12-26 — CHI-082 fail-closed privacy and readiness hardening
+
+### Risks found in first preflight review
+- Malformed numeric metadata could escape as an unhandled conversion error.
+- A manifest whose own readiness field was `BLOCKED` or whose split states were not explicitly assigned needed to be blocked independently.
+- Missing/unreadable transcript or disagreement-review files, empty word labels, or a segment missing word rows could otherwise look like zero problems.
+- ZIP directory entries, symlink directories and case-insensitive duplicate paths needed the same path checks as files.
+- WAV duration needed comparison with manifest duration.
+- The JSON report included archive/member names and paths; arbitrary consent-status strings could also flow to output.
+
+### Changed
+- Added finite-number and metadata validation with sanitized fail-closed errors.
+- Requires exact `READY` manifest status, exact `ASSIGNED` train/validation/test states, explicit independently verified consent status plus all permission/identity/signature flags, complete phrase review, verified word alignment for every segment, non-empty labels and consistent WAV durations.
+- Added safe ZIP entry handling for directory entries, symlinks, non-regular types, traversal and case-insensitive duplicates.
+- Report is aggregate-only: no archive/member paths, arbitrary metadata values, transcript words or audio content. Consent status is normalized to a small allowlist.
+- Every report sets `training_authorized=false` and `rights_human_review_required=true`.
+
+### Verification boundary
+- New synthetic fixture regressions are included; GitHub Actions for this follow-up is pending.
+- The real Library ZIP was independently checked before this hardening: CRC PASS, 23/23 SHA list PASS, manifest inventory fail (28 declared/22 data/15 missing/9 unlisted/one size+hash mismatch), four technical WAVs, 101 estimated rows/0 verified, 4 disagreement rows, 13 Latin tokens, one source recording and user-attested rights. This older aggregate audit is retained as evidence, not as a run of the new hardened code.
+- No private archive was uploaded or committed; no extraction, model training or speech generation was performed.
+
