@@ -30,7 +30,7 @@ def build_archive(
     readiness_status: str = "READY", splits_assigned: bool = True,
     empty_word_label: bool = False, bad_segment_duration: bool = False,
     missing_review_file: bool = False, private_unlisted_path: str | None = None,
-    consent_status: str = "INDEPENDENTLY_VERIFIED",
+    consent_status: str | None = None,
 ) -> None:
     files: dict[str, bytes] = {
         "audio/processed/segments/seg1.wav": wav_bytes(),
@@ -44,7 +44,9 @@ def build_archive(
             "audio/master/ASSET_007_source_master_24k_mono_pcm16.wav": {"full_scale_samples": 0}
         }).encode(),
         "consent/consent_status_user_attested.json": json.dumps({
-            "status": consent_status,
+            "status": consent_status or (
+                "INDEPENDENTLY_VERIFIED" if rights_ok else "USER_ATTESTED_PERMISSION_RECORDED"
+            ),
             "speaker_identity_independently_verified": rights_ok,
             "signed_consent_document_present": rights_ok,
             "training_use_authorized": rights_ok,
