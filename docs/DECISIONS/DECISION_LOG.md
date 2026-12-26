@@ -29,3 +29,7 @@ The current Bodhan AI / AI4Bharat Indic-Speak model card states that the model d
 
 ## DEC-009 — Native Android tester and mandatory Liquid Glass UI (2026-12-26)
 The owner requires a native Android tester built with Kotlin and Jetpack Compose. Liquid Glass is the only acceptable UI direction; no futuristic, cyberpunk, neon, HUD, holographic, sci-fi or alternate visual theme is permitted. The app is a local/offline TTS client only. Google AI Studio is permitted as a code-generation/build tool, not a runtime speech service. ASSET-007 remains the sole voice target; no system-TTS or alternate-speaker fallback is allowed. A built UI is not a completed model; actual on-device inference, offline and voice-review gates remain mandatory. APPROVED.
+
+
+## DEC-009 — Correct canonical project number to MARK 39 (2026-12-26)
+CHITRA's canonical identity is **MARK 39 — CHITRA TTS MODEL**. **MARK 38 is VAANI S2S MODEL** in the separate repository `thevloger2024/VAANI-S2S-MODEL`. The initial CHITRA bootstrap documents incorrectly reused MARK 38; this decision corrects the current identity only. CHITRA's scope, code, research provenance, model/data policies, voice-safety gates and roadmap are unchanged. DEC-001 is retained as historical evidence of the original mistaken entry; DEC-009 supersedes its MARK number. **Status: APPROVED by owner instruction.**
