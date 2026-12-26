@@ -126,3 +126,12 @@
 - Generic provider contracts, fail-closed VoiceKit, local I/O, reference-audio helper, WAV diagnostics, Hindi corpus and fake-backend evaluation tests were retained.
 - Historical model research/source provenance remain archived; no replacement model was selected.
 - Only CHITRA-TTS-MODEL was changed. No other MARK repository was modified.
+## 2026-12-26 — Private voice dataset preparation PR #9
+- Target repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base main head at branch creation: `dbf9e53ae70481fba7e1ac3c366a0801fd4eedf5`.
+- Feature branch: `feat/private-voice-dataset-prep-20261226`.
+- Implementation commit: `67f59f5b01d1194385082b866fb51c931ebf209c`; newline-format correction commit: `3072c26240896ebc3883a5339f1af30ca3f7b509`; verification-log corrections followed on the same branch.
+- Pull request: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/9 (OPEN, not merged).
+- Sync used normal sequential commits and non-force branch updates. No force-push or destructive ref update was used.
+- No private source/derived audio, exact transcript, dataset media, private audio hashes, embeddings, generated speech, credentials or model weights were committed. Those remain in the owner's local private dataset archive.
+- Local focused unit tests and compile checks passed; GitHub Actions verification is pending.
