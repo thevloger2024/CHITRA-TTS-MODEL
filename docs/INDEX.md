@@ -53,11 +53,8 @@
 - ARCHITECTURE.md — Android layers, voice boundary, offline rules and mandatory Liquid Glass design.
 - GOOGLE_AI_STUDIO_MASTER_PROMPT.md — single prompt for a native Kotlin/Compose app shell with speech generation disabled until a future backend is approved.
 
-- LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
-- ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
-- ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests
-
-- ../prototype/python/chitra_tts/language/romanized.py — offline Romanized-Hindi transliteration with ambiguity reporting
-- ../prototype/python/chitra_tts/language/languages.py — locale pack registry for Hindi, English, Hinglish, Marathi, Bengali and Tamil
-- ../prototype/python/tests/test_language_extended.py — Romanized Hindi, schwa/nukta/conjunct, and extra-language pack regressions
-- ../prototype/python/evaluation/language_pronunciation_corpus.json — public text-only development seed, not a gold standard
+- LANGUAGE_FRONTEND.md — Hindi-only frontend API, limits and acceptance gates
+- ../prototype/python/chitra_tts/language/ — Hindi-only normalization, language registry and IPA metadata
+- ../prototype/python/tests/test_language_frontend.py — Hindi normalization, number expansion, punctuation, G2P and fail-closed unsupported-language tests
+- ../prototype/python/tests/test_language_extended.py — Hindi schwa, conjunct, nukta, nasalization and scope regression tests
+- ../prototype/python/evaluation/language_pronunciation_corpus.json — Hindi-only text development seed; not a gold standard
