@@ -286,9 +286,14 @@ MARK 38 is VAANI S2S; MARK 39 is CHITRA TTS. Never share code, datasets, recordi
 The available CHITRA TTS conversation summaries and user-provided terminal evidence are indexed in `docs/CHAT_HISTORY/`. This archive is a traceability aid, not a new functional requirement and not a full account-wide chat export. It does not change the Hindi-only, local/offline, speaker-rights, privacy or model-acceptance requirements. Dates/times are included only when supported by conversation or file metadata; otherwise marked unavailable.
 
 
-| CHI-082 | Audit the private ASSET-007 R5 ZIP independently for CRC, checksum coverage, complete manifest inventory, segment WAV format, word-time structure, speaker rights and session-disjoint split readiness | IMPLEMENTED / TESTED with synthetic ZIP fixtures; actual R5 audit BLOCKED | Local validate_asset007_r5_archive.py reports CRC and 23/23 SHA256 list PASS but inventory FAIL: 28 declared, 22 archive data files, 15 missing, 9 unlisted, one size/hash mismatch. Actual R5 remains quarantined; 101 timestamps are estimated, rights are user-attested only, one source session and four transcript review rows remain. No private data committed. |
+| CHI-082 | Inspect private ASSET-007 R5 ZIP in place; fail closed on unsafe paths, archive/checksum/inventory errors, malformed transcript/word alignment, invalid WAV/segment metadata, unresolved rights or unassigned session splits; emit aggregate-only report | PR #77 baseline IMPLEMENTED / TESTED (224-test CI); additional fail-closed/privacy hardening IN PROGRESS pending CI | Initial real R5 audit: CRC and 23/23 checksum entries PASS; manifest inventory FAIL (28 declared, 22 data files, 15 missing, 9 unlisted, one size/hash mismatch). Four WAVs technically valid; 101 estimated word rows/0 verified, four disagreement rows, 13 Latin tokens, one source session, user-attested-only rights, all splits quarantined. Follow-up report removes member paths, requires exact READY/ASSIGNED/independent consent and always sets `training_authorized=false`. Hardened source not yet rerun on real ZIP. |
 
 
 ## CHI-082 post-merge verification — 2026-12-26
 
 PR #77 merged as b49141f38affafb10651197fc5977f928a6d3b4a. GitHub Actions main run #170 passed editable package installation, compile and 224/224 dependency-free tests on Python 3.10 and Python 3.12. The tests use synthetic ZIP fixtures. The actual private R5 ZIP was separately audited locally and remains BLOCKED by its declared inventory mismatch, estimated/unverified word boundaries, transcript disagreement, Hindi-script and permission/session-split gates.
+
+
+### CHI-082 follow-up verification boundary
+
+PR #77's baseline validator passed 224 synthetic tests on Python 3.10 and 3.12 in run #170. The current follow-up adds stricter path, consent, manifest, transcript, word-coverage and WAV-duration validation; its CI is pending. The real Library R5 audit above was performed before this follow-up and must be rerun with the hardened code. No dataset import or training is authorized by the preflight.
