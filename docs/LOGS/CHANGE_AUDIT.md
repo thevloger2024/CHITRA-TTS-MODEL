@@ -123,3 +123,21 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 ### Privacy / safety
 - Only hashes and local model file metadata are recorded in the local ignored model folder. No audio or transcript content is hashed into public records.
 - No model weights, voice sample or private recording was uploaded to GitHub.
+
+## 2026-12-26 — Android architecture and single-prompt handoff
+
+### Added / changed
+- Expanded docs/ARCHITECTURE.md with the complete local TTS pipeline, Android presentation/domain/engine/artifact/voice/audio layers, offline security, packaging and acceptance gates.
+- Added docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md as the single complete prompt for native Android app generation and on-device candidate-model integration.
+- Updated master plan, requirements, roadmap, documentation index, model/dependency registries, project rules, decision log, README and project tree.
+
+### Preserved
+- Existing Python adapter, Windows tester, research, tests and prior history.
+- IndicF5 remains an upstream evaluation candidate, not a CHITRA-trained checkpoint.
+- ASSET-007 remains the only target voice path; no alternate speaker/system-TTS fallback was added.
+- Private voice data, transcripts, model weights and generated samples remain outside public Git.
+
+### Verification boundary
+- This is documentation/handoff work only. No Kotlin/Gradle source, Android model export, Android inference, APK build or device test was performed.
+- Android status remains PLANNED/BLOCKED until complete runtime and physical-device offline evidence exists.
+- Only CHITRA-TTS-MODEL was modified; MARK 37 JARVIS and other MARK projects remain untouched.
