@@ -196,3 +196,8 @@
 - Validation: GitHub Actions run #59 passed Python 3.10 and 3.12 compile/test jobs on the unchanged inference source.
 - The earlier PR #14 entry above records its status before merge; this entry supersedes the then-open state.
 - No TTS model, provider, weights, generated audio or private voice data was added. M2 model approval and M3 real inference remain BLOCKED.
+
+
+## 2026-12-26 — Main-branch post-merge CI confirmation
+
+GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce98bb37` completed successfully on Python 3.10 and Python 3.12. The inference engine remains an interface foundation only; real model inference is still blocked.
