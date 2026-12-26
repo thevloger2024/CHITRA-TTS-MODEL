@@ -2,7 +2,7 @@
 
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
-**Latest main commit at this snapshot:** 3faa75155e56763763ddb2fc9373e45d8de9fcdf
+**Latest main documentation commit at this snapshot:** 172fe13ea4c3af66037801ce1a0066ba18de3691 (PR #75)
 
 ## Status definitions
 
@@ -58,7 +58,7 @@ A local CLI must accept Hindi Devanagari text or a UTF-8 text file, load only th
 | CHI-005 | Model/data/code terms and speaker-use permission | BLOCKED | ASSET-007 evidence is user-attested, not independently verified. |
 | CHI-006 | IndicF5 active integration | RETIRED | Backend, downloader, integrity checker and GUI removed. |
 | CHI-007 | Preserve upstream research and audit trail | IMPLEMENTED | JARVIS TTS research/provenance and append-only logs retained. |
-| CHI-008 | Dependency-free Python compile/unit test baseline | TESTED | Current main tests will be reconciled to run #91; PR run #90 passed 139 tests on 3.10 and 3.12. |
+| CHI-008 | Dependency-free Python compile/unit test baseline | TESTED | Main CI run #163: 216/216 on Python 3.10 and 216/216 on Python 3.12. |
 | CHI-009 | Real Hindi WAV from an approved local model | BLOCKED | No active backend/checkpoint or genuine output. |
 | CHI-009 | Real Hindi WAV from an approved local model | BLOCKED | Local backend adapter source exists; no trained ASSET-007 checkpoint or genuine output. |
 | CHI-010 | Separate intelligibility, pronunciation, naturalness and speaker similarity measures | PLANNED | Needs generated samples and human listening. |
@@ -243,12 +243,12 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 
 ## Current engineering truth
 
-- Latest main snapshot at this register update: `3faa75155e56763763ddb2fc9373e45d8de9fcdf`. GitHub Actions push run #160 (`51978455567`) passed editable package metadata installation, compile and 214/214 dependency-free tests on Python 3.10 and 214/214 on Python 3.12.
+- Latest main documentation snapshot: `172fe13ea4c3af66037801ce1a0066ba18de3691`; latest source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`. GitHub Actions main run #163 (`51979725755`) passed 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
 
 - The Hindi-only frontend, training-text normalizer, G2P metadata, VoiceKit, prosody planner, local audio helpers, Rasa importer/integrity gate, VITS baseline trainer, local Coqui VITS adapter, model-pack creator and CLI source exist.
-- Latest main CI run #160 passed editable package install, compile and 214 unit/contract tests on Python 3.10 and 214 on Python 3.12. Earlier run #123 is historical evidence only. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
+- Latest main source CI run #163 passed 216 unit/contract tests on Python 3.10 and 216 on Python 3.12. Runs #160 and #123 are historical evidence. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
 - The Rasa import path now normalizes numbers/punctuation into spoken Devanagari Hindi before writing metadata, rejects Latin/Hinglish/other scripts, and uses a Devanagari-only training alphabet.
-- PR #63 extends product-text normalization for INR rupees/paise, precision-preserving long decimals, standalone leading-zero identifiers and zero-padded dates/times; these are text-only changes and need continued native-speaker review.
+- PR #63 / CHI-080 extends product-text normalization for INR rupees/paise, precision-preserving long decimals, standalone leading-zero identifiers and zero-padded dates/times. PR #72 / CHI-081 fixes the negative marker to appear exactly once on higher-precision INR values. These are text-only changes and need continued native-speaker review.
 - DEC-019's VITS training recipe uses gated AI4Bharat Rasa Hindi female-neutral data as a separate baseline speaker. The corpus has not been imported and training has not run.
 - The local ASSET-007 adapter accepts a separate owner-attested, checksum-verified local Hindi VITS pack. No real ASSET-007 checkpoint or approved pack is available. The Rasa baseline must never be passed off as ASSET-007.
 - The private R5 ASSET-007 archive passed ZIP integrity and all 23 listed checksums. Four VAD phrases are phrase-reviewed; 101 word times are estimates/not-for-training. One source recording and 34.29 seconds of VAD speech are insufficient for target adaptation/training.
