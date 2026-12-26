@@ -32,7 +32,7 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Reference-helper tests: 6/6 PASS.
 - FFmpeg integration check on the private 36.63 second source: a selected 8 second crop produced an 8.25 second, mono 24 kHz PCM_16 WAV with the 0.25 second tail pad.
 - The personal package also includes a ready 10 second prompt WAV derived from the supplied OGG.
-- Not tested: Windows GUI interaction, Python 3.10 dependency installation on the owner PC, 1.4 GiB model download, first IndicF5 inference, offline network trace, reference transcript correctness or voice similarity.
+- Not tested: Windows GUI interaction, Python 3.10 dependency installation on the owner PC, 1.4 GB (about 1.31 GiB) model download, first IndicF5 inference, offline network trace, reference transcript correctness or voice similarity.
 
 
 ## 2026-12-26 — PR #1 GitHub Actions verification
