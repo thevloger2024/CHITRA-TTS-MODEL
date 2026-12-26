@@ -481,3 +481,14 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - No source or test files changed in PR #67; the repository workflow does not trigger on docs-only changes because its path filters cover `prototype/python/**` and the workflow file.
 - Latest source CI before the documentation PR: run #160 (`51978455567`) on source commit `3faa75155e56763763ddb2fc9373e45d8de9fcdf`; editable package install and compile passed, with 214/214 tests on Python 3.10 and 214/214 on Python 3.12.
 - PR #67 was read-back checked and merged as `2c767427d9b9cefbc2c60178574f8ebb0f7ae71f`. The earlier source CI evidence remains tied to the source commit it actually tested; no separate docs-test result is claimed.
+
+
+## 2026-12-26 — PR #72 main source CI verification
+
+- Main merge commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`; PR #72 source head: `ca053d68c04f5350e50682a48bc580c22329679c`.
+- GitHub Actions main run #163: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755.
+- Python 3.10: **216/216 tests PASS**.
+- Python 3.12: **216/216 tests PASS**.
+- The test output for both jobs reports `OK`; CI package-install and compile steps also passed.
+- The new regression cases cover negative high-precision INR values `₹-1.234` and `₹-0.005` with a single negative marker.
+- This verifies deterministic text/software contracts only; it does not exercise gated Rasa data, real Coqui weights, VITS training, a checkpoint or real speech audio.
