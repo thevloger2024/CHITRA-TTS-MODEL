@@ -213,3 +213,14 @@ Added a small command-line entry point for local Hindi synthesis once a permitte
 - Added fail-closed checks for ASSET-007 identity, Hindi character-input config, local permission declaration, model file hashes and offline-only inference.
 - Added fake-synthesizer tests for local WAV packaging, checksum/permission rejection and supported control boundaries.
 - No ASSET-007 checkpoint, private recordings, permission evidence or generated speech is included. Real model inference remains blocked.
+
+
+## 2026-12-26 — Prepared Hindi inference contract consistency
+- Centralized provider request preparation in `VoiceKit.prepare_request()`; it performs the strict Hindi-only normalization/G2P pass once and returns the normalized text plus `PreparedHindiRequest`.
+- Updated complete inference and optional synchronous/asynchronous PCM streaming to pass the same `PreparedHindiRequest` contract to backends.
+- Removed the inference engine's duplicate legacy frontend path and added a regression test proving the canonical Hindi frontend runs once.
+- Added a Coqui VITS regression test confirming the adapter does not advertise or fake streaming; stream requests fail closed.
+- Removed duplicate contract declarations and an unreachable duplicate path-validation error branch.
+- Reconciled project rules, current status, plan, requirements, registries, index, tree and runbook with DEC-020: adapter software exists but no trained ASSET-007 model pack/checkpoint or real speech output is available.
+- No model weights, private voice material, credentials, downloads, network inference or alternative voice were added. MARK 38 VAANI was not modified.
+- CI acceptance for this branch is pending at the time of this changelog entry.
