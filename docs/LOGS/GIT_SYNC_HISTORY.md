@@ -531,6 +531,30 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - No private dataset/audio/transcript, HF token, checkpoint, weights or generated WAV is included.
 - MARK 38 VAANI and MARK 37 JARVIS were not modified.
 
+## 2026-12-27 — CHI-085 coordination branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` (MARK 39) only.
+- Base: current main after commit `6e4501d1ff8297e118eef31769a649f491de2515`, which already included the documentation path-filter change.
+- Branch: `coordination/chi085-team-charter-ci-coverage-20261227`.
+- Added `docs/TEAM_COORDINATION.md`, shared issue #94, active CHI-085 ownership and index/tree/changelog/audit references.
+- CI workflow was not edited because the other contributor's change was already present on main.
+- No force-push, reset, direct main write or other repository change was made.
+- No private dataset, audio, transcript, credential, model weight, checkpoint or generated WAV was added.
+
+## 2026-12-27 — CHI-085 no-pull policy update
+
+- Owner requested no `git pull` for all CHITRA contributors.
+- Added mandatory `git push -u origin <own-branch>` workflow to the coordination charter and task ownership register.
+- Explicitly prohibited direct main pushes, force-push and destructive history rewrites; main remains PR/owner-review only.
+- No pull command was run. The documentation files were updated on the CHI-085 coordination branch through the GitHub repository connector.
+- Shared issue #94 is the contributor acknowledgement channel.
+
+## 2026-12-27 — developer tool and no-pull coordination update
+
+- Updated `docs/TEAM_COORDINATION.md` on `coordination/chi085-team-charter-ci-coverage-20261227` with the strict no-pull/own-branch push policy and connected developer tool boundaries.
+- Posted the owner's mandatory policy and acknowledgement request in shared issue #94.
+- Repository updates were made as remote commits on the CHI-085 branch through the GitHub connector. No local `git pull` or local Git CLI push is claimed.
+- No direct main push or force-push was made.
 ## 2026-12-27 — CHI-086 coordination branch and issue #92
 
 - Repository: `thevloger2024/CHITRA-TTS-MODEL` only.

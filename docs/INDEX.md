@@ -226,6 +226,10 @@
 - ../prototype/python/tests/test_synthesize_rasa_baseline.py — synthetic-run and fake-synthesizer tests; no real model weights or speech quality claim.
 - ../prototype/python/training/README.md — isolated environment, Rasa import, tokenizer preflight, training, resume and baseline listening commands.
 
+## Team coordination and non-overlap
+- TEAM_COORDINATION.md — three workstreams, task claim template, path ownership, handoff and evidence rules.
+- REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md — active and completed CHI task reservations.
+- Shared GitHub communication thread: [issue #94](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/94).
 ## Three-contributor coordination
 - COORDINATION/README.md — mandatory claim-before-edit, one-path/one-owner and handoff rules.
 - COORDINATION/CONTRIBUTOR_ROSTER.md — observed GitHub identities, declared coordinator role and self-registration template.

@@ -803,6 +803,48 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No private media, transcript, token, model weight, checkpoint or voice embedding was committed.
 - No other MARK project was touched.
 
+## 2026-12-27 — CHI-085 coordination charter
+
+### Reviewed
+- Latest main commit and recent contributor history.
+- Open PR and issue searches, branch list, ownership register, project index/tree and current CI workflow.
+- Latest documentation CI change on main.
+
+### Findings
+- Two GitHub accounts were visible in the latest 100 commit records; a third human contributor identity is not verifiable from repository evidence.
+- No open PRs or issues were returned at audit start.
+- The CI documentation path-filter update was already merged on main by `kgsvideo2025-star` in commit `6e4501d1ff8297e118eef31769a649f491de2515`; the assistant did not duplicate it.
+- Existing ownership register had completed CHI-079–CHI-084 but no shared contributor status protocol.
+
+### Change
+- Added the three-workstream coordination charter, shared issue #94, CHI-085 reservation and navigation/tree/log records.
+- No model/training/inference code, private audio/transcript, credentials, weights, checkpoint or generated speech was changed.
+- No MARK 37 JARVIS or MARK 38 VAANI repository was accessed or modified.
+- This task is documentation/governance only; no software CI result is claimed.
+
+## 2026-12-27 — CHI-085 no-pull branch-push policy
+
+### Owner direction
+- Owner requested that all contributors avoid `git pull` and publish work using Git pushes.
+
+### Policy recorded
+- Ban `git pull` and `git pull --rebase` in CHITRA.
+- Require pushes only to each contributor's own feature branch.
+- Retain protections against direct main pushes, force-pushes and destructive history changes.
+- Use GitHub read-only inspection for latest main, branches and PR changed-file lists; pause and coordinate if main moves.
+- Keep main integration behind reviewed PRs and owner approval.
+
+### Scope
+- Documentation/governance only. No source code, model, training, inference, private dataset, credentials or audio was changed.
+- This policy does not claim a local Git CLI push was performed by the assistant.
+
+## 2026-12-27 — connected developer tool boundaries
+
+- Recorded the assistant-visible integrations: GitHub connector, Context7, Replit and Coder.
+- Defined their non-overlapping purposes and prohibited treating Replit/Coder app-builder work as a committed change to the CHITRA GitHub repo.
+- Preserved one canonical CHITRA repository and owner approval before creating a separate workspace/source of truth.
+- Shared issue #94 now contains the owner's no-pull / branch-only push rule and asks each contributor to acknowledge it.
+- No external Replit App was modified; no source/model/training/inference code or private dataset was changed.
 
 ## 2026-12-27 — Contributor Git workflow governance
 

@@ -161,3 +161,5 @@ prototype/python/training/requirements-training.txt
 - Rasa is not ASSET-007; no trained checkpoint or genuine CHITRA speech WAV exists.
 - The private ASSET-007 R5 archive remains blocked by manifest inventory, transcript/alignment, rights and session-split issues.
 - MARK 38 VAANI and MARK 39 CHITRA remain separate.
+
+docs/TEAM_COORDINATION.md

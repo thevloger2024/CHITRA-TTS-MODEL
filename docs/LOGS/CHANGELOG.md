@@ -422,6 +422,29 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Expanded Python CI path filters so README, governance and documentation changes on main also run the Python 3.10/3.12 contract matrix.
 - No model, dataset, private voice asset, credential, checkpoint or generated audio was added. No MARK 38 VAANI files were accessed or changed.
 
+## 2026-12-27 — CHI-085 contributor coordination charter
+
+- Added `docs/TEAM_COORDINATION.md` as the shared three-workstream charter for the owner, repository contributor and on-demand ChatGPT assistant workstream.
+- Created shared GitHub communication issue #94 for task claims, current status, blockers, handoffs and evidence.
+- Extended the development task ownership register with CHI-085 and explicit no-overlap/path-allowlist rules.
+- The repository's recent 100 commit records show two GitHub accounts; the third human contributor handle remains unconfirmed and is not guessed.
+- During the audit, the documentation path-filter change was found already merged to main by `kgsvideo2025-star` in commit `6e4501d1ff8297e118eef31769a649f491de2515`; no duplicate workflow edit was made.
+- No model, training, inference, dataset, private voice asset or other MARK repository was changed.
+
+## 2026-12-27 — CHI-085 strict no-pull / branch-push policy
+
+- Added the owner's requested team rule: no `git pull` or `git pull --rebase` for CHITRA.
+- Contributors must push only their own isolated branches; direct push to `main`, force-push and destructive history rewrites remain prohibited.
+- Latest-main/PR/path checks are read-only GitHub coordination checks, not pulls. If main moves, contributors pause and coordinate instead of overwriting.
+- Shared issue #94 is the acknowledgement and handoff thread.
+- This policy is compatible with branch-only pushes and reviewed PR merges; it does not authorize bypassing review or owner approval.
+
+## 2026-12-27 — connected developer tool guidance
+
+- Documented the assistant workstream's correct use boundaries for GitHub, Context7, Replit and Coder.
+- Clarified that GitHub remains CHITRA's canonical source of truth; Replit is used only for a specifically resolved and owner-approved Replit App, Context7 for current technical documentation, and Coder's app-builder handoff is not a GitHub commit.
+- Recorded the no-pull / own-branch push policy in the shared issue #94 for contributor acknowledgement.
+- Tool availability is session/account-specific; no claim is made that all contributors have identical connections.
 
 ## 2026-12-27 — Mandatory no-pull contributor workflow
 
