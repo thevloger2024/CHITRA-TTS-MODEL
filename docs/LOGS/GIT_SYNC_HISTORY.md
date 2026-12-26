@@ -367,3 +367,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Post-merge CI run #51973097624: Python 3.10 and 3.12 compile and dependency-free test suites PASS.
 - Superseded PR #48 was closed after the clean latest-main PR #52 merged.
 - No gated audio import, private media, token, model weights, checkpoint or generated speech. MARK 38 VAANI was not touched.
+
+## 2026-12-26 — CHITRA TTS conversation archive PR
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Documentation branch: `docs/tts-chat-archive-main-sync-20261226`, based on `main` at `7905598bea4d3407b93bfd107936841af1842511` when PR #60 was opened.
+- PR #60: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/60 — dated conversation/evidence archive plus navigation and log updates; documentation only.
+- PR head at creation: `eaf29c7feb00a07c62668fe14b2625619518525e`.
+- The PR is open and has not been merged. Review the current comparison with `main` before merging.
+- No source code, private voice media/transcripts, credentials, embeddings, model weights or MARK 38 VAANI material were added.

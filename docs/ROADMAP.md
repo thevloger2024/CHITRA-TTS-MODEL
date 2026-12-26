@@ -102,3 +102,7 @@ For step-by-step training prerequisites, see [TRAINING_INFRASTRUCTURE.md](TRAINI
 - Hosted deployment: BLOCKED pending PR review/merge and owner sign-in, GitHub App authorization and project creation in EthioDeploy.
 - Explicit boundary: status/health only; no cloud TTS, model load, text/audio upload or user-content storage. The EthioDeploy Free container is not a VITS training or inference host.
 Commit `4ba951647a40c58f7ea6243ebd4ecbe13fb435c7` added spoken-Hindi normalization to the private Rasa importer and a Devanagari-only VITS training alphabet. GitHub Actions run #123 passed compile and 175 tests on each of Python 3.10 and 3.12. Training remains blocked pending gated Rasa access, a compatible private environment and explicit authorization.
+
+## 2026-12-26 — Conversation/evidence traceability
+
+The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It records available user conversations, setup/test terminal evidence, current source map and approved research/decision pointers. This is a documentation milestone only; it does not unblock corpus access, training, ASSET-007 inference, streaming or Android.
