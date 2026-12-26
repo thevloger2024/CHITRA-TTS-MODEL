@@ -116,3 +116,11 @@
 - Latest documentation/package-metadata sync head: `a410d419fa16de06a88b9f7046f6f0e907cca76b`.
 - The only Python change after the passing CI head restored the existing distribution name `chitra-tts-prototype`; no Python source or test logic changed after the passing run.
 - Only CHITRA-TTS-MODEL was modified. No other MARK repository was written.
+
+## 2026-12-26 — Language frontend v1 feature branch
+- Target: thevloger2024/CHITRA-TTS-MODEL.
+- Base commit: 8e2229a765b4f232e3abd0c7859aaf9b613cdd40.
+- Feature branch: feat/language-frontend-v1.
+- Change: dependency-free, model-agnostic language normalization and partial G2P foundation plus documentation and tests.
+- Write method: GitHub Git database objects on a new feature branch; no main-branch write or force update.
+- CI and pull-request review status: pending.

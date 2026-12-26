@@ -189,3 +189,22 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Retained active Python files were scanned for IndicF5, model-integrity loader, old GUI and setup/download references; no matches were found.
 - Recursive Git tree check found no IndicF5 backend, model-integrity source, candidate-bound GUI, model setup/download script, synthesis example or candidate-specific tests.
 - No real TTS, model inference, Android build or device inference was performed.
+
+## 2026-12-26 — Language frontend v1 foundation
+
+### Before
+- The current main branch had dependency-free provider contracts and local utilities but no text normalization or G2P package.
+- No active TTS model/backend was selected after DEC-011/DEC-012.
+
+### Added
+- Optional model-independent package at prototype/python/chitra_tts/language.
+- Hindi/English locale-aware text expansion and punctuation segmentation.
+- Hindi Devanagari IPA starter rules, small reviewed overrides and limited English dictionary lookup.
+- Explicit unsupported-token reporting and local custom lexicon registration.
+- Dependency-free language frontend tests and documentation.
+
+### Boundaries
+- No TTS provider was added or activated; VoiceKit behavior is unchanged.
+- IPA is diagnostic metadata only and is not passed to any model.
+- No hosted API, runtime network call, third-party package, model weight, private recording or transcript was added.
+- This is PARTIAL IMPLEMENTATION pending CI and language-quality review, not VERIFIED multilingual speech synthesis.

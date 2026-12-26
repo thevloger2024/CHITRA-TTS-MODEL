@@ -82,3 +82,10 @@
 - Preserved prior IndicF5 research, upstream provenance and earlier changelog/audit entries as historical records; added a clear archival notice to the reassessment.
 - No model weights, private voice material, generated speech or credentials were present in the tracked repository tree. No replacement backend, cloud service or alternate voice was added.
 - CI for this removal batch: pending at the time of this log entry; no real inference was run.
+
+## 2026-12-26 — Dependency-free language frontend v1 foundation
+- Added a model-agnostic language package for Unicode normalization, script-based locale routing, Hindi/English number wording, ISO date/time/currency/percent/symbol expansion and punctuation-preserving sentence segments.
+- Added Hindi Devanagari IPA starter rules and common-word overrides plus a limited English IPA lexicon with explicit unsupported-word reporting and local custom-lexicon registration.
+- Added unit tests and a language frontend guide.
+- No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
+- Implementation is partial; CI and native-language quality review are required before stronger support claims.

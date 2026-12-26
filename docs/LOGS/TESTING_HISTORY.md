@@ -154,3 +154,8 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - The CI run covers the source deletion, retained contracts/utilities, generic local I/O helper, updated evaluation runner and corrected compile target paths.
 - Subsequent changes to the Python distribution name (restored to the pre-existing `chitra-tts-prototype` package identity) and Git sync documentation do not alter source/test logic; no Python code changed after the passing CI head.
 - No model download, real TTS inference, ASSET-007 listening, Android build/inference or APK test was performed.
+
+## 2026-12-26 — Language frontend v1 tests added
+- Added test_language_frontend.py for script routing, Devanagari digits, Hindi/English numbers, Indian currency grouping, decimal and percent expansion, ISO date/time wording, symbol/punctuation preservation, Hindi IPA overrides/rules, English starter lexicon, custom lexicon entries and unknown-word fail-explicit behavior.
+- Local result: pending execution in the supported Python 3.10/3.12 CI matrix.
+- These are frontend unit tests only. They do not verify speech synthesis, pronunciation quality with native speakers, model compatibility, voice identity or Android support.

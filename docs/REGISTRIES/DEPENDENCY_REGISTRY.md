@@ -29,3 +29,12 @@ No network model fetcher, Gemini API, hosted TTS, Firebase, analytics or cloud-i
 | Android Storage Access Framework | Explicit local reference import/export | PLANNED |
 
 Do not add all candidate Android runtimes by default. Select one only after a future model is approved and complete graph compatibility is demonstrated.
+
+## Language frontend dependencies added 2026-12-26
+
+| Component | Snapshot / constraint | Purpose | Approval state |
+|---|---|---|---|
+| Python standard library: unicodedata, re, dataclasses, typing | No added package; Python 3.10+ | Unicode NFC, script routing, locale-aware text expansion, sentence segmentation and lightweight frontend contracts | IMPLEMENTED in prototype; CI verification pending |
+| CHITRA language frontend | prototype/python/chitra_tts/language | Hindi Devanagari starter G2P, explicit English IPA lexicon, custom local lexicon registration | IMPLEMENTED as partial M5; native-language review and broader coverage pending |
+
+No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.

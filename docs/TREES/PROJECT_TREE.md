@@ -69,3 +69,15 @@
 The IndicF5 backend, model-integrity loader, model downloader/setup scripts, model-bound synthesis example, candidate-specific Windows GUI/launchers and their tests were removed by DEC-011. They remain recoverable from Git history; no private voice media or model weights were deleted because none were present in the tracked repository tree.
 
 The Hindi corpus is text-only. The remaining evaluation runner accepts an injected backend, but current CI uses fake backends only; no real synthesis is available.
+
+## Language frontend additions (2026-12-26)
+
+    prototype/python/chitra_tts/language/
+        __init__.py
+        frontend.py
+        normalization.py
+        phonemizer.py
+    prototype/python/tests/test_language_frontend.py
+    docs/LANGUAGE_FRONTEND.md
+
+This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
