@@ -228,6 +228,19 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - Updated `private_dataset.py` to store `transcript_draft` separately, reserving `text` for entries explicitly human-verified. Added a unit test for this fail-closed behaviour.
 - Training remains BLOCKED: one 34.29-second session, four VAD windows, transcript acoustic verification pending, no session-safe split, no training-specific rights review and no active approved model candidate.
 - No ASR, TTS inference, training/fine-tuning, embeddings or speaker-similarity testing performed.
+## 2026-12-26 — Hindi-only CHITRA pipeline
+- Target: thevloger2024/CHITRA-TTS-MODEL, branch feat/hindi-only-tts-pipeline-20261226.
+- Added strict Hindi script/language validation, Hindi-only text normalization, G2P/akshara metadata and a prepared model request contract.
+- Connected the processing path to VoiceKit; no backend is installed, so no real synthesis is claimed.
+- Added an in-house Hindi-only acoustic-model/vocoder blueprint under owner direction. No third-party model code/checkpoint/weights, multilingual runtime or external API was added.
+- Private audio/transcripts/embeddings/weights remain outside Git. MARK 38 VAANI and MARK 37 JARVIS were not modified.
+- Unit tests and GitHub Actions are pending verification for this branch head. Pronunciation quality remains PARTIAL; no acoustic model, vocoder, training or inference exists.
+
+## 2026-12-26 — Hindi-only pipeline CI verification
+- Target: MARK 39 CHITRA only, PR #13, source head 7840308da34ddb8316361d206e186fea465c851f.
+- GitHub Actions run #49 passed compile and dependency-free unit tests on Python 3.10 and Python 3.12.
+- Tree audit: no WAV/OGG/MP3/FLAC media files and no private_voice dataset-media paths are tracked.
+- The implementation remains a Hindi-only frontend/model-boundary change. No approved acoustic model, vocoder, real inference, speaker similarity, training or Android build was delivered.
 
 
 ## 2026-12-26 — Language v2 and training preflight feature integration
@@ -251,3 +264,58 @@ Only CHITRA-TTS-MODEL is the target of this change. No other MARK repository was
 - No synthesis backend, model candidate, hosted API, system-TTS fallback or alternative voice was added.
 - Audible controls, human-like quality and breath sounds are not verified and remain blocked.
 - The planner returns metadata only; no generated WAV or private voice data is introduced.
+
+## 2026-12-26 — Hindi-female VITS training preparation
+
+### Added
+- Hindi grapheme inventory, barakhadi coverage tests and ASSET-007 recording prompt generator.
+- Pinned authenticated importer for Rasa Hindi female neutral subset; train/validation/test separation and per-WAV hashes.
+- VITS from-scratch trainer and local-only optional dependencies.
+
+### Guardrails
+- Owner-approved scope is Hindi female neutral only; English/multilingual work deferred.
+- Rasa is gated and third-party; importer will not bypass Hugging Face conditions.
+- Rasa speaker is not ASSET-007; future adaptation must use separate, verified target-speaker audio.
+- Private data, transcripts, tokens and checkpoints are excluded from Git.
+
+### Not completed
+- No Rasa audio downloaded; no dataset import verified; no training run or checkpoint; no synthesis or listening evaluation.
+## 2026-12-26 — Owner-requested Hindi-only language scope
+
+### Scope
+- Active language is Hindi (hi-IN), Devanagari input only.
+- Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred from the active runtime.
+- The reason is quality: the prior English dictionary was limited and Romanized-Hindi fallback was approximate. The owner requested Hindi as the sole required language, so incomplete optional packs were removed rather than advertised.
+### Source changes
+- Restricted normalization and language routing to Hindi.
+- Kept Hindi G2P lexicon/rule fallback; Latin-script tokens in mixed text are explicit unsupported tokens.
+- Removed Romanized-Hindi code/export and removed non-Hindi language registry entries.
+- Replaced multilingual test seeds with Hindi-only regression tests/corpus.
+### Verification boundary
+- The earlier v2 CI run verified the previous multilingual source only; it is not evidence for the current Hindi-only state.
+- Fresh CI is PENDING. Native Hindi pronunciation review and held-out accuracy measurement remain pending.
+- No model/backend, API, audio or private voice material was added.
+## 2026-12-26 — Model-neutral inference orchestration audit
+
+### Before
+- Existing VoiceKit accepted text and returned complete audio from an injected provider, with fail-closed identity/offline/rights checks.
+- It had no reusable streaming API, local model load/unload contract, first-audio timing field or synthesis real-time-factor report.
+- The active model registry contained no selected model or backend following IndicF5 retirement.
+
+### Added
+- A model-neutral `InferenceEngine` with strict request validation for text, locale, rate, pitch, format and mode.
+- Complete PCM-16 WAV structural validation before the artifact is returned.
+- Optional ordered PCM-16LE streaming, bounded chunk checks, stable-format enforcement, first-audio timing and stop-on-error; no silent stream-to-complete fallback.
+- Local runtime attestation requiring model ID/revision, runtime, device, loaded state, a 64-character artifact-manifest SHA-256 and no network requirement.
+- Unit tests that use clearly labelled fake providers only.
+
+### Boundaries
+- No model candidate, concrete provider adapter, model weight, new third-party dependency, remote service, system-TTS fallback, alternate speaker or cloud path was introduced.
+- The runtime attestation contract does not itself hash model files; any future adapter must perform and document the real checks before setting its verified flag.
+- Source is implemented; CI verification is pending. Real synthesis, real streaming, speaker similarity, measured performance and Android inference remain NOT TESTED/BLOCKED.
+- Only CHITRA-TTS-MODEL was changed; MARK 37 JARVIS and MARK 38 VAANI remain untouched.
+
+## 2026-12-26 — Optional dependency installability correction
+
+The owner's Windows Python 3.12 setup reported that its configured package source exposed no SciPy candidate. Official PyPI metadata confirms a Windows x86-64 CPython 3.12 wheel exists for SciPy 1.11.2; Python 3.12 incompatibility is therefore not established. The minimal tools profile is separated from optional SciPy/librosa audio analysis and TensorBoard monitoring. No package-source credentials were requested or exposed.
+

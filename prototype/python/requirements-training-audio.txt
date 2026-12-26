@@ -1,0 +1,4 @@
+# Optional signal-processing/audio-analysis tools.
+# Keep separate: compiled scientific wheels are not needed for base preflight.
+scipy>=1.11
+librosa>=0.10

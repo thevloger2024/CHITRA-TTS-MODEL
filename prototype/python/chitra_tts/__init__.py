@@ -1,8 +1,16 @@
-"""CHITRA dependency-free TTS contracts and local utilities; no backend is bundled."""
+"""CHITRA Hindi-only TTS contracts and local utilities; no backend is bundled."""
 
 from .contracts import (
     DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend,
     VoiceRequest, VoiceStatus, VoiceUnavailableError,
+    DEFAULT_VOICE_ASSET_ID,
+    SUPPORTED_LANGUAGES,
+    PreparedHindiRequest,
+    VoiceAudio,
+    VoiceBackend,
+    VoiceRequest,
+    VoiceStatus,
+    VoiceUnavailableError,
 )
 from .kit import VoiceKit
 from .prosody import (
@@ -15,4 +23,13 @@ __all__ = [
     "PauseEvent", "ProsodyPlan", "ProsodySegment", "ProsodySettings",
     "VoiceAudio", "VoiceBackend", "VoiceKit", "VoiceRequest", "VoiceStatus",
     "VoiceUnavailableError", "plan_prosody",
+    "DEFAULT_VOICE_ASSET_ID",
+    "SUPPORTED_LANGUAGES",
+    "PreparedHindiRequest",
+    "VoiceAudio",
+    "VoiceBackend",
+    "VoiceKit",
+    "VoiceRequest",
+    "VoiceStatus",
+    "VoiceUnavailableError",
 ]

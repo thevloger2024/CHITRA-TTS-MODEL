@@ -194,6 +194,19 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Local verification against the working patch: 6 focused private-dataset unit tests PASS; compileall PASS; local FFmpeg conversion generated four valid 24 kHz mono PCM-16 WAVs and retained all four draft entries as unverified.
 - GitHub Actions for the new PR head: pending at the time of this log entry. The CI result must be checked before marking the branch fully tested.
 - No acoustic transcript verification, real TTS inference, training/fine-tuning, speaker similarity or Android tests were performed.
+## 2026-12-26 — Hindi-only pipeline source tests (pending CI)
+- Added tests for strict rejection of English/Hinglish/other scripts, Hindi number/date/time/currency/unit normalization, Hindi G2P/akshara mapping and VoiceKit integration.
+- The fake backend test double checks that the prepared backend request carries normalized Devanagari Hindi and a non-empty Hindi phone sequence.
+- Local execution and GitHub Actions for this new head: PENDING. Do not mark TESTED until both Python 3.10 and 3.12 jobs pass.
+- No neural model, vocoder, real inference, training, speaker similarity or Android build was run.
+
+## 2026-12-26 — Strict Hindi-only pipeline CI verification
+- Pull request #13 source head: 7840308da34ddb8316361d206e186fea465c851f.
+- GitHub Actions run #49: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51963149931.
+- Python 3.10: compile step PASS; dependency-free contract/unit-test step PASS.
+- Python 3.12: compile step PASS; dependency-free contract/unit-test step PASS.
+- The tests cover strict Hindi-only script/locale rejection, normalization, Hindi phoneme metadata and VoiceKit preparation through a fake backend.
+- These checks establish source and contract behaviour only. They do not establish complete Hindi pronunciation accuracy, a trained acoustic model/vocoder, real speech generation, speaker similarity, training readiness or Android inference.
 
 
 ## 2026-12-26 — Language frontend v2 feature checks
@@ -236,3 +249,48 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - GitHub Actions run #56: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51963745902 — SUCCESS.
 - Python 3.10 and Python 3.12 compile and complete dependency-free unittest jobs both passed.
 - This is the final source/contract check on the synchronized PR branch; it does not include speech generation, acoustic naturalness, breath audio, speaker similarity or Android inference.
+
+## 2026-12-26 — Hindi-female training preparation source verification
+
+- Added focused Hindi inventory tests and local importer/trainer scripts.
+- Static API reference checked against Coqui TTS v0.22.0 VITS recipe/config/data-loader source.
+- GitHub Actions for this feature commit: pending; update only with actual CI results.
+- Dataset import was not executed because the Hugging Face dataset files are gated and owner acceptance/token are not available in this session.
+- VITS training, generated audio, WER/CER, human pronunciation review, ASSET-007 similarity and Android offline inference: NOT RUN.
+## 2026-12-26 — Hindi-only scope correction: fresh verification pending
+
+- Replaced multilingual frontend tests with Hindi-only tests for Devanagari routing, Hindi numbers/dates/currency, lexical schwa cases, conjunct/nukta/nasalization and explicit unsupported-token handling.
+- Removed the active Romanized-Hindi module and non-Hindi runtime packs.
+- Earlier v2 CI runs verified the previous multilingual implementation only; they are not evidence for the current Hindi-only head.
+- Current Hindi-only compile/unit-test CI: PENDING.
+- Native Hindi speaker/phonetics review, held-out pronunciation accuracy, TTS inference and Android tests: NOT RUN / BLOCKED.
+## 2026-12-26 — Inference engine contract tests added
+
+- Added `tests/test_inference_engine.py` for no-backend fail-closed behavior, missing/unverified/network-dependent runtime rejection, complete-WAV framing and metadata checks, metrics, ordered streaming, first-chunk timing, no-fallback behavior, invalid chunk/frame handling and lifecycle delegation.
+- The new test provider and generated WAV fixture are deterministic test doubles; they are not a speech model or generated voice samples.
+- Compile and full Python 3.10/3.12 GitHub Actions matrix: PENDING at this log entry.
+- Real local inference, actual streaming, ASSET-007 listening, latency benchmarking and Android tests: NOT RUN; no approved backend exists.
+
+
+## 2026-12-26 — Inference engine CI verification
+
+- GitHub Actions workflow run #59: SUCCESS.
+- Python 3.10: compile source/tests and dependency-free contract tests both SUCCESS.
+- Python 3.12: compile source/tests and dependency-free contract tests both SUCCESS.
+- PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/14.
+- This verifies the model-neutral interface and test doubles only. Real model synthesis, real streaming audio, first-audio hardware latency, model artifact hashing by a concrete adapter, ASSET-007 listening and Android inference remain NOT TESTED/BLOCKED.
+
+
+## 2026-12-26 — Main-branch post-merge verification
+
+- GitHub Actions push run #61 on merge commit `d06778b83f18a13fa363511749688a1cce98bb37`: SUCCESS.
+- Python 3.10 and Python 3.12: compile source/tests and dependency-free contract tests both SUCCESS.
+- This confirms the merged model-neutral inference contract on main. It does not test a real model/provider or claim generated speech.
+
+## 2026-12-26 — Training dependency profiles split
+
+- Simplified requirements-training-tools.txt to minimal local preparation packages.
+- Isolated SciPy/librosa and TensorBoard into separate optional requirements files.
+- This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by repository automation.
+- The earlier Python 3.10/3.12 CI evidence remains valid for unchanged source; this requirements split awaits the follow-up PR CI run.
+

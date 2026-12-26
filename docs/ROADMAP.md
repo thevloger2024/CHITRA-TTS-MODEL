@@ -4,13 +4,13 @@
 |---|---|---|---|
 | M0 | Repository bootstrap, imported research, governance, registries and CI | Clean tree, provenance and privacy boundary | IMPLEMENTED |
 | M1 | Python contracts, local utility and fake-backend tests | Compile and unit tests pass in supported matrix | TESTED on prior main; this removal batch requires fresh CI |
-| M2 | Select a new local model candidate | Separate owner-approved decision, licences, speaker rights, Hindi fit and offline feasibility | BLOCKED; no active candidate; IndicF5 retired |
-| M3 | Controlled artifact acquisition and first offline Hindi inference | Valid local WAV generated with network disabled | BLOCKED until M2 approval |
+| M2 | Select a new local model candidate | Separate owner-approved decision, licences, speaker rights, Hindi fit and offline feasibility | VITS Hindi-female training path selected by DEC-014; no trained checkpoint/runtime |
+| M3 | Import gated Hindi-female Rasa audio and train VITS from scratch | Full licensed import, separate train/val/test, reproducible checkpoint | BLOCKED until owner accepts HF conditions and authenticates; trainer prepared |
 | M4 | ASSET-007 identity and Hindi speech-quality review | Frozen corpus, blind listening and separate speaker-similarity review | BLOCKED; no real synthesis samples |
 | M5 | Hindi normalization/G2P plus partial Romanized-Hindi and starter Indic packs | Unit tests plus language-specific native-speaker review and held-out acceptance | PARTIAL IMPLEMENTATION; code tests pass, human quality review pending |
 | M6 | Long-form robustness, cancellation, audio diagnostics and prosody | Metadata planner tests pass; after backend approval, real audio quality/error budget passes | PARTIAL IMPLEMENTATION; deterministic pause/emotion/intonation planning added; audible quality remains BLOCKED |
 | M7 | Native Kotlin/Compose Android app and on-device local model runtime | Approved complete graph synthesizes with ASSET-007 in airplane mode on POCO M6 5G | BLOCKED pending M2–M4; Android source absent |
-| M8 | Optional speaker adaptation/custom training | Authorized data and held-out improvement proven | PLANNED; not started |
+| M8 | Adapt the Hindi-female baseline to ASSET-007 | More same-speaker clean audio, verified transcripts, rights and held-out identity review | BLOCKED; current 36.6-second reference is insufficient |
 | M9 | Model packaging, Hugging Face publication and downstream integration | Licence/security/provenance/release approval | PLANNED |
 
 Milestones are intentionally small. Do not skip a gate because a later phase is attractive. The repository must not install, download or invoke a model until M2 is approved.
@@ -36,6 +36,11 @@ M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now co
 ## 2026-12-26 — Language frontend CI result
 
 The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Actions run #28 passed compileall and 54/54 tests on Python 3.10 and 3.12. M5 remains PARTIAL IMPLEMENTATION because complete G2P, broader lexicons, Romanized Hindi, additional languages and native-speaker review have not passed their acceptance gates.
+## Hindi-only scope change — 2026-12-26
+
+The product target is strictly Hindi (hi-IN); the previous v1 English, Hinglish, Romanized-Hindi and locale-routing experiments are no longer part of the active product contract. M5 now focuses only on Devanagari Hindi normalization, lexicon, akshara/phoneme mapping, schwa deletion and Hindi-native review.
+
+The owner approved an in-house Hindi-only model design. This does not mean the acoustic model or vocoder exists. Next gates are to expand/verify the Hindi G2P, curate a much larger permission-cleared Hindi corpus, freeze the phone inventory and design an original acoustic model/vocoder. Actual training remains BLOCKED until data sufficiency and ASSET-007 training-use rights are evidenced. No imported checkpoint or multilingual fallback is allowed.
 
 
 ## 2026-12-26 — Additional foundation milestones
@@ -46,3 +51,17 @@ The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Acti
 ## 2026-12-26 — Natural voice prosody foundation
 
 M6 now includes a dependency-free prosody settings contract and deterministic sentence-level metadata planner. Focused tests cover pauses, intonation, emotion overrides, loudness/rate/pitch metadata, Windows CRLF handling and optional breath markers. Actual audio modulation, breath sounds, model support and human-like quality remain blocked until an approved local backend is selected and evaluated.
+
+## 2026-12-26 — M5 scope correction: Hindi-only
+
+The current active M5 language target is Hindi (hi-IN), Devanagari input only. Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred because their previous starter implementations did not meet a reliable pronunciation-quality bar. Earlier v2 expansion notes are historical. Next acceptance work is Hindi native-speaker review, a reviewed held-out corpus, error/coverage measurement and fresh CI for the Hindi-only code. Devanagari script alone cannot distinguish Hindi from other languages using that script. No synthesis backend is active.
+## 2026-12-26 — Inference orchestration foundation
+
+Added the model-neutral inference contract beneath M1: validated text/control requests; complete PCM-16 WAV validation; synthesis/audio-duration/real-time-factor metrics; optional ordered raw-PCM streaming with first-audio latency timing; bounded chunk validation; and local runtime load/unload/stop hooks. Streaming never falls back to complete generation, and local readiness requires a checksum-attested offline runtime.
+
+State: source implemented; CI pending. M1's new tests must pass on Python 3.10 and 3.12. M2 remains BLOCKED because no replacement model is approved; M3 remains BLOCKED because no real local inference backend or playable Hindi WAV exists. Do not report latency targets, real generation or streaming as verified from fake-provider tests.
+
+
+## 2026-12-26 — Inference engine contract CI result
+
+GitHub Actions run #59 passed compilation and the full dependency-free test suite for Python 3.10 and 3.12. The model-neutral inference contract is TESTED. M2 model selection and M3 real local inference remain BLOCKED; no speech-generation, Android, speaker-identity or hardware latency claims are made.

@@ -41,9 +41,9 @@ No provider implementation is currently bundled. A future backend must be separa
 ## Private voice dataset preparation
 
 `chitra_tts/private_dataset.py` and `scripts/prepare_private_voice_dataset.py` prepare local VAD segments as mono 24 kHz PCM-16 clips, create a JSONL manifest and write an empty transcript template. Only entries marked `verified: true` in a local transcript JSON file are included as text. The output folder should be under the ignored `private_voice/` directory. This helper performs no ASR, training, adaptation, embedding generation or synthesis. See `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`.
-## Language frontend foundation
+## Hindi-only language frontend
 
-The optional language frontend is model-independent and dependency-free:
+The local, dependency-free frontend currently supports **Hindi (India) in Devanagari script only**:
 
     from chitra_tts.language import LanguageFrontend
     result = LanguageFrontend().process("नमस्ते! आज 26 दिसंबर 2026 है।", "hi-IN")
@@ -51,12 +51,17 @@ The optional language frontend is model-independent and dependency-free:
     print(result.phonemes.ipa_text)
     print(result.phonemes.unsupported_tokens)
 
-Run its regression suite with the existing command:
+Run its regression suite from this directory:
 
-    PYTHONPATH=. python -m unittest discover -s tests -v
+    python -m compileall -q chitra_tts tests
+    python -m unittest discover -s tests -v
 
 The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.
 
+The frontend prepares normalized Hindi text and diagnostic IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P remains partial: common words use lexical overrides, uncovered words use conservative grapheme rules, and native-speaker pronunciation review is still required. Latin-script tokens inside Hindi text are reported as unsupported rather than guessed.
+
+Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are intentionally deferred. No partial English or multilingual pack is advertised as supported.
+See ../../docs/LANGUAGE_FRONTEND.md for scope, limitations and acceptance gates.
 
 ## Language frontend v2
 The dependency-free frontend adds cautious Romanized-Hindi conversion, an English starter dictionary/number route, and partial Marathi/Bengali/Tamil script-to-IPA packs. These are experimental text/IPA preparation capabilities, not full language coverage or speech synthesis. Unknown and ambiguous tokens are surfaced rather than silently guessed. See `../../docs/LANGUAGE_FRONTEND.md`.
@@ -74,3 +79,19 @@ The optional `requirements-training-tools.txt` profile belongs in a separate vir
 ## Natural voice / prosody foundation
 
 `VoiceRequest` retains its existing rate and pitch controls and also accepts validated `ProsodySettings`. Use `VoiceKit().plan_prosody(request)` to inspect exact-text-preserving sentence segments, punctuation-based intonation, pause timings and optional breath markers without a backend. This method creates metadata only; it does not generate audio. See `../../docs/NATURAL_VOICE_FEATURES.md` for limits and remaining model/listening gates.
+
+## Hindi-female VITS training (DEC-014)
+
+The optional first training path is Hindi-only, female and neutral. See prototype/python/training/README.md. The importer requires gated AI4Bharat Rasa access accepted by the owner and a local HF_TOKEN; it filters female-neutral Hindi, pins the source revision and stores all media outside Git. The trainer initializes VITS from random weights and refuses partial imports. It does not enable VoiceKit inference.
+
+Rasa's studio speaker is not ASSET-007. A later ASSET-007 adaptation requires substantially more clean same-speaker recordings with exact verified transcripts.
+## Model-neutral inference orchestration
+
+`chitra_tts/inference.py` adds `InferenceEngine`, `InferenceRequest` and two explicit output modes:
+
+- `InferenceMode.COMPLETE`: returns one structurally validated PCM-16 WAV with synthesis time, audio duration and real-time-factor metrics.
+- `InferenceMode.LOW_LATENCY_STREAM`: yields ordered raw PCM-16LE chunks from a provider that explicitly implements streaming. The first chunk reports elapsed time from request start. Chunk size, sequence, frame alignment and format consistency are checked.
+
+A provider must be injected; the module does not choose or download a model. Before use, the existing ASSET-007/offline/rights checks and a local runtime attestation are required. The provider adapter must pin its model revision and actually verify its local artifact files before reporting the manifest SHA-256 as verified. No network-dependent runtime is accepted. Streaming is opt-in and does not fall back to complete generation after a stream failure.
+
+This is an orchestration interface, **not an active TTS backend**. Test doubles in `tests/test_inference_engine.py` do not generate speech. No real local model, generated WAV, streaming provider or latency result is currently available; M2 model approval and M3 real inference remain BLOCKED.

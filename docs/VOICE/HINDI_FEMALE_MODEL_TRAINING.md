@@ -1,0 +1,35 @@
+# Hindi-only female model training
+
+Owner direction dated 2026-12-26: first deliverable is one Hindi-only female voice model. English and other languages are deferred. The uploaded 36.6-second clip is identified by the owner as female. Runtime synthesis must remain local/offline; no hosted speech API.
+
+## Selected first training path
+
+- VITS from random initialization using local Coqui TTS 0.22.0.
+- AI4Bharat Rasa, Hindi config; female + neutral rows only.
+- Dataset licence CC-BY-4.0. Hugging Face file access is gated and requires the owner to accept dataset conditions.
+- Pinned revision: 632f55c7ac590219d41cd7adffce5b440e4604f5.
+- Rasa speaker is not ASSET-007. First checkpoint is a Hindi-female baseline, not an owner voice clone.
+- Male, English, multilingual and expressive voice training are outside this first milestone.
+
+## Import facts and blocker
+
+Rasa card reports 27.05 hours / 15,107 Hindi-female utterances across the Hindi female data. Hindi configuration has text, gender, style and audio fields, with train and test splits. Importer filters female-neutral, creates deterministic validation from train and preserves official test. Exact neutral-only counts are measured during import.
+
+Raw audio download is gated. Public metadata is visible, but audio files require owner login, acceptance of conditions and a local HF_TOKEN. Import is not complete until authenticated download succeeds.
+
+## Hindi writing-system coverage
+
+hindi_inventory.py covers core vowels/consonants, matras, nukta forms, nasal/breath marks, Devanagari digits and common conjuncts. Extended Sanskrit vowels are code-point coverage only. The recording-script utility creates a barakhadi matrix. Tokenizer coverage does not prove acoustic learning; difficult letters require recorded examples and held-out pronunciation tests.
+
+## ASSET-007 identity
+
+Owner identifies the uploaded source as female Hindi. Its duration and unverified transcript are not enough for robust single-speaker TTS from scratch. Keep it private and separate. Obtain substantially more clean, varied, sentence-aligned recordings from the same consenting speaker; verify every transcript and reserve session-disjoint evaluation audio. Adapt ASSET-007 separately, without mixing speaker IDs.
+
+## Completion status
+
+- Model direction and reproducible scripts: added in this feature branch.
+- Rasa gated access: blocked until owner accepts conditions and authenticates.
+- Raw audio import: not yet verified.
+- VITS checkpoint: not trained.
+- ASSET-007 adaptation: blocked pending more verified same-speaker audio.
+- Real synthesis/listening/held-out metrics/Android offline inference: not tested.

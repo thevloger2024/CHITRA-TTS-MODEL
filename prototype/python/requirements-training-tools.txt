@@ -1,11 +1,8 @@
-# Optional candidate-neutral audio/data/training utilities for an isolated environment.
-# This file deliberately does NOT install torch, torchaudio, a model, or a provider.
-# Install the exact PyTorch/CUDA build only after a model/runtime decision is approved.
-numpy>=1.26
-scipy>=1.11
+# Minimal candidate-neutral local preparation tools for an isolated CHITRA environment.
+# Deliberately excludes SciPy/librosa, PyTorch/TorchAudio, model downloads and providers.
+# Install optional audio-analysis or monitoring packages from their separate files only if needed.
+numpy>=1.26,<3.0
 soundfile>=0.12
-librosa>=0.10
 PyYAML>=6.0
-tensorboard>=2.15
 tqdm>=4.66
 psutil>=5.9
