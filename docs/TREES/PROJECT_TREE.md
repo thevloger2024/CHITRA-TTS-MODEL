@@ -1,7 +1,7 @@
 # CHITRA Repository Tree — Current Main
 
 Snapshot: 2026-12-26
-Main commit at tree capture: 2c767427d9b9cefbc2c60178574f8ebb0f7ae71f
+Main baseline at tree capture: 2c767427d9b9cefbc2c60178574f8ebb0f7ae71f
 Tracked file blobs: 130. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
 
 ## Tracked paths
