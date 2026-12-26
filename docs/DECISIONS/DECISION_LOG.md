@@ -119,3 +119,6 @@ Authorize a minimal EthioDeploy health/status process only. It may expose `/heal
 ## Implementation clarification — Hindi INR negative-sign handling (2026-12-26)
 
 This is an implementation correction within CHI-081 and the existing Hindi numeric/currency normalization contract, not a new model or architecture decision. For negative INR values with more than two fractional digits, the formatter applies the negative marker exactly once while preserving precision. No DEC identifier is created or superseded; model, speaker, rights, offline and privacy decisions remain unchanged.
+## Implementation clarification — CHI-081 negative INR precision (2026-12-26)
+
+This is an implementation correction within the existing Hindi numeric/currency normalization contract, not a new model or architecture decision. The INR formatter now applies the negative marker exactly once for values with more than two fractional digits while preserving precision. Source/test changes merged via PR #72; CI run #161 passed 216 tests on Python 3.10 and 3.12. No DEC identifier is created or superseded; model, speaker, rights, offline and privacy decisions remain unchanged.

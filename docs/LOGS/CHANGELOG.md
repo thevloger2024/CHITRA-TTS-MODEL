@@ -356,3 +356,29 @@ Merged the local ASSET-007 Coqui VITS adapter, private model-pack metadata/manif
 - Added regression coverage for `₹-1.234` and `₹-0.005`.
 - Main CI run #163 passed 216 tests on Python 3.10 and 216 tests on Python 3.12.
 - No model, checkpoint, private voice asset, generated audio or runtime dependency changed.
+## 2026-12-26 — CHI-081 negative INR precision correction
+
+- Review found duplicate negative-marker output for INR values with more than two fractional digits.
+- The source fix and two regression tests merged via PR #72 at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- GitHub Actions run #161 passed editable package install, compile and 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
+- Regression coverage includes `₹-1.234` and `₹-0.005`, preserves every fractional digit and verifies the negative marker occurs once.
+- Documentation, requirement and audit follow-up is PR #75 (CHI-081). PR #68 was closed after the source fix independently landed in PR #72; CHI-080 remains the existing PR #63 numeric-normalization requirement.
+- No model, checkpoint, private voice asset, generated speech or runtime dependency was added.
+
+
+## 2026-12-26 — PR #72 / CHI-081 post-merge verification
+
+- Source correction merged at `66f3126f98bfef346f8310c0d40fbbf12894285f`; current documentation main after PR #75 is `172fe13ea4c3af66037801ce1a0066ba18de3691`.
+- Main CI run #163 passed 216 tests on Python 3.10 and 216 tests on Python 3.12.
+- The fix ensures one negative marker for negative INR values with more than two fractional digits while retaining all decimal digits.
+- No model, checkpoint, private voice asset, generated audio or runtime dependency changed.
+
+
+## 2026-12-26 — ASSET-007 R5 private archive preflight
+
+Added a local-only preflight that distinguishes archive CRC/SHA checks from manifest inventory completeness, segment WAV format, word-time integrity, Hindi-only transcript and permission/session-split readiness. The actual private R5 ZIP has valid CRC and 23/23 checksum entries but an inconsistent inventory: 28 declared paths, 22 archive data files, 15 missing paths, 9 unlisted files and one README size/SHA mismatch. The dataset remains blocked: only one source recording/34.29 seconds, estimated word times, transcript disagreements, Latin tokens and user-attested-only permission. PR #77 CI run #166 passed 224 tests on Python 3.10 and 3.12 using synthetic fixtures. No private media/transcripts were added and no training/speech generation was attempted.
+
+
+## 2026-12-26 — R5 preflight merged and main CI passed
+
+Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator and synthetic ZIP fixtures. Post-merge Actions run #170 passed editable installation, compile and 224 tests on Python 3.10 and Python 3.12. The real private archive still fails the package-inventory and training-readiness gates; no training or speech generation was performed.

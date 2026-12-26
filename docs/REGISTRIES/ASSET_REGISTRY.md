@@ -31,3 +31,6 @@ The newest private R5 manifest supersedes the earlier v0.3/v0.4 annotation snaps
 ## CHI-081 asset review — 2026-12-26
 
 No audio, transcript, speaker reference, embedding, checkpoint, model weight or other private asset was introduced or changed by the INR normalization correction. All private voice assets remain outside Git.
+## CHI-081 asset review — 2026-12-26
+
+No audio, transcript, speaker reference, embedding, checkpoint, model weight or other private asset was introduced or changed by the negative INR precision correction. Private voice assets remain outside Git.

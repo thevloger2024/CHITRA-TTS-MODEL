@@ -9,6 +9,12 @@
 **Latest Hindi text fixes:** PR #63 (INR/paise, identifiers, dates/times) and PR #72 (one negative marker for high-precision negative INR). These are text-only improvements, not acoustic-model milestones.
 
 Earlier CI runs #119, #123, #147, #158 and #160 are historical.
+**Main baseline audited:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75).  
+**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
+**Latest Hindi text fixes:** PR #63 / CHI-080 (INR/paise, identifiers, dates/times) and PR #72 / CHI-081 (single negative marker for high-precision negative INR). These are text-only improvements, not acoustic-model milestones.
+
+Earlier CI runs #119, #123, #147, #158, #160 and PR run #161 are historical verification records.
 
 | Milestone | Scope | Current state | Remaining acceptance gate |
 |---|---|---|---|
@@ -118,3 +124,25 @@ The dated archive is at `docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md`. It r
 - [x] Preserve every fractional digit; regression cases: `₹-1.234` and `₹-0.005`.
 - [x] PR #72 merged; main CI run #163 passed 216 tests on Python 3.10 and 216 on Python 3.12.
 - Scope: deterministic Hindi text normalization only; no acoustic-model change.
+## CHI-081 — Negative INR precision correction (2026-12-26)
+
+- [x] Preserve the negative marker exactly once for INR values with more than two fractional digits.
+- [x] Preserve all fractional digits without rounding.
+- [x] Add regression coverage for `₹-1.234` and `₹-0.005`.
+- [x] Pass GitHub Actions run #161: 216/216 tests on Python 3.10 and 216/216 on Python 3.12.
+- Source fix merged through PR #72; project-history traceability is recorded in documentation PR #75.
+- No acoustic model, runtime dependency, voice data or checkpoint changed.
+
+
+## ASSET-007 R5 dataset integrity milestone — 2026-12-26
+
+- [x] Add a private ZIP CRC/SHA256 and declared-file-inventory preflight (no extraction/upload).
+- [x] Add WAV format, word-time structure, Latin-token, consent and session-split gates.
+- [x] Add synthetic ZIP tests for valid package, checksum tampering, inventory mismatch, unsafe paths, session overlap, rights and transcript privacy.
+- [x] Run the preflight against the private R5 archive without exposing transcript/audio content.
+- [ ] Rebuild R5 package so declared file inventory exactly matches included files and checksums.
+- [ ] Resolve four transcript disagreement rows and confirm 13 Latin-script tokens against exact speech under Hindi-only spelling.
+- [ ] Obtain human-verified word-level boundaries; current 101 estimates are not training labels.
+- [ ] Independently verify speaker identity and explicit training/inference rights.
+- [ ] Collect enough clean multi-session recordings and create a session-disjoint train/validation/test split.
+- [ ] Re-run the preflight and clear every blocker before target-speaker training/adaptation.

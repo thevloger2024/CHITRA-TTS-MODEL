@@ -99,3 +99,54 @@ The owner-controlled local package was corrected to align the four draft texts w
 ## R5 alignment and permission gate — authoritative
 
 R5 phrase-level review for each of the four VAD segments is recorded in the private manifest. Word-level timestamp values remain estimates and must not be used as training supervision. The current permission record is an owner/user attestation only. Keep all splits excluded until exact labels, sufficient multi-session data and purpose-specific rights evidence are complete.
+
+
+## R5 archive inventory preflight — added 2026-12-26
+
+A new local-only command validates the R5 ZIP without extracting or uploading private files:
+
+~~~powershell
+# Run from prototype/python with the package available on PYTHONPATH
+python scripts/validate_asset007_r5_archive.py --archive "D:\private\ASSET_007_VOICE_DATASET_STAGING_R5.zip" --json-report "D:\private\asset007-r5-preflight.json"
+$LASTEXITCODE
+~~~
+
+Exit code 0 means every declared archive/readiness gate passed. Exit code 2 means the archive is invalid or one or more readiness gates remain blocked. The optional JSON report contains aggregate counts, paths and gate identifiers only; it does not print transcript words or audio. It never extracts the archive, modifies the source ZIP or uploads any content. Keep the report in private owner-controlled storage.
+
+### Independent R5 preflight result
+
+The Library copy of ASSET_007_VOICE_DATASET_STAGING_R5.zip was checked locally using the new preflight:
+
+| Gate | Result |
+|---|---|
+| ZIP CRC | PASS |
+| SHA256SUMS_R5.txt | 23/23 listed files PASS |
+| dataset_manifest_R5.json inventory | FAIL |
+| Manifest-declared files | 28 |
+| ZIP data files (excluding control files) | 22 |
+| Declared files present | 13 |
+| Declared paths missing from ZIP | 15 |
+| ZIP files absent from manifest inventory | 9 |
+| Manifest size/hash mismatch | 1 file (README.md) |
+| Four VAD segment WAVs | Technical format PASS; 24 kHz mono PCM-16 |
+| Speech windows | 34.29 seconds across one source recording |
+| Phrase-level review | 4/4 segments |
+| Estimated word rows | 101; 0 verified word boundaries |
+| Transcript disagreement review | 4 rows remain |
+| Latin-script tokens in the supplied transcript | 13; conflict with the strict Devanagari-only training contract |
+| Speaker/rights evidence | User-attested only; no signed consent or independent identity/rights check |
+| Train/validation/test | Excluded/quarantined; no session-disjoint split evidence |
+
+The archive's own SHA-256 list is internally valid, but that does not repair the inconsistent package inventory: the inventory explicitly says it covers all package files other than the manifest and checksum list. The report therefore returns BLOCKED and exit code 2.
+
+The word-time CSV has estimated boundaries only. The validator checks numeric structure and containment within the VAD windows, but cannot turn estimated boundaries into human-verified alignment. It does not repair or infer the missing files, transcript words, speaker identity, or legal rights.
+
+### What may be done next
+
+1. Rebuild a corrected private R5 package from the owner-controlled source files, preserving the original source master unchanged.
+2. Regenerate the R5 manifest and SHA-256 list from the exact final package; rerun the validator and resolve every missing/extra/size/hash entry.
+3. Review every transcript disagreement against the exact cleaned audio; rewrite English code-switch tokens into Devanagari only where the spoken word and spelling are confirmed.
+4. Obtain exact word alignment through a permitted local aligner and human verification; never promote the existing 101 estimates.
+5. Collect more permission-cleared recording sessions, independently verify intended training/inference rights, and only then prepare session-disjoint splits.
+
+Training remains blocked. The current ZIP is not a complete canonical archive, is not transcript-ready, is not rights-cleared to an independent standard, and is not sufficient multi-session training data. The validator is a preflight safeguard; it does not import data, create a model, train VITS or generate speech.

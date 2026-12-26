@@ -3,6 +3,7 @@
 **Project:** MARK 39 — CHITRA TTS MODEL  
 **Snapshot:** 2026-12-26  
 **Latest main documentation commit at this snapshot:** 93a886b750fd1a38ee825a5b397be1ade4563f58 (PR #74)
+**Latest main documentation commit at this snapshot:** 172fe13ea4c3af66037801ce1a0066ba18de3691 (PR #75)
 
 ## Status definitions
 
@@ -244,6 +245,11 @@ InferenceEngine delegates normalization/G2P to `VoiceKit.prepare_request()` exac
 ## Current engineering truth
 
 - Latest main documentation snapshot: `93a886b750fd1a38ee825a5b397be1ade4563f58`; latest source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`. GitHub Actions main run #163 (`51979725755`) passed 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
+| CHI-081 | Normalize negative INR values with more than two fractional digits using exactly one negative marker while preserving every fractional digit | IMPLEMENTED / TESTED (CI run #161: 216/216 on Python 3.10 and 3.12) | Fix merged via PR #72 at `66f3126`; regression cases cover `₹-1.234` and `₹-0.005` and verify a single negative marker. Text normalization only; no acoustic/model quality claim. |
+
+## Current engineering truth
+
+- Latest main documentation snapshot: `172fe13ea4c3af66037801ce1a0066ba18de3691`; latest source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`. GitHub Actions main run #163 (`51979725755`) passed 216/216 dependency-free tests on Python 3.10 and 216/216 on Python 3.12.
 
 - The Hindi-only frontend, training-text normalizer, G2P metadata, VoiceKit, prosody planner, local audio helpers, Rasa importer/integrity gate, VITS baseline trainer, local Coqui VITS adapter, model-pack creator and CLI source exist.
 - Latest main source CI run #163 passed 216 unit/contract tests on Python 3.10 and 216 on Python 3.12. Runs #160 and #123 are historical evidence. The local VITS tests use a fake synthesizer and generated test-only files; they do not load real Coqui weights or prove real speech.
@@ -266,3 +272,11 @@ MARK 38 is VAANI S2S; MARK 39 is CHITRA TTS. Never share code, datasets, recordi
 ## Documentation evidence archive — 2026-12-26
 
 The available CHITRA TTS conversation summaries and user-provided terminal evidence are indexed in `docs/CHAT_HISTORY/`. This archive is a traceability aid, not a new functional requirement and not a full account-wide chat export. It does not change the Hindi-only, local/offline, speaker-rights, privacy or model-acceptance requirements. Dates/times are included only when supported by conversation or file metadata; otherwise marked unavailable.
+
+
+| CHI-082 | Audit the private ASSET-007 R5 ZIP independently for CRC, checksum coverage, complete manifest inventory, segment WAV format, word-time structure, speaker rights and session-disjoint split readiness | IMPLEMENTED / TESTED with synthetic ZIP fixtures; actual R5 audit BLOCKED | Local validate_asset007_r5_archive.py reports CRC and 23/23 SHA256 list PASS but inventory FAIL: 28 declared, 22 archive data files, 15 missing, 9 unlisted, one size/hash mismatch. Actual R5 remains quarantined; 101 timestamps are estimated, rights are user-attested only, one source session and four transcript review rows remain. No private data committed. |
+
+
+## CHI-082 post-merge verification — 2026-12-26
+
+PR #77 merged as b49141f38affafb10651197fc5977f928a6d3b4a. GitHub Actions main run #170 passed editable package installation, compile and 224/224 dependency-free tests on Python 3.10 and Python 3.12. The tests use synthetic ZIP fixtures. The actual private R5 ZIP was separately audited locally and remains BLOCKED by its declared inventory mismatch, estimated/unverified word boundaries, transcript disagreement, Hindi-script and permission/session-split gates.

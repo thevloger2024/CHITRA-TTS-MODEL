@@ -10,13 +10,18 @@ Independent, local-first **Hindi-only Text-to-Speech** project. The active produ
 **Snapshot:** 2026-12-26  
 **Latest main commit:** `93a886b750fd1a38ee825a5b397be1ade4563f58` (documentation snapshot after PR #74).  
 **Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on source commit `66f3126f98bfef346f8310c0d40fbbf12894285f` — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.
+**Snapshot:** 2026-12-26  
+**Main baseline audited for this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75).  
+**Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72 merged).  
+**Latest source CI:** [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) — Python 3.10: **216/216 PASS**; Python 3.12: **216/216 PASS**.  
+**Hindi text fixes:** PR #63 / CHI-080 (rupees/paise, leading-zero identifiers, date/time) and PR #72 / CHI-081 (one negative marker for high-precision negative INR).
 
 **Current runtime status:** no active synthesis runtime, trained checkpoint or genuine CHITRA-generated WAV. Software/contract tests do not establish audible speech quality or speaker identity.
 
 ## Current truthful status
 
 - Hindi-only text normalization, diagnostic G2P, VoiceKit request preparation, inference orchestration, WAV validation, prosody metadata, private-data helpers, Rasa integrity validation and the local Coqui VITS adapter/CLI exist in source.
-- INR amounts with up to two decimals are normalized to rupees/paise; greater-than-two-decimal precision is spoken digit-by-digit without rounding. Standalone zero-padded identifiers preserve every digit; ordinary quantities, dates and times use natural Hindi number wording.
+- INR amounts with up to two decimals are normalized to rupees/paise; greater-than-two-decimal precision is spoken digit-by-digit without rounding. Negative INR values retain exactly one negative marker. Standalone zero-padded identifiers preserve every digit; ordinary quantities, dates and times use natural Hindi number wording.
 - CHI-079 Coqui TTS 0.22.0 tokenizer preflight is merged. It checks OOV characters, exact Hindi vocabulary, special/blank tokens, token-ID bounds, train/validation/test text and fixed prompts before VITS construction. The tokenizer's transcript-printing diagnostics are suppressed.
 - **No loaded synthesis runtime, trained checkpoint or genuine CHITRA Hindi WAV exists.** CI uses fake tokenizer/synthesizer fixtures; it does not install Coqui, import the gated corpus, train a model or establish voice quality.
 - DEC-019's Hindi-female-neutral VITS baseline uses gated AI4Bharat Rasa data. The owner must accept the dataset conditions in their own Hugging Face account and authenticate locally before import. Rasa's speaker is not ASSET-007.
@@ -93,3 +98,13 @@ MARK 38 is VAANI S2S. MARK 39 is CHITRA TTS. Their source, datasets, voice recor
 ## Conversation history and project archive
 
 The dated CHITRA conversation/evidence archive is indexed in [docs/CHAT_HISTORY](docs/CHAT_HISTORY/INDEX.md). It consolidates the available 2026-12-26 chat summaries, terminal-log evidence, research pointers, decisions, source-code map and next steps. It is not a full account-wide chat export; unavailable timestamps are marked as such. Private voice recordings, exact private transcripts, credentials, embeddings and model weights are excluded.
+
+
+## ASSET-007 private dataset audit
+
+CHITRA includes a local-only R5 archive preflight. It checks ZIP CRC, SHA-256 checksums, declared file inventory, WAV format and training-readiness gates without extracting or uploading private files. The current R5 archive is checksum-valid but has an inconsistent file inventory and remains training-blocked; see docs/VOICE/PRIVATE_DATASET_PREPARATION.md. This tool does not perform ASR/forced alignment, grant speaker rights, import data or train a model.
+
+
+## Latest R5 preflight verification
+
+PR #77 is merged. Main CI run #170 passed package installation, compilation and 224/224 tests on Python 3.10 and Python 3.12. The private R5 archive preflight still reports BLOCKED because its file inventory, verified word alignment, rights evidence, Hindi-only transcript and session-disjoint data gates have not passed. See docs/VOICE/PRIVATE_DATASET_PREPARATION.md.
