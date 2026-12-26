@@ -64,3 +64,22 @@ Exit: owner-approved versioned model release and reproducible downstream integra
 
 ## 4. State and reporting
 Every feature uses PLANNED, IMPLEMENTED, TESTED, VERIFIED or BLOCKED. Distinguish source porting from actual inference. Record exact evidence; never convert missing data into a success claim.
+
+## 5. Complete native Android application and offline model implementation plan
+
+The Android tester is a delivery surface for the model, not a substitute for the model. See docs/ARCHITECTURE.md for the full layer diagram, data contract, voice/model boundaries, privacy and Liquid Glass design system. The one-shot Google AI Studio instruction is docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md.
+
+### Android app work package
+1. Build a native Kotlin + Jetpack Compose Android app in CHITRA. No web wrapper or WebView.
+2. Implement Liquid Glass-only testing UI: Hindi text input, locked ASSET-007 identity, local model/reference readiness, generation/playback, local output history and diagnostics.
+3. Add private reference selection/preparation, exact-crop transcript binding, permission/terms gates and source fingerprint invalidation.
+4. Add a versioned local model-pack import/bundling path with exact revision, file, size and SHA-256 verification. No runtime network download.
+5. Port the complete IndicF5 graph only after export/runtime investigation. ONNX Runtime Mobile, LiteRT and ExecuTorch remain candidates until the complete graph, conditioning, tokenizer and decoder/vocoder are proven.
+6. Reproduce the desktop baseline for the same input/reference pair; preserve ASSET-007 conditioning and never substitute a voice.
+7. Build, lint and test the APK, then verify real offline inference on the physical target phone. A UI build alone does not pass the model gate.
+
+### Model completion definition
+CHITRA is not complete merely because the app builds. Completion requires repeatable local Hindi WAV generation from the pinned candidate, offline cold-start and synthesis, owner ASSET-007 listening/identity review, Hindi frontend and quality acceptance, reliability/performance evidence, and documented artifact provenance. A custom CHITRA-trained checkpoint is a separate optional milestone and cannot be claimed without actual training and held-out evaluation evidence.
+
+### Google AI Studio handoff
+Use Google AI Studio Build mode, select Build an Android app, import thevloger2024/CHITRA-TTS-MODEL, then paste the single prompt in docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md. AI Studio is only the code-generation/build environment; app inference must remain local and offline. Do not upload private ASSET-007 audio or transcript to AI Studio/GitHub; select it from local phone storage inside the app.
