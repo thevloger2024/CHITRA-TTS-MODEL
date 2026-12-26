@@ -85,6 +85,11 @@ class HindiTextNormalizerTests(unittest.TestCase):
         self.assertIn("छब्बीस दिसंबर दो हज़ार छब्बीस", result.normalized_text)
         self.assertIn("पाँच बजकर तीस मिनट अपराह्न", result.normalized_text)
 
+        zero_padded = self.normalizer.normalize("मीटिंग 05:03 बजे और 2026-01-05 को है।")
+        self.assertIn("पाँच बजकर तीन मिनट", zero_padded.normalized_text)
+        self.assertIn("पाँच जनवरी दो हज़ार छब्बीस", zero_padded.normalized_text)
+        self.assertNotIn("शून्य पाँच बजकर", zero_padded.normalized_text)
+
     def test_invalid_date_is_spoken_and_warned(self):
         result = self.normalizer.normalize("2026-15-45 को")
         self.assertNotIn("2026-15-45", result.normalized_text)
