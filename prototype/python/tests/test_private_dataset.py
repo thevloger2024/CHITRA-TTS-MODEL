@@ -40,6 +40,60 @@ class PrivateDatasetManifestTests(unittest.TestCase):
                 load_segments_manifest(manifest)
             outside.unlink(missing_ok=True)
 
+    def test_rejects_boolean_fractional_and_string_segment_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "a.wav").write_bytes(b"placeholder")
+            manifest = root / "segments.json"
+            for invalid_id in (True, 1.5, "1"):
+                with self.subTest(segment=invalid_id):
+                    manifest.write_text(json.dumps([
+                        {
+                            "segment": invalid_id,
+                            "file": "a.wav",
+                            "start_seconds": 0,
+                            "end_seconds": 1.5,
+                        }
+                    ]), encoding="utf-8")
+                    with self.assertRaises(PrivateDatasetError):
+                        load_segments_manifest(manifest)
+
+    def test_rejects_boolean_non_numeric_and_non_finite_segment_times(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "a.wav").write_bytes(b"placeholder")
+            manifest = root / "segments.json"
+            invalid_fields = (
+                ("start_seconds", True),
+                ("start_seconds", float("nan")),
+                ("end_seconds", float("inf")),
+                ("start_seconds", "0"),
+                ("duration_seconds", False),
+            )
+            for field, invalid_value in invalid_fields:
+                with self.subTest(field=field, value=invalid_value):
+                    entry = {
+                        "segment": 1,
+                        "file": "a.wav",
+                        "start_seconds": 0.0,
+                        "end_seconds": 1.5,
+                    }
+                    entry[field] = invalid_value
+                    manifest.write_text(json.dumps([entry]), encoding="utf-8")
+                    with self.assertRaises(PrivateDatasetError):
+                        load_segments_manifest(manifest)
+
+    def test_rejects_coercible_transcript_segment_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "transcripts.json"
+            for invalid_id in (True, 1.5, "1"):
+                with self.subTest(segment=invalid_id):
+                    path.write_text(json.dumps([
+                        {"segment": invalid_id, "text": "नमस्ते", "verified": True}
+                    ], ensure_ascii=False), encoding="utf-8")
+                    with self.assertRaises(PrivateDatasetError):
+                        load_transcript_annotations(path, {1})
+
     def test_rejects_duplicate_segment_numbers(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

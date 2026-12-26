@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import shutil
 import subprocess
 import tempfile
@@ -23,6 +24,26 @@ MAX_UTTERANCE_SECONDS = 20.0
 
 class PrivateDatasetError(RuntimeError):
     """Raised when a private dataset cannot be prepared safely."""
+
+
+def _require_json_integer(value: object, field: str) -> int:
+    """Accept only a JSON integer; bool and coercible strings/floats are invalid."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise PrivateDatasetError(f"{field} JSON integer होना चाहिए।")
+    return value
+
+
+def _require_json_number(value: object, field: str) -> float:
+    """Accept finite JSON numbers without silently coercing strings or booleans."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise PrivateDatasetError(f"{field} JSON number होना चाहिए।")
+    try:
+        number = float(value)
+    except (OverflowError, ValueError) as exc:
+        raise PrivateDatasetError(f"{field} finite JSON number होना चाहिए।") from exc
+    if not math.isfinite(number):
+        raise PrivateDatasetError(f"{field} finite JSON number होना चाहिए।")
+    return number
 
 
 def sha256_file(path: str | Path) -> str:
@@ -55,14 +76,13 @@ def load_segments_manifest(path: str | Path) -> tuple[Path, list[dict[str, Any]]
     for item in raw:
         if not isinstance(item, dict):
             raise PrivateDatasetError("हर segment entry JSON object होनी चाहिए।")
-        try:
-            number = int(item["segment"])
-            relative_name = str(item["file"])
-            start = float(item["start_seconds"])
-            end = float(item["end_seconds"])
-            duration = float(item.get("duration_seconds", end - start))
-        except (KeyError, TypeError, ValueError) as exc:
-            raise PrivateDatasetError("Segment में segment, file, start_seconds और end_seconds जरूरी हैं।") from exc
+        number = _require_json_integer(item.get("segment"), "segment")
+        relative_name = item.get("file")
+        if not isinstance(relative_name, str) or not relative_name.strip():
+            raise PrivateDatasetError("Segment file path non-empty JSON string होना चाहिए।")
+        start = _require_json_number(item.get("start_seconds"), "start_seconds")
+        end = _require_json_number(item.get("end_seconds"), "end_seconds")
+        duration = _require_json_number(item.get("duration_seconds", end - start), "duration_seconds")
         if number <= 0 or number in seen:
             raise PrivateDatasetError("Segment number positive और unique होना चाहिए।")
         seen.add(number)
@@ -106,10 +126,7 @@ def load_transcript_annotations(
     for item in raw:
         if not isinstance(item, dict):
             raise PrivateDatasetError("हर transcript entry JSON object होनी चाहिए।")
-        try:
-            number = int(item["segment"])
-        except (KeyError, TypeError, ValueError) as exc:
-            raise PrivateDatasetError("Transcript entry में numeric segment जरूरी है।") from exc
+        number = _require_json_integer(item.get("segment"), "transcript segment")
         if number not in segment_numbers:
             raise PrivateDatasetError(f"Transcript में अनजान segment number है: {number}")
         if number in annotations:
