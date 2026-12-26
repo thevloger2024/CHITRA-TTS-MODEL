@@ -60,8 +60,9 @@ Build and verify one small foundation at a time. Keep the provider contract inde
 
 ## Language frontend status
 
-- The local language frontend now includes Hindi lexical pronunciation exceptions and conservative grapheme rules, Romanized-Hindi transliteration, Hinglish English-token preservation, and starter Marathi, Bengali and Tamil IPA routes.
-- Code/unit-test verification: GitHub Actions run #42 passed 70/70 tests on Python 3.10 and 3.12 (compileall PASS).
-- These are frontend-only partial language packs. Native-speaker pronunciation evaluation and held-out accuracy measurement remain pending.
-- No TTS model/backend has been selected; this code does not synthesize speech or call a hosted API.
-- Details and API examples: [Language Frontend](docs/LANGUAGE_FRONTEND.md).
+- **Active language: Hindi (India), Devanagari input only.**
+- Hindi normalization covers common numbers, dates, times, currency, symbols and punctuation; Hindi G2P uses a curated word lexicon plus conservative rules and explicit uncertainty warnings.
+- Romanized Hindi, Hinglish, English, Marathi, Bengali and Tamil are deferred. Current English dictionary and Roman transliteration fallback are too limited to promise reliable pronunciation; the owner requested Hindi-first scope.
+- Latest Hindi-only code changes require a fresh Python 3.10/3.12 CI run. The earlier v2 70-test PASS applies to the previous multilingual branch state, not this new scope reduction.
+- The frontend emits text and diagnostic IPA only. No TTS backend is selected and no audio synthesis is available.
+- Details and API examples: [Hindi Language Frontend](docs/LANGUAGE_FRONTEND.md).
