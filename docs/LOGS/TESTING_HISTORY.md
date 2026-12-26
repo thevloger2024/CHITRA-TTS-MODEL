@@ -371,3 +371,7 @@ These are source/contract tests only. No gated Rasa files were imported; no Coqu
 - Python 3.10: compile PASS; unittest PASS, 175/175.
 - Python 3.12: compile PASS; unittest PASS, 175/175.
 - No gated Rasa data import, training, checkpoint creation, Coqui weight loading, real speech generation or ASSET-007 listening review was performed.
+
+## GitHub Actions run #51972375172 — 2026-12-26 — Rasa spoken-Hindi integrity
+
+Commit tested: `1f961144356f50d93811e63862fec25cf7718e07` (PR #44 source changes). Python 3.10 and Python 3.12 both passed compileall and the complete dependency-free unittest suite. Coverage adds rejection of raw Devanagari/ASCII numerals at training preflight and duplicate source-audio rejection. These are source/data-integrity tests only; gated corpus import, Coqui installation, VITS training, checkpoint creation and genuine speech generation were not performed.
