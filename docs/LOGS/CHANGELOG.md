@@ -54,3 +54,11 @@
 - Added Windows setup preflight for Python 3.10 x64, Git, FFmpeg/FFprobe and at least 8 GiB free space; setup also records the resolved package freeze inside the ignored virtual environment.
 - Added focused reference-selection, model-integrity, backend and Windows-setup tests. CI pending.
 - No private voice audio, transcript, generated WAV, model weights or credentials were added to Git.
+
+## 2026-12-26 — Android architecture and AI Studio handoff plan
+- Expanded the complete CHITRA TTS and native Android architecture, including model/voice/reference boundaries, local storage, inference adapter, audio output, privacy and offline gates.
+- Recorded the owner's strict Liquid Glass-only UI requirement and prohibited futuristic/cyberpunk/HUD/neon styling.
+- Added docs/GOOGLE_AI_STUDIO_MASTER_PROMPT.md as the single copy-paste Google AI Studio prompt for native Kotlin + Jetpack Compose and local IndicF5 integration.
+- Added Android requirements CHI-029 through CHI-037, M7 delivery sub-gates, dependency/model registry notes and navigation.
+- This is documentation and handoff planning only. It does not add Kotlin/Gradle source, convert the model, run Android inference or build an APK.
+- Preserved the offline-only rule, ASSET-007-only voice path and private voice-data boundary.
