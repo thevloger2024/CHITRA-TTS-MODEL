@@ -36,6 +36,11 @@ M5 has moved from PLANNED to PARTIAL IMPLEMENTATION. Dependency-free code now co
 ## 2026-12-26 — Language frontend CI result
 
 The initial M5 frontend batch is TESTED at the code/unit-test level: GitHub Actions run #28 passed compileall and 54/54 tests on Python 3.10 and 3.12. M5 remains PARTIAL IMPLEMENTATION because complete G2P, broader lexicons, Romanized Hindi, additional languages and native-speaker review have not passed their acceptance gates.
+## Hindi-only scope change — 2026-12-26
+
+The product target is strictly Hindi (hi-IN); the previous v1 English, Hinglish, Romanized-Hindi and locale-routing experiments are no longer part of the active product contract. M5 now focuses only on Devanagari Hindi normalization, lexicon, akshara/phoneme mapping, schwa deletion and Hindi-native review.
+
+The owner approved an in-house Hindi-only model design. This does not mean the acoustic model or vocoder exists. Next gates are to expand/verify the Hindi G2P, curate a much larger permission-cleared Hindi corpus, freeze the phone inventory and design an original acoustic model/vocoder. Actual training remains BLOCKED until data sufficiency and ASSET-007 training-use rights are evidenced. No imported checkpoint or multilingual fallback is allowed.
 
 
 ## 2026-12-26 — Additional foundation milestones

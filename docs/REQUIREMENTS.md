@@ -106,6 +106,40 @@ DEC-017 supersedes the active multilingual direction recorded in DEC-015. Only H
 
 | ID | Requirement | Initial state | Evidence / acceptance |
 |---|---|---|---|
+| CHI-038 | Provide deterministic Unicode text normalization and punctuation-preserving sentence segmentation without external runtime services | IMPLEMENTED; CI pending | Unit tests for NFC, Devanagari digits, whitespace and sentence segments |
+| CHI-039 | Expand common Hindi/English numbers, decimals, percentages, ISO dates, clock times and currency markers using locale-aware rules | IMPLEMENTED; CI pending | Regression tests for Hindi/English and Indian grouping; ambiguous formats remain outside v1 |
+| CHI-040 | Provide Hindi Devanagari grapheme-to-IPA starter rules and reviewed common-word overrides | PARTIAL IMPLEMENTATION; CI pending | Unit tests plus future native-speaker/phonetics review; full schwa deletion and lexicon remain pending |
+| CHI-041 | Provide English pronunciation lookup without guessing unsupported words | PARTIAL IMPLEMENTATION; CI pending | Starter lexicon tests; unsupported Latin words must be returned explicitly |
+| CHI-042 | Provide an extensible locale/lexicon path for mixed and future multilingual input without claiming unimplemented language support | IMPLEMENTED; CI pending | Locale routing and custom-lexicon tests; each new locale needs its own rules and corpus |
+| CHI-043 | Keep language preparation independent from the selected voice/model and do not pass IPA to a backend without an approved input contract | IMPLEMENTED by separation | No synthesis backend exists; integration requires a separate reviewed adapter change |
+
+## Language frontend verification update — 2026-12-26
+
+- CHI-038 text normalization and sentence segmentation: TESTED by the Python 3.10/3.12 CI matrix.
+- CHI-039 common number, date/time, currency, decimal and percent expansion: TESTED by the Python 3.10/3.12 CI matrix. Coverage is limited to the documented v1 formats.
+- CHI-040 Hindi IPA: PARTIAL IMPLEMENTATION; starter mapping unit tests pass, but full Hindi phonology and native-speaker/phonetics review remain pending.
+- CHI-041 English IPA: PARTIAL IMPLEMENTATION; starter dictionary and unknown-word reporting tests pass, but complete English lexicon/G2P is not claimed.
+- CHI-042 language routing/custom lexicon extension: basic routing tests pass. Additional language packs are not implemented or claimed.
+- CHI-043 model/voice independence: IMPLEMENTED in the optional frontend API; IPA is not implicitly passed to a TTS backend.
+- Evidence: GitHub Actions run #28, 54/54 tests passed on Python 3.10 and 3.12. See LOGS/TESTING_HISTORY.md.
+
+## Transcript and training status — 2026-12-26
+
+| Requirement | Updated state | Evidence |
+|---|---|---|
+| CHI-040 — Exact transcript for each clip | BLOCKED for verified labels; provisional owner-supplied draft preserved | Private dataset stores draft separately; `text` remains null and all four `verified` flags remain false |
+| CHI-041 — Training-ready permission-cleared corpus | BLOCKED | One 34.29-second session, four coarse VAD windows, no session split, no training-specific rights re-review and no approved model candidate |
+
+No training run has been started. These states must not be changed to TESTED/VERIFIED based solely on draft text or audio-file format checks.
+## Hindi-only product requirements
+
+| ID | Requirement | Current state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-044 | Accept Devanagari Hindi only; reject English, Hinglish, Romanized Hindi and other scripts/locales | TESTED (CI source/contracts) | HindiOnlyFrontend, strict hi-IN contract and negative-script unit tests |
+| CHI-045 | Run Hindi normalization and G2P through VoiceKit before every model-backend call | TESTED (fake-backend contract only) | VoiceKit.prepare_hindi_text and PreparedHindiRequest include normalized Hindi plus Hindi phoneme words |
+| CHI-046 | Provide Hindi pronunciation mapping for nukta, aspiration, retroflex/dental sounds, conjuncts, nasalization and schwa | PARTIAL | Word overrides and grapheme fallback exist; medial schwa, broad lexicon and native-speaker phonetics review remain required |
+| CHI-047 | Design an independent CHITRA-owned Hindi-only acoustic model and vocoder | PLANNED / design approved | docs/HINDI_ONLY_TTS_BLUEPRINT.md; no neural model or weights yet |
+| CHI-048 | Keep the in-house Hindi model local/offline and prohibit multilingual/pretrained fallback | PLANNED policy; no backend exists | Future adapter must pass offline network-denial, source/provenance and artifact-integrity checks |
 | CHI-044 | Accept text synthesis requests with request ID, locale, rate, pitch, output mode and strict input validation | IMPLEMENTED in provider-neutral contract | Unit tests for both complete and streaming request validation; CI pending |
 | CHI-045 | Produce a complete PCM-16 WAV and structurally validate framing, duration, sample rate and channels before returning it | IMPLEMENTED as an orchestration contract; real output BLOCKED | Deterministic malformed-WAV and metadata-mismatch tests; real model artifact and listening review still required |
 | CHI-046 | Offer optional ordered PCM-16LE streaming with bounded chunks, stable format checks, stop-on-error and no silent complete-mode fallback | IMPLEMENTED as an optional provider contract | Sequence, chunk-format, partial-frame, cancellation and no-fallback tests; no real streaming provider exists |

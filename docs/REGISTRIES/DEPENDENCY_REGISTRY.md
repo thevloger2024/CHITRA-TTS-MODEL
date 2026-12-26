@@ -41,6 +41,12 @@ Do not add all candidate Android runtimes by default. Select one only after a fu
 | Hindi G2P | Python standard library only | Curated word lexicon, conservative grapheme fallback and explicit warnings | PARTIAL; native-speaker review and held-out evaluation pending |
 
 No cloud language API, hosted pronunciation endpoint, online dictionary or runtime download is permitted or required.
+## Hindi-only frontend and model boundary
+
+- The Hindi-only text/G2P frontend uses Python standard-library modules only; no new runtime package was added.
+- Indic NLP Library documentation was consulted as a functional reference for normalization/tokenization/syllabification; its code/resources are not imported.
+- No PyTorch, torchaudio, vocoder, acoustic model or training dependency has been added in this milestone. Those dependencies require an approved in-house architecture, a sufficient permission-cleared dataset and a reproducible hardware plan.
+- The backend contract receives normalized Hindi text and Hindi phoneme words in PreparedHindiRequest. IPA/G2P remains partial and must be reviewed before the token inventory is frozen.
 
 
 ## Additional language frontend dependencies

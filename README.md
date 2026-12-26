@@ -1,6 +1,6 @@
 # MARK 39 — CHITRA TTS MODEL
 
-An independent, local-first text-to-speech research and model-engineering project. CHITRA is developed in small, reviewable milestones and keeps Hindi as its first research/evaluation focus.
+An independent, local-first **Hindi-only** text-to-speech research and model-engineering project. CHITRA accepts Devanagari Hindi text only; English, Hinglish and Romanized Hindi are out of scope.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
 **Upstream research provenance:** MARK 37 — JARVIS, `docs/TTS_RESEARCH_2026`  
@@ -58,6 +58,14 @@ Build and verify one small foundation at a time. Keep the provider contract inde
 - Do not implement or advertise speech generation until an approved local backend is integrated and verified.
 - Google AI Studio may be used as a code-generation/build environment only; it must not introduce a hosted speech runtime.
 
+## Hindi-only pipeline — 2026-12-26
+
+- CHITRA's active text contract is now hi-IN only. English, mixed Latin/Devanagari and Romanized Hindi inputs are rejected.
+- The Hindi normalizer, Devanagari pronunciation layer and PreparedHindiRequest are connected to VoiceKit. Every future backend receives normalized Hindi text plus a word-level Hindi phoneme sequence.
+- IPA/G2P remains partial and provisional; dictionary coverage, medial schwa deletion and native-speaker phonetics review are still required.
+- The owner-approved direction is an in-house monolingual Hindi model. No third-party checkpoint, multilingual model, TTS runtime, hosted API or substitute voice has been added.
+- No active acoustic model/vocoder, trained weights, real inference or training run exists. Dataset sufficiency and ASSET-007 training-use rights remain separate gates.
+- See docs/HINDI_ONLY_TTS_BLUEPRINT.md and docs/LANGUAGE_FRONTEND.md.
 ## Private voice dataset preparation — 2026-12-26
 
 - Added a local-only dataset preparation utility for VAD audio segments. It creates mono 24 kHz PCM-16 WAV clips, a JSONL manifest and a blank transcript template.

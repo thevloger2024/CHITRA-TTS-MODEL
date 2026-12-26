@@ -43,6 +43,11 @@ Owner request authorizes preparation of the supplied recording as a private loca
 ## DEC-013 — Keep v1 language frontend dependency-free and model-agnostic (2026-12-26)
 
 Implement text normalization and pronunciation metadata as an optional local Python component, with no hosted service, runtime download or mandatory third-party package. Return normalized grapheme text separately from IPA. Do not feed phones into a future model until its accepted input contract is explicitly verified. Use conservative script routing; use a limited reviewed English lexicon and report unknown words rather than guessing. Do not label Romanized Hindi or any additional language as supported until a locale-specific implementation and tests exist. APPROVED as the incremental M5 foundation.
+## DEC-014 — Strict Hindi-only CHITRA product scope (2026-12-26)
+The owner explicitly requires CHITRA to support only Hindi. The active product contract is Devanagari Hindi (hi-IN); English, Hinglish, Romanized Hindi, automatic language routing and other language packs are out of scope. ASCII/Devanagari digits and documented punctuation/symbols may be expanded into spoken Hindi. Borrowed words are permitted only when written in Devanagari and represented by the Hindi pronunciation layer. APPROVED by owner instruction.
+
+## DEC-015 — CHITRA-owned Hindi-only model direction (2026-12-26)
+The owner asks to build CHITRA's own Hindi-only TTS rather than use a multilingual/third-party voice model. APPROVED for in-house Hindi frontend, model-boundary and acoustic-model/vocoder design. No external checkpoint, pretrained weights, source implementation or hosted service is approved by this decision. Actual neural model implementation, training, export and speaker-likeness release remain gated on sufficient verified Hindi data, training-specific ASSET-007 rights/provenance, model architecture review, hardware feasibility and a separate recorded training authorization. IndicF5 remains retired; no other model is silently substituted.
 
 
 ## DEC-015 — Partial Romanized-Hindi and Indic frontend expansion (2026-12-26)
