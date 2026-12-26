@@ -10,6 +10,7 @@ This register assigns bounded work before implementation to prevent overlapping 
 | CHI-080 | Improve Hindi speech normalization for INR currency, standalone leading-zero identifiers, extra decimal precision and padded time/date values | Merged contributor change (PR #63) | `improve/hindi-number-and-currency-pronunciation` | DONE — PR #63 merged as `3faa751`; CI #159 and post-merge #160 passed 214 tests on Python 3.10 and 3.12 | `prototype/python/chitra_tts/language/normalization.py`; `prototype/python/tests/test_language_frontend.py`; `docs/LANGUAGE_FRONTEND.md` | 2026-12-26 |
 | CHI-081 | Fix double-negative wording for extended-precision negative INR amounts | Merged source correction (PR #72) | `fix/negative-inr-decimal-sign-20261226` | DONE — PR #72 merged as `66f3126`; main CI #163 passed 216 tests on Python 3.10 and 3.12 | `prototype/python/chitra_tts/language/normalization.py`; `prototype/python/tests/test_language_frontend.py`; associated requirement and append-only history docs | 2026-12-26 |
 | CHI-081 | Fix duplicate negative marker for INR decimals beyond paise and record its audit trail | Independent AI/ML development engineer (ChatGPT session, acting under owner authorization) | `docs/chi081-inr-precision-audit-20261226` | SOURCE DONE — fix merged via PR #72 (`66f3126`); CI #161 passed 216 tests on Python 3.10 and 3.12. Documentation PR #75 open. | `prototype/python/chitra_tts/language/normalization.py`; `prototype/python/tests/test_language_frontend.py`; frontend guide, plan, architecture, requirements, registries, project tree and append-only logs | 2026-12-26 |
+| CHI-082 | Harden the private ASSET-007 R5 ZIP preflight: safe archive paths, exact integrity/inventory checks, word/transcript/WAV/rights/split gates and aggregate-only sanitized output | Independent AI/ML development engineer (ChatGPT session, acting under owner authorization) | `fix/asset007-r5-preflight-final-20261226` | IN PROGRESS — fail-closed source and regression cases added; CI pending; real Library ZIP independently audited and remains BLOCKED | `prototype/python/chitra_tts/asset007_archive.py`; `prototype/python/tests/test_asset007_archive.py`; `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`; task/status/audit logs | 2026-12-26 |
 
 ### CHI-079 scope and boundaries
 
@@ -20,7 +21,7 @@ This register assigns bounded work before implementation to prevent overlapping 
 - This is tokenizer/code-path validation only. It does not authorize or perform corpus import, training, checkpoint creation or speech synthesis.
 - Do not modify files reserved by other active PRs: package metadata/CI (#41), inference request preparation (#39/#36), status-only deployment (#38), or current documentation lifecycle work (#43). Shared append-only logs should receive a separate clearly delimited entry.
 
-No active implementation task remains in this register. Real Coqui/corpus validation, model training and real speech inference remain owner-environment gates.
+CHI-082 is the active repository-side task. Real R5 training-readiness is BLOCKED; any successful archive preflight remains separate from owner authorization, dataset import, model training and real speech inference.
 
 ## Ownership rules
 
