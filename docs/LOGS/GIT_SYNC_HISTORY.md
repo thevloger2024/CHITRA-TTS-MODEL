@@ -79,3 +79,11 @@
 - Historical bootstrap entries and DEC-001 were retained; DEC-009 and append-only correction notes supersede the erroneous current label.
 - Verification: file read-back PASS. Application tests/build/model inference NOT RUN; no runtime source changed. PR CI/checks remain separate from this read-back.
 - Merge/deployment: NOT MERGED; no deployment or artifact release.
+
+
+## 2026-12-26 — PR #6 read-back follow-up
+- PR: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/6 (OPEN, not merged).
+- Branch: `docs/correct-chitra-mark39-identity-20261226`.
+- Branch head verified immediately before this sync-log update: `54fdd1b615303e2f2c3abd529e8271c9b39ecd7b`.
+- The post-edit identity read-back verification was appended to docs/LOGS/TESTING_HISTORY.md in this PR.
+- Status remains documentation-only; runtime tests were NOT RUN and no inference/release is claimed.
