@@ -6,7 +6,7 @@
 
 ## Latest authoritative snapshot — current main after PR #75 (2026-12-26)
 
-- **Current main documentation commit:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (PR #75, CHI-081 documentation update; 130 tracked files).
+- **Main baseline at start of this docs sync:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (after PR #75; 130 tracked files).
 - **Latest source commit:** `66f3126f98bfef346f8310c0d40fbbf12894285f` (PR #72, negative INR precision correction).
 - **Latest main source CI:** [GitHub Actions run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755) on `66f3126f98bfef346f8310c0d40fbbf12894285f`: Python 3.10 — **216/216 tests PASS**; Python 3.12 — **216/216 tests PASS**. Both jobs completed successfully and their logs report `OK`.
 - **PR #72 / CHI-081:** negative INR values with more than two fractional digits apply exactly one negative marker and preserve every decimal digit. Regression tests cover `₹-1.234` and `₹-0.005`.
