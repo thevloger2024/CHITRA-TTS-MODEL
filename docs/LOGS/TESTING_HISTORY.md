@@ -198,3 +198,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.12: compile PASS; unittest PASS, 62 tests.
 - Added coverage checks Linux memory parsing, nvidia-smi parsing, host-report aggregation with mocked hardware and missing workspace failure.
 - Actual owner PC GPU, NVIDIA driver, CUDA-enabled PyTorch, model training, data access and speech inference: NOT TESTED.
+
+
+## 2026-12-26 — Training dependency profiles split
+
+- Simplified requirements-training-tools.txt to minimal local preparation packages.
+- Isolated SciPy/librosa and TensorBoard into separate optional requirements files.
+- This changes requirements/documentation only; no local Windows installation or package-index diagnostic was executed by the repository automation.
+- The 62/62 Python 3.10/3.12 unit-test evidence from run #44 remains valid for source code; this profile split awaits the PR's subsequent CI run.
