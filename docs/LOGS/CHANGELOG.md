@@ -180,3 +180,8 @@
 - Renumbered the new Hindi-female training requirements to CHI-063 through CHI-069 so they do not reuse earlier IDs.
 - Reconciled the roadmap and model registry: VITS training recipe is selected, but gated corpus import, training and checkpoint creation have not run; synthesis runtime remains unavailable.
 - The older repair PR #20 was closed as superseded by newer Hindi-pipeline repairs already on main.
+
+
+## 2026-12-26 — Local VITS backend adapter
+
+Added a local Coqui TTS 0.22.0 VITS adapter for an explicitly supplied Hindi hi-IN ASSET-007 model pack. Added permission and model-file checksum verification, local WAV assembly, VITS duration-scale rate control, punctuation pause insertion, a local model-pack metadata/manifest creator and backend contract tests with an injected fake synthesizer. Also restored the Hindi frontend/package modules from the last known-good source snapshot while incorporating the latest main-branch frontend repairs. No trained ASSET-007 checkpoint or generated voice sample is included or claimed.

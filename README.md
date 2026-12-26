@@ -116,3 +116,10 @@ The owner approved one first milestone: Hindi-only female neutral speech. A repr
 The Rasa studio speaker is different from ASSET-007. This first checkpoint, when trained, is a Hindi-female baseline, not an ASSET-007 voice match. The owner's approximately 36.6-second ASSET-007 clip remains private and is insufficient for scratch training; target-speaker adaptation is a separate later stage requiring more verified same-speaker audio. See docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md.
 
 Training guide: docs/VOICE/HINDI_FEMALE_MODEL_TRAINING.md.
+
+
+## Local Hindi voice-generation backend
+
+CHITRA now includes an optional **local-only Coqui VITS adapter** for a future approved ASSET-007 Hindi checkpoint. It does not download a model, call a hosted TTS API or substitute another speaker. A real voice is produced only when an owner-approved ASSET-007 model pack, verified local permission declaration, checksum manifest and compatible local runtime are present. See [Local VITS backend](docs/VOICE/LOCAL_VITS_BACKEND.md).
+
+The adapter is backend software, not a trained model. The available private pilot has only 34.29 seconds across four segments and unverified transcript drafts from one session; it is not training-ready. The separate gated Rasa baseline speaker is not ASSET-007. No target-speaker checkpoint or real CHITRA-generated sample currently exists.

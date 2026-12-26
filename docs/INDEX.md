@@ -106,3 +106,6 @@
 ## Inference engine foundation
 - ../prototype/python/chitra_tts/inference.py — model-neutral complete-WAV and optional streaming orchestration, local runtime attestation and latency metrics; no model bundled
 - ../prototype/python/tests/test_inference_engine.py — fail-closed, WAV validation, streaming and lifecycle contract tests using test doubles only
+
+
+- [Local VITS backend](VOICE/LOCAL_VITS_BACKEND.md) — runtime adapter, local model-pack layout, permission/hash requirements and current synthesis blockers.

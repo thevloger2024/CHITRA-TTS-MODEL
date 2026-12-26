@@ -341,3 +341,13 @@ The owner's Windows Python 3.12 setup reported that its configured package sourc
 - Renumbered this feature's requirements to CHI-063–CHI-069 without rewriting the earlier requirement history.
 - Corrected the status wording: training recipe is implemented; gated Rasa audio import is blocked pending the owner's own acceptance/authentication; no checkpoint or deployable TTS backend exists.
 - Closed stale repair PR #20 because newer source repairs are already on main; did not merge the stale branch.
+
+
+## 2026-12-26 — Local backend and integration audit
+
+- Added local Coqui TTS 0.22.0 VITS backend source, with lazy runtime import and no hosted API/model hub path.
+- Backend rejects non-hi-IN, non-Devanagari character-input configs, wrong voice IDs, invalid permissions and corrupted model artifacts before loading.
+- Added a local model-pack helper and blank rights template; no private voice assets or checkpoint data were added.
+- Merged the current main source changes into the feature branch before continuing, preserving the newer Hindi G2P and VoiceKit corrections.
+- Backend tests use a fake waveform generator and are contract tests only. They are not evidence of actual neural speech synthesis or ASSET-007 voice similarity.
+- Real synthesis remains blocked until the owner supplies a complete local ASSET-007 checkpoint, compatible runtime and independently evidenced permission.

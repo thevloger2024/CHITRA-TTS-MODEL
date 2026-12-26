@@ -71,3 +71,18 @@ GitHub Actions run #59 passed compilation and the full dependency-free test suit
 The owner approved a public-source evaluation only. The report confirms Hindi support and a reference-audio + exact-transcript cloning interface, while identifying blockers around Linux/CUDA hardware, artifact pinning, training-data provenance, ASSET-007 permission re-check and several Natural Voice controls not exposed by the documented API.
 
 Maya is not selected or integrated. The in-house Hindi-female VITS training direction remains unchanged; no third-party weights/source/dependencies were acquired. Acquisition, actual reference conditioning and offline inference require a separate written approval and all acceptance gates in the evaluation report.
+
+
+## Local VITS backend milestone — 2026-12-26
+
+- [x] Add an explicit local Coqui VITS adapter and model-pack contract.
+- [x] Require Hindi hi-IN, Devanagari character input and ASSET-007 identity.
+- [x] Verify local model files, sizes and SHA-256 values before model loading.
+- [x] Add a local permission declaration template and model-pack manifest creator.
+- [x] Add backend contract tests using a fake synthesizer (not real neural inference).
+- [ ] Complete the current Python 3.10/3.12 CI run.
+- [ ] Install the pinned Coqui runtime with a matching local PyTorch/TorchAudio build.
+- [ ] Supply an approved ASSET-007 config/checkpoint and independently evidenced rights.
+- [ ] Run offline local Hindi synthesis and review the produced WAV with the owner.
+- [ ] Revisit pronunciation lexicon/G2P coverage using reviewed held-out Hindi material.
+- [ ] Add pitch, emotion conditioning, natural breath modeling and streaming only after model support and separate validation.
