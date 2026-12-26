@@ -80,3 +80,12 @@ Use Google AI Studio Build mode only as a code-generation/build environment. Do 
 Implement a local-only intake helper that converts VAD segments into the current mono 24 kHz PCM-16 working format, records a local manifest and emits a human transcript template. Keep all media, exact transcripts and private hashes outside Git. The first pilot is four VAD windows totaling 34.29 seconds; it is unannotated, has no train/validation/test split and is not training-ready. Do not run ASR, adaptation or training automatically.
 
 Exit: local manifest/audio integrity checks pass; human transcripts, additional permission-cleared sessions, speaker-rights review and a future separately approved model remain independent gates.
+## 2026-12-26 — M5 language frontend foundation update
+
+A dependency-free, model-agnostic frontend has been added under prototype/python/chitra_tts/language. It provides Unicode normalization, conservative script detection, basic Hindi/English locale-aware number expansion, ISO date and clock-time expansion, common currency/percent/symbol handling, punctuation-preserving sentence segmentation, Hindi Devanagari IPA approximations, and a starter English pronunciation lexicon with explicit unknown-word reporting.
+
+State: IMPLEMENTED in source; automated CI verification pending. This is a partial M5 foundation, not completion of Hindi G2P, full English pronunciation, Romanized Hindi, broad multilingual support, native-speaker evaluation or TTS integration. The current no-approved-model/no-synthesis boundary remains unchanged. See LANGUAGE_FRONTEND.md and DEC-013.
+
+## M5 frontend CI verification — 2026-12-26
+
+The first language frontend source batch passed GitHub Actions run #28: compile checks plus 54 unit tests on each of Python 3.10 and 3.12. This confirms the current dependency-free frontend and existing contract tests. M5 remains PARTIAL: full Hindi G2P, reviewed English pronunciation coverage, Romanized Hindi, additional locale packs and native-speaker evaluation are not complete. The repository still has no approved TTS backend, so no speech inference is claimed.

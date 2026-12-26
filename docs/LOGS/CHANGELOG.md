@@ -94,3 +94,9 @@
 - Prepared a first private pilot locally: four VAD windows totaling 34.29 seconds plus a cleaned master. Exact transcripts remain pending; no split or training readiness is claimed.
 - Added privacy, annotation, data-sufficiency and permission gates to documentation and registries. Private media, exact transcript text and per-file hashes were not committed.
 - No ASR model, hosted API, TTS model, training/fine-tuning, speaker embedding or synthesis backend was added.
+## 2026-12-26 — Dependency-free language frontend v1 foundation
+- Added a model-agnostic language package for Unicode normalization, script-based locale routing, Hindi/English number wording, ISO date/time/currency/percent/symbol expansion and punctuation-preserving sentence segments.
+- Added Hindi Devanagari IPA starter rules and common-word overrides plus a limited English IPA lexicon with explicit unsupported-word reporting and local custom-lexicon registration.
+- Added unit tests and a language frontend guide.
+- No third-party runtime dependency, network service, model, backend, private audio or transcript was added.
+- Implementation is partial; CI and native-language quality review are required before stronger support claims.

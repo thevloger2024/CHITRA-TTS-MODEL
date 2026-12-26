@@ -50,3 +50,23 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-039 | Prepare a private local voice dataset from VAD segments with safe paths, manifest hashes and a human-verification transcript gate | TESTED (focused local unit suite) | `chitra_tts/private_dataset.py`; five focused tests; local FFmpeg preparation smoke test |
 | CHI-040 | Bind exact human-verified transcript text to each prepared clip; never invent ASR text | BLOCKED | Four transcript entries remain pending; VAD is not sentence alignment |
 | CHI-041 | Keep the one-session pilot out of training until data sufficiency, session splits, permission scope and model gates pass | BLOCKED | 34.29-second intake only; no split, no training authorization and no active backend |
+## Language frontend requirements added 2026-12-26
+
+| ID | Requirement | Initial state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-038 | Provide deterministic Unicode text normalization and punctuation-preserving sentence segmentation without external runtime services | IMPLEMENTED; CI pending | Unit tests for NFC, Devanagari digits, whitespace and sentence segments |
+| CHI-039 | Expand common Hindi/English numbers, decimals, percentages, ISO dates, clock times and currency markers using locale-aware rules | IMPLEMENTED; CI pending | Regression tests for Hindi/English and Indian grouping; ambiguous formats remain outside v1 |
+| CHI-040 | Provide Hindi Devanagari grapheme-to-IPA starter rules and reviewed common-word overrides | PARTIAL IMPLEMENTATION; CI pending | Unit tests plus future native-speaker/phonetics review; full schwa deletion and lexicon remain pending |
+| CHI-041 | Provide English pronunciation lookup without guessing unsupported words | PARTIAL IMPLEMENTATION; CI pending | Starter lexicon tests; unsupported Latin words must be returned explicitly |
+| CHI-042 | Provide an extensible locale/lexicon path for mixed and future multilingual input without claiming unimplemented language support | IMPLEMENTED; CI pending | Locale routing and custom-lexicon tests; each new locale needs its own rules and corpus |
+| CHI-043 | Keep language preparation independent from the selected voice/model and do not pass IPA to a backend without an approved input contract | IMPLEMENTED by separation | No synthesis backend exists; integration requires a separate reviewed adapter change |
+
+## Language frontend verification update — 2026-12-26
+
+- CHI-038 text normalization and sentence segmentation: TESTED by the Python 3.10/3.12 CI matrix.
+- CHI-039 common number, date/time, currency, decimal and percent expansion: TESTED by the Python 3.10/3.12 CI matrix. Coverage is limited to the documented v1 formats.
+- CHI-040 Hindi IPA: PARTIAL IMPLEMENTATION; starter mapping unit tests pass, but full Hindi phonology and native-speaker/phonetics review remain pending.
+- CHI-041 English IPA: PARTIAL IMPLEMENTATION; starter dictionary and unknown-word reporting tests pass, but complete English lexicon/G2P is not claimed.
+- CHI-042 language routing/custom lexicon extension: basic routing tests pass. Additional language packs are not implemented or claimed.
+- CHI-043 model/voice independence: IMPLEMENTED in the optional frontend API; IPA is not implicitly passed to a TTS backend.
+- Evidence: GitHub Actions run #28, 54/54 tests passed on Python 3.10 and 3.12. See LOGS/TESTING_HISTORY.md.

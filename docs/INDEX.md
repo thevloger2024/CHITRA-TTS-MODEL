@@ -58,3 +58,6 @@
 - ../prototype/python/chitra_tts/private_dataset.py — private audio conversion, manifest generation and human-verified transcript gate.
 - ../prototype/python/scripts/prepare_private_voice_dataset.py — local-only CLI.
 - ../prototype/python/tests/test_private_dataset.py — manifest and transcript-safety unit tests.
+- LANGUAGE_FRONTEND.md — v1 frontend API, support matrix, limitations and acceptance gates
+- ../prototype/python/chitra_tts/language/ — dependency-free Unicode/text normalization and optional IPA metadata
+- ../prototype/python/tests/test_language_frontend.py — text normalization, number expansion, punctuation, G2P and lexicon tests

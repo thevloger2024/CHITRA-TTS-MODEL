@@ -40,3 +40,18 @@ No provider implementation is currently bundled. A future backend must be separa
 ## Private voice dataset preparation
 
 `chitra_tts/private_dataset.py` and `scripts/prepare_private_voice_dataset.py` prepare local VAD segments as mono 24 kHz PCM-16 clips, create a JSONL manifest and write an empty transcript template. Only entries marked `verified: true` in a local transcript JSON file are included as text. The output folder should be under the ignored `private_voice/` directory. This helper performs no ASR, training, adaptation, embedding generation or synthesis. See `docs/VOICE/PRIVATE_DATASET_PREPARATION.md`.
+## Language frontend foundation
+
+The optional language frontend is model-independent and dependency-free:
+
+    from chitra_tts.language import LanguageFrontend
+    result = LanguageFrontend().process("नमस्ते! आज 26 दिसंबर 2026 है।", "hi-IN")
+    print(result.normalized.normalized_text)
+    print(result.phonemes.ipa_text)
+    print(result.phonemes.unsupported_tokens)
+
+Run its regression suite with the existing command:
+
+    PYTHONPATH=. python -m unittest discover -s tests -v
+
+The frontend prepares text and IPA metadata only. It does not call a model, create audio, or change VoiceKit. Hindi G2P is a starter rule set; English IPA is available only for its explicit starter lexicon plus locally registered overrides. See ../../docs/LANGUAGE_FRONTEND.md for limitations and acceptance gates.

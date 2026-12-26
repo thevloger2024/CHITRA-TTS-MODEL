@@ -77,3 +77,14 @@ The Hindi corpus is text-only. The remaining evaluation runner accepts an inject
 - `prototype/python/tests/test_private_dataset.py`
 
 Private runtime data is deliberately not part of this tree. `prototype/python/private_voice/*` remains ignored except for its README.
+## Language frontend additions (2026-12-26)
+
+    prototype/python/chitra_tts/language/
+        __init__.py
+        frontend.py
+        normalization.py
+        phonemizer.py
+    prototype/python/tests/test_language_frontend.py
+    docs/LANGUAGE_FRONTEND.md
+
+This is an optional text-preparation foundation; it does not add a model, backend, audio file, private transcript or inference service.
