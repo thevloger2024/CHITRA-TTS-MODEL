@@ -728,6 +728,14 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Only MARK 39 CHITRA was modified; MARK 37 JARVIS and MARK 38 VAANI were not modified.
 
 
+## 2026-12-26 — CHI-081 audit documentation completion
+
+- Source/test change: PR #72 merged at `66f3126f98bfef346f8310c0d40fbbf12894285f`.
+- Documentation follow-up: PR #75 merged at `172fe13ea4c3af66037801ce1a0066ba18de3691`.
+- Final behavior: negative INR values with more than two fractional digits emit exactly one negative marker; all decimal digits remain intact.
+- Verification: CI #161 passed on Python 3.10/3.12; post-merge source CI #163 passed editable install, compile and 216 tests on each.
+- PR #68 was closed unmerged as a duplicate source-fix proposal. No private assets or credentials were added; MARK 38 VAANI remained untouched.
+
 ## 2026-12-26 — PR #75 post-merge source CI reconciliation
 
 - Current main documentation commit: `172fe13ea4c3af66037801ce1a0066ba18de3691`; tested source commit: `66f3126f98bfef346f8310c0d40fbbf12894285f`.

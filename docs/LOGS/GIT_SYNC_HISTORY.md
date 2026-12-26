@@ -480,6 +480,14 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - No force-push or direct main write was used; MARK 37 JARVIS and MARK 38 VAANI were not modified.
 
 
+## 2026-12-26 — CHI-081 documentation and final main snapshot
+- Source fix PR #72 merged as `66f3126f98bfef346f8310c0d40fbbf12894285f`; PR #68 closed unmerged as a duplicate.
+- Documentation/traceability PR #75 merged as `172fe13ea4c3af66037801ce1a0066ba18de3691`.
+- Latest main at this history entry: `172fe13ea4c3af66037801ce1a0066ba18de3691`.
+- Source CI #163 tested commit `66f3126f98bfef346f8310c0d40fbbf12894285f` and passed 216 tests on Python 3.10 and 216 on Python 3.12, including editable install and compile.
+- PR #75 was documentation-only. No separate Python CI result is claimed for that docs commit.
+- No force-push, private media upload, credential upload or unrelated MARK repository modification was used. MARK 38 VAANI remained untouched.
+
 ## 2026-12-26 — PR #75 merged and main status rechecked
 
 - CHI-081 documentation merged through PR #75 at main commit `172fe13ea4c3af66037801ce1a0066ba18de3691`.

@@ -147,6 +147,7 @@ prototype/python/training/requirements-training.txt
 - CHI-079 tokenizer validation checks exact vocabulary membership, OOV state, explicit blank token and token IDs across train/validation/held-out test text and fixed Hindi smoke prompts before VITS model construction.
 - Inference reuses one PreparedHindiRequest across complete and provider-streaming interfaces; Coqui itself does not stream.
 - EthioDeploy service is health/status only; speech synthesis is unavailable.
+- Latest source CI at tree capture: run #163 tested source commit 66f3126f98bfef346f8310c0d40fbbf12894285f and passed editable package installation, compile and 216 tests on Python 3.10 and Python 3.12. Main commit 172fe13 is a later documentation-only merge.
 - Latest main CI at tree capture: run #163 passed editable package installation, compile and 216 tests on Python 3.10 and Python 3.12.
 - Latest main source CI at tree capture: run #163 passed 216 tests on Python 3.10 and Python 3.12 (source commit `66f3126f98bfef346f8310c0d40fbbf12894285f`).
 - Hindi INR normalization preserves the negative sign exactly once for extended precision (CHI-081). No new tracked asset was added.

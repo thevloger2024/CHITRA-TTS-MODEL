@@ -4,6 +4,20 @@
 **Audit date:** 2026-12-26  
 
 
+## Latest authoritative snapshot — after PR #75 (2026-12-26)
+
+- **Current main:** `172fe13ea4c3af66037801ce1a0066ba18de3691` (PR #75 documentation-only merge).
+- **Latest source CI:** GitHub Actions [run #163](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51979725755), testing source commit `66f3126f98bfef346f8310c0d40fbbf12894285f`: Python 3.10 **216/216 PASS**; Python 3.12 **216/216 PASS**; editable package installation and compile passed. No separate CI was triggered for the documentation-only PR #75.
+- **Hindi normalization — CHI-080:** PR #63 added INR rupees/paise, precision-preserving decimals, leading-zero identifier pronunciation and natural zero-padded date/time wording.
+- **Negative INR correction — CHI-081:** PR #72 fixed duplicate negative-marker output for INR values with more than two fractional digits. Tests cover `₹-1.234` and `₹-0.005`, preserving all decimal digits with one negative marker. PR #75 records the audit trail.
+- **Tokenizer gate — CHI-079:** Coqui 0.22.0 tokenizer preflight checks OOV/missing/extra/duplicate vocabulary symbols, blank-token and token-ID bounds, suppresses transcript output, and validates train/validation/test metadata plus fixed smoke sentences before VITS construction. Unit tests use a Coqui-compatible fake tokenizer.
+- **Inference consistency:** VoiceKit runs canonical Hindi normalization/G2P once and passes `PreparedHindiRequest` to providers. The current Coqui VITS adapter is complete-WAV only; it does not implement streaming.
+- **Evidence boundary:** the pinned real Coqui tokenizer has not been run against the owner's gated corpus. Rasa is not imported; training has not run; no trained checkpoint, loaded model or genuine CHITRA speech WAV exists.
+- **Owner-PC inventory:** last reported Windows 11, Python 3.12.10, 12 logical CPU cores, 31.59 GiB RAM, about 169.99 GiB free storage; no NVIDIA GPU/`nvidia-smi`, PyTorch or CUDA in the tools environment. A separate Python 3.10/3.11 Coqui environment remains unverified.
+- **Next external gates:** owner accepts Rasa dataset terms and authenticates privately; completes data/rights/transcript checks; installs and validates pinned Coqui in a separate compatible environment. A validation pass alone is not authorization to train.
+- **Still blocked:** VITS training/checkpoint, real local inference/audio listening, ASSET-007 training/adaptation, native Android APK/device inference and live EthioDeploy project creation.
+
+## Historical source and CI snapshots
 ## Latest authoritative snapshot — after PR #72 (2026-12-26)
 
 - **Current main:** `93a886b750fd1a38ee825a5b397be1ade4563f58`.
