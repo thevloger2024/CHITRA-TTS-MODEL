@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from chitra_tts import IndicF5Backend, VoiceRequest
-from chitra_tts.model_integrity import create_model_manifest
+from chitra_tts import IndicF5Backend, VoiceRequest, VoiceUnavailableError
+from chitra_tts.model_integrity import create_model_manifest, verify_model_manifest
 
 
 class IndicF5BackendTests(unittest.TestCase):
@@ -81,12 +81,8 @@ class IndicF5BackendTests(unittest.TestCase):
             backend = self.make_backend(directory, permission=True, license_ok=True)
             weight_path = backend.model_dir / "model.safetensors"
             weight_path.write_bytes(b"evil-model")
-            with patch.object(backend, "_model_files_ready", return_value=True):
-                valid, message = __import__(
-                    "chitra_tts.model_integrity", fromlist=["verify_model_manifest"]
-                ).verify_model_manifest(backend.model_dir, verify_hashes=True)
-            self.assertFalse(valid)
-            self.assertIn("SHA-256", message)
+            with self.assertRaisesRegex(VoiceUnavailableError, "SHA-256"):
+                backend._load_model()
 
     def test_english_request_is_rejected_without_voice_substitution(self):
         with tempfile.TemporaryDirectory() as directory:
