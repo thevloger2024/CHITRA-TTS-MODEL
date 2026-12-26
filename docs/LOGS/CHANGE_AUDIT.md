@@ -397,6 +397,18 @@ Added scripts/synthesize_hindi.py for owner-run local ASSET-007 WAV generation a
 - Tests use a fake synthesizer and generated test-only checkpoint bytes. The Coqui runtime, a trained model, audio naturalness and speaker similarity have not been verified.
 - Pitch shift, non-neutral emotion and breathing audio are explicitly rejected by the adapter.
 
+## 2026-12-26 — Hindi-only VITS transcript normalization audit
+
+### Changed
+- Introduced a dependency-free `normalize_hindi_training_text` preprocessing boundary for private Rasa training imports.
+- Normalized numeric notation into Hindi spoken words before metadata creation and strict character validation.
+- Removed Latin letters and ASCII digits from `HINDI_TRAINING_CHARACTERS`; added tests to prevent their reintroduction.
+- Updated the importer and training documentation to describe the preprocessing contract.
+
+### Not done / gates retained
+- This change does not download gated Rasa audio, satisfy access acceptance, establish new speaker rights, authorize a training run, create a VITS checkpoint or demonstrate speech generation.
+- No secrets, private audio/transcripts, model weights or generated speech were added to Git.
+- MARK 38 VAANI remains untouched and separate.
 
 ## 2026-12-26 — EthioDeploy status-only service audit
 
