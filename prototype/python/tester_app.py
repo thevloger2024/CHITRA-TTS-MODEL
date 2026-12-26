@@ -240,6 +240,12 @@ class ChitraTester:
                 start_seconds=start,
                 clip_seconds=duration,
             )
+            if self._current_reference_signature() != signature:
+                PREPARED_REFERENCE.unlink(missing_ok=True)
+                raise ReferenceAudioError(
+                    "Reference source changed while the clip was being prepared. "
+                    "Please select it again and prepare a fresh clip."
+                )
             self._prepared_reference_signature = signature
             self.status_var.set(f"Prepared: {prepared} — clip सुनें, फिर exact transcript भरें।")
             self._open_path(prepared)
