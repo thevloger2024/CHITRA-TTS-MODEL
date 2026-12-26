@@ -916,3 +916,25 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - GitHub Actions run #195 passed editable installation, compile and 264/264 tests on Python 3.10 and 3.12.
 - Greptile's PR security summary reported no security concern. PR #99 remains open pending owner review/approval.
 - No real Coqui runtime, corpus import, training, checkpoint, inference or speech-quality claim is made.
+## 2026-12-27 — Post-merge CHI-087 / CHI-088 / CHI-090 reconciliation
+
+### Verified merges
+- CHI-087 / PR #100 merged at 2026-12-26 20:35:48 UTC; merge commit `fbb9920497e89afd1abb588995c3f62e9d6b3f1f`. The deterministic CPU sample cap and CUDA pass-through tests are now on main. Codex reviewed source commit `39891aa` with no major issues/unresolved findings.
+- CHI-088 / PR #99 merged at 2026-12-26 20:36:02 UTC; merge commit `a465d0de77f73218dbc3d2c37a1f00397463724c`. It changed only the private dataset manifest validator/tests and used synthetic test fixtures.
+
+### Main CI gap / C2 follow-up
+- PR #102 merged CHI-090 regression tests before the production implementation. Main runs #218, #219 and #220 failed on eight expected invalid-value coercion subcases (`RasaDatasetValidationError not raised`).
+- C2's follow-up PR #103 adds the matching `rasa_dataset.py` validator. Actions run #221 passed 269/269 tests on Python 3.10 and 3.12. PR #103 remains open awaiting owner review/merge; C3 did not edit either C2-owned file.
+
+### Scope / verification boundary
+- CHI-092 updates coordination, ownership, master-plan and append-only audit records only.
+- No real Rasa corpus, private voice recording, transcript, token, checkpoint, model weight, VITS training, inference or generated WAV was accessed or created.
+- MARK 37 JARVIS and MARK 38 VAANI were not accessed or changed.
+
+
+## 2026-12-27 — CHI-091 Rasa importer rejection privacy task
+
+- C2's PR #104 identifies a privacy issue where `str(exc)` may contain an unsupported transcript character and is currently used as an import rejection counter key/summary output.
+- C2 owns `prototype/python/scripts/import_rasa_hindi_female.py`, `prototype/python/chitra_tts/rasa_import_safety.py` and `prototype/python/tests/test_rasa_import_safety.py`.
+- Initial changes are test-first; PR #104 has not yet passed both Python matrix jobs. No claim of a completed privacy fix is made at this point.
+- C3's CHI-092 work is docs-only and excludes these three paths.
