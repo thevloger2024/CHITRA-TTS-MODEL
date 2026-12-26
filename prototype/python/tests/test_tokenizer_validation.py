@@ -231,6 +231,24 @@ class TokenizerValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(TokenizerPreflightError, "text cleaner"):
             self.validate(tokenizer)
 
+    def test_blank_id_must_be_inside_vocabulary(self) -> None:
+        class OutOfRangeBlankCharacters(FakeCharacters):
+            @property
+            def blank_id(self) -> int:
+                return len(self.vocab)
+
+        tokenizer = FakeCoquiTokenizer(self.allowed)
+        tokenizer.characters = OutOfRangeBlankCharacters(self.allowed)
+        with self.assertRaisesRegex(TokenizerPreflightError, "blank token ID is outside"):
+            self.validate(tokenizer)
+
+    def test_token_count_mismatch_fails_closed_without_oov(self) -> None:
+        tokenizer = FakeCoquiTokenizer(self.allowed)
+        token_id = tokenizer.characters.char_to_id("न")
+        tokenizer.text_to_ids = lambda text: [token_id] * len(text)
+        with self.assertRaisesRegex(TokenizerPreflightError, "token count does not match"):
+            self.validate(tokenizer)
+
     def test_blank_id_must_match_vocab_entry(self) -> None:
         tokenizer = FakeCoquiTokenizer(self.allowed)
         tokenizer.characters.blank = "MISSING"
