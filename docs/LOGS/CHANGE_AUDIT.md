@@ -903,3 +903,16 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - The full dependency-free test suite passed 265/265 on each interpreter; all four sample-selection regression tests passed.
 - The draft PR remains open for Codex and owner review. No branch was merged by the coordinator.
 - This is a sample-selection/contract test result only; no real Coqui runtime, approved corpus, VITS training, checkpoint, ASSET-007 inference or audio quality evaluation was exercised.
+
+## 2026-12-27 — CHI-088 strict private dataset manifest review
+
+### Reviewed
+- C2 PR #99 changes only `prototype/python/chitra_tts/private_dataset.py` and `prototype/python/tests/test_private_dataset.py`.
+- Segment identifiers and transcript annotation IDs now require actual JSON integers. Boolean, float and string values are rejected rather than coerced.
+- Segment start/end/duration values must be finite JSON numbers; manifest file paths must be non-empty strings.
+- Regression fixtures are synthetic. No private audio, private transcripts or owner-held ASSET-007 material was opened.
+
+### Verification and handoff
+- GitHub Actions run #195 passed editable installation, compile and 264/264 tests on Python 3.10 and 3.12.
+- Greptile's PR security summary reported no security concern. PR #99 remains open pending owner review/approval.
+- No real Coqui runtime, corpus import, training, checkpoint, inference or speech-quality claim is made.

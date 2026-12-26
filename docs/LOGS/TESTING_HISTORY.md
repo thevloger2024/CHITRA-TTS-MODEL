@@ -594,3 +594,9 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.12: editable package install PASS, compileall PASS, dependency-free unittest suite PASS — 265/265.
 - All four new sample-limit regressions passed, including deterministic 8/2 CPU caps, unchanged full CUDA lists and empty sequence behavior.
 - This verifies source/contract behavior only. No private Rasa import, Coqui runtime install, VITS training, checkpoint creation, real synthesis or generated WAV was performed.
+
+## 2026-12-27 — CHI-088 private manifest validator verification
+
+- GitHub Actions PR #99 run [#195](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004112150): Python 3.10 — editable install PASS, compile PASS, 264/264 tests PASS; Python 3.12 — editable install PASS, compile PASS, 264/264 tests PASS.
+- Tests use synthetic JSON and placeholder WAV fixtures only. They verify strict input validation, not actual ASSET-007 archive readiness, real Coqui, model training, inference or audio quality.
+- PR #99 remains open pending owner review/approval.

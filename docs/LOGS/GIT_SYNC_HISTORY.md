@@ -598,3 +598,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - GitHub Actions run #207 (`52004674636`) completed successfully: Python 3.10 — install PASS, compile PASS, 265/265 tests PASS; Python 3.12 — install PASS, compile PASS, 265/265 tests PASS.
 - PR #100 remains draft and open. Requested Codex review with `@codex review`; do not merge without owner approval.
 - No local `git pull`, force-push, reset, destructive rewrite, direct-main write, private media/token/model artifact commit, or other MARK repository action occurred.
+
+## 2026-12-27 — CHI-088 PR #99 documentation handoff
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL`; base main: `be10be07d658ffa6bb6966082330b17817b18d71`.
+- C2 branch: `workstream/chi087-strict-private-manifest-validation-20261227`; PR #99; head: `f90b47bbd7c226b7e910f893e3185950d162a2a5`.
+- Exact C2 implementation scope: `prototype/python/chitra_tts/private_dataset.py` and `prototype/python/tests/test_private_dataset.py`. C3's documentation-only handoff is recorded here and in the CHI-088 row of the ownership register; C2's code/test paths were not edited.
+- Actions run #195 passed editable install, compile and 264/264 tests on Python 3.10 and 3.12.
+- C3 appended this handoff on its already reserved documentation/log branch in the shared coordinator PR #100; the C2 code branch was not modified. PR #99 remains open for owner review/approval.
+- The update used the connected GitHub repository integration on an isolated branch. No local `git pull`, `git pull --rebase`, force-push, direct-main write, reset or history rewrite was run. No private audio, transcripts, credentials, checkpoints, weights or other MARK repositories were included.
