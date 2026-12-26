@@ -278,3 +278,12 @@ GitHub Actions push run #61 for merge commit `d06778b83f18a13fa363511749688a1cce
 - GitHub Actions run #85 on main passed the Python 3.10 and 3.12 compile + unit-test matrix.
 - PR #20 (the older repair branch `fix/repair-hindi-pipeline-merge-syntax-20261226`) was closed as superseded; its stale snapshot was not merged.
 - The Hindi-female VITS training assets from merged PR #16 remain on main. No private recordings, data, tokens or checkpoint were committed. Dataset import and training remain pending gated Rasa access.
+
+
+## 2026-12-26 — Rasa dataset integrity preflight branch
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL` only.
+- Base: main commit `0e0b7867027cd87c093ec798baa5ab91010ecf71`.
+- Branch: `feat/rasa-dataset-integrity-guard-20261226`.
+- Added the local Rasa manifest/audio/transcript verifier, connected it to the VITS training preflight, and added Hindi-only transcript enforcement.
+- New generated-WAV unit tests and Python 3.10/3.12 CI are pending. No gated audio, credentials, checkpoint or private voice samples were accessed.

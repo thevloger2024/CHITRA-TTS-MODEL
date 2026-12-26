@@ -310,3 +310,11 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Python 3.10: compile source/tests PASS; dependency-free unit tests PASS.
 - Python 3.12: compile source/tests PASS; dependency-free unit tests PASS.
 - This verifies the current Hindi-only frontend/VoiceKit/inference contract source and its fake-backend tests. It does not download Rasa audio, run VITS training, generate speech, validate an ASSET-007 voice match, or verify Android inference.
+
+
+## 2026-12-26 — Rasa corpus integrity gate tests
+
+- Added dependency-free test fixtures that create temporary mono PCM-16 WAVs at the required sample rate.
+- Added checks for valid manifest/CSV/WAV matching, SHA-256 tampering, metadata mismatch, Latin/Hinglish transcripts, path traversal and held-out test protection.
+- CI on Python 3.10 and 3.12 is pending for this change set.
+- These tests validate importer/trainer safeguards only; they are not evidence of a downloaded corpus, TTS training, speech quality or speaker similarity.

@@ -341,3 +341,18 @@ The owner's Windows Python 3.12 setup reported that its configured package sourc
 - Renumbered this feature's requirements to CHI-063–CHI-069 without rewriting the earlier requirement history.
 - Corrected the status wording: training recipe is implemented; gated Rasa audio import is blocked pending the owner's own acceptance/authentication; no checkpoint or deployable TTS backend exists.
 - Closed stale repair PR #20 because newer source repairs are already on main; did not merge the stale branch.
+
+
+## 2026-12-26 — Rasa dataset integrity preflight
+
+### Added
+- Added dependency-free validation for the pinned Rasa Hindi female-neutral dataset before the Coqui/PyTorch training stack is imported.
+- Cross-checks the JSONL provenance and source splits against all three metadata CSVs, validates transcript equality and strictly rejects Latin/English letters.
+- Verifies each WAV path remains inside the private dataset folder, rejects symlink paths, checks SHA-256, and confirms 22,050 Hz mono PCM-16 WAV framing.
+- Added training-time failure gates for partial imports, mismatched summaries, altered metadata, corrupted audio, duplicate sample/source paths and held-out test leakage.
+- Tightened the Rasa importer to reject Roman/Latin letters rather than silently treating them as Hindi training characters.
+
+### Not performed
+- No HF_TOKEN was requested, read, saved or printed.
+- No gated Rasa audio was downloaded. No local training, checkpoint generation, ASSET-007 adaptation, real inference or Android integration was run.
+- No MARK 38 VAANI or MARK 37 JARVIS files were modified.
