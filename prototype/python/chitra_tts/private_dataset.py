@@ -221,11 +221,11 @@ def prepare_private_dataset(
             master_digest = sha256_file(private_master)
 
         (temp_dir / "dataset_manifest.jsonl").write_text(
-            "".join(json.dumps(record, ensure_ascii=False) + "\\n" for record in records),
+            "".join(json.dumps(record, ensure_ascii=False) + "\n" for record in records),
             encoding="utf-8",
         )
         (temp_dir / "transcript_template.json").write_text(
-            json.dumps(template, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(template, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         transcript_complete = len(transcripts) == len(segments)
         metadata = {
@@ -246,19 +246,19 @@ def prepare_private_dataset(
             "privacy": "PRIVATE_LOCAL_ONLY; do not commit or upload audio, transcript, embeddings or generated speech",
         }
         (temp_dir / "dataset_metadata.json").write_text(
-            json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         (temp_dir / "README.md").write_text(
-            "# Private CHITRA voice dataset\\n\\n"
-            "This is a local-only working dataset. It contains private speech audio and must never be committed or uploaded.\\n\\n"
-            f"- Speaker reference: `{speaker_id}`\\n"
-            f"- Utterances: {len(records)}\\n"
-            "- Format: mono 24 kHz PCM-16 WAV (compatible with the current local reference helper)\\n"
-            "- Segmentation: VAD windows, not sentence-aligned labels\\n"
-            "- Transcripts: see `transcript_template.json`; enter exact spoken words and set `verified` only after human listening\\n"
-            "- Split: unassigned; do not train/evaluate on this one-session pilot\\n"
-            "- Training: blocked; no backend/model is selected and this preparation is not training authorization\\n\\n"
-            "Keep the source recording immutable. Do not infer or auto-fill transcript text. Re-run preparation to a new output folder rather than overwriting an existing dataset.\\n",
+            "# Private CHITRA voice dataset\n\n"
+            "This is a local-only working dataset. It contains private speech audio and must never be committed or uploaded.\n\n"
+            f"- Speaker reference: `{speaker_id}`\n"
+            f"- Utterances: {len(records)}\n"
+            "- Format: mono 24 kHz PCM-16 WAV (compatible with the current local reference helper)\n"
+            "- Segmentation: VAD windows, not sentence-aligned labels\n"
+            "- Transcripts: see `transcript_template.json`; enter exact spoken words and set `verified` only after human listening\n"
+            "- Split: unassigned; do not train/evaluate on this one-session pilot\n"
+            "- Training: blocked; no backend/model is selected and this preparation is not training authorization\n\n"
+            "Keep the source recording immutable. Do not infer or auto-fill transcript text. Re-run preparation to a new output folder rather than overwriting an existing dataset.\n",
             encoding="utf-8",
         )
         target.parent.mkdir(parents=True, exist_ok=True)
