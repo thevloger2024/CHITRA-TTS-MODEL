@@ -471,3 +471,8 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Updated the training runbook, README, status, roadmap, master plan, requirements, ownership board and audit records.
 - No dataset import, real training, checkpoint, inference, audio generation or private material was used. PR #100 CI result is pending; do not mark the change verified until both Python matrix jobs pass.
 
+## 2026-12-27 — CHI-087 CI verification addendum
+
+- PR #100 GitHub Actions run #207 passed on Python 3.10 and Python 3.12: editable install, compileall and 265/265 dependency-free tests on each interpreter.
+- The passing tests include the new CPU smoke sample cap and CUDA pass-through regressions.
+- The PR remains open/draft for review; no merge, training, checkpoint or real speech output is claimed.
