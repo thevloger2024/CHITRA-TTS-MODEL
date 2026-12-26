@@ -1,7 +1,7 @@
 # MARK 39 — CHITRA TTS MODEL Master Plan
 
 Snapshot: 2026-12-26  
-Status: TTS contracts and reusable local utilities are retained; no active model candidate or synthesis backend is selected; no new model trained.
+Status: Hindi-female VITS from-scratch training path approved and implemented as scripts; gated corpus import and actual training have not run; no checkpoint or synthesis backend exists.
 
 ## 1. Mission
 Build a maintainable Hindi-first TTS engine that can run locally without hosted inference, has measurable speech quality, preserves the selected speaker identity only with required permission, and can later be evaluated for offline Android deployment. CHITRA is independent from MARK 37 JARVIS; JARVIS may consume a verified release later but is not the development workspace.
@@ -95,3 +95,23 @@ The first language frontend source batch passed GitHub Actions run #28: compile 
 A provisional Hindi/Hinglish transcript draft has been retained in the owner's private dataset package from wording previously supplied in chat. No independent audio-to-text verification or forced alignment was performed; all four entries remain `verified: false`. The dataset helper now preserves unverified draft wording separately from the `text` field that is reserved for verified labels.
 
 The pilot remains 34.29 seconds across four coarse VAD windows from one session. It is not enough to start a meaningful TTS training/fine-tuning run, cannot be split session-safely, and lacks predeclared data acceptance thresholds and training-specific rights review. No model candidate is approved. TTS model training remains BLOCKED; do not run a random or placeholder trainer.
+
+
+## M5 language frontend v2 update — 2026-12-26
+
+The dependency-free language frontend now has a wider partial foundation: Hindi lexical schwa/conjunct/nukta/nasal regressions, cautious Romanized-Hindi conversion, English starter dictionary/number routing, and starter Marathi/Bengali/Tamil G2P packs. These are text/IPA preparation paths, not synthesized multilingual speech or complete locale support. Native-speaker and held-out language reviews remain pending. IPA is not passed to VoiceKit or any future model without a separate accepted input contract.
+
+## Training infrastructure preparation — 2026-12-26
+
+A read-only Python/CPU/RAM/storage/NVIDIA/PyTorch/CUDA host inventory and isolated optional audio/data tools profile are available. This does not install a training stack, select a model, download weights, authorize speaker use or create a training run. Host-specific checks and model/data/rights approval remain separate gates.
+
+
+## M2.1 — Owner-approved Hindi-female baseline training path (2026-12-26)
+
+The owner directed that the first model be Hindi-only and female; English and other languages are deferred. DEC-014 records this scope. The chosen first training route is VITS from random initialization, using only female Hindi neutral rows from AI4Bharat Rasa (CC-BY-4.0) and Coqui TTS 0.22.0 as an optional local training toolkit.
+
+The source repository is gated on Hugging Face. The owner must accept its access conditions and provide a local read token before audio can be imported. The importer pins a source revision, filters language/gender/style, creates a deterministic validation subset from train, preserves official test separately, and records SHA-256 hashes. Partial imports are rejected by the trainer.
+
+The Rasa speaker is a separate studio female voice, not ASSET-007. It is suitable for a Hindi-female baseline, not for claiming owner voice identity. ASSET-007 adaptation requires additional clean, verified recordings from the same female speaker and separate session-disjoint evaluation.
+
+State: training path IMPLEMENTED in a feature branch; source import BLOCKED pending gated access; checkpoint NOT TRAINED; real inference NOT AVAILABLE. No hosted TTS API is used.

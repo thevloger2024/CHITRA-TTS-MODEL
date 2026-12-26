@@ -38,8 +38,28 @@ At the owner's request, IndicF5 is removed from active CHITRA code and workflows
 ## DEC-012 — No automatic replacement model (2026-12-26)
 Do not replace IndicF5 with Indic-Speak, Piper, Android system TTS, a hosted provider or another model by default. The model-selection milestone remains BLOCKED until a separate written owner-approved decision records the new candidate's Hindi suitability, reference-speaker path, complete local/offline inference, source/code/data/model licences, speaker rights, artifact size, runtime dependencies and device feasibility. APPROVED.
 
-## DEC-013 — Local-only private voice dataset intake (2026-12-26)
+## DEC-014 — Local-only private voice dataset intake (2026-12-26)
 Owner request authorizes preparation of the supplied recording as a private local dataset intake only. The workflow may clean/segment/resample local working copies and produce a transcript template and manifest, but it must not publish private media/transcripts, call hosted ASR, train/fine-tune, create speaker embeddings or synthesize a likeness. Human transcript verification, recording/session coverage, rights re-review for the precise proposed use and a separately approved model remain mandatory gates. The first short pilot is not training-ready. APPROVED for local preparation only; training/adaptation/export remain BLOCKED.
 ## DEC-013 — Keep v1 language frontend dependency-free and model-agnostic (2026-12-26)
 
 Implement text normalization and pronunciation metadata as an optional local Python component, with no hosted service, runtime download or mandatory third-party package. Return normalized grapheme text separately from IPA. Do not feed phones into a future model until its accepted input contract is explicitly verified. Use conservative script routing; use a limited reviewed English lexicon and report unknown words rather than guessing. Do not label Romanized Hindi or any additional language as supported until a locale-specific implementation and tests exist. APPROVED as the incremental M5 foundation.
+
+
+## DEC-015 — Partial Romanized-Hindi and Indic frontend expansion (2026-12-26)
+
+Add optional, dependency-free text/IPA starter paths for Romanized Hindi, Hinglish routing, English starter lexicon/number normalization and Marathi/Bengali/Tamil script packs. These paths must preserve ambiguous tokens and disclose unsupported words. They are not complete language models or TTS synthesis. Each language remains partial until native-speaker review, a held-out corpus and separate quality acceptance pass. Keep IPA separate from the future provider input contract. APPROVED as a limited frontend milestone; not approval for model integration.
+
+## DEC-016 — Candidate-neutral training infrastructure only (2026-12-26)
+
+Provide a read-only host inventory and an optional isolated audio/data utility profile without selecting a model or installing model-specific dependencies. Do not pin PyTorch/TorchAudio/CUDA, download weights or start training until a replacement local candidate is separately approved and speaker/data permission, provenance, licence, hardware and evaluation gates pass. A successful host preflight is not model, dataset, training or release approval. APPROVED as infrastructure preparation only.
+
+
+## DEC-014 — First model is Hindi-only female VITS from scratch (2026-12-26)
+
+**Owner direction:** first deliverable is one Hindi female model; defer English and other languages. The owner identifies the supplied ASSET-007 recording as female.
+
+**Training choice:** VITS from random initialization using Coqui TTS 0.22.0 locally. Start with AI4Bharat Rasa Hindi female neutral speech only, pinned to revision 632f55c7ac590219d41cd7adffce5b440e4604f5, CC-BY-4.0. Hugging Face access is gated; the owner must accept the dataset conditions and authenticate locally. This does not authorize bypassing the gate.
+
+**Speaker boundary:** the Rasa studio speaker is not ASSET-007. A baseline trained on Rasa must not be called the owner's voice. Adapt ASSET-007 only later, using sufficient clean, verified same-speaker recordings and separate held-out evaluation.
+
+**Runtime boundary:** this decision authorizes the training recipe only. It does not enable hosted TTS, select a cloud service, or approve runtime inference. Training has not yet run and no checkpoint exists. Local/offline inference remains mandatory.

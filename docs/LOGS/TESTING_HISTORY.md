@@ -194,3 +194,35 @@ Do not interpret the contract-test pass as evidence of a trained CHITRA model, r
 - Local verification against the working patch: 6 focused private-dataset unit tests PASS; compileall PASS; local FFmpeg conversion generated four valid 24 kHz mono PCM-16 WAVs and retained all four draft entries as unverified.
 - GitHub Actions for the new PR head: pending at the time of this log entry. The CI result must be checked before marking the branch fully tested.
 - No acoustic transcript verification, real TTS inference, training/fine-tuning, speaker similarity or Android tests were performed.
+
+
+## 2026-12-26 — Language frontend v2 feature checks
+
+- Tested feature revision: `d9f86ccffab81f5857fb1a168c16dac2467f87de`.
+- GitHub Actions run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51961924144.
+- Python 3.10 and Python 3.12 jobs completed successfully.
+- Scope: frontend normalization, Hindi lexical G2P regressions, Romanized-Hindi conversion, starter Indic G2P packs and unsupported-token behavior.
+- These are code/unit tests; native-speaker pronunciation review, held-out locale corpus, real TTS and speaker similarity remain unverified.
+
+## 2026-12-26 — Candidate-neutral training host preflight feature checks
+
+- Tested feature revision: `9886010db8fe1f6d530014b50e729e601dbbf735`.
+- GitHub Actions run: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/51962111731.
+- Python 3.10 and Python 3.12 jobs completed successfully.
+- Scope: deterministic parser and read-only host inventory tests; optional tooling profile kept separate from the base package.
+- The CI host is not the owner's training computer. Real GPU/CUDA availability, model selection, data rights and training remain blocked.
+
+## 2026-12-26 — Combined main verification
+
+- The combined integration commit is expected to trigger the repository Python 3.10/3.12 workflow.
+- Until that workflow completes successfully, the integrated main state is CI-PENDING. Earlier feature-branch checks do not substitute for the combined-main run.
+- No real model inference, generated WAV, speaker-similarity, Android, or training result is claimed.
+
+
+## 2026-12-26 — Hindi-female training preparation source verification
+
+- Added focused Hindi inventory tests and local importer/trainer scripts.
+- Static API reference checked against Coqui TTS v0.22.0 VITS recipe/config/data-loader source.
+- GitHub Actions for this feature commit: pending; update only with actual CI results.
+- Dataset import was not executed because the Hugging Face dataset files are gated and owner acceptance/token are not available in this session.
+- VITS training, generated audio, WER/CER, human pronunciation review, ASSET-007 similarity and Android offline inference: NOT RUN.

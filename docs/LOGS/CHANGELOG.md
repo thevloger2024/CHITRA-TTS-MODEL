@@ -106,3 +106,25 @@
 - Updated the local dataset helper to preserve unverified draft text separately from the verified `text` field; verified training labels remain blank until explicitly checked.
 - Added a focused unit test proving draft text is retained without being promoted to verified text.
 - Confirmed training readiness remains BLOCKED for the 34.29-second one-session pilot; no TTS training or fine-tuning was initiated and no model candidate was selected.
+
+
+## 2026-12-26 — Language frontend v2 and training-host preflight integration
+
+- Added partial Hindi G2P regression coverage, cautious Romanized-Hindi conversion, English starter routing/lookup, and Marathi/Bengali/Tamil starter IPA packs.
+- Added a text-only language pronunciation development corpus; it contains no private audio and is not a native-speaker gold standard.
+- Added read-only training host preflight for Python, CPU, RAM, storage, NVIDIA and PyTorch/CUDA visibility.
+- Added a separate optional candidate-neutral audio/data requirements profile; the base contract package remains dependency-free.
+- Renumbered requirement and decision records to ensure every current ID is unique after the private-dataset and frontend batches.
+- No TTS model/backend, weights, provider, model download, real synthesis, speaker embedding or training loop was added.
+- Language packs remain partial; native-speaker reviews and held-out acceptance data are pending.
+
+
+## 2026-12-26 — Hindi-female VITS training path
+
+- Recorded owner scope: first model Hindi-only, female, neutral; English and other languages deferred.
+- Added Devanagari grapheme inventory and unit tests for vowels, consonants, matras, nukta, digits, conjuncts and barakhadi.
+- Added read-aloud prompts for additional same-speaker ASSET-007 recording coverage.
+- Added an authenticated importer for the pinned AI4Bharat Rasa Hindi corpus, female-neutral filter, local WAV conversion, SHA-256 manifest, deterministic validation and held-out test preservation.
+- Added a Coqui TTS 0.22.0 VITS trainer that initializes from random weights and refuses incomplete/mismatched dataset imports.
+- Added training instructions and DEC-014. Raw corpus import and model training have NOT run: Rasa files are gated and require the owner's Hugging Face terms acceptance and local token.
+- Rasa voice is a separate studio speaker, not ASSET-007. No checkpoint, real inference or voice-identity match is claimed.

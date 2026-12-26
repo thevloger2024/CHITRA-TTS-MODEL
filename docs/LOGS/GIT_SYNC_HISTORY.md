@@ -161,3 +161,20 @@
 - The four private transcript drafts remain in the owner's private package only; no exact transcript text or recording was added to Git.
 - Updated code preserves draft text independently of verified label text. Training remains blocked and no model was selected or trained.
 - GitHub Actions must be checked against the latest PR head before merge.
+
+
+## 2026-12-26 — Combined language v2 and training-preflight integration
+
+- Integrated the previously tested language v2 source revision and training-preflight source revision on top of main after the private-dataset batch.
+- The two feature revisions are preserved as additional Git parents in the integration commit; no force-push or history rewrite was used.
+- Private voice data remains excluded from Git. The separate local v0.4 correction archive was not uploaded.
+
+
+## 2026-12-26 — Hindi-female VITS training preparation branch
+
+- Target repository: thevloger2024/CHITRA-TTS-MODEL only.
+- Branch: feat/hindi-female-vits-from-scratch-20261226.
+- Source commit: 56b04541e23bb75add1b5a753899f81ca6704f9b.
+- Follow-up documentation, governance and CI changes are on the same feature branch.
+- No main-branch write or force-push. No private audio, transcript, Hugging Face token, dataset media or model checkpoint committed.
+- Rasa file import and VITS training are blocked/pending gated data acceptance; no inference or release claimed.
