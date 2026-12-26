@@ -32,3 +32,17 @@ State meanings: PLANNED = documented, not implemented; IMPLEMENTED = source exis
 | CHI-026 | Provide a complete owner-run Windows testing and human listening acceptance procedure | IMPLEMENTED | TESTING_RUNBOOK.md and blank listening-review template cover setup, one-sample generation, 12-case generation, output privacy and separate human quality/identity checks |
 | CHI-027 | Bind the ASSET-007 transcript to the exact selected source recording and crop | IMPLEMENTED | Local SHA-256/source-stat/path/crop fingerprint invalidates prepared state and transcript on any source or selection change; focused unit tests added |
 | CHI-028 | Verify pinned IndicF5 model files before local inference | IMPLEMENTED | Windows downloader checks exact 1,402,789,408-byte weight size, creates local manifest for config/model code/weights, and backend verifies SHA-256 before model loading; focused tests added |
+
+## Android application requirements added 2026-12-26
+
+| ID | Requirement | Initial state | Evidence / acceptance |
+|---|---|---|---|
+| CHI-029 | Deliver native Android tester in Kotlin + Jetpack Compose | PLANNED | Gradle source, successful APK build, emulator and physical-device install |
+| CHI-030 | Enforce Liquid Glass as the only UI style | PLANNED | Screen-by-screen review against docs/ARCHITECTURE.md; no futuristic/cyberpunk/HUD/neon/alternate theme |
+| CHI-031 | Keep all inference, model loading and audio processing local/offline | PLANNED | Manifest/dependency audit plus cold start and repeated synthesis under airplane mode and OS network denial |
+| CHI-032 | Preserve ASSET-007 as sole target identity with no fallback | PLANNED | Locked identity path; missing prerequisites block synthesis; owner listening review rejects mismatch |
+| CHI-033 | Integrate the complete pinned IndicF5 graph into an Android-capable runtime | BLOCKED pending export proof | Complete graph and reference conditioning run locally; output compared with desktop baseline |
+| CHI-034 | Import/package a versioned model pack with checksum verification | PLANNED | Required files, pinned revision, SHA-256 manifest and corrupt/partial-pack rejection tests |
+| CHI-035 | Provide local Hindi text input, generation, playback, private WAV history and diagnostics | PLANNED | UI/instrumented tests and real local synthesis; fake-backend tests are not acceptance |
+| CHI-036 | Build and deliver a test APK without committing large/private model assets | PLANNED | Successful APK, size report and install evidence; use Release/Actions artifact if GitHub file limit is exceeded |
+| CHI-037 | Validate on POCO M6 5G and retain broad Android compatibility | PLANNED | Actual device/API/build/runtime, latency/RAM/storage/thermal and offline evidence |
