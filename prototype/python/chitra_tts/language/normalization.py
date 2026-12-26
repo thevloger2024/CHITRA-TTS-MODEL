@@ -3,7 +3,6 @@
 The public CHITRA text path accepts Devanagari Hindi, numeric digits and a small
 set of punctuation/symbols. Latin-script words and other languages are rejected.
 """
-"""Offline Hindi-only Unicode and deterministic text normalization."""
 from __future__ import annotations
 
 import re
@@ -12,7 +11,6 @@ from dataclasses import dataclass
 from datetime import date
 
 SUPPORTED_LANGUAGES = frozenset({"hi-IN"})
-SUPPORTED_LANGUAGES = frozenset({"auto", "hi-IN"})
 _DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 _ALLOWED_SYMBOLS = set(",.;:!?।॥-—–()[]{}'’\"/%₹+*=@#_°")
 _HI = (
@@ -30,11 +28,6 @@ _HI = (
 _MONTH_HI = ("", "जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई",
              "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर")
 _TIME = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d)(?:\s*(पूर्वाह्न|अपराह्न))?(?!\d)")
-_MONTH_HI = (
-    "", "जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई",
-    "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"
-)
-_TIME = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d)(?:\s*(AM|PM))?(?!\d)", re.I)
 _ISO_DATE = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
 _CURRENCY = re.compile(r"₹\s*(\d[\d,]*(?:\.\d+)?)(?!\w)")
 _NUMBER = re.compile(r"(?<![\w])(-?\d[\d,]*(?:\.\d+)?)(%?)(?!\w)")
@@ -80,13 +73,6 @@ def detect_language(text: str) -> str:
         raise HindiTextError("हिन्दी पाठ खाली नहीं हो सकता।")
     _validate_hindi_script(unicodedata.normalize("NFC", text))
     return "hi-IN"
-def detect_language(text: str) -> str:
-    """Detect Hindi script; return 'unsupported' instead of guessing another locale."""
-    if any("\u0900" <= char <= "\u097f" for char in text):
-        return "hi-IN"
-    if any(unicodedata.category(char).startswith("L") for char in text):
-        return "unsupported"
-    return "hi-IN"  # Numeric-only and punctuation-only input uses the Hindi default.
 
 
 def _hi_under_1000(number: int) -> str:
@@ -94,8 +80,6 @@ def _hi_under_1000(number: int) -> str:
         return _HI[number]
     hundreds, rest = divmod(number, 100)
     return _HI[hundreds] + " सौ" + ((" " + _HI[rest]) if rest else "")
-    hundreds, remainder = divmod(number, 100)
-    return _HI[hundreds] + " सौ" + ((" " + _HI[remainder]) if remainder else "")
 
 
 def _hi_integer(number: int) -> str:
@@ -115,10 +99,6 @@ def _number_words(raw: str) -> str:
     try:
         number = int(whole or "0")
     except ValueError:
-        phrase = _hi_integer(int(whole or "0")) if int(whole or "0") <= 999_999_999 else " ".join(
-            _HI[int(digit)] for digit in str(int(whole or "0"))
-        )
-    except (ValueError, IndexError):
         return raw
     if number <= 999_999_999:
         phrase = _hi_integer(number)
@@ -129,7 +109,6 @@ def _number_words(raw: str) -> str:
     if negative:
         phrase = "ऋण " + phrase
     return phrase
-    return ("ऋण " if negative else "") + phrase
 
 
 def _sentence_segments(text: str) -> tuple[str, ...]:
@@ -154,10 +133,6 @@ def _expand_devanagari_units(text: str) -> str:
 class TextNormalizer:
     """Hindi-only normalizer. No English, Hinglish or language auto-routing."""
 
-
-class TextNormalizer:
-    """Normalize Hindi numbers, dates, times, currency, symbols and punctuation."""
-
     def normalize(self, text: str, language: str = "hi-IN") -> NormalizedText:
         if not isinstance(text, str):
             raise TypeError("text must be a string")
@@ -167,9 +142,6 @@ class TextNormalizer:
             raise HindiTextError("पाठ 12,000 अक्षरों की सीमा से बड़ा है।")
         if language != "hi-IN":
             raise HindiTextError("CHITRA केवल hi-IN हिन्दी इनपुट स्वीकार करता है।")
-            raise ValueError("text exceeds the 12000-character limit")
-        if language not in SUPPORTED_LANGUAGES:
-            raise ValueError("CHITRA currently supports Hindi (hi-IN) only")
 
         original = text
         text = unicodedata.normalize("NFC", text).translate(_DEV_DIGITS)
@@ -189,30 +161,6 @@ class TextNormalizer:
                 warnings.append("अमान्य ISO तारीख को बिना बदले रखा गया।")
                 return match.group(0)
             return f"{_hi_integer(day)} {_MONTH_HI[month]} {_hi_integer(year)}"
-        resolved = detect_language(text) if language == "auto" else language
-        if resolved != "hi-IN":
-            raise ValueError(
-                "CHITRA currently supports Hindi in Devanagari script only; "
-                "Romanized Hindi, Hinglish and English are deferred."
-            )
-        if not any("\u0900" <= char <= "\u097f" for char in text) and any(
-            unicodedata.category(char).startswith("L") for char in text
-        ):
-            raise ValueError(
-                "Please enter Hindi in Devanagari script. Romanized Hindi and English are not active packs."
-            )
-
-        warnings = []
-        if any(char.isascii() and char.isalpha() for char in text):
-            warnings.append(
-                "Latin-script words inside Hindi text are not supported and will be reported as unsupported tokens."
-            )
-
-        def date_replacement(match: re.Match[str]) -> str:
-            year, month, day = map(int, match.groups())
-            if not 1 <= month <= 12 or not 1 <= day <= 31:
-                return match.group(0)
-            return f"{_number_words(str(day))} {_MONTH_HI[month]} {_number_words(str(year))}"
 
         text = _ISO_DATE.sub(date_replacement, text)
 
@@ -230,10 +178,6 @@ class TextNormalizer:
             phrase = spoken_hour + " बजकर " + _hi_integer(minute) + " मिनट"
             if suffix:
                 phrase += " " + suffix
-            suffix = (match.group(3) or "").upper()
-            phrase = _number_words(str(hour)) + " बजकर " + _number_words(str(minute)) + " मिनट"
-            if suffix:
-                phrase += " " + ("ए एम" if suffix == "AM" else "पी एम")
             return phrase
 
         text = _TIME.sub(time_replacement, text)
@@ -243,10 +187,6 @@ class TextNormalizer:
             raw_amount = match.group(1).replace(",", "")
             unit = "रुपया" if raw_amount in ("1", "1.0") else "रुपये"
             return amount + " " + unit
-            symbol, amount = match.groups()
-            symbol = symbol.upper().rstrip(".")
-            unit = "रुपये" if symbol in ("₹", "RS", "INR") else "डॉलर" if symbol in ("$", "USD") else "यूरो"
-            return _number_words(amount) + " " + unit
 
         text = _CURRENCY.sub(currency_replacement, text)
 
@@ -265,17 +205,10 @@ class TextNormalizer:
             "*": " गुणा ",
             "/": " भाग ",
             "°": " डिग्री ",
-        symbols = {
-            "&": " और ",
-            "+": " जोड़ ",
-            "=": " बराबर ",
-            "@": " एट ",
-            "#": " हैश ",
         }
         for symbol, spoken in symbol_words.items():
             text = text.replace(symbol, spoken)
         text = _expand_devanagari_units(text)
-
         text = re.sub(r"\s+", " ", text).strip()
         text = re.sub(r"\s+([,.;:!?।॥])", r"\1", text)
         text = re.sub(r"([,;:])(?=\S)", r"\1 ", text)
@@ -286,5 +219,4 @@ class TextNormalizer:
             number_locale="hi-IN",
             segments=_sentence_segments(text),
             warnings=tuple(dict.fromkeys(warnings)),
-            original, text, resolved, "hi-IN", _sentence_segments(text), tuple(warnings)
         )

@@ -1,21 +1,16 @@
-"""Fail-closed Hindi-only facade over an injected local voice provider."""
+"""Fail-closed facade over an injected voice provider."""
 from __future__ import annotations
-
 import math
 from dataclasses import replace
-
 from .contracts import (
-    DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, PreparedHindiRequest,
-    VoiceAudio, VoiceBackend, VoiceRequest, VoiceStatus, VoiceUnavailableError,
+    DEFAULT_VOICE_ASSET_ID, SUPPORTED_LANGUAGES, VoiceAudio, VoiceBackend,
+    VoiceRequest, VoiceStatus, VoiceUnavailableError,
 )
 from .prosody import ProsodyPlan, ProsodySettings, plan_prosody
 from .language import LanguageFrontend
-from .language import FrontendResult, HindiOnlyFrontend
-
 
 class VoiceKit:
-    """Validate Hindi text and pass normalized Hindi plus G2P to the backend."""
-
+    """Reusable AI-to-TTS adapter. Never silently selects a fallback voice."""
     def __init__(self, backend: VoiceBackend | None = None, *,
                  voice_asset_id: str = DEFAULT_VOICE_ASSET_ID,
                  max_text_chars: int = 12_000,
@@ -29,41 +24,27 @@ class VoiceKit:
         self.voice_asset_id = voice_asset_id
         self.max_text_chars = max_text_chars
         self.max_audio_bytes = max_audio_bytes
-        self._hindi_frontend = HindiOnlyFrontend()
 
     def status(self) -> VoiceStatus:
         if self._backend is None:
             return VoiceStatus(False, self.voice_asset_id, False, False,
                                "No local voice synthesis backend is installed.")
-        status = self._backend.status()
-        if status.voice_asset_id != self.voice_asset_id:
-            return VoiceStatus(False, status.voice_asset_id, status.offline_only, status.rights_verified,
+        s = self._backend.status()
+        if s.voice_asset_id != self.voice_asset_id:
+            return VoiceStatus(False, s.voice_asset_id, s.offline_only, s.rights_verified,
                                "Provider voice identity does not match the selected voice.")
-        if not status.offline_only:
-            return VoiceStatus(False, status.voice_asset_id, False, status.rights_verified,
+        if not s.offline_only:
+            return VoiceStatus(False, s.voice_asset_id, False, s.rights_verified,
                                "Provider is not verified for offline-only operation.")
-        if not status.rights_verified:
-            return VoiceStatus(False, status.voice_asset_id, True, False,
+        if not s.rights_verified:
+            return VoiceStatus(False, s.voice_asset_id, True, False,
                                "Speaker identity and permission for this voice use are not verified.")
-        return status
-
-    def prepare_hindi_text(self, text: str) -> FrontendResult:
-        """Run the same Hindi-only front end used before every synthesis request."""
-        if not isinstance(text, str) or len(text) > self.max_text_chars:
-            raise ValueError("Hindi text is empty, invalid or exceeds the configured limit.")
-        result = self._hindi_frontend.process(text, "hi-IN")
-        if not result.phonemes.complete:
-            unknown = ", ".join(result.phonemes.unsupported_tokens)
-            raise ValueError("हिन्दी उच्चारण तैयार नहीं हुआ: " + unknown)
-        return result
+        return s
 
     def plan_prosody(self, request: VoiceRequest) -> ProsodyPlan:
         """Plan Hindi pause/intonation/emotion metadata; does not synthesize audio."""
         prepared = self._validate(request)
         return plan_prosody(prepared, rate=request.rate, pitch=request.pitch,
-        """Validate and plan prosody metadata; this method does not generate audio."""
-        self._validate(request)
-        return plan_prosody(request.text, rate=request.rate, pitch=request.pitch,
                              settings=request.prosody)
 
     def synthesize(self, request: VoiceRequest) -> VoiceAudio:
@@ -72,21 +53,8 @@ class VoiceKit:
         s = self.status()
         if not s.ready:
             raise VoiceUnavailableError(s.message or "Selected voice is unavailable.")
-        self._validate(request)
-        prepared = self.prepare_hindi_text(request.text)
-        model_request = PreparedHindiRequest(
-            text=prepared.normalized.normalized_text,
-            phoneme_words=tuple(word.ipa for word in prepared.phonemes.words),
-            language="hi-IN",
-            rate=request.rate,
-            pitch=request.pitch,
-            output_format=request.output_format,
-        )
-        status = self.status()
-        if not status.ready:
-            raise VoiceUnavailableError(status.message or "Selected voice is unavailable.")
         assert self._backend is not None
-        audio = self._backend.synthesize(model_request)
+        audio = self._backend.synthesize(request)
         if not isinstance(audio, VoiceAudio) or not isinstance(audio.data, bytes) or not audio.data:
             raise VoiceUnavailableError("Provider returned empty or invalid audio.")
         if len(audio.data) > self.max_audio_bytes:
@@ -109,11 +77,11 @@ class VoiceKit:
         if not isinstance(request, VoiceRequest):
             raise TypeError("request must be a VoiceRequest")
         if not isinstance(request.text, str) or not request.text.strip():
-            raise ValueError("हिन्दी पाठ खाली नहीं हो सकता।")
+            raise ValueError("text must not be empty")
         if len(request.text) > self.max_text_chars:
             raise ValueError("text exceeds the configured character limit")
         if request.language not in SUPPORTED_LANGUAGES:
-            raise ValueError("CHITRA केवल hi-IN हिन्दी इनपुट स्वीकार करता है।")
+            raise ValueError(f"unsupported language tag: {request.language}")
         if request.output_format != "wav":
             raise ValueError("version 1 supports WAV output only")
         if not math.isfinite(request.rate) or not 0.6 <= request.rate <= 1.6:
