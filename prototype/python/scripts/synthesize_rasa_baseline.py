@@ -169,13 +169,13 @@ def synthesize_rasa_baseline(
     synthesizer_factory: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
     """Synthesize one offline Rasa-baseline sample; never route it as ASSET-007."""
-    require_tts_022_python(sys.version_info)
     if device not in {"cpu", "cuda"}:
         raise ValueError("device must be 'cpu' or 'cuda'.")
     normalized = TextNormalizer().normalize(text, language="hi-IN").normalized_text
     root, config_path, checkpoint_path, metadata = validate_rasa_baseline_run(run_dir, checkpoint)
 
     if synthesizer_factory is None:
+        require_tts_022_python(sys.version_info)
         try:
             installed = importlib.metadata.version("TTS")
         except importlib.metadata.PackageNotFoundError as exc:

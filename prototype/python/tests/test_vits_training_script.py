@@ -30,6 +30,7 @@ class VitsTrainingResumeTests(unittest.TestCase):
             __import__("json").dumps({
                 "epochs": 1000,
                 "batch_size": 12,
+                "training_seed": 20261226,
             }), encoding="utf-8",
         )
         (root / "checkpoint_100.pth").write_bytes(b"fake-checkpoint")

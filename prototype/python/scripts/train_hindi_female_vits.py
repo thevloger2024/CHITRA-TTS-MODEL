@@ -177,7 +177,8 @@ def validate_resume_run(
     for key in DEFAULT_TRAINING_SETTINGS:
         if not isinstance(settings.get(key), int) or settings[key] < 1:
             raise SystemExit(f"Resume manifest has an invalid {key} value.")
-        if config.get(key) != settings[key] and key != "seed":
+        config_key = "training_seed" if key == "seed" else key
+        if config.get(config_key) != settings[key]:
             raise SystemExit(f"Resume config does not match the recorded {key} setting.")
     requested_settings = requested_settings or {}
     for key, requested in requested_settings.items():
@@ -350,6 +351,7 @@ def main() -> int:
         run_eval=True,
         test_delay_epochs=-1,
         epochs=training_settings["epochs"],
+        training_seed=training_settings["seed"],
         text_cleaner=None,
         use_phonemes=False,
         use_speaker_embedding=False,
@@ -397,7 +399,7 @@ def main() -> int:
     output_base.mkdir(parents=True, exist_ok=True)
     model = Vits(config, ap, configured_tokenizer, speaker_manager=None)
     trainer_args = TrainerArgs(
-        continue_path=str(args.continue_path.expanduser().resolve()) if args.continue_path else None
+        continue_path=str(args.continue_path.expanduser().resolve()) if args.continue_path else ""
     )
     trainer = Trainer(
         trainer_args,
