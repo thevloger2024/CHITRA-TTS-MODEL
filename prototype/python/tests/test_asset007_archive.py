@@ -211,6 +211,18 @@ class Asset007ArchiveTests(unittest.TestCase):
             with self.assertRaises(Asset007ArchiveError):
                 validate_asset007_r5_archive(str(archive))
 
+    def test_symlink_directory_entry_is_rejected(self):
+        import stat
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "symlink-dir.zip"
+            info = zipfile.ZipInfo(ROOT + "linked/")
+            info.create_system = 3
+            info.external_attr = (stat.S_IFLNK | 0o777) << 16
+            with zipfile.ZipFile(archive, "w") as writer:
+                writer.writestr(info, b"target")
+            with self.assertRaises(Asset007ArchiveError):
+                validate_asset007_r5_archive(str(archive))
+
     def test_traversal_directory_entry_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / "unsafe-dir.zip"
