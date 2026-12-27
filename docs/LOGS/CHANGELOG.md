@@ -632,3 +632,9 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Merged PR #126 / CHI-111 combined the CHI-106 frontend with optional CHI-109 caller-supplied stats; dedicated and post-merge tests passed 11/11 on Python 3.11 and 3.12.
 - Current main neural run #24 passed 19/19 on Python 3.11 and 3.12. Current base run #286 remains failed before tests at compileall because of the independent CHI-105 Kaggle-preflight test syntax error.
 - These are synthetic software contracts only. No private dataset, transcript, audio, normalization-statistics fitting from data, training, checkpoint, generated speech, GPU/cloud session or production inference was used.
+
+## 2026-12-27 — CHI-114 / DEC-023 अनिवार्य हिंदी आधिकारिक संवाद नियम
+
+- स्वामी के सीधे निर्देशानुसार `AGENTS.md`, `PROJECT_RULES.md` (नियम 31), `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`, `docs/DECISIONS/DECISION_LOG.md`, और `docs/DECISIONS/DECISION_INDEX.md` में हिंदी (देवनागरी) को सभी योगदानकर्ताओं और एजेंट्स की आधिकारिक संवाद भाषा के रूप में दर्ज किया गया।
+- कोड पहचानकर्ता, फ़ाइल पथ, ब्रांच नाम, Git कमांड, CLI फ़्लैग्स, JSON कुंजियाँ, आईडी (`CHI-*`, `DEC-*`, `ASSET-007`), commit SHA और मूल त्रुटि संदेश तकनीकी सटीकता के लिए अपरिवर्तित रखे गए हैं।
+- कोई Python स्रोत/टेस्ट/वर्कफ़्लो फ़ाइल, PR #128 / CHI-113 पथ, CHI-105 पथ या `docs/COORDINATION/**` नहीं बदला गया।

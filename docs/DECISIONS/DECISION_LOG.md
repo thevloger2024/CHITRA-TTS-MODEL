@@ -134,3 +134,9 @@ The repository owner explicitly approved CHI-093 Candidate B in this conversatio
 The first source milestone is CHI-095: configurable text encoder and conditional Gaussian prior with synthetic shape, mask, finite-output and gradient tests. Hindi token IDs remain unfrozen until the grapheme/phone inventory is separately reviewed. PyTorch 2.16.0 is used only in an isolated CPU neural-test profile on Python 3.11/3.12; the base package remains dependency-free, and this is not a production runtime/Android/CUDA decision.
 
 This decision does not authorize gated Rasa access/import, private-data transfer, a real-data training run, cloud GPU charges, ASSET-007 training/adaptation, checkpoint publication or release. Rasa remains a separate baseline speaker. ASSET-007 still requires sufficient multi-session data, exact human-verified labels and purpose-specific rights. Inference remains local/offline; no hosted TTS, remote inference, hidden download, telemetry or voice fallback. See DEC-022 detail file and CHI-095 architecture note.
+
+
+## DEC-023 — पूरे रिपॉजिटरी के लिए अनिवार्य हिंदी आधिकारिक संवाद भाषा (2026-12-27)
+
+रिपॉजिटरी स्वामी (`thevloger2024`) ने 2026-12-27 को सीधे निर्देश दिया कि इस पूरे रिपॉजिटरी में सभी योगदानकर्ताओं और एजेंट्स के लिए **हिंदी (देवनागरी)** आधिकारिक संवाद भाषा होगी। स्वामी के साथ सभी बातचीत, issue #92 में समन्वय/हैंडऑफ़ अपडेट, PR विवरण, समीक्षा टिप्पणियाँ और नए सारांश दस्तावेज़ हमेशा हिंदी में लिखे जाएँगे। तकनीकी कोड पहचानकर्ता, फ़ाइल पथ, ब्रांच नाम, Git कमांड, CLI फ़्लैग्स, JSON कुंजियाँ, पैकेज नाम, आईडी (`CHI-*`, `DEC-*`, `ASSET-007`), commit SHA और मूल त्रुटि संदेश अपने सटीक तकनीकी रूप में रहेंगे। यह नियम मॉडल स्थिति, डेटासेट गेट, गोपनीयता, ऑफ़लाइन सीमा या `no git pull` नीति को नहीं बदलता। विवरण: `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`।
+
