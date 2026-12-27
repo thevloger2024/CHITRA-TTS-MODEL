@@ -17,10 +17,11 @@ class _WaveformResidualBlock(nn.Module):
         self.first = nn.Conv1d(channels, channels, kernel_size=3, padding=1)
         self.second = nn.Conv1d(channels, channels, kernel_size=3, padding=1)
 
-    def forward(self, values: Tensor) -> Tensor:
-        update = self.first(F.leaky_relu(values, negative_slope=0.2))
-        update = self.second(F.leaky_relu(update, negative_slope=0.2))
-        return values + update
+    def forward(self, values: Tensor, valid_mask: Tensor) -> Tensor:
+        mask = valid_mask.unsqueeze(1).to(dtype=values.dtype)
+        update = self.first(F.leaky_relu(values, negative_slope=0.2)) * mask
+        update = self.second(F.leaky_relu(update, negative_slope=0.2)) * mask
+        return (values + update) * mask
 
 
 class ChitraWaveformGenerator(nn.Module):
@@ -135,10 +136,11 @@ class ChitraWaveformGenerator(nn.Module):
             mask = valid.unsqueeze(1).to(dtype=hidden.dtype)
 
             # ConvTranspose and its bias can create a tail beyond each item's
-            # true length. Remove that tail before the residual convolutions,
-            # then mask again so padded activations never leak across stages.
+            # true length. Remove that tail before residual convolutions. The
+            # residual block also masks between its own convolutions so learned
+            # biases cannot leak padded activations back into valid samples.
             hidden = hidden * mask
-            hidden = residual(hidden) * mask
+            hidden = residual(hidden, valid)
 
         samples = torch.tanh(self.output_projection(F.leaky_relu(hidden, negative_slope=0.2)))
         positions = torch.arange(samples.shape[-1], device=samples.device).unsqueeze(0)
