@@ -760,3 +760,11 @@ All neural component checks use synthetic tensors and CPU-only CI. No real-data 
   - `python3 -m compileall -q prototype/python/chitra_tts prototype/python/scripts prototype/python/tests` -> PASS (exit 0)
   - `PYTHONPATH=prototype/python python3 -m unittest discover -s prototype/python/tests -p "test_*.py" -q` -> PASS (`Ran 374 tests in 1.095s`, `OK (skipped=18)`)
 - Note: PyTorch is not installed in the base devbox environment, so the 18 torch-dependent tests (including `test_chitra_full_model_and_trainer.py`) are skipped locally and verified by GitHub Actions (`chitra-full-model-tests.yml`) on PR push.
+
+
+## 2026-12-27 — CHI-127 ChitraCustomVitsBackend verification
+- Branch: `feat/chi127-custom-vits-backend-adapter-20261227`
+- Commands:
+  - `python3 -m compileall -q prototype/python deployment` -> PASS (exit 0)
+  - `PYTHONPATH=prototype/python python3 -m unittest prototype/python/tests/test_chitra_custom_backend.py -v` -> PASS (`Ran 4 tests`, 3 passed, 1 torch-dependent skipped)
+  - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m unittest prototype/python/tests/test_chitra_custom_backend.py -v` (PyTorch `2.16.0+cpu`) -> PASS (`Ran 4 tests in 3.177s, OK`, 0 skipped; verified 12/12 `hindi_baseline_corpus.json` cases + `analyze_wav`)

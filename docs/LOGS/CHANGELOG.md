@@ -659,3 +659,9 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Updated `ChitraTrainer` (`prototype/python/chitra_tts/neural/trainer.py`) to persist and restore `batch_cursor`, `batch_size` (with mismatch rejection), `torch_rng_state`, optional `cuda_rng_state`, and `sample_rng_state`, while remaining backward-compatible with pre-CHI-124 checkpoints lacking those fields.
 - Updated `prototype/python/tests/test_chitra_full_model_and_trainer.py` to add `test_exact_resume_matches_uninterrupted_run` and `test_resume_rejects_mismatched_batch_size`, and fixed `test_synthetic_smoke_cli_runs_end_to_end` to decode streamed `train_step` JSON lines followed by the final summary JSON object.
 - Updated `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, and `docs/LOGS/*`.
+
+
+## 2026-12-27 — CHI-127: ChitraCustomVitsBackend VoiceKit adapter & 12-case evaluation
+- Added `prototype/python/chitra_tts/backends/chitra_custom.py` (`ChitraCustomVitsBackend`), a fail-closed, local-only `VoiceBackend` adapter for `DEC-022` custom VITS packs (`ASSET-007`, SHA-256 manifest, permission declaration, and lazy PyTorch/neural import).
+- Exported `ChitraCustomVitsBackend` from `prototype/python/chitra_tts/backends/__init__.py`.
+- Added `prototype/python/tests/test_chitra_custom_backend.py` covering dependency-free pack/permission/manifest gates and end-to-end PyTorch `VoiceKit` synthesis + 12-case `run_hindi_evaluation` over `hindi_baseline_corpus.json`.
