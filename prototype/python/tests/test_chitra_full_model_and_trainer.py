@@ -1,0 +1,266 @@
+"""Tests for CHI-119 complete CHITRA custom model, flow, collator, trainer, and CLIs."""
+from __future__ import annotations
+
+import ast
+import io
+import json
+import math
+import subprocess
+import sys
+import tempfile
+import unittest
+import wave
+from pathlib import Path
+
+try:
+    import torch
+except ModuleNotFoundError:  # pragma: no cover - optional neural profile
+    torch = None
+
+NOTEBOOK_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "notebooks"
+    / "kaggle_train_chitra_custom.ipynb"
+)
+
+
+class KaggleCustomNotebookContractTests(unittest.TestCase):
+    """Dependency-free validation for the CHI-119 Kaggle runner notebook."""
+
+    def test_notebook_is_valid_clean_nbformat_with_no_secrets(self):
+        doc = json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(doc["nbformat"], 4)
+        self.assertGreaterEqual(doc["nbformat_minor"], 5)
+        code_cells = [c for c in doc["cells"] if c["cell_type"] == "code"]
+        self.assertGreaterEqual(len(code_cells), 4)
+        for idx, cell in enumerate(code_cells):
+            self.assertIsNone(cell["execution_count"])
+            self.assertEqual(cell["outputs"], [])
+            src = "".join(cell["source"])
+            ast.parse(src, filename=f"cell_{idx}.py")
+            self.assertNotIn("hf_", src.lower())
+            self.assertNotIn("kaggle_secrets", src.lower())
+
+
+@unittest.skipIf(torch is None, "Optional PyTorch neural test profile is not installed.")
+class ChitraFullModelAndTrainerTests(unittest.TestCase):
+    def _small_config(self, vocab_size: int, pad_id: int = 0):
+        from chitra_tts.neural.vits_model import ChitraFullModelConfig
+
+        return ChitraFullModelConfig(
+            vocab_size=vocab_size,
+            pad_token_id=pad_id,
+            hidden_channels=32,
+            latent_channels=16,
+            text_layers=1,
+            text_heads=4,
+            posterior_layers=1,
+            flow_layers=2,
+            flow_hidden_channels=16,
+            duration_layers=1,
+            vocoder_initial_channels=16,
+            upsample_rates=(4, 4),
+            discriminator_scales=(1, 2),
+            discriminator_channels=(8, 16),
+            sample_rate_hz=16_000,
+            n_fft=64,
+            hop_length=16,
+            win_length=64,
+            n_mels=12,
+            f_min_hz=0.0,
+            f_max_hz=8_000.0,
+            dropout=0.0,
+        )
+
+    def test_coupling_flow_exact_invertibility_and_padding_invariance(self):
+        from chitra_tts.neural.coupling_flow import LatentNormalizingFlow
+
+        torch.manual_seed(11)
+        flow = LatentNormalizingFlow(channels=16, hidden_channels=24, num_layers=4)
+        # Perturb zero-initialized output projections so the test checks a non-trivial bijection.
+        with torch.no_grad():
+            for layer in flow.layers:
+                layer.conditioner.out_proj.weight.normal_(0.0, 0.1)
+                layer.conditioner.out_proj.bias.normal_(0.0, 0.1)
+
+        z = torch.randn((2, 12, 16))
+        lengths = torch.tensor([12, 7], dtype=torch.long)
+        z[1, 7:, :] = 0.0
+
+        u, log_det = flow(z, lengths)
+        self.assertTrue(torch.isfinite(u).all().item())
+        self.assertTrue(torch.isfinite(log_det).all().item())
+        self.assertEqual(float(u[1, 7:, :].abs().max().item()), 0.0)
+        self.assertEqual(float(log_det[1, 7:].abs().max().item()), 0.0)
+
+        z_rec = flow.inverse(u, lengths)
+        self.assertTrue(torch.allclose(z, z_rec, atol=1e-5, rtol=1e-5))
+
+        # Padding invariance: running item 1 alone matches running inside batch.
+        u_single, ld_single = flow(z[1:2, :7, :], torch.tensor([7], dtype=torch.long))
+        self.assertTrue(torch.allclose(u[1:2, :7, :], u_single, atol=1e-5, rtol=1e-5))
+        self.assertTrue(torch.allclose(log_det[1:2, :7], ld_single, atol=1e-5, rtol=1e-5))
+
+    def test_vocabulary_persistence_and_batch_collator(self):
+        from chitra_tts.language.text_tokenizer import HindiTextTokenizer
+        from chitra_tts.neural.batch_collator import (
+            build_default_hindi_vocabulary,
+            collate_hindi_batch,
+            load_manifest_samples,
+            load_vocabulary_json,
+            save_vocabulary_json,
+        )
+        from chitra_tts.neural.vits_model import encode_pcm16_wav_bytes
+
+        vocab = build_default_hindi_vocabulary()
+        tokenizer = HindiTextTokenizer(vocab)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            vocab_path = root / "vocabulary.json"
+            save_vocabulary_json(vocab, vocab_path)
+            loaded_vocab = load_vocabulary_json(vocab_path)
+            self.assertEqual(loaded_vocab.ordered_symbols, vocab.ordered_symbols)
+            self.assertEqual(loaded_vocab.pad_id, vocab.pad_id)
+
+            wav_dir = root / "wavs"
+            wav_dir.mkdir()
+            wav_bytes = encode_pcm16_wav_bytes(torch.randn((320,)) * 0.1, 16_000)
+            (wav_dir / "utt1.wav").write_bytes(wav_bytes)
+            (wav_dir / "utt2.wav").write_bytes(encode_pcm16_wav_bytes(torch.randn((240,)) * 0.1, 16_000))
+            (root / "metadata_train.csv").write_text(
+                "utt1|नमस्ते|नमस्ते\nutt2|आज|आज\n",
+                encoding="utf-8",
+            )
+            samples = load_manifest_samples(
+                root,
+                "metadata_train.csv",
+                tokenizer=tokenizer,
+                sample_rate_hz=16_000,
+                hop_length=16,
+            )
+            self.assertEqual(len(samples), 2)
+            batch = collate_hindi_batch(samples, pad_token_id=vocab.pad_id, hop_length=16)
+            self.assertEqual(batch.token_ids.shape[0], 2)
+            self.assertEqual(batch.waveforms.shape, (2, 320))
+            self.assertEqual(float(batch.waveforms[1, 240:].abs().max().item()), 0.0)
+
+    def test_full_model_overfits_tiny_synthetic_batch_and_resumes(self):
+        from chitra_tts.neural.batch_collator import ChitraUtteranceSample
+        from chitra_tts.neural.trainer import ChitraTrainConfig, ChitraTrainer
+        from chitra_tts.neural.vits_model import ChitraFullModel, encode_pcm16_wav_bytes
+
+        torch.manual_seed(42)
+        cfg = self._small_config(vocab_size=24, pad_id=0)
+        model = ChitraFullModel(cfg)
+        counts = model.parameter_counts()
+        self.assertGreater(counts["generator"], 0)
+        self.assertGreater(counts["discriminator"], 0)
+
+        samples = [
+            ChitraUtteranceSample("s1", (1, 2, 3, 4), torch.randn((160,)) * 0.05),
+            ChitraUtteranceSample("s2", (5, 6, 7), torch.randn((128,)) * 0.05),
+        ]
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            train_cfg = ChitraTrainConfig(
+                output_dir=tmpdir,
+                epochs=20,
+                batch_size=2,
+                learning_rate=1e-3,
+                max_steps=4,
+                checkpoint_every_steps=0,
+                log_every_steps=2,
+                seed=42,
+                device="cpu",
+            )
+            trainer = ChitraTrainer(model, train_cfg)
+            hist1 = trainer.fit(samples, val_samples=samples, save_final_checkpoint=True)
+            self.assertEqual(len(hist1), 4)
+            for rec in hist1:
+                self.assertTrue(math.isfinite(rec.gen_total))
+                self.assertTrue(math.isfinite(rec.disc_loss))
+                self.assertTrue(math.isfinite(rec.mel_l1_loss))
+
+            # Resume into a fresh model instance and run 2 more steps.
+            torch.manual_seed(999)
+            model2 = ChitraFullModel(cfg)
+            train_cfg2 = ChitraTrainConfig(
+                output_dir=tmpdir,
+                epochs=20,
+                batch_size=2,
+                learning_rate=1e-3,
+                max_steps=6,
+                checkpoint_every_steps=0,
+                log_every_steps=1,
+                seed=42,
+                device="cpu",
+            )
+            trainer2 = ChitraTrainer(model2, train_cfg2)
+            resumed_step = trainer2.resume_from("step-0000004-final")
+            self.assertEqual(resumed_step, 4)
+            hist2 = trainer2.fit(samples, save_final_checkpoint=False)
+            self.assertEqual(trainer2.step, 6)
+            self.assertEqual(hist2[-1].step, 6)
+
+            # Audio-free Hindi synthesis -> valid PCM-16 mono WAV bytes.
+            model2.eval()
+            tokens = torch.tensor([[1, 2, 3, 0]], dtype=torch.long)
+            lengths = torch.tensor([3], dtype=torch.long)
+            out = model2.synthesize(tokens, lengths, duration_temperature=0.0, noise_scale=0.0, max_duration=6)
+            wav_len = int(out.waveform_lengths[0].item())
+            wav_bytes = encode_pcm16_wav_bytes(out.waveforms[0, 0, :wav_len], out.sample_rate_hz)
+            with wave.open(io.BytesIO(wav_bytes), "rb") as reader:
+                self.assertEqual(reader.getnchannels(), 1)
+                self.assertEqual(reader.getsampwidth(), 2)
+                self.assertEqual(reader.getframerate(), 16_000)
+                self.assertEqual(reader.getnframes(), wav_len)
+
+    def test_synthetic_smoke_cli_runs_end_to_end(self):
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts"
+            / "train_chitra_custom.py"
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(script),
+                    "--output-dir",
+                    tmpdir,
+                    "--synthetic-smoke",
+                    "--device",
+                    "cpu",
+                    "--hidden-channels",
+                    "32",
+                    "--latent-channels",
+                    "16",
+                    "--n-fft",
+                    "64",
+                    "--hop-length",
+                    "16",
+                    "--win-length",
+                    "64",
+                    "--n-mels",
+                    "12",
+                    "--batch-size",
+                    "2",
+                    "--max-steps",
+                    "2",
+                    "--log-every-steps",
+                    "1",
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["mode"], "synthetic_smoke")
+            self.assertEqual(payload["final_step"], 2)
+            self.assertTrue((Path(tmpdir) / "vocabulary.json").is_file())
+            self.assertTrue((Path(tmpdir) / "metrics.jsonl").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
