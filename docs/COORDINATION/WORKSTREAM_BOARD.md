@@ -175,6 +175,14 @@ C2's original CHI-097 claim paths remain excluded: `duration_predictor.py`, `lat
 
 | Task | Contributor | Branch / PR | Exclusive scope | State | Next action |
 |---|---|---|---|---|---|
-| CHI-103 — free GPU provider decision for CHI-101 Rasa smoke | C3 — ChatGPT repository coordinator | `docs/chi103-gpu-provider-decision-main-20261227` / draft PR #118 (pending creation) | New research note `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md`, plus docs index, coordination board, task ownership registry, roadmap, master plan, project tree and append-only project logs. No CHI-101/102 source paths. | **DOCUMENTED / REVIEW REQUIRED** — official Kaggle and Colab documentation compared. Kaggle is the first free-tier candidate; free Colab is fallback. No provider session or dataset transfer was started. | Owner reviews provider privacy/terms and live availability; run only a synthetic CUDA/runtime/storage preflight first. Do not import gated Rasa data or start training until separate owner gates pass. |
+| CHI-103 — free GPU provider decision for CHI-101 Rasa smoke | C3 — ChatGPT repository coordinator | `docs/chi103-gpu-provider-decision-main-20261227` / draft PR #118 (pending creation) | New research note `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md`, plus docs index, coordination board, task ownership registry, roadmap, master plan, project tree and append-only project logs. No CHI-101/102 source paths. | **DOCUMENTED / REVIEW REQUIRED** — Kaggle is the first free-tier candidate; managed Colab is conditional on policy clarification because its FAQ prohibits deepfake creation. CHI-102 has now passed its isolated CPU runtime/API matrix, but neither Kaggle CUDA nor hosted Python compatibility has been tested. No provider session or data transfer was started. | Owner reviews provider privacy/terms and live availability; run only a synthetic CUDA/runtime/storage preflight first. Do not import gated Rasa data or start training until separate owner gates pass. |
 
 **Scope separation:** PR #116 / CHI-101 follow-up and PR #117 / CHI-102 runtime compatibility are merged. CHI-103 does not edit their source/task paths, does not start a hosted session, and does not authorise paid compute or private dataset transfer.
+
+
+### CHI-102 runtime compatibility result — 2026-12-27
+
+- PR #117 was merged by the repository owner at 2026-12-27T04:59:02Z as `aba0fc2776f743c18fc426bde6275c77c4a3af49`.
+- Dedicated Coqui install run #1 [52059724622](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724622): Python 3.10 and 3.11 each successfully installed `TTS==0.22.0`, matching CPU-only PyTorch/TorchAudio, passed `pip check`, imported `Synthesizer`, confirmed its constructor contract and ran 8/8 focused tests.
+- Base run #264 [52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619): Python 3.10 and 3.12 each passed 320 contract tests with six optional skips.
+- This does not establish a working GPU runtime, Kaggle Python version, model load, training, or audio output.
