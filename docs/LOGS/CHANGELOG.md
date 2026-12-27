@@ -605,3 +605,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Added `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md` with an evidence-based Kaggle-first / free-Colab-fallback recommendation for the CHI-101 bounded Rasa baseline smoke.
 - Recorded official platform session/storage/quota caveats, the full-data-versus-16/4-training-cap distinction, Python 3.10/3.11 + Coqui/Torch compatibility gate, owner-only dataset/provider privacy approval, CUDA visibility and no-paid-compute rule.
 - This is documentation only. No private corpus, token, hosted session, GPU job, spend, checkpoint or speech output was accessed or created. No existing custom neural model work was removed or replaced.
+
+
+## 2026-12-27 — CHI-102 Coqui runtime compatibility verified
+
+- PR #117 / CHI-102 merged by the repository owner at 2026-12-27T04:59:02Z as `aba0fc2776f743c18fc426bde6275c77c4a3af49`.
+- Dedicated runtime install run #1 [52059724622](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724622) passed on Python 3.10 and 3.11: pinned `TTS==0.22.0` installed, CPU-only PyTorch/TorchAudio versions matched, `pip check` reported no broken requirements, `Synthesizer` imported and the CHITRA adapter constructor parameters were present; all eight focused tests passed in each environment.
+- Base contract run #264 [52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619) passed 320 tests on Python 3.10 and Python 3.12, with six optional skips per environment.
+- This is package/API compatibility evidence only. No CUDA GPU, Kaggle/Colab session, model checkpoint, actual training or synthesized audio was tested.
