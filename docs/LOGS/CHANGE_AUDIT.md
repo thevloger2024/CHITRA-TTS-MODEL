@@ -1165,3 +1165,18 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - **Scope:** Updated `prototype/python/chitra_tts/neural/batch_collator.py`, `prototype/python/chitra_tts/neural/trainer.py`, `prototype/python/tests/test_chitra_full_model_and_trainer.py`, and `docs/LOGS/*`.
 - **Rationale:** Colab resume at `step-0003000` hit a Rasa utterance exceeding `TextEncoderConfig.max_sequence_length` (`512`). Skipping overlong utterances in `collate_hindi_batch` preserves `batch_cursor` compatibility with existing checkpoints without changing model architecture.
 - **Explicitly not changed:** Model architecture/positional embedding dimensions (`512`), private data, checkpoints, and credentials.
+
+## 2026-12-27 — CHI-127: ChitraCustomVitsBackend VoiceKit adapter & 12-case evaluation
+
+### Before
+- `chitra_tts/backends/` only contained `CoquiVitsBackend` (`TTS==0.22.0`); the `DEC-022` custom `ChitraFullModel` had no `VoiceBackend` adapter connecting it to `VoiceKit`, `InferenceEngine`, or `run_hindi_evaluation`.
+
+### Changed
+- `prototype/python/chitra_tts/backends/chitra_custom.py`: Added `ChitraCustomVitsBackend` with fail-closed `ASSET-007`, permission-declaration, SHA-256 manifest, and lazy PyTorch/neural loading.
+- `prototype/python/chitra_tts/backends/__init__.py`: Exported `ChitraCustomVitsBackend`.
+- `prototype/python/tests/test_chitra_custom_backend.py`: Added dependency-free fail-closed tests and PyTorch end-to-end `VoiceKit` + 12-case evaluation tests.
+- Updated `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/TESTING_HISTORY.md`, and `docs/LOGS/GIT_SYNC_HISTORY.md`.
+
+### Explicitly not changed
+- No `CHI-126` or `PR #140` files were modified.
+- No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.

@@ -664,3 +664,8 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Updated `collate_hindi_batch` (`prototype/python/chitra_tts/neural/batch_collator.py`) with optional `max_token_length` filtering so utterances exceeding `TextEncoderConfig.max_sequence_length` (`512`) are safely skipped when `skip_unalignable=True` instead of crashing mid-epoch (`ValueError: token sequence exceeds max_sequence_length.`).
 - Updated `ChitraTrainer.evaluate` and `ChitraTrainer.fit` (`prototype/python/chitra_tts/neural/trainer.py`) to pass `max_token_length=self.model.text_encoder.config.max_sequence_length` while preserving `batch_cursor` alignment for existing checkpoints (`step-0003000`).
 - Added `test_collate_skips_overlong_token_sequences` in `prototype/python/tests/test_chitra_full_model_and_trainer.py`.
+
+## 2026-12-27 — CHI-127: ChitraCustomVitsBackend VoiceKit adapter & 12-case evaluation
+- Added `prototype/python/chitra_tts/backends/chitra_custom.py` (`ChitraCustomVitsBackend`), a fail-closed, local-only `VoiceBackend` adapter for `DEC-022` custom VITS packs (`ASSET-007`, SHA-256 manifest, permission declaration, and lazy PyTorch/neural import).
+- Exported `ChitraCustomVitsBackend` from `prototype/python/chitra_tts/backends/__init__.py`.
+- Added `prototype/python/tests/test_chitra_custom_backend.py` covering dependency-free pack/permission/manifest gates and end-to-end PyTorch `VoiceKit` synthesis + 12-case `run_hindi_evaluation` over `hindi_baseline_corpus.json`.
