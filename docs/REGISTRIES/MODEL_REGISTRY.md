@@ -171,18 +171,19 @@ The INR formatter correction is merged via PR #72 (`66f3126`). GitHub Actions ru
 - Active trained model/checkpoint: **NONE**. Loaded synthesis runtime: **NONE**. Genuine CHITRA-generated WAV: **NONE**.
 - Rasa baseline speaker is separate from ASSET-007. The existing target-speaker pilot remains blocked and must not be used for training/adaptation.
 
-## अद्यतन रजिस्ट्री स्थिति — 2026-12-27 (`CHI-116`, बेस `main`: `5da4087`)
+## Updated registry status — 2026-12-27 (`CHI-117`, base `main`: `cee48bf`)
 
-| घटक | स्थिति | सीमा |
+| Component | Status | Boundary |
 |---|---|---|
-| `CHI-095` Text encoder + Gaussian prior | `main` में मर्ज (`TESTED`, सिंथेटिक) | केवल घटक; अंतिम Hindi token IDs अनफ़्रीज़ |
-| `CHI-096` Posterior encoder + monotonic alignment + `ChitraWaveformGenerator` | `main` में मर्ज (`TESTED`, सिंथेटिक) | CPU DP प्रोटोटाइप; प्रोडक्शन कर्नेल नहीं |
-| `CHI-097` Deterministic duration predictor | `main` में मर्ज (`TESTED`, सिंथेटिक) | अलग C2 `latent_flow` / `training_objectives` पथ आरक्षित |
-| `CHI-098` Multi-scale waveform discriminator + losses | `main` में मर्ज (`TESTED`, सिंथेटिक) | कोई वास्तविक ऑडियो प्रशिक्षण नहीं |
-| `CHI-099` Stochastic duration baseline | `main` में मर्ज (`TESTED`, सिंथेटिक) | Diagonal Gaussian; flow-आधारित नहीं |
-| `CHI-106` / `CHI-109` / `CHI-111` Log-mel acoustic pipeline | `main` में मर्ज (`TESTED`, सिंथेटिक) | कोई डेटा-आधारित stats फिटिंग नहीं |
-| `CHI-107` / `CHI-108` / `CHI-110` Configurable Hindi vocabulary व tokenizer | `main` में मर्ज (`TESTED`, सिंथेटिक) | caller-supplied IDs; कैनोनिकल IDs तय नहीं |
-| `CHI-105` Kaggle synthetic CUDA प्रीफ़्लाइट | मरम्मत PR #130 (`CHI-115`) खुला | स्थानीय `363/363` टेस्ट पास; लाइव Kaggle रन बाकी |
-| Latent flow, संयुक्त training loop, checkpoint saving, inference graph | लंबित / ब्लॉक | अभी जुड़े नहीं हैं |
-| ट्रेंड मॉडल / चेकपॉइंट / लोड रनटाइम / असली WAV | **NONE** | डेटासेट, GPU व स्वामी स्वीकृति लंबित |
+| `CHI-095` Text encoder + Gaussian prior | Merged on `main` (`TESTED`, synthetic) | Component only; final Hindi token IDs unfrozen |
+| `CHI-096` Posterior encoder + monotonic alignment + `ChitraWaveformGenerator` | Merged on `main` (`TESTED`, synthetic) | CPU DP prototype; not a production kernel |
+| `CHI-097` Deterministic duration predictor | Merged on `main` (`TESTED`, synthetic) | C2 `latent_flow` / `training_objectives` paths remain reserved |
+| `CHI-098` Multi-scale waveform discriminator + losses | Merged on `main` (`TESTED`, synthetic) | No real-audio training run |
+| `CHI-099` Stochastic duration baseline | Merged on `main` (`TESTED`, synthetic) | Diagonal Gaussian; not flow-based |
+| `CHI-106` / `CHI-109` / `CHI-111` Log-mel acoustic pipeline | Merged on `main` (`TESTED`, synthetic) | No data-based statistics fitting |
+| `CHI-107` / `CHI-108` / `CHI-110` Configurable Hindi vocabulary & tokenizer | Merged on `main` (`TESTED`, synthetic) | Caller-supplied IDs; canonical IDs unfrozen |
+| `CHI-105` Kaggle synthetic CUDA preflight | Repaired & merged (PR #130 / `CHI-115`) | Static CI green on Python 3.10/3.12; live Kaggle run pending |
+| `CHI-113` Acoustic feasibility docs | Merged (PR #128) | Research/design docs only |
+| Latent flow, joint training loop, checkpoint saving, inference graph | Pending / blocked | Not yet integrated |
+| Trained model / checkpoint / loaded runtime / genuine WAV | **NONE** | Dataset, GPU, and owner authorization pending |
 

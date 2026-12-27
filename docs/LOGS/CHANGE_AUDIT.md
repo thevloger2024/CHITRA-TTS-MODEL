@@ -1112,3 +1112,16 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 ### सुरक्षा एवं सीमा
 - केवल दस्तावेज़/शासन नियम अपडेट किए गए। कोई स्रोत कोड, टेस्ट, वर्कफ़्लो, निजी ऑडियो, ट्रांसक्रिप्ट, टोकन, मॉडल वज़न, या PR #128 / CHI-105 फ़ाइल नहीं छुई गई।
 - `docs/COORDINATION/**` को C3 की स्वामित्व नीति के कारण नहीं बदला गया; समन्वय सूचना issue #92 में दर्ज है।
+
+## 2026-12-27 — CHI-117 DEC-023 language-scope clarification
+
+### Before
+- PR #129 (`CHI-114`), the `CHI-115` note in `CHI-105` log, and PR #131 (`CHI-116`) mistakenly used Hindi inside repository rulebooks, docs, logs, PR descriptions, and coordination comments.
+
+### Changed
+- Rewrote `AGENTS.md` DEC-023 section, `PROJECT_RULES.md` rule 31, `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`, `docs/DECISIONS/DECISION_INDEX.md` row, `CHI-105` log repair note, and the top status blocks of `README.md`, `MODEL_REGISTRY.md`, `REQUIREMENTS.md`, `ARCHITECTURE.md`, and `PROJECT_STATUS_2026-12-26.md` in English.
+- Appended English clarification under `DEC-023` in `DECISION_LOG.md`, keeping append-only history intact.
+- Documented clearly: **Hindi (Devanagari) is for direct conversation/chat with the owner only; all repository artifacts stay in English.**
+
+### Safety / preservation
+- Documentation/governance only. No Python source, tests, workflows, private audio, transcripts, credentials, model weights, or C2 reserved paths were touched.

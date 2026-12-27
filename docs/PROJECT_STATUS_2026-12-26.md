@@ -1,10 +1,10 @@
-## वर्तमान निष्पादन स्थिति — 2026-12-27 (`CHI-116`, बेस `main`: `5da4087`)
+## Current execution state — 2026-12-27 (`CHI-117`, base `main`: `cee48bf`)
 
-- **आधिकारिक संवाद नियम:** रिपॉजिटरी स्वामी के निर्देशानुसार **हिंदी (देवनागरी)** अब अनिवार्य संवाद भाषा है (`DEC-023` / `CHI-114`, **PR #129**)।
-- **पूर्ण/मर्ज घटक:** `CHI-095`–`CHI-099`, `CHI-101`–`CHI-103`, `CHI-106`–`CHI-112`।
-- **लंबित PR:** **PR #128** (`CHI-113` feasibility दस्तावेज़), **PR #129** (`CHI-114` / `DEC-023`), और **PR #130** (`CHI-115`: `CHI-105` merge-corruption मरम्मत — स्थानीय सत्यापन `363/363 OK, skipped=9`, GitHub Actions प्रगति पर)।
-- **मॉडल स्थिति:** कोई ट्रेंड मॉडल, चेकपॉइंट, लोड सिंथेसिस रनटाइम या असली CHITRA WAV मौजूद नहीं है।
-- **प्रमुख लंबित गेट:** (1) Kaggle GPU लाइव प्रीफ़्लाइट, (2) स्वामी द्वारा gated Rasa डेटासेट स्वीकृति और स्थानीय आयात, (3) `ASSET-007` multi-session डेटा/सटीक संरेखण/अधिकार समीक्षा, (4) बचे हुए न्यूरल प्रशिक्षण/इंफ़रेंस हिस्से।
+- **Conversation language rule (`DEC-023`, clarified by `CHI-117`):** direct conversation with the owner is always in Hindi (Devanagari); all repository docs, instructions, rules, logs, code, commits, PRs, and technical updates stay in English.
+- **Merged on `main`:** `CHI-095`–`CHI-099`, `CHI-101`–`CHI-103`, `CHI-106`–`CHI-116` (including PR #128 `CHI-113`, PR #129 `CHI-114`, PR #130 `CHI-115`, PR #131 `CHI-116`).
+- **CI status:** PR #130 (`CHI-115`) repaired `CHI-105` merge corruption and passed `notebook-contract` and `python-tests` on Python 3.10 and 3.12.
+- **Model state:** no trained model, checkpoint, loaded synthesis runtime, or genuine CHITRA WAV exists yet.
+- **Pending gates:** (1) live Kaggle GPU preflight, (2) owner acceptance and local import of gated Rasa dataset, (3) `ASSET-007` multi-session data / word alignment / rights review, (4) remaining neural training/inference integration.
 
 ---
 
