@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import unittest
 
-import torch
+try:
+    import torch
+except ImportError as exc:
+    raise unittest.SkipTest(
+        "PyTorch is optional; run the dedicated CHITRA neural component workflow."
+    ) from exc
 
 from chitra_tts.neural import TextEncoder, TextEncoderConfig
 
