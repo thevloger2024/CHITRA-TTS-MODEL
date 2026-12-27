@@ -121,3 +121,14 @@ def limit_gpu_smoke_samples(
         list(train_samples[:GPU_SMOKE_MAX_TRAIN_SAMPLES]),
         list(eval_samples[:GPU_SMOKE_MAX_EVAL_SAMPLES]),
     )
+
+
+
+def require_resume_experiment_mode(recorded_mode: object, gpu_smoke: bool) -> None:
+    """Prevent a bounded GPU-smoke run from resuming as standard full training."""
+    requested_mode = "gpu_smoke" if gpu_smoke else "standard"
+    if recorded_mode != requested_mode:
+        raise RuntimeError(
+            "Resume experiment mode mismatch. A GPU-smoke run must be resumed "
+            "with --gpu-smoke; a standard run must be resumed without it."
+        )
