@@ -528,3 +528,33 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - CHI-087 / PR #100 and CHI-088 / PR #99 are merged. The acoustic model/vocoder remains NOT IMPLEMENTED; no corpus import, training/checkpoint, loaded runtime or genuine WAV exists.
 - PR #105 now carries ten docs-only files; prior snapshots and append-only history were preserved.
 
+
+
+## 2026-12-27 — CHI-094 architecture-neutral resource estimator
+
+- Added standard-library functions for caller-input-driven training-state memory and uncompressed PCM payload storage estimates.
+- Added a CLI with optional JSON output using exclusive-create semantics; no dataset or host inspection, runtime installation, model selection or training.
+- Added synthetic unit tests and a compute/data feasibility note. No private data, model artifacts or checkpoints were accessed.
+
+
+## 2026-12-27 — CHI-094 CI verification
+
+- PR #107 latest tested source head ab52bd72e3ebede768e56fa40a0ae4840624f22b passed Actions run #232: 292/292 dependency-free tests on Python 3.10 and 3.12.
+- The implementation retains unknown status for unsupplied memory components and uses exact decimal/integer PCM sample-frame arithmetic.
+
+
+## 2026-12-27 — CHI-094 compatibility reconciliation and CI verification
+
+- Preserved the owner-authored planning features while retaining explicit input validation: 16-byte-per-parameter FP32/gradient/Adam default assumption, optional workspace and safety factor, caller-supplied available-memory comparison, PCM storage margin, and exclusive-create JSON report output.
+- Peak/capacity remains `UNKNOWN` until activation memory is provided. A reported memory comparison is not a training-success guarantee. The CLI does not inspect hardware or private data and does not start training.
+- Compatibility test corrections were made after the intermediate failures in runs #235, #236 and #237; these failed runs are retained as failures and are not counted as verification.
+- Current PR #107 head `40a2bc1831d08971beb256137a838dab219146f3` passed [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915): editable install, compile and 298/298 dependency-free tests on Python 3.10 and Python 3.12.
+- The PR remains open for owner review/merge. No neural architecture, runtime dependency, private data, checkpoint, training or synthesis was added.
+
+
+## 2026-12-27 — CHI-094 documentation-only verification handoff
+
+- Latest PR #107 head is `52fc1e7561b2415a8df12656d174f46fb1f1230c`; the latest source/test-bearing commit is `40a2bc1831d08971beb256137a838dab219146f3`.
+- Actions [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915) passed editable installation, compile and 298/298 tests on both Python 3.10 and Python 3.12 at the source/test-bearing commit.
+- The documentation-only follow-up adds the final project tree, master-plan, changelog, audit, testing-history and sync-history records. No Python source or test file changed after the verified source commit.
+- PR #107 remains open for owner review/merge; no direct-main write, merge, pull, force-push, reset or history rewrite was performed.

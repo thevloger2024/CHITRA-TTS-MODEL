@@ -163,3 +163,15 @@ prototype/python/training/requirements-training.txt
 - MARK 38 VAANI and MARK 39 CHITRA remain separate.
 
 docs/TEAM_COORDINATION.md
+
+
+## CHI-094 additions — PR #107 branch-only paths (2026-12-27)
+
+The following paths are present on branch `feat/chi094-architecture-neutral-resource-budget-20261227` and proposed in [PR #107](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/107). They are **not part of the historical `main` tree snapshot above until PR #107 is merged**:
+
+- `prototype/python/chitra_tts/training_budget.py` — architecture-neutral memory and uncompressed PCM storage estimates.
+- `prototype/python/scripts/report_training_budget.py` — numeric-input planning CLI with optional exclusive-create JSON report.
+- `prototype/python/tests/test_training_budget.py` — synthetic regression tests for arithmetic, capacity, input validation and report-file safety.
+- `docs/RESEARCH/COMPUTE_DATA_FEASIBILITY.md` — assumptions, limitations and owner-gated next steps.
+
+The 136-file count and tracked-path block above remain the earlier `main` snapshot at commit `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`; do not read this branch-only section as a statement that PR #107 has already merged.

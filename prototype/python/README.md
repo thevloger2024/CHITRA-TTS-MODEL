@@ -184,3 +184,22 @@ IndicF5 is retired and must not be restored. Maya 2 Native was screened as docum
 ## Local VITS training utilities
 
 The training-only entrypoints are deliberately kept outside the base inference API. `scripts/train_hindi_female_vits.py` now supports guarded continuation of its own Coqui Trainer output folder using a dataset/metadata SHA-256 fingerprint. `scripts/synthesize_rasa_baseline.py` can create a local listening WAV from a completed Rasa run and always identifies that voice as "Rasa baseline (not ASSET-007)". Neither function starts automatically, downloads data/models or changes the ASSET-007 production provider.
+
+
+## Architecture-neutral training budget estimate
+
+Use `scripts/report_training_budget.py` for caller-supplied parameter, gradient, optimizer-state, optional activation/workspace/safety-factor memory arithmetic and raw PCM dataset storage. The standard-library-only utility does not probe host hardware, inspect private datasets, install a runtime, choose a model or start training.
+
+The defaults are a planning assumption: 4 bytes per parameter for FP32 weights, same-width FP32 gradients, and 8 bytes per parameter for two FP32 Adam moments (16 bytes/parameter total). This is not a framework guarantee. You can set `--parameter-bytes`, `--gradient-bytes`, and `--optimizer-state-bytes` explicitly. Add `--workspace-bytes` and `--safety-factor` as further assumptions.
+
+Activation-inclusive peak arithmetic is only produced when activation memory is supplied, either directly with `--activation-memory-bytes` or per sample with `--activation-bytes-per-sample` and `--batch-size`. A capacity verdict is produced only when activations and caller-supplied `--available-memory-gib` are both present. `WITHIN_REPORTED_MEMORY` is not a guarantee that a training run will succeed. Without activation data the peak and capacity remain `UNKNOWN`.
+
+PCM uses exact decimal duration input and rounds a fractional sample-frame count up to a whole frame. The default format is mono, 24 kHz, 16-bit; supply `--sample-rate-hz`, `--channels`, and `--bits-per-sample` to override it. The default storage margin is 1.10 and can be changed with `--storage-margin-factor`. PCM values exclude WAV/container headers, compression and filesystem overhead.
+
+Example:
+
+~~~powershell
+python scripts/report_training_budget.py --parameters 10000000 --batch-size 2 --activation-bytes-per-sample 150000000 --available-memory-gib 8 --audio-duration-seconds 3600 --sample-rate-hz 24000 --channels 1 --bits-per-sample 16 --json-report "D:\\private\\chitra\\budget.json"
+~~~
+
+The CLI prints JSON by default; use `--format text` for a human-readable report. An optional `--json-report` path uses exclusive-create semantics and refuses to overwrite an existing file. No dataset, private audio, transcript, manifest, credential or hardware is read; no training, checkpoint creation, inference or synthesis occurs. See `../../docs/RESEARCH/COMPUTE_DATA_FEASIBILITY.md`.

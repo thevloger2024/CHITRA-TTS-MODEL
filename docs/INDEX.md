@@ -235,3 +235,10 @@
 - COORDINATION/CONTRIBUTOR_ROSTER.md — observed GitHub identities, declared coordinator role and self-registration template.
 - COORDINATION/WORKSTREAM_BOARD.md — exclusive path claims, reserved branches, owner-only blockers and gated next work.
 - GitHub issue [#92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92) — shared communication and progress/handoff thread for all contributors.
+
+
+## CHI-094 compute/data feasibility
+- RESEARCH/COMPUTE_DATA_FEASIBILITY.md — architecture-neutral parameter/activation memory and PCM storage estimates; planning only.
+- prototype/python/chitra_tts/training_budget.py — standard-library estimate functions.
+- prototype/python/scripts/report_training_budget.py — numeric-input CLI; no dataset/hardware access or training.
+- prototype/python/tests/test_training_budget.py — synthetic memory, capacity, PCM and no-overwrite CLI regressions.

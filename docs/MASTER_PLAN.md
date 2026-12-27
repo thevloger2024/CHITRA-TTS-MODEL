@@ -1,3 +1,30 @@
+## Current execution update — 2026-12-27 (CHI-094 continuation)
+
+- **Audited main base:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`; main CI [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) passed editable installation, compile and 271/271 tests on Python 3.10 and Python 3.12.
+- **CHI-094 / PR #107:** latest PR head `52fc1e7561b2415a8df12656d174f46fb1f1230c`; its source/test head `40a2bc1831d08971beb256137a838dab219146f3` passed [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915): editable install, compile and **298/298 dependency-free tests** on both Python 3.10 and Python 3.12. The later PR head commit only updates documentation/audit records.
+- The estimator retains the owner-requested default planning assumption of FP32 parameters (4 bytes), same-width FP32 gradients (4 bytes), and two FP32 Adam moments (8 bytes) — 16 bytes per parameter total. It also supports caller-supplied workspace, safety factor, activation memory and available-memory comparison; no peak/capacity verdict is emitted without activation memory.
+- The PCM estimator uses Decimal/integer duration arithmetic, rounds a partial sample-frame upward, and reports raw uncompressed payload plus a configurable storage margin. The optional JSON report uses exclusive-create semantics and never overwrites an existing file.
+- The estimator is architecture-neutral and uses only caller-supplied assumptions. It does not probe hardware, inspect private data, install a runtime, estimate throughput or start training.
+- **Model status remains NOT TRAINED:** CHI-093 remains a research proposal; no CHITRA-owned neural acoustic model/vocoder, trained checkpoint, loaded synthesis runtime or genuine CHITRA-generated WAV exists.
+- Rasa import/training and ASSET-007 remain separately blocked by owner dataset, data-quality, speaker-rights and compute/runtime gates. No private recording, transcript, token, model weight or checkpoint was accessed by CHI-094.
+- PR #107 remains open for owner review; this commit records test evidence and documentation only. The owner must merge it after review.
+
+# Current execution state — 2026-12-27 (after PRs #103–#106)
+
+**Audited main base:** ad5ff6b122191e6868c2a9621b94030c126de2aa. **Latest main CI:** [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) — successful; Python 3.10 and 3.12 both completed editable install, compile and dependency-free tests.
+
+- PRs #103 (CHI-090 strict summary counts), #104 (CHI-091 importer privacy), #105 (CHI-092 documentation reconciliation) and #106 (CHI-093 architecture research) are merged.
+- CHI-093 is a research proposal recommending evaluation of a small custom VITS-inspired joint acoustic model with a CHITRA-owned waveform generator; it has **not** approved a final architecture or model graph. The FastSpeech-2-style alternative remains documented.
+- No CHITRA-owned neural acoustic model or vocoder implementation, trained checkpoint, loaded synthesis runtime or genuine CHITRA-generated WAV exists. Existing Coqui-based scripts/adapters are separate baseline/runtime infrastructure, not the finished in-house model.
+- Rasa data import and training remain unperformed. ASSET-007 remains blocked by insufficient one-session pilot duration, inventory/transcript/alignment and rights gates. No private dataset, token, recording or model artifact was accessed by this task.
+- CHI-094 adds an architecture-neutral resource estimator driven only by caller-supplied numeric assumptions. It does not select an architecture, inspect data or hardware, install dependencies or run training.
+- The passing run #228 verifies the main base only. CHI-094 source changes require their own PR CI before being marked tested.
+
+
+## CHI-094 — architecture-neutral resource planning utility
+
+This task adds a dependency-free estimate layer to make the next compute/data feasibility review reproducible without selecting a neural graph. It reports arithmetic from user-entered parameter, optimizer, activation and audio-format assumptions. Activation-inclusive peak and capacity verdicts are omitted unless the caller supplies activation and available-memory values. No architecture, runtime or dataset is chosen; no training is started. The next architecture-specific source milestone remains gated on explicit owner approval of CHI-093.
+
 # Authoritative status — 2026-12-26
 
 # Current authoritative snapshot — 2026-12-27 (supersedes older current-main snippets below)

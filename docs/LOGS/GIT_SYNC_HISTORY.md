@@ -662,3 +662,39 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Ten-file diff remains documentation-only and disjoint from C2's PR #103 and PR #104 source/test paths.
 - Draft PR #105 must remain unmerged until CHI-090 integration and full main CI pass. No pull, force-push, reset, direct-main write or branch rewrite was used.
 
+
+
+## 2026-12-27 — CHI-094 isolated branch
+
+- Repository: thevloger2024/CHITRA-TTS-MODEL.
+- Audited base: main at ad5ff6b122191e6868c2a9621b94030c126de2aa; latest main CI run #228 was green on Python 3.10 and 3.12.
+- Claimed scope in coordination issue #92 before editing; isolated branch feat/chi094-architecture-neutral-resource-budget-20261227 created from the audited base.
+- Changes are prepared as a single Git tree/commit and will be proposed through one PR. No git pull, force-push, reset, direct-main write or branch rewrite.
+- Tests are pending PR CI; source and documentation diffs are confined to the CHI-094 allowlist.
+
+
+## 2026-12-27 — CHI-094 PR #107 validation handoff
+
+- Branch: feat/chi094-architecture-neutral-resource-budget-20261227; latest tested source head: ab52bd72e3ebede768e56fa40a0ae4840624f22b; PR #107 remains open for owner review.
+- Run #232 passed editable installation, compile and 292/292 tests on Python 3.10 and 3.12.
+- The single PR contains 18 paths. No direct-main write, merge, pull, force-push, reset or branch rewrite was performed.
+- C2 acknowledged the shared CHI-094 scope and contributed the exact-input/unknown-component refinement on the same branch; this is the final source head tested above.
+
+
+## 2026-12-27 — CHI-094 compatibility commits and final CI handoff
+
+- Repository: `thevloger2024/CHITRA-TTS-MODEL`; active branch: `feat/chi094-architecture-neutral-resource-budget-20261227`; PR #107 remains open for owner review.
+- After re-inspecting the owner's latest branch head, C3 restored the owner-requested capacity/safety-factor/workspace/PCM-margin and no-overwrite report functionality, added compatible regression tests and reconciled the CHI-094 documentation.
+- C3 commits include `c34df4372fb270eb699dcfa07f176316d6274bf6`, `b883591eb8738bc8ee0d98a583bc6eaa09a83002`, `44ca9e7b9275ec1fe5962538c80ca2f26dbf075e`, `8c0a768e9876587e0d3e6306060067343df48b54` and `40a2bc1831d08971beb256137a838dab219146f3`.
+- All branch ref updates used normal expected-head fast-forward semantics. No git pull, force-push, reset, direct-main write or history rewrite was used.
+- The current final PR head passed Actions run #240 with 298/298 tests on Python 3.10 and 298/298 on Python 3.12. The prior intermediate failed runs #235–#237 were retained as failed test evidence, not rewritten as successes.
+- The 16-path C3 allowlist was respected; owner-authored `docs/PROJECT_STATUS_2026-12-26.md` and `docs/REQUIREMENTS.md` were not edited.
+- No private data, token, voice recording, model weights, checkpoint, runtime install, training, inference or speech generation was performed.
+
+
+## 2026-12-27 — CHI-094 final documentation handoff commit
+
+- Starting head: `52fc1e7561b2415a8df12656d174f46fb1f1230c`; final documentation head: `52fc1e7561b2415a8df12656d174f46fb1f1230c`.
+- Updated README, roadmap, workstream board, ownership registry, master plan and append-only change/sync records to distinguish the code/test verification commit `40a2bc1831d08971beb256137a838dab219146f3` from the later documentation-only PR head.
+- Run #240 passed 298/298 tests on both Python 3.10 and Python 3.12 at the unchanged source/test-bearing commit. This later commit changes documentation only.
+- Branch advancement used an expected-head normal update. No pull, force-push, reset, direct-main write or branch rewrite was performed.

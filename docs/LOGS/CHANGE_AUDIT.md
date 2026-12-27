@@ -963,3 +963,45 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Reiterates that the acoustic model/vocoder are not implemented and no gated corpus, training, checkpoint, runtime or genuine WAV exists.
 - PR #105 changed scope is now ten documentation files only; it does not intersect C2 source/test workstreams.
 
+
+
+## 2026-12-27 — CHI-094 change audit
+
+### Added
+- training_budget.py, a standard-library-only estimator for parameter, gradient, optimizer, optional activations, workspace and uncompressed PCM storage.
+- report_training_budget.py and synthetic unit tests.
+- Compute feasibility documentation and project navigation/status records.
+
+### Boundaries
+- Caller supplies numeric assumptions; the tool does not inspect private recordings, transcripts, manifests, local hardware or secrets.
+- It does not select or implement the CHI-093 architecture, add third-party source/weights/dependencies, run training or generate audio.
+- Existing CHITRA functionality and all other MARK repositories are untouched.
+
+
+## 2026-12-27 — CHI-094 verification audit
+
+- The final estimator accounts only for explicitly supplied memory components; omitted gradient and activation values remain unknown rather than being guessed.
+- PCM duration is parsed as Decimal/integer/string and converted to exact whole sample-frame counts before byte multiplication.
+- PR #107 tested source head ab52bd72e3ebede768e56fa40a0ae4840624f22b passed run #232 with 292/292 tests on Python 3.10 and 3.12.
+- No architecture, private data, third-party model, runtime dependency, checkpoint, training or synthesis was added.
+
+
+## 2026-12-27 — CHI-094 compatibility and verification audit
+
+### Preserved and clarified
+- Restored the owner-authored FP32 parameter/gradient + two FP32 Adam moments planning default (16 bytes/parameter), explicit workspace and safety-factor assumptions, caller-supplied available-memory comparison, PCM storage margin and exclusive-create JSON report behaviour.
+- Kept activation memory explicit: without activation input, the estimate does not claim peak VRAM or a capacity fit. Capacity results are arithmetic comparisons only.
+- Added/updated synthetic regression coverage for owner compatibility and failure cases. Intermediate Actions runs #235–#237 failed during test/contract reconciliation and are recorded as failures, not green verification.
+
+### Final branch verification
+- PR #107 current head: `40a2bc1831d08971beb256137a838dab219146f3`.
+- Actions [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915): Python 3.10 — editable install PASS, compile PASS, 298/298 tests PASS; Python 3.12 — editable install PASS, compile PASS, 298/298 tests PASS.
+- No third-party model code/weights, runtime dependencies, private audio/transcripts, access token, dataset import, checkpoint, training, inference or generated speech was introduced.
+
+
+## 2026-12-27 — CHI-094 documentation-only verification handoff
+
+- Latest PR #107 head is `52fc1e7561b2415a8df12656d174f46fb1f1230c`; the latest source/test-bearing commit is `40a2bc1831d08971beb256137a838dab219146f3`.
+- Actions [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915) passed editable installation, compile and 298/298 tests on both Python 3.10 and Python 3.12 at the source/test-bearing commit.
+- The documentation-only follow-up adds the final project tree, master-plan, changelog, audit, testing-history and sync-history records. No Python source or test file changed after the verified source commit.
+- PR #107 remains open for owner review/merge; no direct-main write, merge, pull, force-push, reset or history rewrite was performed.
