@@ -39,7 +39,7 @@ class TrainingMemoryEstimateTests(unittest.TestCase):
         )
         self.assertIsNone(result.activation_memory_bytes)
         self.assertEqual(result.known_component_subtotal_bytes, 40)
-        self.assertEqual(result.unknown_components, ("gradient_memory", "activation_memory"))
+        self.assertEqual(result.unknown_components, ("activation_memory",))
 
     def test_activation_bytes_per_sample_multiplies_explicit_batch(self):
         result = estimate_training_memory(
