@@ -600,3 +600,11 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - GitHub Actions PR #99 run [#195](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004112150): Python 3.10 — editable install PASS, compile PASS, 264/264 tests PASS; Python 3.12 — editable install PASS, compile PASS, 264/264 tests PASS.
 - Tests use synthetic JSON and placeholder WAV fixtures only. They verify strict input validation, not actual ASSET-007 archive readiness, real Coqui, model training, inference or audio quality.
 - PR #99 remains open pending owner review/approval.
+
+
+## 2026-12-27 — CHI-093 architecture research review correction
+
+- Scope: documentation-only update to the Candidate B architecture diagram in draft PR #106. Monotonic alignment search is now explicitly shown as consuming text-conditioned prior statistics and posterior latent z produced by a training-only posterior encoder over paired audio; duration targets are derived from the alignment path.
+- No Python/package/unit/model tests were run or claimed because no runtime source changed. No upstream code/weights, dependency, dataset, checkpoint, training, inference or WAV was used.
+- The diagram and research text remain a proposal only. Owner architecture approval and separate data/rights/compute gates are still required.
+- The canonical project/plan/registry/tree/history records are updated in CHI-092 / draft PR #105. This entry does not treat PR #103's unrelated 269/269 run #221 as a test of CHI-093.

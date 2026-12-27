@@ -1,8 +1,8 @@
 # CHITRA Repository Tree — Current Main
 
-Snapshot: 2026-12-26  
-Main commit at tree capture: `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`  
-Tracked file blobs: 136. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
+Snapshot: 2026-12-27  
+Main commit at tree capture: `ad5ff6b122191e6868c2a9621b94030c126de2aa`  
+Tracked file blobs: 143. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
 
 ## Tracked paths
 
@@ -26,6 +26,9 @@ docs/ARCHITECTURE.md
 docs/CHAT_HISTORY/2026-12-26-TTS-CHAT-ARCHIVE.md
 docs/CHAT_HISTORY/INDEX.md
 docs/CHI-083-IMPLEMENTATION.md
+docs/COORDINATION/CONTRIBUTOR_ROSTER.md
+docs/COORDINATION/README.md
+docs/COORDINATION/WORKSTREAM_BOARD.md
 docs/DECISIONS/DEC-021-ETHIODEPLOY-STATUS-ONLY.md
 docs/DECISIONS/DECISION_INDEX.md
 docs/DECISIONS/DECISION_LOG.md
@@ -46,6 +49,7 @@ docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md
 docs/REGISTRIES/MODEL_REGISTRY.md
 docs/REQUIREMENTS.md
 docs/RESEARCH/ASSET007_TTS_EXECUTION_R5_DISPOSITION.md
+docs/RESEARCH/CHITRA_OWNED_MODEL_ARCHITECTURE_OPTIONS_2026-12-27.md
 docs/RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md
 docs/RESEARCH/JARVIS_SUPPORTING_SOURCE/PROVIDER_CONTRACT.md
 docs/RESEARCH/JARVIS_TTS_RESEARCH_2026/01_RESEARCH_SUMMARY.md
@@ -59,6 +63,7 @@ docs/RESEARCH/JARVIS_TTS_RESEARCH_2026/README.md
 docs/RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md
 docs/RESEARCH/UPSTREAM_SOURCE_INDEX.md
 docs/ROADMAP.md
+docs/TEAM_COORDINATION.md
 docs/TESTING_LISTENING_REVIEW_TEMPLATE.md
 docs/TESTING_RUNBOOK.md
 docs/TRAINING_INFRASTRUCTURE.md
@@ -90,6 +95,7 @@ prototype/python/chitra_tts/local_io.py
 prototype/python/chitra_tts/private_dataset.py
 prototype/python/chitra_tts/prosody.py
 prototype/python/chitra_tts/rasa_dataset.py
+prototype/python/chitra_tts/rasa_import_safety.py
 prototype/python/chitra_tts/tokenizer_validation.py
 prototype/python/chitra_tts/training_compat.py
 prototype/python/chitra_tts/training_preflight.py
@@ -131,6 +137,7 @@ prototype/python/tests/test_local_vits_model_pack.py
 prototype/python/tests/test_private_dataset.py
 prototype/python/tests/test_prosody.py
 prototype/python/tests/test_rasa_dataset_validation.py
+prototype/python/tests/test_rasa_import_safety.py
 prototype/python/tests/test_reference_audio.py
 prototype/python/tests/test_synthesize_hindi_cli.py
 prototype/python/tests/test_synthesize_rasa_baseline.py
@@ -152,6 +159,7 @@ prototype/python/training/requirements-training.txt
 - `docs/COORDINATION/CONTRIBUTOR_ROSTER.md` — contributor IDs, observed account evidence and registration template.
 - `docs/COORDINATION/WORKSTREAM_BOARD.md` — task status, branch reservations and exclusive path claims.
 - GitHub issue #92 is the live contributor communication/handoff thread.
+- **Pending research proposal:** `docs/RESEARCH/CHITRA_OWNED_MODEL_ARCHITECTURE_OPTIONS_2026-12-27.md` is on C3's isolated branch in draft PR #106 and is not yet part of the `main` tracked-path snapshot above.
 
 ## Current boundaries
 

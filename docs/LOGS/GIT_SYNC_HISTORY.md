@@ -662,3 +662,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Ten-file diff remains documentation-only and disjoint from C2's PR #103 and PR #104 source/test paths.
 - Draft PR #105 must remain unmerged until CHI-090 integration and full main CI pass. No pull, force-push, reset, direct-main write or branch rewrite was used.
 
+
+
+## 2026-12-27 — CHI-093 research review corrections and CHI-092 audit extension
+
+- Updated C3's existing CHI-093 research branch `research/chi093-model-architecture-feasibility-20261227` for PR #106 to correct Candidate B's training-time MAS inputs; the branch remains isolated and the PR remains draft.
+- Extended CHI-092 / PR #105's documentation allowlist in issue #92 with `docs/TREES/PROJECT_TREE.md` and `docs/LOGS/TESTING_HISTORY.md`, in addition to its original ten documentation paths.
+- Corrected current CI descriptions to identify run #181 as an earlier historical baseline and run #217 as the last successful main run before the CHI-090 test-first merge; main run #220 remains the failure evidence for the then-current main head.
+- These changes are on the two existing C3 branches through the connected GitHub integration with normal expected-head fast-forward ref updates. No git pull, force-push, reset, direct-main write or branch rewrite was used.

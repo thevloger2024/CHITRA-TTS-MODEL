@@ -963,3 +963,11 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Reiterates that the acoustic model/vocoder are not implemented and no gated corpus, training, checkpoint, runtime or genuine WAV exists.
 - PR #105 changed scope is now ten documentation files only; it does not intersect C2 source/test workstreams.
 
+
+
+## 2026-12-27 — CHI-093 CHITRA-owned Hindi architecture research (proposal only)
+
+- Added a research comparison of a custom FastSpeech-2-style acoustic model + CHITRA vocoder and a custom VITS-inspired latent/acoustic model + CHITRA waveform generator.
+- Corrected Candidate B's monotonic-alignment graph to route both text-conditioned prior statistics and training-only posterior latent z into MAS; inference uses the duration predictor and does not require a posterior encoder.
+- The proposal is not an approved architecture or implementation plan. No code, dependency, upstream source/weights, private data, training, checkpoint, inference or generated audio was added.
+- Review/traceability updates are carried in CHI-092 / PR #105 and research content in CHI-093 / PR #106.
