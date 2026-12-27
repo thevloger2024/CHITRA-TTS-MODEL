@@ -75,7 +75,7 @@ def estimate_training_memory(
     available = (
         None
         if available_memory_bytes is None
-        else _positive_int("available_memory_bytes", available_memory_bytes)
+        else _non_negative_int("available_memory_bytes", available_memory_bytes)
     )
 
     parameter_memory = count * parameter_bytes
