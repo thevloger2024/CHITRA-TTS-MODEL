@@ -1160,3 +1160,19 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 ### Explicitly not changed
 - No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.
 - No other MARK repository was accessed or modified.
+
+
+## 2026-12-27 — CHI-128: DEC-022 ASSET-007 model-pack CLI & Rasa baseline 12-case evaluator
+
+### Before
+- No CLI existed to package a trained `DEC-022` `ASSET-007` checkpoint into a SHA-256 model pack (`model-metadata.json`, `voice-permission.json`, `model-manifest.json`), and no standalone 12-case baseline evaluator CLI existed for `ChitraFullModel` Rasa checkpoints.
+
+### Changed
+- `prototype/python/scripts/create_custom_vits_model_pack.py`: Added fail-closed model-pack builder CLI.
+- `prototype/python/scripts/evaluate_chitra_custom_baseline.py`: Added isolated 12-case Rasa baseline evaluator CLI.
+- `prototype/python/tests/test_custom_pack_and_baseline_eval.py`: Added dependency-free fail-closed tests and PyTorch end-to-end CLI tests.
+- Updated `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/TESTING_HISTORY.md`, and `docs/LOGS/GIT_SYNC_HISTORY.md`.
+
+### Explicitly not changed
+- No `CHI-126`, `CHI-127`, or `PR #140` files were modified.
+- No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.
