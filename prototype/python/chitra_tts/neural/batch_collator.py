@@ -14,6 +14,7 @@ from __future__ import annotations
 import array
 import json
 import sys
+import unicodedata
 import wave
 from dataclasses import dataclass
 from pathlib import Path
@@ -34,11 +35,20 @@ DEFAULT_EOS_TOKEN = "<EOS>"
 def build_default_hindi_vocabulary(*, add_bos: bool = False, add_eos: bool = False) -> HindiCharacterVocabulary:
     """Build a caller-owned vocabulary over CHITRA's configured Hindi inventory.
 
-    This convenience helper defines an explicit deterministic order for the
-    custom model trainer without freezing a repository-wide canonical ID table.
-    Always persist the saved vocabulary inside the training run config/JSON.
+    Filters to unique single-codepoint NFC symbols so every entry satisfies
+    ``HindiCharacterVocabulary`` validation (precomposed nukta letters that
+    decompose under NFC are represented by their base consonant + nukta sign,
+    both of which are included in ``HINDI_TRAINING_CHARACTERS``). Always persist
+    the exact saved vocabulary JSON alongside the training run.
     """
-    ordered = (DEFAULT_PAD_TOKEN, DEFAULT_BOS_TOKEN, DEFAULT_EOS_TOKEN, *HINDI_TRAINING_CHARACTERS)
+    nfc_symbols: list[str] = []
+    seen: set[str] = set()
+    for ch in HINDI_TRAINING_CHARACTERS:
+        norm = unicodedata.normalize("NFC", ch)
+        if len(norm) == 1 and norm not in seen:
+            seen.add(norm)
+            nfc_symbols.append(norm)
+    ordered = (DEFAULT_PAD_TOKEN, DEFAULT_BOS_TOKEN, DEFAULT_EOS_TOKEN, *nfc_symbols)
     return HindiCharacterVocabulary(
         ordered_symbols=ordered,
         pad_token=DEFAULT_PAD_TOKEN,

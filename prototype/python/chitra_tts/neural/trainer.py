@@ -172,23 +172,31 @@ class ChitraTrainer:
         amp_enabled = self.config.use_amp and self.device.type == "cuda"
         amp_dtype = torch.bfloat16 if (amp_enabled and torch.cuda.is_bf16_supported()) else torch.float16
 
+        from .adversarial_losses import discriminator_hinge_loss
+
         with torch.amp.autocast(device_type=self.device.type, dtype=amp_dtype, enabled=amp_enabled):
-            disc_loss, losses = self.model.compute_discriminator_and_generator_losses(
+            state = self.model._forward_shared_training(
                 token_ids,
                 text_lengths,
                 waveforms,
                 sample_lengths,
                 generator=sample_generator,
             )
+            # Step 1: update discriminator using detached fake waveforms.
+            real_disc_d = self.model.discriminator(state["real_aligned"], state["shared_lengths"])
+            fake_disc_d = self.model.discriminator(state["fake_aligned"].detach(), state["shared_lengths"])
+            disc_loss = discriminator_hinge_loss(real_disc_d, fake_disc_d)
 
-        # Update discriminator first (fake waveform detached inside model).
         self.opt_discriminator.zero_grad(set_to_none=True)
         disc_loss.backward()
         if self.config.grad_clip_norm > 0:
             clip_grad_norm_(self.disc_params, self.config.grad_clip_norm)
         self.opt_discriminator.step()
 
-        # Update generator.
+        # Step 2: compute generator losses AFTER discriminator weights stepped.
+        with torch.amp.autocast(device_type=self.device.type, dtype=amp_dtype, enabled=amp_enabled):
+            losses = self.model._compute_generator_losses_from_state(state, disc_loss.detach())
+
         self.opt_generator.zero_grad(set_to_none=True)
         losses.generator_total.backward()
         if self.config.grad_clip_norm > 0:

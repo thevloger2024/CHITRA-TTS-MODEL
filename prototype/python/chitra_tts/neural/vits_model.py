@@ -363,7 +363,7 @@ class ChitraFullModel(nn.Module):
         )
         return log_prob.sum(dim=-1)
 
-    def compute_discriminator_and_generator_losses(
+    def _forward_shared_training(
         self,
         token_ids: Tensor,
         text_lengths: Tensor,
@@ -371,12 +371,7 @@ class ChitraFullModel(nn.Module):
         sample_lengths: Tensor,
         *,
         generator: torch.Generator | None = None,
-    ) -> tuple[Tensor, ChitraLossBreakdown]:
-        """Forward pass returning discriminator loss and full generator loss breakdown.
-
-        Note: Caller runs discriminator backward/step with ``disc_loss`` first or
-        updates discriminator on detached fake waveforms inside ``ChitraTrainer``.
-        """
+    ) -> dict[str, Any]:
         acoustic_out = self.acoustic_pipeline(waveforms, sample_lengths)
         text_out = self.text_encoder(token_ids, text_lengths)
         post_out = self.posterior_encoder(
@@ -402,19 +397,60 @@ class ChitraFullModel(nn.Module):
             fake_out.samples,
             fake_out.lengths,
         )
+        return {
+            "acoustic_out": acoustic_out,
+            "text_out": text_out,
+            "post_out": post_out,
+            "flow_u": flow_u,
+            "log_det": log_det,
+            "target_durations": target_durations,
+            "aligned_prior_mean": aligned_prior_mean,
+            "aligned_prior_log_scale": aligned_prior_log_scale,
+            "real_aligned": real_aligned,
+            "fake_aligned": fake_aligned,
+            "shared_lengths": shared_lengths,
+            "text_lengths": text_lengths,
+        }
 
-        # Discriminator objective (fake detached)
-        real_disc_d = self.discriminator(real_aligned, shared_lengths)
-        fake_disc_d = self.discriminator(fake_aligned.detach(), shared_lengths)
+    def compute_discriminator_and_generator_losses(
+        self,
+        token_ids: Tensor,
+        text_lengths: Tensor,
+        waveforms: Tensor,
+        sample_lengths: Tensor,
+        *,
+        generator: torch.Generator | None = None,
+    ) -> tuple[Tensor, ChitraLossBreakdown]:
+        """Compute both discriminator and generator losses (read-only / eval)."""
+        state = self._forward_shared_training(
+            token_ids, text_lengths, waveforms, sample_lengths, generator=generator
+        )
+        real_disc_d = self.discriminator(state["real_aligned"], state["shared_lengths"])
+        fake_disc_d = self.discriminator(state["fake_aligned"].detach(), state["shared_lengths"])
         disc_loss = discriminator_hinge_loss(real_disc_d, fake_disc_d)
+        losses = self._compute_generator_losses_from_state(state, disc_loss.detach())
+        return disc_loss, losses
 
-        # Generator objectives
+    def _compute_generator_losses_from_state(
+        self,
+        state: dict[str, Any],
+        detached_disc_loss: Tensor,
+    ) -> ChitraLossBreakdown:
+        acoustic_out = state["acoustic_out"]
+        text_out = state["text_out"]
+        post_out = state["post_out"]
+        real_aligned = state["real_aligned"]
+        fake_aligned = state["fake_aligned"]
+        shared_lengths = state["shared_lengths"]
+        target_durations = state["target_durations"]
+        text_lengths = state["text_lengths"]
+
         kl_loss = _flow_kl_loss(
-            flow_u,
+            state["flow_u"],
             post_out.posterior_log_scale,
-            aligned_prior_mean,
-            aligned_prior_log_scale,
-            log_det,
+            state["aligned_prior_mean"],
+            state["aligned_prior_log_scale"],
+            state["log_det"],
             acoustic_out.valid_mask,
         )
         det_out = self.duration_predictor(text_out.hidden_states, text_lengths)
@@ -422,7 +458,7 @@ class ChitraFullModel(nn.Module):
         stoch_out = self.stochastic_duration(text_out.hidden_states, text_lengths)
         stoch_loss = stochastic_duration_nll(stoch_out, target_durations, text_lengths)
 
-        # Mel-spectrogram reconstruction loss (uses shared frontend)
+        # Mel-spectrogram reconstruction loss (shared frontend)
         real_mel_out = self.acoustic_pipeline(real_aligned.squeeze(1), shared_lengths)
         fake_mel_out = self.acoustic_pipeline(fake_aligned.squeeze(1), shared_lengths)
         shared_mel_frames = torch.minimum(real_mel_out.lengths, fake_mel_out.lengths)
@@ -455,9 +491,9 @@ class ChitraFullModel(nn.Module):
             + cfg.fm_loss_weight * fm_loss
             + cfg.wav_l1_weight * wav_l1
         )
-        return disc_loss, ChitraLossBreakdown(
+        return ChitraLossBreakdown(
             generator_total=gen_total,
-            discriminator_loss=disc_loss.detach(),
+            discriminator_loss=detached_disc_loss,
             kl_loss=kl_loss.detach(),
             mel_l1_loss=mel_l1.detach(),
             det_duration_loss=det_dur_loss.detach(),
