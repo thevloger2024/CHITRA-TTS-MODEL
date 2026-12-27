@@ -613,3 +613,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Dedicated runtime install run #1 [52059724622](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724622) passed on Python 3.10 and 3.11: pinned `TTS==0.22.0` installed, CPU-only PyTorch/TorchAudio versions matched, `pip check` reported no broken requirements, `Synthesizer` imported and the CHITRA adapter constructor parameters were present; all eight focused tests passed in each environment.
 - Base contract run #264 [52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619) passed 320 tests on Python 3.10 and Python 3.12, with six optional skips per environment.
 - This is package/API compatibility evidence only. No CUDA GPU, Kaggle/Colab session, model checkpoint, actual training or synthesized audio was tested.
+
+## 2026-12-27 — CHI-108 post-merge CI workflow matrix correction
+
+- CHI-107 PR #122 was merged by the repository owner at 2026-12-27T05:19:19Z as merge commit `410cc27cf700ee58a9670e1062263f5a4f6821b4`.
+- Dedicated workflow run #1 [52061842397](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52061842397) did not reach package installation, compilation or unit tests. Both Python jobs failed at `actions/setup-python` because the workflow's matrix expression included a literal leading backslash.
+- Corrected the workflow expression to the native `${{ matrix.python-version }}` form. This is a CI wiring fix only; it does not change CHI-107 library or test source.
+- The earlier base Python workflow run #271 [52061842409](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52061842409) completed successfully on Python 3.10 and 3.12, including install, compile and full dependency-free tests.
+- The corrected dedicated workflow rerun is pending; do not claim it passed until both matrix jobs run and succeed.
