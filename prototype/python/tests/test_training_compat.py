@@ -9,6 +9,7 @@ from chitra_tts.training_compat import (
     limit_gpu_smoke_samples,
     require_cpu_smoke_settings,
     require_gpu_smoke_settings,
+    require_resume_experiment_mode,
     require_tts_022_python,
 )
 
@@ -175,6 +176,22 @@ class GpuTrainingSmokePolicyTests(unittest.TestCase):
         selected_train, selected_validation = limit_gpu_smoke_samples([], [])
         self.assertEqual(selected_train, [])
         self.assertEqual(selected_validation, [])
+
+
+class TrainingResumeModeTests(unittest.TestCase):
+    def test_standard_run_resumes_without_gpu_smoke_flag(self):
+        require_resume_experiment_mode("standard", gpu_smoke=False)
+
+    def test_gpu_smoke_run_resumes_with_gpu_smoke_flag(self):
+        require_resume_experiment_mode("gpu_smoke", gpu_smoke=True)
+
+    def test_gpu_smoke_run_cannot_resume_as_standard_training(self):
+        with self.assertRaisesRegex(RuntimeError, "must be resumed with --gpu-smoke"):
+            require_resume_experiment_mode("gpu_smoke", gpu_smoke=False)
+
+    def test_standard_run_cannot_resume_as_gpu_smoke(self):
+        with self.assertRaisesRegex(RuntimeError, "standard run must be resumed"):
+            require_resume_experiment_mode("standard", gpu_smoke=True)
 
 
 if __name__ == "__main__":
