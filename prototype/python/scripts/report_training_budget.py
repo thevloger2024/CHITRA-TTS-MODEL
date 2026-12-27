@@ -14,8 +14,8 @@ from chitra_tts.training_budget import GIB, estimate_pcm_dataset_storage, estima
 def _gib_to_bytes(value: float | None) -> int | None:
     if value is None:
         return None
-    if isinstance(value, bool) or not math.isfinite(value) or value <= 0:
-        raise ValueError("available-memory-gib must be a finite positive number")
+    if isinstance(value, bool) or not math.isfinite(value) or value < 0:
+        raise ValueError("available-memory-gib must be a finite non-negative number")
     return math.floor(value * GIB)
 
 
