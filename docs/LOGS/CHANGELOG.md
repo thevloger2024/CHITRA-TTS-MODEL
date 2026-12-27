@@ -678,3 +678,6 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Added `prototype/python/chitra_tts/backends/chitra_custom.py` (`ChitraCustomVitsBackend`), a fail-closed, local-only `VoiceBackend` adapter for `DEC-022` custom VITS packs (`ASSET-007`, SHA-256 manifest, permission declaration, and lazy PyTorch/neural import).
 - Exported `ChitraCustomVitsBackend` from `prototype/python/chitra_tts/backends/__init__.py`.
 - Added `prototype/python/tests/test_chitra_custom_backend.py` covering dependency-free pack/permission/manifest gates and end-to-end PyTorch `VoiceKit` synthesis + 12-case `run_hindi_evaluation` over `hindi_baseline_corpus.json`.
+
+## 2026-12-27 — CHI-128: Sync handoff ledger and pending gates with main
+- Updated `docs/LOGS/HANDOFF_LEDGER.md` and `docs/PENDING_GATES.md` to reflect `main` (`0ee843b`), merged PRs `#140`–`#143`, `step-0003000` Colab resume state, and `0` open blocking PRs.

@@ -8,19 +8,20 @@ This ledger is the single source of truth for **what was executed, what output w
 
 ## 1. Current Repository & Training Snapshot (as of 2026-12-27)
 
-- **Main Branch Head:** `86753d04879a8340e8b38d2274bc4a7c99f2c8d3` (`CHI-124` merged)
-- **Open PRs:** `0` (prior PRs `#129`–`#139` merged into `main`)
+- **Main Branch Head:** `0ee843b` (`PR #140`–`#143` merged, including `CHI-125` `DEC-024`, `CHI-126` full-model tests + overlong token skip, `CHI-127` `ChitraCustomVitsBackend`)
+- **Open PRs:** `0` (prior PRs `#129`–`#143` merged into `main`)
 - **Active Training Target:** `CHI-093` Candidate B (`ChitraVitsModel`), `ai4bharat/Rasa` Hindi Female Neutral baseline (`10,694` train / `559` validation utterances, `22,050 Hz` mono PCM-16 WAV, `80` mel channels, `5,466,850` frames in `acoustic_stats.json`)
 - **Latest Observed Colab T4 Training State (`run_01`):**
   - `step-0000500` saved to Google Drive (`/content/drive/MyDrive/chitra_training/run_01/checkpoints/step-0000500.pt`, `51M`, `sha256: 5320eb56d14a`, `gen_total: 8.269138`, `mel_l1_loss: 0.355183`, `kl_loss: 0.261821`).
   - Training continued in `metrics.jsonl` up to `step 600` (`gen_total: 8.462396`, `mel_l1_loss: 0.353449`, `kl_loss: 0.247857`) / `step 675` (per `CHI-123` notes) before Colab GPU quota ended.
 - **Latest Observed Kaggle GPU Run (`run_01`):**
-  - Resumed from `step-0001250` (`--batch-size 4 --epochs 100 --checkpoint-every-steps 250 --log-every-steps 10`), saved `step-0001750` (`sha256: c49a79b6d482`), and progressed up to **`step-0002750`** before handoff back to Colab.
+  - Resumed from `step-0001250` (`--batch-size 4 --epochs 100 --checkpoint-every-steps 250 --log-every-steps 10`), saved `step-0001750` (`sha256: c49a79b6d482`), and progressed up to **`step-0003000`** before handoff back to Colab.
 - **Latest Observed Colab Handoff (`run_01`):**
-  - Extracted Kaggle `step-0002750.pt` + `.meta.json` into Google Drive (`/content/drive/MyDrive/chitra_training/run_01/checkpoints/`; checkpoints present: `step-0000500`, `step-0000750`, `step-0002750`).
-  - Completed fresh Rasa Hindi Female Neutral import on Colab (`complete_import: true`, `train: 10694`, `validation: 559`, `test: 1250`), with `acoustic_stats.json` already present on Drive. Ready to resume from `step-0002750` on Colab.
-- **Important Resume Fix Merged in `main` (`CHI-124`):**
-  - `ChitraTrainer` now saves and restores `batch_cursor`, `batch_size`, and CPU/CUDA/sample RNG states so resuming continues from the exact batch without restarting epoch 0 from batch 0. Always pull/clone `main` (never `git pull` on an existing dirty/diverged branch; use fresh `git clone` in Colab/Kaggle) and keep `--batch-size 4`.
+  - Extracted Kaggle checkpoint into Google Drive (`/content/drive/MyDrive/chitra_training/run_01/checkpoints/`; reached `step-0003000.pt`).
+  - Completed fresh Rasa Hindi Female Neutral import on Colab (`complete_import: true`, `train: 10694`, `validation: 559`, `test: 1250`), with `acoustic_stats.json` already present on Drive.
+  - Resuming at `step-0003000` hit `ValueError: token sequence exceeds max_sequence_length.` on a >512-token Rasa utterance; fixed in `CHI-126` (`PR #143`, merged) by safely skipping overlong utterances in `collate_hindi_batch` / `ChitraTrainer` while preserving `batch_cursor` alignment.
+- **Important Resume Fix Merged in `main` (`CHI-124` + `CHI-126`):**
+  - `ChitraTrainer` saves/restores `batch_cursor`, `batch_size`, and CPU/CUDA/sample RNG states and skips unalignable or >512-token utterances. Always clone `main` fresh in Colab/Kaggle and keep `--batch-size 4`.
 
 ---
 

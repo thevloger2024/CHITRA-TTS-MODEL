@@ -1200,3 +1200,8 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 ### Explicitly not changed
 - No `CHI-126` or `PR #140` files were modified.
 - No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.
+
+## 2026-12-27 — CHI-128: Sync handoff ledger and pending gates with main
+- **Scope:** Updated `docs/LOGS/HANDOFF_LEDGER.md`, `docs/PENDING_GATES.md`, `docs/LOGS/CHANGELOG.md`, and `docs/LOGS/CHANGE_AUDIT.md`.
+- **Rationale:** Align handoff and pending-gate docs with `main` (`0ee843b`, PRs `#140`–`#143` merged) and the `step-0003000` Colab resume state.
+- **Explicitly not changed:** No Python source, tests, workflows, `docs/COORDINATION/**`, private audio/transcripts, `.pt` checkpoints, or credentials.
