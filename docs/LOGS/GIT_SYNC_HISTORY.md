@@ -698,3 +698,13 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Updated README, roadmap, workstream board, ownership registry, master plan and append-only change/sync records to distinguish the code/test verification commit `40a2bc1831d08971beb256137a838dab219146f3` from the later documentation-only PR head.
 - Run #240 passed 298/298 tests on both Python 3.10 and Python 3.12 at the unchanged source/test-bearing commit. This later commit changes documentation only.
 - Branch advancement used an expected-head normal update. No pull, force-push, reset, direct-main write or branch rewrite was performed.
+
+
+## 2026-12-27 — CHI-103 provider-decision branch sync
+
+- **Repository:** `thevloger2024/CHITRA-TTS-MODEL`
+- **Base:** current `main` at `aba0fc2776f743c18fc426bde6275c77c4a3af49`.
+- **Branch:** `docs/chi103-gpu-provider-decision-main-20261227`.
+- **Commits before this sync entry:** `b7df61069ec6be6edfb370b4fc1a50510b0f18b4` (provider note), `5b5fac21cb5e4cbc5d7c058d4e079fdf81fd089a` (index/board), `d129600844f76d3f03f58d83bd43d3949b97e46c` (ownership/roadmap), `ba077114ffcad509d861ad216903ac3f1c2eaf20` (master plan/tree), `29ec87c67d2cf51817aa7cd059acaa134789da78` (changelog/audit), and `c9ee58daf94db4269eb30e5f083d0f27b1e2f2ff` (testing history).
+- **Change set:** one new research note plus nine additive updates to the index, workstream board, ownership registry, roadmap, master plan, project tree and project logs. All are documentation-only; prior history is appended to, not rewritten.
+- Branch movement used ordinary non-force fast-forward ref updates with the expected previous SHA. No pull, force-push, reset, rebase, direct-main write, deletion or history rewrite was used. The final branch head and review URL are recorded by the associated PR.
