@@ -1097,3 +1097,18 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No model source, model tests, tokenizer IDs, neural configuration, training recipe, base dependencies, private data or audio changed.
 - No data-based statistics, training, checkpoint, generated WAV, GPU/cloud activity, inference, Android or release occurred.
 - C2 CHI-097 flow/objective and variable-length batching reservations remain untouched; no MARK 37 JARVIS or MARK 38 VAANI changes.
+
+## 2026-12-27 — CHI-114 / DEC-023 अनिवार्य हिंदी आधिकारिक संवाद नियम
+
+### पहले
+- रिपॉजिटरी में हिंदी-only उत्पाद अनुबंध (Devanagari `hi-IN`) पहले से था, पर योगदानकर्ताओं और एजेंट्स के संवाद के लिए अलग आधिकारिक भाषा नियम रूलबुक में दर्ज नहीं था।
+
+### जोड़ा गया
+- `AGENTS.md` में अनिवार्य हिंदी संवाद अनुभाग जोड़ा गया।
+- `PROJECT_RULES.md` में नियम 31 जोड़ा गया।
+- `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md` बनाया गया और `DECISION_LOG.md` व `DECISION_INDEX.md` में दर्ज किया गया।
+- `docs/LOGS/CHANGELOG.md` और इस ऑडिट लॉग में प्रविष्टि जोड़ी गई।
+
+### सुरक्षा एवं सीमा
+- केवल दस्तावेज़/शासन नियम अपडेट किए गए। कोई स्रोत कोड, टेस्ट, वर्कफ़्लो, निजी ऑडियो, ट्रांसक्रिप्ट, टोकन, मॉडल वज़न, या PR #128 / CHI-105 फ़ाइल नहीं छुई गई।
+- `docs/COORDINATION/**` को C3 की स्वामित्व नीति के कारण नहीं बदला गया; समन्वय सूचना issue #92 में दर्ज है।

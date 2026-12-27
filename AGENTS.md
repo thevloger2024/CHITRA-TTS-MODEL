@@ -73,3 +73,11 @@ The local Coqui TTS 0.22.0 adapter is approved as runtime infrastructure only fo
 The owner has approved CHI-093 Candidate B as CHITRA's first custom architecture direction: an original VITS-inspired joint latent/acoustic model with a separately testable CHITRA waveform generator/vocoder. Implement incrementally, one bounded component at a time, entirely in this repository. Initialise trainable tensors from random values. Research papers may inform mathematical concepts; do not copy/vendor upstream TTS source, wrap an upstream TTS implementation, or use third-party pretrained weights/checkpoints. PyTorch is allowed as a tensor/autograd framework, not as a TTS model. The base package remains dependency-free; CHI-095 has an isolated optional CPU test profile.
 
 CHI-095 implements only the configurable text encoder and conditional Gaussian prior. Keep Hindi token IDs unfrozen until the inventory is reviewed. Do not claim the full model, training, checkpoint, speech, voice identity, or inference. Do not access/import gated Rasa data or private ASSET-007 assets, start real-data training, incur cloud-GPU charges, or publish weights without the separate owner/data/rights/compute/release gates. Keep Rasa and ASSET-007 speaker identities separate. Local/offline inference and no-fallback rules remain unchanged.
+
+## अनिवार्य हिंदी संवाद नियम (DEC-023 — रिपॉजिटरी स्वामी का निर्देश, 2026-12-27)
+
+- **आधिकारिक संवाद भाषा:** हिंदी (देवनागरी) इस पूरे रिपॉजिटरी की आधिकारिक संवाद भाषा है।
+- सभी योगदानकर्ताओं और सभी AI/कोडिंग एजेंट्स को रिपॉजिटरी स्वामी के साथ बातचीत, issue #92 के समन्वय अपडेट (`START`, `PROGRESS`, `BLOCKED`, `HANDOFF`), PR विवरण, समीक्षा टिप्पणियाँ, और कार्य सारांश **हमेशा हिंदी में** लिखने होंगे।
+- कोड पहचानकर्ता, फ़ाइल पथ, ब्रांच नाम, Git कमांड, CLI फ़्लैग्स, JSON कुंजियाँ, पैकेज नाम, टास्क/डिसिज़न आईडी (`CHI-*`, `DEC-*`, `ASSET-007`), commit SHA और सटीक त्रुटि लॉग अपने तकनीकी मूल रूप में अपरिवर्तित रहेंगे ताकि कोड और टूलिंग सुरक्षित रहे।
+- इस नियम से कोई मॉडल, डेटा, गोपनीयता, ऑफ़लाइन या `no git pull` नियम नहीं बदलता। विवरण: `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`।
+
