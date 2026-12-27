@@ -916,3 +916,50 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - GitHub Actions run #195 passed editable installation, compile and 264/264 tests on Python 3.10 and 3.12.
 - Greptile's PR security summary reported no security concern. PR #99 remains open pending owner review/approval.
 - No real Coqui runtime, corpus import, training, checkpoint, inference or speech-quality claim is made.
+## 2026-12-27 — Post-merge CHI-087 / CHI-088 / CHI-090 reconciliation
+
+### Verified merges
+- CHI-087 / PR #100 merged at 2026-12-26 20:35:48 UTC; merge commit `fbb9920497e89afd1abb588995c3f62e9d6b3f1f`. The deterministic CPU sample cap and CUDA pass-through tests are now on main. Codex reviewed source commit `39891aa` with no major issues/unresolved findings.
+- CHI-088 / PR #99 merged at 2026-12-26 20:36:02 UTC; merge commit `a465d0de77f73218dbc3d2c37a1f00397463724c`. It changed only the private dataset manifest validator/tests and used synthetic test fixtures.
+
+### Main CI gap / C2 follow-up
+- PR #102 merged CHI-090 regression tests before the production implementation. Main runs #218, #219 and #220 failed on eight expected invalid-value coercion subcases (`RasaDatasetValidationError not raised`).
+- C2's follow-up PR #103 adds the matching `rasa_dataset.py` validator. Actions run #221 passed 269/269 tests on Python 3.10 and 3.12. PR #103 remains open awaiting owner review/merge; C3 did not edit either C2-owned file.
+
+### Scope / verification boundary
+- CHI-092 updates coordination, ownership, master-plan and append-only audit records only.
+- No real Rasa corpus, private voice recording, transcript, token, checkpoint, model weight, VITS training, inference or generated WAV was accessed or created.
+- MARK 37 JARVIS and MARK 38 VAANI were not accessed or changed.
+
+
+## 2026-12-27 — CHI-091 Rasa importer rejection privacy task
+
+- C2's PR #104 identifies a privacy issue where `str(exc)` may contain an unsupported transcript character and is currently used as an import rejection counter key/summary output.
+- C2 owns `prototype/python/scripts/import_rasa_hindi_female.py`, `prototype/python/chitra_tts/rasa_import_safety.py` and `prototype/python/tests/test_rasa_import_safety.py`.
+- Initial changes are test-first; PR #104 has not yet passed both Python matrix jobs. No claim of a completed privacy fix is made at this point.
+- C3's CHI-092 work is docs-only and excludes these three paths.
+## 2026-12-27 — CHI-091 rejection-message privacy implementation review
+
+### Implemented on C2 PR #104
+- `import_rasa_hindi_female.py` now calls `record_rejection(rejected, exc)` instead of using `str(exc)` as a dictionary key.
+- The new dependency-free helper maps exceptions to stable, content-free categories only; no exception text, private transcript marker or path is included in the rejection summary.
+- Synthetic sentinel tests cover ValueError, TypeError, OSError and RuntimeError categories.
+
+### Verification and limitation
+- PR #104 run #224 passed package install and compile on Python 3.10 and 3.12; both new privacy tests passed on both interpreters.
+- Overall suite fails on eight CHI-090 summary-count cases that remain in main after test-only PR #102. This is a separate C2 task; production fix PR #103 passed 269/269 on both interpreters in run #221 but remains unmerged.
+- C2 will reapply its PR #104 change on a fresh branch after PR #103 merge, then rerun the full suite. No full-suite GREEN claim is made for PR #104 at this point.
+- Only synthetic error strings were used. No gated corpus, private transcript/audio, HF token, checkpoint or weight was accessed.
+## 2026-12-27 — CHI-092 documentation reconciliation handoff
+
+- Draft PR #105 contains only the six paths reserved by CHI-092; the changed-file list was checked against active C2 PR #103 and #104 and found no source/test overlap.
+- PR #105 has no Python workflow checks scheduled for the docs-only diff at the time of this record.
+- It remains draft and unmerged because current main's CHI-090 regression tests are red; C2's production follow-up PR #103 passed its own 269/269 Python 3.10/3.12 run but still needs owner merge. The docs PR must not be merged until the base is repaired and the full suite is green.
+## 2026-12-27 — CHI-092 ten-file current-state reconciliation
+
+- Extended the docs-only allowlist with `README.md`, `docs/PROJECT_STATUS_2026-12-26.md`, `docs/ROADMAP.md` and `docs/REQUIREMENTS.md` after issue #92 scope addendum.
+- Each file now begins with a dated current execution snapshot and explicitly labels run #181 as historical pre-CHI-090 baseline.
+- Snapshot distinguishes: main run #220 (eight CHI-090 failures); PR #103 run #221 (269/269 on Python 3.10/3.12, unmerged); PR #104 run #224 (install/compile + focused privacy tests pass, full suite inherits CHI-090 failures).
+- Reiterates that the acoustic model/vocoder are not implemented and no gated corpus, training, checkpoint, runtime or genuine WAV exists.
+- PR #105 changed scope is now ten documentation files only; it does not intersect C2 source/test workstreams.
+

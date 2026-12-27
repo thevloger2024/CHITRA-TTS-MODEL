@@ -607,3 +607,58 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Actions run #195 passed editable install, compile and 264/264 tests on Python 3.10 and 3.12.
 - C3 appended this handoff on its already reserved documentation/log branch in the shared coordinator PR #100; the C2 code branch was not modified. PR #99 remains open for owner review/approval.
 - The update used the connected GitHub repository integration on an isolated branch. No local `git pull`, `git pull --rebase`, force-push, direct-main write, reset or history rewrite was run. No private audio, transcripts, credentials, checkpoints, weights or other MARK repositories were included.
+## 2026-12-27 — CHI-087 / CHI-088 merge verification
+
+- PR #100 / CHI-087 was merged by the owner on 2026-12-26 at 20:35:48 UTC as `fbb9920497e89afd1abb588995c3f62e9d6b3f1f`. The merged CPU smoke code caps actual Coqui Trainer sample lists at 8 train / 2 validation when CUDA is unavailable; CUDA keeps the full loaded lists.
+- PR #100 source/head CI #208 passed 265/265 tests on Python 3.10 and 3.12; merge CI #216 passed both matrix jobs. Codex reviewed source commit `39891aa` and found no major issues/unresolved findings.
+- PR #99 / CHI-088 was merged by the owner on 2026-12-26 at 20:36:02 UTC as `a465d0de77f73218dbc3d2c37a1f00397463724c`; PR CI #195 passed 264/264 tests on Python 3.10/3.12 and merge CI #217 passed.
+
+## 2026-12-27 — CHI-090 main CI follow-up
+
+- PR #102 merged test-first changes to main at `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`; main Actions runs #218–#220 failed on the newly introduced strict-count coercion tests, as the production validation had not yet landed.
+- C2 owns follow-up PR #103 on `fix/chi090-rasa-summary-strict-counts-followup-20261227`, with exact scope limited to `prototype/python/chitra_tts/rasa_dataset.py` and `prototype/python/tests/test_rasa_dataset_validation.py`. Run #221 passed 269/269 tests on Python 3.10 and 3.12. No C3 edits were made to those paths.
+
+## 2026-12-27 — CHI-092 documentation reconciliation branch
+
+- Main head inspected before branch creation: `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`.
+- Branch: `docs/chi092-postmerge-coordination-reconcile-20261227`; owned paths are `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/MASTER_PLAN.md`, `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md` and `docs/LOGS/GIT_SYNC_HISTORY.md`.
+- This is a clean new branch from current main; earlier post-merge documentation commits on the historical CHI-087 branch were not rebased, rewritten or force-pushed.
+- No local `git pull`, direct-main write, destructive reset, force-push, private media/token/checkpoint/weight commit or other MARK repository action occurred.
+
+
+## 2026-12-27 — CHI-091 / CHI-092 task-ID reconciliation
+
+- C2 claimed CHI-091 for Rasa importer exception-message redaction in PR #104, with three exact source/test paths.
+- C3's earlier CHI-091 documentation claim was superseded by a correction comment in issue #92 and re-registered as CHI-092 because the task IDs must be unique.
+- Clean branch `docs/chi092-postmerge-coordination-reconcile-20261227` was created from current main `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`. The older `docs/chi091-postmerge-coordination-reconcile-20261227` branch was left intact and not rewritten.
+- CHI-092 owns only the six coordination/registry/plan/log paths; no overlap with C2 PR #103 or #104.
+## 2026-12-27 — CHI-091 importer rejection redaction follow-up
+
+- C2 PR #104 is on branch `fix/chi091-rasa-import-rejection-redaction-20261227`; exact paths: `prototype/python/scripts/import_rasa_hindi_female.py`, `prototype/python/chitra_tts/rasa_import_safety.py`, `prototype/python/tests/test_rasa_import_safety.py`.
+- Source removes `rejected[str(exc)]` and stores fixed content-free error categories. No private transcript data is emitted as rejection keys.
+- Actions run #224 passed editable install, compile and both new privacy tests on Python 3.10 and Python 3.12.
+- The full suite still fails eight CHI-090 cases present on main. C2's PR #103 passed 269/269 on both versions in run #221, and C2 plans a fresh-branch replay of PR #104 after #103 is merged; no pull, reset or force-push will be used.
+- C3 CHI-092 remains a documentation-only six-file task, with no overlap with C2's PR #103/#104 source/test paths.
+## 2026-12-27 — CHI-092 draft PR #105 created
+
+- Branch: `docs/chi092-postmerge-coordination-reconcile-20261227`; base main `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`.
+- Draft PR: [#105 — reconcile CHITRA post-merge coordination and audit state](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/105).
+- Exact changed paths: `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/MASTER_PLAN.md`, `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/GIT_SYNC_HISTORY.md` only.
+- No C2 PR #103/#104 source/test files are included. No model/data/audio/token/weight changes are included.
+- GitHub returned no Python check-runs for this docs-only PR head. PR stays draft until CHI-090 is merged and full main CI passes.
+- No pull, force-push, reset, direct-main write or branch rewrite was used.
+
+
+## 2026-12-27 — CHI-091 PR #104 focused-test handoff
+
+- C2 implemented fixed, content-free rejection categories through `rasa_import_safety.py`; the Rasa importer no longer serializes `str(exc)` as a rejection key.
+- Actions run #224 passed editable install, compile and both focused privacy sentinel tests on Python 3.10 and 3.12. The full suite remains blocked by eight CHI-090 count-validation cases still present on main.
+- After CHI-090 PR #103 is merged, C2 must replay CHI-091 on a fresh main branch and rerun the full Python matrix before PR #104 can be considered fully verified.
+- No private dataset, audio, transcript or token was used.
+## 2026-12-27 — CHI-092 current-status docs extension
+
+- Added four paths to the CHI-092 docs allowlist after recording the extension in issue #92: `README.md`, `docs/PROJECT_STATUS_2026-12-26.md`, `docs/ROADMAP.md`, and `docs/REQUIREMENTS.md`.
+- Current execution snapshot is dated 2026-12-27 and marks run #181 as historical, main #220 as failing the eight CHI-090 tests, PR #103 run #221 as green but unmerged, and PR #104 run #224 as focused-test pass / inherited full-suite failure.
+- Ten-file diff remains documentation-only and disjoint from C2's PR #103 and PR #104 source/test paths.
+- Draft PR #105 must remain unmerged until CHI-090 integration and full main CI pass. No pull, force-push, reset, direct-main write or branch rewrite was used.
+

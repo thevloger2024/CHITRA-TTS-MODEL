@@ -483,3 +483,48 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Synthetic regression tests cover boolean, fractional/string IDs, boolean/non-numeric/non-finite timing fields and invalid annotation IDs.
 - GitHub Actions run [#195](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52004112150) passed editable install, compile and 264/264 dependency-free tests on Python 3.10 and 3.12.
 - C3 recorded the documentation handoff without editing C2's two code/test files. PR #99 remains open for owner review/approval; no private dataset, voice media or credentials were accessed or committed.
+## 2026-12-27 — CHI-087 / CHI-088 merged-state reconciliation
+
+- CHI-087 / PR #100 merged by the owner on 2026-12-26 at 20:35:48 UTC as `fbb9920497e89afd1abb588995c3f62e9d6b3f1f`.
+- CPU smoke uses a deterministic cap of 8 training and 2 validation samples; CUDA retains all loaded samples. Codex review of source commit `39891aa` found no major issues or unresolved findings.
+- PR #100 head CI #208 passed 265/265 tests on Python 3.10 and 3.12; merge CI #216 passed both matrix jobs.
+- CHI-088 / PR #99 merged by the owner on 2026-12-26 at 20:36:02 UTC as `a465d0de77f73218dbc3d2c37a1f00397463724c`; its CI #195 passed 264/264 on both Python versions and merge CI #217 passed.
+
+## 2026-12-27 — CHI-090 test-first merge and follow-up
+
+- PR #102 merged the regression tests first at main commit `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`. Main CI #218–#220 failed on eight new invalid-value subcases because the production validator was not yet included.
+- C2 opened follow-up PR #103 with the production `rasa_dataset.py` validator; Actions run #221 passed 269/269 tests on Python 3.10 and 3.12. PR #103 remains open for owner review/merge.
+- No CHI-090 code/test paths were edited by C3.
+
+## 2026-12-27 — CHI-092 coordination reconciliation
+
+- Reconciled current main head, completed PRs #100 and #99, and C2's active PR #103 in the coordination board, ownership registry, master plan and append-only logs.
+- CHI-092 is documentation-only and reserves six coordination/plan/log paths. It does not change TTS source, model, dataset, weights or runtime.
+
+
+## 2026-12-27 — CHI-091 Rasa importer rejection privacy task registered
+
+- C2 opened [PR #104](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/104) to ensure private transcript fragments from normalization exceptions are not used as rejection-summary keys or printed.
+- Exact claimed paths: `import_rasa_hindi_female.py`, new dependency-free `rasa_import_safety.py`, and `test_rasa_import_safety.py`.
+- Initial PR is test-first; its checks are not yet fully GREEN. Do not claim the privacy fix complete until integration and both Python CI jobs pass.
+- CHI-092 is the separate C3 documentation reconciliation; it does not modify C2's paths.
+## 2026-12-27 — CHI-091 Rasa importer rejection redaction implementation
+
+- C2's PR #104 replaces `rejected[str(exc)]` with `record_rejection`, which increments only fixed categories (`audio_io_error`, `invalid_sample_type`, `invalid_sample`, `sample_processing_error`). Exception text, transcript fragments and local paths are not serialized as rejection keys.
+- PR #104 run #224: editable install and compile passed on Python 3.10 and 3.12; both new privacy sentinel tests passed on both versions.
+- The full suite result is FAIL only because eight CHI-090 summary-count regression cases still fail on main. The matching production fix is green on C2 PR #103 (run #221, 269/269 on both versions) but has not yet merged.
+- C2 will replay the privacy change on a fresh main branch and rerun the full suite after PR #103 integration. Do not call PR #104 fully CI-green before that run.
+## 2026-12-27 — CHI-092 draft documentation PR opened
+
+- Opened [draft PR #105](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/105) from `docs/chi092-postmerge-coordination-reconcile-20261227`.
+- Exact scope is six coordination/registry/master-plan/audit-log files; no Python source or test paths changed.
+- PR #105 is intentionally draft because main still has the eight CHI-090 test-first failures until C2's green PR #103 is merged. No test workflow was scheduled for this docs-only PR head; no test-pass claim is made.
+- The PR body records the merge state of PR #100/#99 and the separate C2 CHI-090/#103 and CHI-091/#104 workstreams.
+## 2026-12-27 — CHI-092 authoritative current-state addendum
+
+- Added the same dated execution snapshot to README, project status, roadmap and requirements, so the old run #181 reference is clearly labelled as the last successful pre-CHI-090 baseline, not latest main.
+- Current main is `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`; main run #220 fails eight CHI-090 strict-count regression cases.
+- C2 PR #103 own run #221 passed 269/269 on Python 3.10 and 3.12 but remains unmerged. C2 PR #104 run #224 passed install, compile and its two privacy tests on both versions; its full suite inherits the eight main CHI-090 failures.
+- CHI-087 / PR #100 and CHI-088 / PR #99 are merged. The acoustic model/vocoder remains NOT IMPLEMENTED; no corpus import, training/checkpoint, loaded runtime or genuine WAV exists.
+- PR #105 now carries ten docs-only files; prior snapshots and append-only history were preserved.
+
