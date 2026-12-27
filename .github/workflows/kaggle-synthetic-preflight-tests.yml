@@ -1,3 +1,4 @@
+name: CHITRA Kaggle synthetic CUDA preflight notebook contract
 name: CHITRA Kaggle synthetic CUDA preflight notebook tests
 
 on:
@@ -6,6 +7,10 @@ on:
       - "prototype/python/notebooks/kaggle_synthetic_cuda_preflight.ipynb"
       - "prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py"
       - ".github/workflows/kaggle-synthetic-preflight-tests.yml"
+      - "docs/RESEARCH/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md"
+      - "docs/LOGS/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md"
+  push:
+    branches: [main]
   push:
     branches:
       - "main"
@@ -14,6 +19,8 @@ on:
       - "prototype/python/notebooks/kaggle_synthetic_cuda_preflight.ipynb"
       - "prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py"
       - ".github/workflows/kaggle-synthetic-preflight-tests.yml"
+      - "docs/RESEARCH/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md"
+      - "docs/LOGS/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md"
 
 permissions:
   contents: read
@@ -32,6 +39,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Compile notebook safety tests
+        run: python -m compileall -q prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py
+      - name: Run notebook contract tests
       - name: Compile the notebook contract test
         run: python -m compileall -q prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py
       - name: Run synthetic-only notebook structure and safety tests
