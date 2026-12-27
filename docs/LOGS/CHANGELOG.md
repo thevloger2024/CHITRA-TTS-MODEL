@@ -598,3 +598,10 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): Python 3.10 and 3.12 each passed 303 tests; five optional modules skipped in the dependency-free profile.
 - Neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): Python 3.11 and 3.12 each passed 19/19 tests.
 - These are synthetic software tests, not model training or speech-quality evidence.
+
+
+## 2026-12-27 — CHI-103 free GPU provider recommendation
+
+- Added `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md` with an evidence-based Kaggle-first / free-Colab-fallback recommendation for the CHI-101 bounded Rasa baseline smoke.
+- Recorded official platform session/storage/quota caveats, the full-data-versus-16/4-training-cap distinction, Python 3.10/3.11 + Coqui/Torch compatibility gate, owner-only dataset/provider privacy approval, CUDA visibility and no-paid-compute rule.
+- This is documentation only. No private corpus, token, hosted session, GPU job, spend, checkpoint or speech output was accessed or created. No existing custom neural model work was removed or replaced.

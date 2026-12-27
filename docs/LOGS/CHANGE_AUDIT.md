@@ -1041,3 +1041,13 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Main base run #259 passed 303 tests on Python 3.10 and 3.12 (five optional modules skipped).
 - Main neural run #16 passed 19/19 on Python 3.11 and 3.12.
 - No real dataset, private audio, training, optimizer run, checkpoint, generated WAV, speaker identity evaluation, cloud compute, production inference or Android integration was performed.
+
+
+## 2026-12-27 — CHI-103 provider-selection audit
+
+- **Base:** `main` at `aba0fc2776f743c18fc426bde6275c77c4a3af49`; isolated branch `docs/chi103-gpu-provider-decision-main-20261227`.
+- **Scope:** one new provider-decision research note and additive updates to index, workstream board, task ownership registry, roadmap, master plan, project tree and append-only logs.
+- **Non-overlap:** no CHI-101 follow-up source/test paths and no C2 CHI-102 runtime task paths were edited. No source, test, workflow, package or runtime code changed.
+- **Evidence:** Kaggle official notebook/efficient-GPU documentation and Google's official Colab FAQ were compared. Published quota/hardware specifications are described as variable/not guaranteed, not as account-level availability.
+- **Safety/privacy:** no HF_TOKEN, gated/private dataset, speaker recording, ASSET-007 media, checkpoint, weight, embedding or generated sample was accessed or committed. No hosted session or paid compute was used.
+- **Preservation:** all prior work is retained, including CHI-095–CHI-099 custom neural components and merged CHI-101 trainer. This note changes the proposed compute route only.
