@@ -24,7 +24,8 @@
 | CHI-120 — Rasa style filter/data loading | Antigravity (PR author) | #135 | MERGED; historical paths released |
 | CHI-121 — AMP frontend and Hindi candra vowels | Antigravity (PR author) | #136 | MERGED; historical paths released |
 | CHI-122 — lazy disk streaming and progress | Antigravity (PR author) | #137 | MERGED; historical paths released |
-| CHI-123 — Colab training audit and documentation reconciliation | C3 — ChatGPT coordinator | Draft PR #138 | DRAFT / owner review; documentation-only allowlist below |
+| CHI-123 — Colab training audit and documentation reconciliation | C3 — ChatGPT coordinator | #138 | MERGED; historical paths released |
+| CHI-124 — exact checkpoint resume and CLI JSON test fix | C2 — `kgsvideo2025-star` | `fix/chi124-exact-resume-and-cli-json-20261227` | IN PROGRESS / PR pending |
 
 **CHI-123 exclusive paths:** AGENTS.md; README.md; docs/INDEX.md; docs/MASTER_PLAN.md; docs/ROADMAP.md; docs/COORDINATION/WORKSTREAM_BOARD.md; docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md; docs/TREES/PROJECT_TREE.md; docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md; docs/LOGS/CHANGELOG.md; docs/LOGS/CHANGE_AUDIT.md; docs/LOGS/TESTING_HISTORY.md; docs/LOGS/GIT_SYNC_HISTORY.md.
 

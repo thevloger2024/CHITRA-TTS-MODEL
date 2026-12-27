@@ -1144,3 +1144,19 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No private audio, transcripts, manifests, acoustic stats, metrics, checkpoint, weights, optimizer state, credentials or tokens were committed.
 - The experimental Rasa female-neutral baseline checkpoint is not ASSET-007, not a release pack and not proof of synthesis quality.
 - No generated WAV, inference, speaker evaluation or Android inference was performed.
+
+
+## 2026-12-27 — CHI-124: Exact checkpoint resume & synthetic CLI JSON fix
+
+### Before
+- `ChitraTrainer.save_checkpoint()` and `resume_from()` did not store or restore `batch_cursor`, `batch_size`, or RNG states, so `fit()` restarted batch iteration from the beginning of the saved epoch.
+- `test_synthetic_smoke_cli_runs_end_to_end` called `json.loads(proc.stdout)` on stdout containing both `train_step` JSON lines and the final summary JSON object, causing `JSONDecodeError` in CI.
+
+### Changed
+- `prototype/python/chitra_tts/neural/trainer.py`: Added `batch_cursor`, `batch_size` validation, and hex-encoded CPU/CUDA/sample-generator RNG state persistence/restoration with backward-compatible defaults for older checkpoints.
+- `prototype/python/tests/test_chitra_full_model_and_trainer.py`: Added exact-resume equivalence and `batch_size`-mismatch tests; updated CLI smoke test to decode all JSON objects emitted on stdout and verify both `train_step` events and the final payload.
+- Updated `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, and `docs/LOGS/*`.
+
+### Explicitly not changed
+- No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.
+- No other MARK repository was accessed or modified.

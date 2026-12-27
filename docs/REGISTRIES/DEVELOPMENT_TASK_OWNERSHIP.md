@@ -103,3 +103,9 @@ CHI-123 source boundary: no Python source, test, workflow, model, private datase
 - Exact resume support needs a separate source/test task with persisted batch position and the required sampler/RNG/config state. Do not promise an exact continuation from the current step-500 checkpoint.
 - The full custom model/trainer CI failure is a separate synthetic CLI stdout/JSON contract issue; it was not changed by CHI-123.
 - Owner review is required before merging the documentation PR. The C3 role remains coordination, documentation routing and unowned contract/test work only.
+
+## 2026-12-27 — CHI-124 active claim
+
+| Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
+|---|---|---|---|---|---|
+| CHI-124 | Implement exact checkpoint resume (`batch_cursor`, `batch_size`, RNG states) and fix synthetic CLI stdout/JSON test | C2 — `kgsvideo2025-star` | `fix/chi124-exact-resume-and-cli-json-20261227` / PR pending | IMPLEMENTED / local dependency-free tests passed; PyTorch CI pending | `prototype/python/chitra_tts/neural/trainer.py`, `prototype/python/tests/test_chitra_full_model_and_trainer.py`, `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/LOGS/{CHANGELOG,CHANGE_AUDIT,TESTING_HISTORY,GIT_SYNC_HISTORY}.md` |

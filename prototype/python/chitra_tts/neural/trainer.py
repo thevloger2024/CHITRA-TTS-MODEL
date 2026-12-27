@@ -116,20 +116,40 @@ class ChitraTrainer:
         )
         self.step = 0
         self.epoch = 0
+        self.batch_cursor = 0
+        self._sample_generator: torch.Generator | None = None
+        self._pending_sample_rng_state: str | None = None
+
+    @staticmethod
+    def _encode_rng_state(state: torch.Tensor) -> str:
+        return bytes(int(v) for v in state.detach().cpu().to(torch.uint8).tolist()).hex()
+
+    @staticmethod
+    def _decode_rng_state(encoded: str) -> torch.Tensor:
+        return torch.tensor(list(bytes.fromhex(encoded)), dtype=torch.uint8)
 
     def save_checkpoint(self, name: str | None = None, *, notes: str = "") -> str:
         ckpt_name = name or f"step-{self.step:07d}"
+        cfg: dict[str, Any] = {
+            "model": self.model.config.to_dict(),
+            "epoch": self.epoch,
+            "batch_cursor": self.batch_cursor,
+            "batch_size": self.config.batch_size,
+            "seed": self.config.seed,
+            "learning_rate": self.config.learning_rate,
+            "torch_rng_state": self._encode_rng_state(torch.get_rng_state()),
+        }
+        if self.device.type == "cuda":
+            cfg["cuda_rng_state"] = self._encode_rng_state(torch.cuda.get_rng_state(self.device))
+        if self._sample_generator is not None:
+            cfg["sample_rng_state"] = self._encode_rng_state(self._sample_generator.get_state())
+
         meta = save_prototype_checkpoint(
             self.ckpt_dir,
             ckpt_name,
             architecture_id=self.model.architecture_id,
             step=self.step,
-            config={
-                "model": self.model.config.to_dict(),
-                "epoch": self.epoch,
-                "seed": self.config.seed,
-                "learning_rate": self.config.learning_rate,
-            },
+            config=cfg,
             modules=self.model.checkpoint_modules(),
             optimizers={
                 "generator": self.opt_generator,
@@ -151,8 +171,20 @@ class ChitraTrainer:
             },
             map_location=self.device,
         )
+        saved_batch_size = meta.config.get("batch_size")
+        if saved_batch_size is not None and int(saved_batch_size) != self.config.batch_size:
+            raise ValueError(
+                f"Checkpoint batch_size ({saved_batch_size}) does not match trainer batch_size ({self.config.batch_size})."
+            )
         self.step = meta.step
         self.epoch = int(meta.config.get("epoch", 0))
+        self.batch_cursor = int(meta.config.get("batch_cursor", 0))
+        if isinstance(meta.config.get("torch_rng_state"), str):
+            torch.set_rng_state(self._decode_rng_state(meta.config["torch_rng_state"]))
+        if self.device.type == "cuda" and isinstance(meta.config.get("cuda_rng_state"), str):
+            torch.cuda.set_rng_state(self._decode_rng_state(meta.config["cuda_rng_state"]), self.device)
+        sample_rng = meta.config.get("sample_rng_state")
+        self._pending_sample_rng_state = sample_rng if isinstance(sample_rng, str) else None
         return self.step
 
     def train_one_batch(
@@ -281,13 +313,23 @@ class ChitraTrainer:
         if not train_samples:
             raise ValueError("train_samples cannot be empty.")
         history: list[ChitraStepRecord] = []
+        if self.config.max_steps is not None and self.step >= self.config.max_steps:
+            return history
         model_device = next(self.model.parameters()).device
         rng = torch.Generator(device=model_device).manual_seed(self.config.seed)
+        if self._pending_sample_rng_state is not None:
+            rng.set_state(self._decode_rng_state(self._pending_sample_rng_state))
+            self._pending_sample_rng_state = None
+        self._sample_generator = rng
         start_epoch = self.epoch
 
         for epoch in range(start_epoch, self.config.epochs):
             self.epoch = epoch
-            for group in _batch_slices(train_samples, self.config.batch_size, epoch=epoch, seed=self.config.seed):
+            slices = _batch_slices(train_samples, self.config.batch_size, epoch=epoch, seed=self.config.seed)
+            start_batch = self.batch_cursor if epoch == start_epoch else 0
+            for batch_idx in range(start_batch, len(slices)):
+                group = slices[batch_idx]
+                self.batch_cursor = batch_idx + 1
                 try:
                     batch = collate_hindi_batch(
                         group,
@@ -339,10 +381,13 @@ class ChitraTrainer:
                     if save_final_checkpoint:
                         self.save_checkpoint(name=f"step-{self.step:07d}-final", notes="max_steps reached")
                     return history
+            self.batch_cursor = 0
             if val_samples:
                 ev = self.evaluate(val_samples)
                 if ev:
                     _append_jsonl(self.metrics_path, {"event": "eval", "step": self.step, **ev})
+        self.epoch = self.config.epochs
+        self.batch_cursor = 0
         if save_final_checkpoint:
             self.save_checkpoint(name=f"step-{self.step:07d}-final", notes="training complete")
         return history

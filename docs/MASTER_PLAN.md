@@ -1,3 +1,10 @@
+## Latest execution update — 2026-12-27 (CHI-124)
+
+- Branch `fix/chi124-exact-resume-and-cli-json-20261227` implements exact checkpoint resume in `ChitraTrainer` (`batch_cursor`, `batch_size` validation, and `torch`/CUDA/sample-generator RNG state persistence, remaining backward-compatible with pre-CHI-124 checkpoints such as `step-0000500.pt`).
+- `test_chitra_full_model_and_trainer.py` adds exact-resume equivalence and `batch_size`-mismatch tests and updates `test_synthetic_smoke_cli_runs_end_to_end` to decode streamed `train_step` JSON lines plus the final summary JSON payload.
+- Dependency-free local checks (`compileall` and `unittest`: 374 discovered, 18 torch-dependent skipped) passed; full PyTorch CI verification runs on the PR.
+
+---
 ## Latest execution update — 2026-12-27 (CHI-123)
 
 - PRs #134–#137 (CHI-119 through CHI-122) are merged; main baseline is 147544fd86b4da52f9210577a1c13657f4b85a16.
