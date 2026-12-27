@@ -558,3 +558,19 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Actions [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915) passed editable installation, compile and 298/298 tests on both Python 3.10 and Python 3.12 at the source/test-bearing commit.
 - The documentation-only follow-up adds the final project tree, master-plan, changelog, audit, testing-history and sync-history records. No Python source or test file changed after the verified source commit.
 - PR #107 remains open for owner review/merge; no direct-main write, merge, pull, force-push, reset or history rewrite was performed.
+
+
+## 2026-12-27 — CHI-095 / CHI-096 / CHI-097 merge-state reconciliation
+
+- Reconciled the repository state after PRs #107–#110 were merged.
+- CHI-095 adds the custom text encoder / conditional Gaussian prior; CHI-096 adds the posterior encoder, monotonic alignment and CHITRA waveform generator; CHI-097 adds deterministic duration prediction and alignment-derived duration counts.
+- Main Python contract run #253 passed on Python 3.10 and 3.12. PR #110 component CI also passed its duration, posterior/alignment/vocoder and text-encoder Python matrices.
+- Recorded the PR #110 branch ownership discrepancy in issue #92 and the workstream board. No code history was rewritten.
+
+## 2026-12-27 — CHI-099 stochastic duration distribution prototype
+
+- Added an original CHITRA conditional diagonal-Gaussian model over log1p token frame durations, bounded log-scale, masked Gaussian NLL and seeded integer sampling.
+- Added a dedicated optional CPU-only PyTorch workflow and synthetic unit tests. Base package dependencies remain unchanged.
+- Added task-specific architecture and coordination/log records. No C2-claimed model paths, shared registries, README, private data or other MARK projects were modified.
+- Dedicated Actions run #1 (`52058444950`) passed 15/15 synthetic tests on Python 3.11 and 3.12. Parent neural run #12 (`52058444808`) passed 19/19 on both versions; base run #255 (`52058444799`) passed 302 tests on Python 3.10 and 3.12, with four optional tests skipped.
+- This component is not a complete flow-based VITS stochastic duration predictor and does not establish training or speech generation.
