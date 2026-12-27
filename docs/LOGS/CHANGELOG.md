@@ -535,3 +535,9 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Added standard-library functions for caller-input-driven training-state memory and uncompressed PCM payload storage estimates.
 - Added a CLI with optional JSON output using exclusive-create semantics; no dataset or host inspection, runtime installation, model selection or training.
 - Added synthetic unit tests and a compute/data feasibility note. No private data, model artifacts or checkpoints were accessed.
+
+
+## 2026-12-27 — CHI-094 CI verification
+
+- PR #107 latest tested source head ab52bd72e3ebede768e56fa40a0ae4840624f22b passed Actions run #232: 292/292 dependency-free tests on Python 3.10 and 3.12.
+- The implementation retains unknown status for unsupplied memory components and uses exact decimal/integer PCM sample-frame arithmetic.

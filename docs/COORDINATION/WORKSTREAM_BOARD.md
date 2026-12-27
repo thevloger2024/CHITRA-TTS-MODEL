@@ -2,7 +2,7 @@
 
 **Coordination issue:** [#92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92)  
 **Last reconciled:** 2026-12-27  
-**Current main head inspected:** `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`  
+**Current main head inspected:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`  
 **Latest main CI at claim time:** [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) — successful on Python 3.10 and 3.12 after PRs #103–#106 merged.
 **Purpose:** one owner per task and one active owner per file path.
 
@@ -92,6 +92,6 @@ C3 reconciles issue #92 comments into this board. Contributors should not push s
 
 | Task | Contributor | Branch | Exclusive scope | State | Next action |
 |---|---|---|---|---|---|
-| CHI-094 — architecture-neutral training resource estimate | C3 — ChatGPT coordinator | feat/chi094-architecture-neutral-resource-budget-20261227 | training_budget.py, report_training_budget.py, test_training_budget.py, Python/root README, compute feasibility note, docs index/roadmap/requirements/status/registry/tree/master plan and append-only logs | IMPLEMENTED ON ISOLATED BRANCH; PR CI PENDING | Verify Python 3.10/3.12 CI. Does not select/implement CHI-093 model architecture or access private data. |
+| CHI-094 — architecture-neutral training resource estimate | C3 — ChatGPT coordinator | feat/chi094-architecture-neutral-resource-budget-20261227 | training_budget.py, report_training_budget.py, test_training_budget.py, Python/root README, compute feasibility note, docs index/roadmap/requirements/status/registry/tree/master plan and append-only logs | TESTED — PR #107 run #232 passed 292/292 on Python 3.10/3.12; open for owner review | Verify Python 3.10/3.12 CI. Does not select/implement CHI-093 model architecture or access private data. |
 
 Latest audited base: ad5ff6b122191e6868c2a9621b94030c126de2aa; main CI run #228 passed on Python 3.10 and 3.12. PRs #103–#106 are merged. CHI-093 architecture selection is still owner-gated.

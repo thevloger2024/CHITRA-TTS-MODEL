@@ -91,3 +91,8 @@ Use --format json for machine-readable output. Byte arithmetic is integer arithm
 The implementation uses only the Python standard library and synthetic unit-test values. It does not access local host hardware, query GPUs, inspect actual dataset paths, download data, install PyTorch/Coqui, read private audio or transcripts, import Rasa, access ASSET-007 materials, create model weights, start training or run inference.
 
 The estimator is not a replacement for the separate owner-side dataset terms, speaker-rights, data-integrity, model-architecture and hardware/runtime acceptance gates. No parameter count, optimizer state, activation size, dataset duration or hardware requirement is asserted for a future CHITRA model.
+
+
+## CI verification
+
+PR #107 latest source head ab52bd72e3ebede768e56fa40a0ae4840624f22b passed GitHub Actions [run #232](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52051022521): 292/292 dependency-free tests on both Python 3.10 and Python 3.12. This verifies arithmetic, validation and CLI contracts only; it does not establish model, hardware, dataset or training readiness.

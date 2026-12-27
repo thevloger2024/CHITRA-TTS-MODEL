@@ -671,3 +671,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Claimed scope in coordination issue #92 before editing; isolated branch feat/chi094-architecture-neutral-resource-budget-20261227 created from the audited base.
 - Changes are prepared as a single Git tree/commit and will be proposed through one PR. No git pull, force-push, reset, direct-main write or branch rewrite.
 - Tests are pending PR CI; source and documentation diffs are confined to the CHI-094 allowlist.
+
+
+## 2026-12-27 — CHI-094 PR #107 validation handoff
+
+- Branch: feat/chi094-architecture-neutral-resource-budget-20261227; latest tested source head: ab52bd72e3ebede768e56fa40a0ae4840624f22b; PR #107 remains open for owner review.
+- Run #232 passed editable installation, compile and 292/292 tests on Python 3.10 and 3.12.
+- The single PR contains 18 paths. No direct-main write, merge, pull, force-push, reset or branch rewrite was performed.
+- C2 acknowledged the shared CHI-094 scope and contributed the exact-input/unknown-component refinement on the same branch; this is the final source head tested above.

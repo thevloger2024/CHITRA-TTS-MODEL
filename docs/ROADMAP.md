@@ -1,3 +1,12 @@
+## Current execution update — 2026-12-27 after CHI-094 PR #107
+
+- **Audited main:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`; main CI [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) passed on Python 3.10 and 3.12.
+- **CHI-094 / PR #107:** open for owner review; latest tested source head `ab52bd72e3ebede768e56fa40a0ae4840624f22b`. Actions [run #232](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52051022521) passed editable installation, compile and **292/292 dependency-free tests** on Python 3.10 and Python 3.12.
+- The utility calculates only explicitly supplied training-memory components; absent gradient/activation values remain unknown. Raw PCM sizing uses exact Decimal/integer sample-frame arithmetic. It does not estimate peak VRAM, throughput or training time.
+- CHI-093 remains a research proposal; no owner-approved final architecture or architecture-specific neural source implementation is recorded.
+- **Actual CHITRA model status remains NOT TRAINED:** no CHITRA-owned acoustic model/vocoder, trained checkpoint, loaded synthesis runtime or genuine CHITRA-generated WAV exists.
+- Rasa import/training and ASSET-007 training remain blocked by separate owner dataset, data-quality, speaker-rights and compute/runtime gates. No private data or model artifact was accessed by CHI-094.
+
 # Current execution state — 2026-12-27 (after PRs #103–#106)
 
 **Audited main base:** ad5ff6b122191e6868c2a9621b94030c126de2aa. **Latest main CI:** [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) — successful; Python 3.10 and 3.12 both completed editable install, compile and dependency-free tests.

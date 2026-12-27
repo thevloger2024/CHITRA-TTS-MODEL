@@ -206,3 +206,8 @@ python scripts/report_training_budget.py --parameter-count 1000000 --parameter-b
 ~~~
 
 The output separates parameters, optimizer state, gradients and activations. Missing gradient or activation information remains explicitly unknown. The subtotal is not peak RAM/VRAM and excludes framework/CUDA context, workspaces, temporary buffers and allocator fragmentation. No throughput or training-time estimate is produced. PCM bytes exclude container headers, compression and filesystem overhead. This tool neither imports the gated Rasa corpus nor accesses private ASSET-007 material; it does not run training or inference.
+
+
+## CHI-094 verification
+
+PR #107 latest source head ab52bd72e3ebede768e56fa40a0ae4840624f22b passed Actions run #232 with editable installation, compile and 292/292 dependency-free tests on Python 3.10 and 3.12. The estimator accounts only for explicitly supplied memory components; absent values remain unknown. It is not a trained model, peak-VRAM predictor, throughput estimator or synthesis backend.

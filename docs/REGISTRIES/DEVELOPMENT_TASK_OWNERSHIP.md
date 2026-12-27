@@ -81,4 +81,4 @@ The workstream board in [COORDINATION/WORKSTREAM_BOARD.md](../COORDINATION/WORKS
 
 | Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
 |---|---|---|---|---|---|
-| CHI-094 | Architecture-neutral training memory and PCM storage estimator | C3 — ChatGPT coordinator | feat/chi094-architecture-neutral-resource-budget-20261227 | IMPLEMENTED / PR CI PENDING | training_budget.py, report_training_budget.py, test_training_budget.py, Python README, root README, compute feasibility note, index, roadmap, requirements, project status, master plan, workstream board, project tree and append-only logs. |
+| CHI-094 | Architecture-neutral training memory and PCM storage estimator | C3 — ChatGPT coordinator | feat/chi094-architecture-neutral-resource-budget-20261227 | TESTED — PR #107 run #232 passed 292/292 on Python 3.10/3.12; open for owner review | training_budget.py, report_training_budget.py, test_training_budget.py, Python README, root README, compute feasibility note, index, roadmap, requirements, project status, master plan, workstream board, project tree and append-only logs. |

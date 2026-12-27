@@ -976,3 +976,11 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Caller supplies numeric assumptions; the tool does not inspect private recordings, transcripts, manifests, local hardware or secrets.
 - It does not select or implement the CHI-093 architecture, add third-party source/weights/dependencies, run training or generate audio.
 - Existing CHITRA functionality and all other MARK repositories are untouched.
+
+
+## 2026-12-27 — CHI-094 verification audit
+
+- The final estimator accounts only for explicitly supplied memory components; omitted gradient and activation values remain unknown rather than being guessed.
+- PCM duration is parsed as Decimal/integer/string and converted to exact whole sample-frame counts before byte multiplication.
+- PR #107 tested source head ab52bd72e3ebede768e56fa40a0ae4840624f22b passed run #232 with 292/292 tests on Python 3.10 and 3.12.
+- No architecture, private data, third-party model, runtime dependency, checkpoint, training or synthesis was added.
