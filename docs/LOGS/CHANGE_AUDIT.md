@@ -984,3 +984,16 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - PCM duration is parsed as Decimal/integer/string and converted to exact whole sample-frame counts before byte multiplication.
 - PR #107 tested source head ab52bd72e3ebede768e56fa40a0ae4840624f22b passed run #232 with 292/292 tests on Python 3.10 and 3.12.
 - No architecture, private data, third-party model, runtime dependency, checkpoint, training or synthesis was added.
+
+
+## 2026-12-27 — CHI-094 compatibility and verification audit
+
+### Preserved and clarified
+- Restored the owner-authored FP32 parameter/gradient + two FP32 Adam moments planning default (16 bytes/parameter), explicit workspace and safety-factor assumptions, caller-supplied available-memory comparison, PCM storage margin and exclusive-create JSON report behaviour.
+- Kept activation memory explicit: without activation input, the estimate does not claim peak VRAM or a capacity fit. Capacity results are arithmetic comparisons only.
+- Added/updated synthetic regression coverage for owner compatibility and failure cases. Intermediate Actions runs #235–#237 failed during test/contract reconciliation and are recorded as failures, not green verification.
+
+### Final branch verification
+- PR #107 current head: `40a2bc1831d08971beb256137a838dab219146f3`.
+- Actions [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915): Python 3.10 — editable install PASS, compile PASS, 298/298 tests PASS; Python 3.12 — editable install PASS, compile PASS, 298/298 tests PASS.
+- No third-party model code/weights, runtime dependencies, private audio/transcripts, access token, dataset import, checkpoint, training, inference or generated speech was introduced.

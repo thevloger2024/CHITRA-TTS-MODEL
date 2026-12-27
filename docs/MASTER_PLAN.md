@@ -1,11 +1,13 @@
-## Current execution update — 2026-12-27 after CHI-094 PR #107
+## Current execution update — 2026-12-27 (CHI-094 continuation)
 
-- **Audited main:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`; main CI [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) passed on Python 3.10 and 3.12.
-- **CHI-094 / PR #107:** open for owner review; latest tested source head `ab52bd72e3ebede768e56fa40a0ae4840624f22b`. Actions [run #232](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52051022521) passed editable installation, compile and **292/292 dependency-free tests** on Python 3.10 and Python 3.12.
-- The utility calculates only explicitly supplied training-memory components; absent gradient/activation values remain unknown. Raw PCM sizing uses exact Decimal/integer sample-frame arithmetic. It does not estimate peak VRAM, throughput or training time.
-- CHI-093 remains a research proposal; no owner-approved final architecture or architecture-specific neural source implementation is recorded.
-- **Actual CHITRA model status remains NOT TRAINED:** no CHITRA-owned acoustic model/vocoder, trained checkpoint, loaded synthesis runtime or genuine CHITRA-generated WAV exists.
-- Rasa import/training and ASSET-007 training remain blocked by separate owner dataset, data-quality, speaker-rights and compute/runtime gates. No private data or model artifact was accessed by CHI-094.
+- **Audited main base:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`; main CI [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) passed editable installation, compile and 271/271 tests on Python 3.10 and Python 3.12.
+- **CHI-094 / PR #107:** current branch head `40a2bc1831d08971beb256137a838dab219146f3`; [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915) passed editable install, compile and **298/298 dependency-free tests** on both Python 3.10 and Python 3.12.
+- The estimator retains the owner-requested default planning assumption of FP32 parameters (4 bytes), same-width FP32 gradients (4 bytes), and two FP32 Adam moments (8 bytes) — 16 bytes per parameter total. It also supports caller-supplied workspace, safety factor, activation memory and available-memory comparison; no peak/capacity verdict is emitted without activation memory.
+- The PCM estimator uses Decimal/integer duration arithmetic, rounds a partial sample-frame upward, and reports raw uncompressed payload plus a configurable storage margin. The optional JSON report uses exclusive-create semantics and never overwrites an existing file.
+- The estimator is architecture-neutral and uses only caller-supplied assumptions. It does not probe hardware, inspect private data, install a runtime, estimate throughput or start training.
+- **Model status remains NOT TRAINED:** CHI-093 remains a research proposal; no CHITRA-owned neural acoustic model/vocoder, trained checkpoint, loaded synthesis runtime or genuine CHITRA-generated WAV exists.
+- Rasa import/training and ASSET-007 remain separately blocked by owner dataset, data-quality, speaker-rights and compute/runtime gates. No private recording, transcript, token, model weight or checkpoint was accessed by CHI-094.
+- PR #107 remains open for owner review; this commit records test evidence and documentation only. The owner must merge it after review.
 
 # Current execution state — 2026-12-27 (after PRs #103–#106)
 

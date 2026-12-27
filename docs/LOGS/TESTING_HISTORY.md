@@ -616,3 +616,13 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.12: editable install PASS, compile PASS, dependency-free unittest suite PASS — 292/292.
 - This run includes strict input validation, explicitly unknown omitted gradient/activation components, exact Decimal/integer PCM sample-frame arithmetic, formatting and CLI tests.
 - These are source/contract tests only. No hardware benchmark, runtime installation, private dataset import, neural training, checkpoint, synthesis or WAV generation was performed.
+
+
+## 2026-12-27 — CHI-094 final compatibility verification (PR #107)
+
+- Intermediate CI is retained transparently: run #235 failed five tests during the first compatibility reconciliation; run #236 failed six tests while the expected contracts were still being aligned; run #237 failed one remaining unknown-component assertion. None of these runs is counted as a pass.
+- The current branch was corrected and verified at head `40a2bc1831d08971beb256137a838dab219146f3` by Actions [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915).
+- Python 3.10: editable installation PASS, compileall PASS, dependency-free unittest suite PASS — **298/298**.
+- Python 3.12: editable installation PASS, compileall PASS, dependency-free unittest suite PASS — **298/298**.
+- The suite covers default planning assumptions, custom parameter/gradient/optimizer sizes, activations, workspaces, safety factor, capacity states (including zero available memory), PCM size/margin, validation boundaries and JSON report no-overwrite behaviour.
+- These are source/contract tests only. No host hardware benchmark, runtime installation, private dataset import, neural training, checkpoint creation, inference or genuine WAV generation was performed.
