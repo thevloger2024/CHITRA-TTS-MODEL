@@ -1,0 +1,62 @@
+name: CHITRA full custom model and trainer tests
+
+on:
+  pull_request:
+    paths:
+      - "prototype/python/chitra_tts/neural/coupling_flow.py"
+      - "prototype/python/chitra_tts/neural/batch_collator.py"
+      - "prototype/python/chitra_tts/neural/vits_model.py"
+      - "prototype/python/chitra_tts/neural/trainer.py"
+      - "prototype/python/scripts/fit_chitra_acoustic_stats.py"
+      - "prototype/python/scripts/train_chitra_custom.py"
+      - "prototype/python/scripts/synthesize_chitra_custom.py"
+      - "prototype/python/notebooks/kaggle_train_chitra_custom.ipynb"
+      - "prototype/python/tests/test_chitra_full_model_and_trainer.py"
+      - "prototype/python/requirements-neural-tests.txt"
+      - ".github/workflows/chitra-full-model-tests.yml"
+      - "docs/ARCHITECTURE/CHI-119-FULL-CUSTOM-MODEL-PIPELINE.md"
+      - "docs/LOGS/CHI-119-FULL-CUSTOM-MODEL-PIPELINE.md"
+  push:
+    branches: [main]
+    paths:
+      - "prototype/python/chitra_tts/neural/coupling_flow.py"
+      - "prototype/python/chitra_tts/neural/batch_collator.py"
+      - "prototype/python/chitra_tts/neural/vits_model.py"
+      - "prototype/python/chitra_tts/neural/trainer.py"
+      - "prototype/python/scripts/fit_chitra_acoustic_stats.py"
+      - "prototype/python/scripts/train_chitra_custom.py"
+      - "prototype/python/scripts/synthesize_chitra_custom.py"
+      - "prototype/python/notebooks/kaggle_train_chitra_custom.ipynb"
+      - "prototype/python/tests/test_chitra_full_model_and_trainer.py"
+      - "prototype/python/requirements-neural-tests.txt"
+      - ".github/workflows/chitra-full-model-tests.yml"
+      - "docs/ARCHITECTURE/CHI-119-FULL-CUSTOM-MODEL-PIPELINE.md"
+      - "docs/LOGS/CHI-119-FULL-CUSTOM-MODEL-PIPELINE.md"
+
+permissions:
+  contents: read
+
+jobs:
+  chitra-full-model-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Checkout CHITRA
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install optional CPU-only PyTorch test dependency
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r prototype/python/requirements-neural-tests.txt
+      - name: Install CHITRA base package without dependencies
+        run: python -m pip install --no-deps -e prototype/python
+      - name: Compile full model modules, CLIs, and tests
+        run: python -m compileall -q prototype/python/chitra_tts/neural prototype/python/scripts/fit_chitra_acoustic_stats.py prototype/python/scripts/train_chitra_custom.py prototype/python/scripts/synthesize_chitra_custom.py prototype/python/tests/test_chitra_full_model_and_trainer.py
+      - name: Run full model, trainer, and CLI smoke tests
+        env:
+          PYTHONPATH: prototype/python
+        run: python -m unittest discover -s prototype/python/tests -p "test_chitra_full_model_and_trainer.py" -v
