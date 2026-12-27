@@ -129,6 +129,15 @@ def _metadata(path: Path, split: str) -> dict[str, tuple[str, str]]:
     return result
 
 
+def _require_summary_count(value: Any, field: str, split: str) -> int:
+    """Accept only non-negative JSON integers; bool is not a valid count."""
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise RasaDatasetValidationError(
+            f"Import summary {field}.{split} must be a non-negative JSON integer."
+        )
+    return value
+
+
 def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any]:
     """Verify provenance, split metadata, transcripts, audio properties and hashes."""
     root = Path(dataset_dir).expanduser().resolve()
@@ -234,10 +243,7 @@ def validate_rasa_hindi_female_dataset(dataset_dir: str | Path) -> dict[str, Any
         if not isinstance(recorded, dict):
             raise RasaDatasetValidationError(f"Import summary में {field} object नहीं है.")
         for split in SPLITS:
-            try:
-                count = int(recorded.get(split, 0))
-            except (TypeError, ValueError) as exc:
-                raise RasaDatasetValidationError(f"Import summary {field}.{split} invalid है.") from exc
+            count = _require_summary_count(recorded.get(split), field, split)
             if count != len(manifest_by_split[split]):
                 raise RasaDatasetValidationError(
                     f"Summary {field}.{split}={count}; manifest={len(manifest_by_split[split])}."
