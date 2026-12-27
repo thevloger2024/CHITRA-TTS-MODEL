@@ -81,7 +81,7 @@ Use a fresh absolute output path outside the Git checkout. Do not start a standa
 
 ## Next operational step: synthetic-only Kaggle preflight
 
-Before moving any Rasa data, open a private Kaggle notebook, explicitly select its GPU accelerator and run the CHI-104 synthetic-only preflight notebook. That notebook must:
+Before moving any Rasa data, open a private Kaggle notebook, explicitly select its GPU accelerator and run the CHI-105 synthetic-only preflight notebook. That notebook must:
 - report Python, PyTorch, CUDA runtime, GPU name and available VRAM without reading account secrets;
 - run one small randomly generated tensor forward/backward optimizer step only;
 - avoid all corpus paths, HF_TOKEN, network downloads, checkpoint writes and audio generation;
