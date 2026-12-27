@@ -217,9 +217,16 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
                 self.assertEqual(reader.getnframes(), wav_len)
 
     def test_exact_resume_matches_uninterrupted_run(self):
-        cfg = self._tiny_config()
-        vocab = build_default_hindi_vocabulary()
-        samples = self._make_samples(vocab, count=4)
+        from chitra_tts.neural.batch_collator import ChitraUtteranceSample
+        from chitra_tts.neural.trainer import ChitraTrainConfig, ChitraTrainer
+        from chitra_tts.neural.vits_model import ChitraFullModel
+
+        cfg = self._small_config(vocab_size=24, pad_id=0)
+        gen = torch.Generator().manual_seed(20261227)
+        samples = [
+            ChitraUtteranceSample(f"s{i}", (1, 2, 3, 4), torch.randn((160,), generator=gen) * 0.05)
+            for i in range(4)
+        ]
         with tempfile.TemporaryDirectory() as unbroken_dir, tempfile.TemporaryDirectory() as resumed_dir:
             torch.manual_seed(20261227)
             unbroken_model = ChitraFullModel(cfg)
@@ -284,9 +291,16 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
                 self.assertTrue(torch.allclose(param_a, param_b, atol=1e-5))
 
     def test_resume_rejects_mismatched_batch_size(self):
-        cfg = self._tiny_config()
-        vocab = build_default_hindi_vocabulary()
-        samples = self._make_samples(vocab, count=2)
+        from chitra_tts.neural.batch_collator import ChitraUtteranceSample
+        from chitra_tts.neural.trainer import ChitraTrainConfig, ChitraTrainer
+        from chitra_tts.neural.vits_model import ChitraFullModel
+
+        cfg = self._small_config(vocab_size=24, pad_id=0)
+        gen = torch.Generator().manual_seed(20261227)
+        samples = [
+            ChitraUtteranceSample(f"s{i}", (1, 2, 3, 4), torch.randn((160,), generator=gen) * 0.05)
+            for i in range(2)
+        ]
         with tempfile.TemporaryDirectory() as tmpdir:
             torch.manual_seed(20261227)
             trainer1 = ChitraTrainer(
