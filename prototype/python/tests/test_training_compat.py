@@ -1,7 +1,16 @@
 """Compatibility tests for the pinned Coqui TTS 0.22.0 recipe."""
 import unittest
 
-from chitra_tts.training_compat import require_cpu_smoke_settings, require_tts_022_python
+from chitra_tts.training_compat import (
+    GPU_SMOKE_DEFAULT_BATCH_SIZE,
+    GPU_SMOKE_MAX_BATCH_SIZE,
+    GPU_SMOKE_MAX_EVAL_SAMPLES,
+    GPU_SMOKE_MAX_TRAIN_SAMPLES,
+    limit_gpu_smoke_samples,
+    require_cpu_smoke_settings,
+    require_gpu_smoke_settings,
+    require_tts_022_python,
+)
 
 
 class TTS022PythonCompatibilityTests(unittest.TestCase):
@@ -105,6 +114,67 @@ class CpuTrainingSampleLimitTests(unittest.TestCase):
 
         self.assertEqual(selected_train, [])
         self.assertEqual(selected_eval, [])
+
+
+class GpuTrainingSmokePolicyTests(unittest.TestCase):
+    def test_default_and_limits_are_intentionally_small(self):
+        self.assertEqual(GPU_SMOKE_DEFAULT_BATCH_SIZE, 2)
+        self.assertEqual(GPU_SMOKE_MAX_BATCH_SIZE, 4)
+        self.assertEqual(GPU_SMOKE_MAX_TRAIN_SAMPLES, 16)
+        self.assertEqual(GPU_SMOKE_MAX_EVAL_SAMPLES, 4)
+
+    def test_requires_visible_cuda(self):
+        with self.assertRaisesRegex(RuntimeError, "requires PyTorch to see"):
+            require_gpu_smoke_settings(
+                cuda_available=False, allow_cpu=False, epochs=1, batch_size=2
+            )
+
+    def test_gpu_smoke_rejects_cpu_override(self):
+        with self.assertRaisesRegex(RuntimeError, "cannot be combined"):
+            require_gpu_smoke_settings(
+                cuda_available=True, allow_cpu=True, epochs=1, batch_size=2
+            )
+
+    def test_gpu_smoke_requires_one_epoch(self):
+        with self.assertRaisesRegex(RuntimeError, "exactly one epoch"):
+            require_gpu_smoke_settings(
+                cuda_available=True, allow_cpu=False, epochs=2, batch_size=2
+            )
+
+    def test_gpu_smoke_batch_size_is_bounded(self):
+        for invalid in (0, GPU_SMOKE_MAX_BATCH_SIZE + 1):
+            with self.subTest(batch_size=invalid), self.assertRaises(RuntimeError):
+                require_gpu_smoke_settings(
+                    cuda_available=True, allow_cpu=False, epochs=1, batch_size=invalid
+                )
+
+    def test_gpu_smoke_accepts_one_epoch_and_batch_size_one_to_four(self):
+        for batch_size in range(1, GPU_SMOKE_MAX_BATCH_SIZE + 1):
+            with self.subTest(batch_size=batch_size):
+                require_gpu_smoke_settings(
+                    cuda_available=True, allow_cpu=False, epochs=1, batch_size=batch_size
+                )
+
+    def test_sample_limit_is_deterministic_and_preserves_order(self):
+        train = [f"train-{index}" for index in range(30)]
+        validation = [f"validation-{index}" for index in range(10)]
+        selected_train, selected_validation = limit_gpu_smoke_samples(train, validation)
+        self.assertEqual(selected_train, train[:GPU_SMOKE_MAX_TRAIN_SAMPLES])
+        self.assertEqual(selected_validation, validation[:GPU_SMOKE_MAX_EVAL_SAMPLES])
+
+    def test_sample_limit_does_not_mutate_inputs_or_invent_examples(self):
+        train = ["train-a", "train-b"]
+        validation = ["validation-a"]
+        selected_train, selected_validation = limit_gpu_smoke_samples(train, validation)
+        self.assertEqual(selected_train, train)
+        self.assertEqual(selected_validation, validation)
+        self.assertIsNot(selected_train, train)
+        self.assertIsNot(selected_validation, validation)
+
+    def test_sample_limit_handles_empty_inputs(self):
+        selected_train, selected_validation = limit_gpu_smoke_samples([], [])
+        self.assertEqual(selected_train, [])
+        self.assertEqual(selected_validation, [])
 
 
 if __name__ == "__main__":

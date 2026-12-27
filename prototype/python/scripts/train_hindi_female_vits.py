@@ -13,8 +13,14 @@ from pathlib import Path
 from chitra_tts.training_compat import (
     CPU_SMOKE_MAX_EVAL_SAMPLES,
     CPU_SMOKE_MAX_TRAIN_SAMPLES,
+    GPU_SMOKE_DEFAULT_BATCH_SIZE,
+    GPU_SMOKE_MAX_BATCH_SIZE,
+    GPU_SMOKE_MAX_EVAL_SAMPLES,
+    GPU_SMOKE_MAX_TRAIN_SAMPLES,
     limit_cpu_smoke_samples,
+    limit_gpu_smoke_samples,
     require_cpu_smoke_settings,
+    require_gpu_smoke_settings,
     require_tts_022_python,
 )
 from chitra_tts.local_io import write_file_exclusively
@@ -220,6 +226,14 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--allow-cpu", action="store_true")
     parser.add_argument(
+        "--gpu-smoke",
+        action="store_true",
+        help=(
+            "Run a bounded one-epoch CUDA-only Rasa pipeline smoke test "
+            "(16 train / 4 validation samples maximum)."
+        ),
+    )
+    parser.add_argument(
         "--validate-tokenizer-only",
         action="store_true",
         help="Validate all local dataset splits and fixed Hindi prompts; do not import audio or start training.",
@@ -232,6 +246,21 @@ def main() -> int:
             raise SystemExit(name + " must be positive.")
     if args.continue_path is not None and args.validate_tokenizer_only:
         raise SystemExit("--validate-tokenizer-only cannot be combined with --continue-path.")
+    if args.gpu_smoke:
+        if args.validate_tokenizer_only:
+            raise SystemExit("--gpu-smoke cannot be combined with --validate-tokenizer-only.")
+        if args.allow_cpu:
+            raise SystemExit("--gpu-smoke cannot be combined with --allow-cpu.")
+        if args.continue_path is None and args.output_dir is None:
+            raise SystemExit(
+                "--gpu-smoke requires an explicit --output-dir outside the Git checkout."
+            )
+        if args.epochs is not None and args.epochs != 1:
+            raise SystemExit("--gpu-smoke is limited to exactly --epochs 1.")
+        if args.batch_size is not None and not 1 <= args.batch_size <= GPU_SMOKE_MAX_BATCH_SIZE:
+            raise SystemExit(
+                f"--gpu-smoke requires --batch-size between 1 and {GPU_SMOKE_MAX_BATCH_SIZE}."
+            )
 
     splits, dataset_report = _read_and_validate_dataset(args.dataset_dir)
     current_fingerprint = dataset_fingerprint(args.dataset_dir)
@@ -243,18 +272,57 @@ def main() -> int:
         resume_state = validate_resume_run(
             args.continue_path, current_fingerprint, requested_settings
         )
+        recorded_mode = resume_state.get("experiment_mode", "standard")
+        requested_mode = "gpu_smoke" if args.gpu_smoke else "standard"
+        if recorded_mode != requested_mode:
+            raise SystemExit(
+                "Resume experiment mode mismatch. A GPU-smoke run must be resumed "
+                "with --gpu-smoke; a standard run must be resumed without it."
+            )
         training_settings = resume_state["training_settings"]
         output_base = args.continue_path.expanduser().resolve()
         if args.output_dir is not None and args.output_dir.expanduser().resolve() != output_base:
             raise SystemExit("--output-dir must point to the same folder as --continue-path.")
     else:
-        training_settings = {
-            key: (value if value is not None else DEFAULT_TRAINING_SETTINGS[key])
-            for key, value in requested_settings.items()
-        }
+        if args.gpu_smoke:
+            training_settings = {
+                "epochs": args.epochs if args.epochs is not None else 1,
+                "batch_size": (
+                    args.batch_size
+                    if args.batch_size is not None
+                    else GPU_SMOKE_DEFAULT_BATCH_SIZE
+                ),
+                "seed": (
+                    args.seed
+                    if args.seed is not None
+                    else DEFAULT_TRAINING_SETTINGS["seed"]
+                ),
+            }
+        else:
+            training_settings = {
+                key: (value if value is not None else DEFAULT_TRAINING_SETTINGS[key])
+                for key, value in requested_settings.items()
+            }
         output_base = (args.output_dir or Path("training/output/chitra_hi_female_vits")).expanduser()
         if output_base.exists() and any(output_base.iterdir()):
             raise SystemExit("Training output base already contains files; choose a fresh --output-dir.")
+
+    if args.gpu_smoke:
+        if not output_base.is_absolute():
+            raise SystemExit("--gpu-smoke requires an absolute private --output-dir path.")
+        if output_base.is_symlink():
+            raise SystemExit("--gpu-smoke refuses a symbolic-link output directory.")
+        repo_root = Path(__file__).resolve().parents[3]
+        resolved_output = output_base.expanduser().resolve()
+        try:
+            resolved_output.relative_to(repo_root)
+        except ValueError:
+            output_base = resolved_output
+        else:
+            raise SystemExit(
+                "--gpu-smoke output must be outside the Git checkout so checkpoints "
+                "cannot be committed accidentally."
+            )
 
     require_pinned_coqui_version()
 
@@ -385,9 +453,21 @@ def main() -> int:
         raise SystemExit("Direct and VitsConfig tokenizer reports differ; training is blocked.")
     config.model_args.num_chars = configured_report["vocab_size"]
 
+    cuda_available = bool(torch.cuda.is_available())
+    if args.gpu_smoke:
+        try:
+            require_gpu_smoke_settings(
+                cuda_available=cuda_available,
+                allow_cpu=args.allow_cpu,
+                epochs=training_settings["epochs"],
+                batch_size=training_settings["batch_size"],
+            )
+        except RuntimeError as exc:
+            raise SystemExit(str(exc)) from exc
+
     try:
         require_cpu_smoke_settings(
-            cuda_available=torch.cuda.is_available(),
+            cuda_available=cuda_available,
             allow_cpu=args.allow_cpu,
             epochs=training_settings["epochs"],
             batch_size=training_settings["batch_size"],
@@ -400,27 +480,45 @@ def main() -> int:
     torch.manual_seed(training_settings["seed"])
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(training_settings["seed"])
-    config.mixed_precision = bool(torch.cuda.is_available())
+    # Keep the diagnostic smoke deterministic and easy to compare; AMP remains
+    # enabled for an ordinary CUDA training run as before.
+    config.mixed_precision = bool(cuda_available and not args.gpu_smoke)
 
     ap = AudioProcessor.init_from_config(config)
     train_samples, eval_samples = load_tts_samples(data_config, eval_split=True)
     if not train_samples or not eval_samples:
         raise SystemExit("Coqui could not load train and validation samples.")
 
-    cuda_available = torch.cuda.is_available()
-    train_samples, eval_samples = limit_cpu_smoke_samples(
-        train_samples,
-        eval_samples,
-        cuda_available=cuda_available,
-    )
+    if args.gpu_smoke:
+        train_samples, eval_samples = limit_gpu_smoke_samples(train_samples, eval_samples)
+    else:
+        train_samples, eval_samples = limit_cpu_smoke_samples(
+            train_samples,
+            eval_samples,
+            cuda_available=cuda_available,
+        )
     if not train_samples or not eval_samples:
         raise SystemExit("The selected training/validation smoke samples are empty.")
-    if not cuda_available:
+    if args.gpu_smoke:
+        print(
+            "CUDA GPU smoke cap applied:",
+            f"train={len(train_samples)}/{GPU_SMOKE_MAX_TRAIN_SAMPLES},",
+            f"validation={len(eval_samples)}/{GPU_SMOKE_MAX_EVAL_SAMPLES},",
+            f"epochs={training_settings['epochs']},",
+            f"batch_size={training_settings['batch_size']},",
+            "mixed_precision=False",
+        )
+        print("This is a pipeline smoke test, not a speech-quality evaluation.")
+    elif not cuda_available:
         print(
             "CPU smoke sample cap applied:",
             f"train={len(train_samples)}/{CPU_SMOKE_MAX_TRAIN_SAMPLES},",
             f"validation={len(eval_samples)}/{CPU_SMOKE_MAX_EVAL_SAMPLES}",
         )
+    used_sample_counts = {
+        "train": len(train_samples),
+        "validation": len(eval_samples),
+    }
 
     # New runs start from random initialization; resumed runs restore the
     # exact existing Trainer output directory via TrainerArgs.continue_path.
@@ -450,6 +548,11 @@ def main() -> int:
             "dataset_license": dataset_report["license"],
             "dataset_fingerprint": current_fingerprint,
             "training_settings": training_settings,
+            "experiment_mode": "gpu_smoke" if args.gpu_smoke else "standard",
+            "gpu_smoke_sample_limits": (
+                {"train": GPU_SMOKE_MAX_TRAIN_SAMPLES, "validation": GPU_SMOKE_MAX_EVAL_SAMPLES}
+                if args.gpu_smoke else None
+            ),
             "voice_identity": "Rasa Hindi female-neutral baseline; not ASSET-007",
             "resume_method": "TrainerArgs.continue_path",
         }
@@ -481,6 +584,12 @@ def main() -> int:
         "batch_size": training_settings["batch_size"],
         "seed": training_settings["seed"],
         "resumed_existing_run": bool(args.continue_path),
+        "experiment_mode": "gpu_smoke" if args.gpu_smoke else "standard",
+        "samples_used": used_sample_counts,
+        "gpu_smoke_sample_limits": (
+            {"train": GPU_SMOKE_MAX_TRAIN_SAMPLES, "validation": GPU_SMOKE_MAX_EVAL_SAMPLES}
+            if args.gpu_smoke else None
+        ),
         "dataset_fingerprint": current_fingerprint,
         "vocabulary_size": configured_report["vocab_size"],
         "tokenizer_preflight": configured_report,
