@@ -1075,3 +1075,25 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 ### Safety
 - No dataset, private transcript, audio, credential, model weight, checkpoint or hosted GPU session was accessed.
 - No real-data training, inference, speech generation or release operation occurred.
+
+## 2026-12-27 — CHI-112 post-merge status reconciliation
+
+### Before
+- Latest main before reconciliation: bab565aaa4da9bae667166eb33f0fc021fa41f19, the merge commit for PR #126 / CHI-111.
+- Workstream board and roadmap still identified main as 713e294a20db5d5aa58ffc09272fc7d96be0d2ec and did not include PRs #120–#126 or their current CI results.
+- CHI-111 architecture/task docs still had escaped Markdown code delimiters and the task log still said CI was pending, despite successful PR and post-merge checks.
+- The CHI-111 dedicated workflow path filters did not include its architecture and task-log files.
+
+### Added/updated
+- Reconciled the board and roadmap with PRs #120–#126, main SHA bab565aaa4da9bae667166eb33f0fc021fa41f19 and current CI evidence.
+- Appended the CHI-106 through CHI-111 milestones to changelog and testing history, and an auditable file/scope and blocker record to change audit.
+- Corrected CHI-111 Markdown escaping and recorded PR #126 merge plus run #2/#3 and parent neural run #24 results.
+- Added CHI-111 architecture/task-log paths to the dedicated acoustic-pipeline workflow filters so documentation edits trigger its synthetic CI.
+
+### Known unresolved owner-owned blocker
+- Main Python run #286 / 52065660131 still fails on both Python 3.10 and 3.12 at compileall: prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py contains an unclosed NOTEBOOK assignment (`SyntaxError: '(' was never closed`). The associated Kaggle notebook is invalid JSON, and the Kaggle workflow has duplicate top-level keys/empty step. These are CHI-105/C1 paths and were not edited by CHI-112.
+
+### Safety / preservation
+- No model source, model tests, tokenizer IDs, neural configuration, training recipe, base dependencies, private data or audio changed.
+- No data-based statistics, training, checkpoint, generated WAV, GPU/cloud activity, inference, Android or release occurred.
+- C2 CHI-097 flow/objective and variable-length batching reservations remain untouched; no MARK 37 JARVIS or MARK 38 VAANI changes.

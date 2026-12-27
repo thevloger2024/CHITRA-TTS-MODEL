@@ -1,17 +1,23 @@
 # Current repository status — 2026-12-27
 
-**Main:** `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+**Main:** `bab565aaa4da9bae667166eb33f0fc021fa41f19`.
 
-**Merged owner-side milestones:** PR #113 / CHI-099 stochastic-duration distribution merged at 04:49:40Z as `75b34eaea45c290ccd2da405bb2186b0a35caaf9`; PR #111 / CHI-098 waveform discriminator merged at 04:49:52Z as `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`. Both merges were performed by `amanpandit67`, not the C3 coordinator. PR #112 is closed without merge after the task-ID correction.
+**Merged neural/frontend milestones:**
+- PRs #120 / CHI-106, #122 / CHI-107, #123 / CHI-108, #124 / CHI-109, #125 / CHI-110 and #126 / CHI-111 are merged into main.
+- CHI-106 provides configurable caller-supplied log-mel features; CHI-109 provides streaming feature statistics and masked normalization; CHI-111 composes them into a callable waveform-to-feature preprocessing boundary.
+- CHI-107 provides caller-selected immutable Hindi character IDs; CHI-110 composes the existing Hindi spoken-form normalizer with that vocabulary. No canonical token IDs were frozen.
 
-**Post-merge verification:**
-- CHI-099 branch run #3 [52058897552](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058897552): 15/15 stochastic-duration tests on Python 3.11 and 3.12.
-- CHI-099 merge run #4 [52058961897](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058961897): 15/15 on Python 3.11/3.12; parent neural run #15 [52058962009](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058962009): 19/19 on both.
-- CHI-098 waveform discriminator PR run #1 [52058362620](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058362620): 10/10 on Python 3.11 and 3.12.
-- Latest main base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): 303 tests passed on Python 3.10 and 3.12, with five optional neural modules skipped.
-- Latest main neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): 19/19 on Python 3.11 and 3.12.
+**Latest current-main CI:**
+- Acoustic pipeline run #3 [52065660152](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660152): Python 3.11 and 3.12 — 11/11 each.
+- Neural component run #24 [52065660127](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660127): Python 3.11 and 3.12 — 19/19 each.
+- Base contract run #286 [52065660131](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660131): Python 3.10 and 3.12 stop before tests at compileall due to the separate CHI-105 Kaggle preflight test syntax error.
 
-These checks are synthetic/software contracts only. They do not establish model training, a checkpoint, genuine CHITRA WAV, speaker identity, acoustic quality or production inference. CHI-099 remains a bounded per-token Gaussian duration distribution, not a complete flow-based stochastic duration predictor. The base package remains dependency-free; optional PyTorch tests run separately.
+**Current release/model status:** CHITRA remains an untrained from-scratch prototype. No model checkpoint, genuine CHITRA WAV, human speaker evaluation, production inference or Android build is established.
+
+**Next gates:**
+1. C1/owner must repair CHI-105's malformed notebook/test/workflow in a separately scoped change; full base contract CI remains red until then.
+2. Respect C2's reserved CHI-097 latent-flow/training-objective paths and variable-length batching claim; do not duplicate or overwrite those branches.
+3. Continue new model-integration milestones only after these reserved interfaces are available and tested. No real-data training, checkpoint or speech generation is authorized by these software milestones.
 
 ---
 

@@ -1,24 +1,32 @@
 # CHITRA post-merge state — 2026-12-27
 
-**Current main:** `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+**Current main:** `bab565aaa4da9bae667166eb33f0fc021fa41f19`.
 
-**Owner-side merges (not performed by the C3 coordinator):**
-- [PR #113 / CHI-099 stochastic duration](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/113) merged by `amanpandit67` at `2026-12-27T04:49:40Z`, merge commit `75b34eaea45c290ccd2da405bb2186b0a35caaf9`.
-- [PR #111 / CHI-098 waveform discriminator](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/111) merged by `amanpandit67` at `2026-12-27T04:49:52Z`, merge commit `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
-- PR #112, the superseded duplicate-ID CHI-098 stochastic-duration draft, was closed unmerged; its branch remains as audit history.
+**Merged milestones:**
+- PR #120 / CHI-106 configurable log-mel frontend merged at 2026-12-27T05:19:31Z; merge commit 25bbf1d7c1cf1c18aef07c8e417f76a400537023.
+- PR #122 / CHI-107 caller-configurable Hindi token-ID bridge merged at 2026-12-27T05:19:19Z; merge commit 410cc27cf700ee58a9670e1062263f5a4f6821b4.
+- PR #123 / CHI-108 Hindi token-ID workflow matrix correction merged at 2026-12-27T05:48:06Z; merge commit 77c210f7edc75d14fc65e5e7dbde1da3511d6f32.
+- PR #124 / CHI-109 streaming acoustic feature normalization merged at 2026-12-27T05:48:32Z; merge commit aa6e84ad742342347860e69297ccb18961680106.
+- PR #125 / CHI-110 Hindi text-tokenizer bridge merged at 2026-12-27T05:48:20Z; merge commit 4194d026f0c6ba2f21c83153ad854aabe7df54c3.
+- PR #126 / CHI-111 integrated log-mel acoustic pipeline merged at 2026-12-27T05:56:25Z; merge commit bab565aaa4da9bae667166eb33f0fc021fa41f19.
 
-**Latest main CI:** [Python contract run #259](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265) — Python 3.10 and 3.12 each passed 303 tests; five optional neural modules skipped. [Neural component run #16](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317) — Python 3.11 and 3.12 each passed 19/19 tests.
+**Latest main verification:**
+- Acoustic pipeline run #3 [52065660152](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660152): Python 3.11 and 3.12 each passed 11/11.
+- Neural component run #24 [52065660127](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660127): Python 3.11 and 3.12 each passed 19/19.
+- Base Python contract run #286 [52065660131](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660131): Python 3.10 and 3.12 both stopped at compileall before tests because CHI-105's Kaggle preflight test has an unclosed NOTEBOOK assignment.
 
-**Model status boundary:** CHI-095 text encoder, CHI-096 posterior/alignment/waveform generator, CHI-097 deterministic duration baseline, CHI-098 waveform discriminator/adversarial objectives and CHI-099 stochastic-duration distribution are software prototypes with synthetic CI only. No model training, checkpoint, genuine CHITRA WAV, speaker evaluation or production speech inference is established.
+**Outstanding owner blocker:** CHI-105 paths still need a separate C1/owner repair. The Kaggle preflight test file fails Python compilation; the notebook is invalid JSON; the workflow contains duplicate top-level keys and an empty step. C3 has not edited these owner-owned paths.
+
+**Model boundary:** CHI-095–CHI-111 neural/frontend components have synthetic software tests only. No CHITRA model training, checkpoint, genuine WAV, speaker evaluation or production inference is established. No Rasa/ASSET-007 data has been imported or used.
 
 ---
 
 # CHITRA Workstream Board — 3 Contributors
 
 **Coordination issue:** [#92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92)  
-**Last reconciled:** 2026-12-27 — CHI-100 post-merge CHI-098/CHI-099 reconciliation  
-**Current main head inspected:** `713e294a20db5d5aa58ffc09272fc7d96be0d2ec` (after PRs #111 and #113).
-**Latest main CI at CHI-099 branch creation:** [run #253](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52057786482) — Python 3.10 and 3.12 both passed.
+**Last reconciled:** 2026-12-27 — CHI-112 post-merge CHI-106–CHI-111 status reconciliation  
+**Current main head inspected:** `bab565aaa4da9bae667166eb33f0fc021fa41f19` (after PR #126 / CHI-111).
+**Latest main CI:** base run #286 currently fails at compileall on the CHI-105 test; neural run #24 and acoustic pipeline run #3 pass on their Python 3.11/3.12 matrices.
 **Purpose:** one owner per task and one active owner per file path.
 
 ## 1. Current claims and recent completed tasks
@@ -186,3 +194,21 @@ C2's original CHI-097 claim paths remain excluded: `duration_predictor.py`, `lat
 - Dedicated Coqui install run #1 [52059724622](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724622): Python 3.10 and 3.11 each successfully installed `TTS==0.22.0`, matching CPU-only PyTorch/TorchAudio, passed `pip check`, imported `Synthesizer`, confirmed its constructor contract and ran 8/8 focused tests.
 - Base run #264 [52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619): Python 3.10 and 3.12 each passed 320 contract tests with six optional skips.
 - This does not establish a working GPU runtime, Kaggle Python version, model load, training, or audio output.
+
+
+## 2026-12-27 — CHI-106 through CHI-111 integration and current ownership boundaries
+
+### Merged milestones
+- CHI-106 / PR #120: configurable caller-supplied log-mel frontend; dedicated run #1 passed 18/18 on Python 3.11 and 3.12.
+- CHI-107 / PR #122: immutable caller-configured Hindi character token IDs; corrected dedicated run #3 passed 14/14 on Python 3.10 and 3.12.
+- CHI-108 / PR #123: repaired the CHI-107 Python matrix expression; corrected dedicated run #3 passed 14/14 on Python 3.10 and 3.12.
+- CHI-109 / PR #124: streaming Welford acoustic statistics and masked normalization; dedicated run #1 passed 20/20 on Python 3.11 and 3.12.
+- CHI-110 / PR #125: raw Hindi normalization-to-token-ID wrapper; corrected dedicated run #2 passed 15/15 on Python 3.10 and 3.12.
+- CHI-111 / PR #126: raw or caller-statistics-normalized log-mel preprocessing pipeline; PR run #2 and post-merge run #3 passed 11/11 on Python 3.11 and 3.12. Parent neural run #24 passed 19/19 on both.
+
+### Current blockers and reservations
+- C1/owner CHI-105 Kaggle-preflight paths remain broken and must be repaired in a separate owner-scoped PR. Base run #286 fails compileall on `prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py` with `SyntaxError: '(' was never closed`; the notebook file also fails JSON parsing and its workflow YAML has duplicate top-level keys/an empty step. Do not edit these paths under C3's CHI-112 scope.
+- C2's CHI-097 duration/latent-flow/training-objective paths remain reserved to C2. Do not modify those paths or merge a child task ahead of its owner.
+- C2's variable-length batching workstream remains a separately owned path set; C3's old empty branch is audit-only and is not a claim transfer.
+- The stale original CHI-111 stacked branch remains untouched. PR #126 merged from the fresh latest-main branch; no branch rewrite was used.
+- All neural tests use synthetic tensors only. Dataset import, data-based normalization fitting, model training, checkpoint creation, generated WAV, GPU/cloud use and inference remain outside these milestones.
