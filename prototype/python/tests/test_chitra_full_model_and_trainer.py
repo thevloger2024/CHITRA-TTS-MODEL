@@ -362,6 +362,37 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
             self.assertTrue((Path(tmpdir) / "vocabulary.json").is_file())
             self.assertTrue((Path(tmpdir) / "metrics.jsonl").is_file())
 
+    def test_collate_skips_overlong_token_sequences(self):
+        from chitra_tts.neural.batch_collator import ChitraUtteranceSample, collate_hindi_batch
+
+        short_sample = ChitraUtteranceSample(
+            sample_id="short_1",
+            token_ids=(1, 2, 3),
+            waveform=torch.zeros(256, dtype=torch.float32),
+        )
+        long_sample = ChitraUtteranceSample(
+            sample_id="long_1",
+            token_ids=tuple(range(1, 520)),
+            waveform=torch.zeros(256 * 600, dtype=torch.float32),
+        )
+        with self.assertRaises(ValueError):
+            collate_hindi_batch(
+                [short_sample, long_sample],
+                pad_token_id=0,
+                hop_length=16,
+                skip_unalignable=False,
+                max_token_length=512,
+            )
+        batch = collate_hindi_batch(
+            [short_sample, long_sample],
+            pad_token_id=0,
+            hop_length=16,
+            skip_unalignable=True,
+            max_token_length=512,
+        )
+        self.assertEqual(batch.sample_ids, ("short_1",))
+        self.assertEqual(tuple(batch.token_ids.shape), (1, 3))
+
 
 if __name__ == "__main__":
     unittest.main()

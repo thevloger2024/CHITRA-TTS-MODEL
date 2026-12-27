@@ -1160,3 +1160,8 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 ### Explicitly not changed
 - No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.
 - No other MARK repository was accessed or modified.
+
+## 2026-12-27 — CHI-126: Skip overlong token sequences in collator and trainer
+- **Scope:** Updated `prototype/python/chitra_tts/neural/batch_collator.py`, `prototype/python/chitra_tts/neural/trainer.py`, `prototype/python/tests/test_chitra_full_model_and_trainer.py`, and `docs/LOGS/*`.
+- **Rationale:** Colab resume at `step-0003000` hit a Rasa utterance exceeding `TextEncoderConfig.max_sequence_length` (`512`). Skipping overlong utterances in `collate_hindi_batch` preserves `batch_cursor` compatibility with existing checkpoints without changing model architecture.
+- **Explicitly not changed:** Model architecture/positional embedding dimensions (`512`), private data, checkpoints, and credentials.

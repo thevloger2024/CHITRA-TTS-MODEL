@@ -246,6 +246,7 @@ def collate_hindi_batch(
     hop_length: int,
     device: str | torch.device = "cpu",
     skip_unalignable: bool = False,
+    max_token_length: int | None = None,
 ) -> CollatedChitraBatch:
     """Right-pad variable-length Hindi samples deterministically (lazy-loading disk entries)."""
     if not samples:
@@ -254,6 +255,10 @@ def collate_hindi_batch(
         raise ValueError("pad_token_id must be a non-negative integer.")
     if isinstance(hop_length, bool) or not isinstance(hop_length, int) or hop_length < 1:
         raise ValueError("hop_length must be a positive integer.")
+    if max_token_length is not None and (
+        isinstance(max_token_length, bool) or not isinstance(max_token_length, int) or max_token_length < 1
+    ):
+        raise ValueError("max_token_length must be a positive integer when provided.")
 
     resolved: list[ChitraUtteranceSample] = []
     for item in samples:
@@ -270,6 +275,12 @@ def collate_hindi_batch(
             raise ValueError(f"Sample {sample.sample_id} has empty token_ids.")
         if any(t == pad_token_id for t in sample.token_ids):
             raise ValueError(f"Sample {sample.sample_id} contains pad_token_id in valid tokens.")
+        if max_token_length is not None and len(sample.token_ids) > max_token_length:
+            if skip_unalignable:
+                continue
+            raise ValueError(
+                f"Sample {sample.sample_id} token length {len(sample.token_ids)} exceeds max_token_length={max_token_length}."
+            )
         if sample.waveform.ndim != 1 or sample.waveform.numel() < hop_length:
             if skip_unalignable:
                 continue
