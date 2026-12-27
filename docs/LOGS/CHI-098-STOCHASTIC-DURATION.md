@@ -1,0 +1,36 @@
+# CHI-098 — Stochastic duration distribution implementation log
+
+## Scope and ownership
+
+Task: CHI-098 — a CHITRA-authored conditional distribution over token durations.  
+Contributor: C3 — ChatGPT repository coordinator.  
+Branch: `feat/chi098-stochastic-duration-20261227`.  
+Base: `main` at `98ee826a0efae45228b819a0bafa24dc3d9ddd3e`.  
+Coordination claim: GitHub issue #92, comment 8112084757.
+
+Owned implementation paths:
+- `prototype/python/chitra_tts/neural/stochastic_duration.py`
+- `prototype/python/tests/test_neural_stochastic_duration.py`
+- `.github/workflows/neural-stochastic-duration-tests.yml`
+- `docs/ARCHITECTURE/CHI-098-STOCHASTIC-DURATION.md`
+
+The task also updates the reserved coordinator integration files: workstream board, roadmap, changelog, audit log and testing history. C2's original CHI-097 implementation paths and all other shared registries remain excluded.
+
+## Implemented contract
+
+- Per-token diagonal Gaussian parameters in log1p frame-duration space.
+- Explicit valid-token mask; right-padded input and output values must be zero.
+- Temporal residual blocks re-apply masks after bias-bearing convolutions and per-position normalization.
+- Bounded log standard deviation in [-5, 2].
+- Masked Gaussian negative log likelihood for positive integer frame-count targets.
+- Caller-seeded reparameterized sampling, zero-temperature deterministic mean path, and bounded positive integer conversion.
+- The NLL is a continuous Gaussian objective in transformed log-duration space, not an exact discrete probability mass.
+- Tokens are sampled independently. This component does not impose global utterance-length, speaking-rate or cross-token covariance constraints.
+
+## Verification status
+
+Synthetic tests and dedicated CI workflow were added. CI is pending at the time of this entry. No test-pass claim is made.
+
+## Non-goals and safety boundary
+
+No latent flow, no complete VITS stochastic-duration architecture, no private Rasa/ASSET-007 data, no real training, optimizer/checkpoint, generated WAV, speaker identity evaluation, cloud compute, production runtime, Android or release work. Hindi hi-IN and local/offline project constraints remain unchanged.

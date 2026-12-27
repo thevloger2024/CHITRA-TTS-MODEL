@@ -626,3 +626,12 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Python 3.12: editable installation PASS, compileall PASS, dependency-free unittest suite PASS — **298/298**.
 - The suite covers default planning assumptions, custom parameter/gradient/optimizer sizes, activations, workspaces, safety factor, capacity states (including zero available memory), PCM size/margin, validation boundaries and JSON report no-overwrite behaviour.
 - These are source/contract tests only. No host hardware benchmark, runtime installation, private dataset import, neural training, checkpoint creation, inference or genuine WAV generation was performed.
+
+
+## 2026-12-27 — CHI-098 stochastic duration synthetic tests (CI pending)
+
+- Added synthetic tests for conditional distribution shapes, finite mean/log-scale, valid-token masks, zeroed padded parameters, and variable-length batch invariance when convolution biases are non-zero.
+- Added checks for gradient flow, Gaussian NLL arithmetic, padding exclusion, invalid/zero/fractional/non-finite targets, mask/shape validation, fixed-seed reproducibility, stochastic seed variation, temperature-zero deterministic sampling and positive bounded integer conversion.
+- Dedicated optional CPU-only PyTorch workflow targets Python 3.11 and 3.12. The base dependency-free environment remains separate.
+- GitHub Actions results were pending when this record was written. Update this entry only with the exact run IDs and matrix results after completion.
+- No real audio, private Rasa/ASSET-007 data, optimizer run, training, checkpoint, generated WAV, speaker assessment or production inference was exercised.

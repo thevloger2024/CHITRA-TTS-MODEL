@@ -1,3 +1,16 @@
+## Authoritative execution state — 2026-12-27 after CHI-095/096/097 merges
+
+**Current main inspected:** `98ee826a0efae45228b819a0bafa24dc3d9ddd3e`. **Main Python contract CI:** [run #253](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52057786482) — Python 3.10 and 3.12 both passed.
+
+- PR #107 / CHI-094, PR #108 / CHI-095, PR #109 / CHI-096 and PR #110 / CHI-097 are merged. PR #108 was merged after the owner's explicit approval in this coordinator session; the other merges were already reflected in GitHub and are not attributed to the coordinator.
+- CHI-095 provides the configurable CHITRA text encoder and conditional Gaussian prior. CHI-096 provides the posterior encoder, deterministic monotonic alignment and separately tested CHITRA waveform generator. CHI-097 provides deterministic duration prediction and alignment-derived duration counts.
+- PR #110 CI evidence: base Python 3.10/3.12 run #251, duration component Python 3.11/3.12 run #3, posterior/alignment/vocoder Python 3.11/3.12 run #6, and CHI-095 neural tests Python 3.11/3.12 run #9 — all passed.
+- CHI-097 is a deterministic duration baseline only. It is not stochastic duration modelling and does not include latent flow. CHI-098 is a separate stochastic duration distribution task.
+- PR #110's merged head branch was the earlier duplicate C3 branch that issue #92 recorded as withdrawn; GitHub records the repository owner account as the PR merger. This governance discrepancy is documented in issue #92 and the workstream board. The merged source remains on main; no history rewrite or revert is proposed.
+- The CHITRA neural components remain untrained prototypes. No dataset access/import, real-data training, checkpoint, generated WAV, speaker evaluation, production inference, Android integration or release has occurred.
+
+The earlier 2026-12-27 execution snapshots below are retained as historical records and are not the latest main status.
+
 ## Current execution update — 2026-12-27 after CHI-094 compatibility correction
 
 **Audited main base:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`. Main CI [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) passed on Python 3.10 and 3.12. PRs #103–#106 are merged; CHI-093 remains a proposal only.

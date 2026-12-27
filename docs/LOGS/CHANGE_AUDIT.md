@@ -1005,3 +1005,18 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Actions [run #240](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052023915) passed editable installation, compile and 298/298 tests on both Python 3.10 and Python 3.12 at the source/test-bearing commit.
 - The documentation-only follow-up adds the final project tree, master-plan, changelog, audit, testing-history and sync-history records. No Python source or test file changed after the verified source commit.
 - PR #107 remains open for owner review/merge; no direct-main write, merge, pull, force-push, reset or history rewrite was performed.
+
+
+## 2026-12-27 — CHI-098 change audit
+
+### Added
+- `prototype/python/chitra_tts/neural/stochastic_duration.py`: conditional diagonal-Gaussian log-duration distribution, bounded log-scale, masked temporal residual blocks, Gaussian NLL and seeded integer-duration sampling.
+- `prototype/python/tests/test_neural_stochastic_duration.py`: synthetic contract tests for masks, padding invariance, finite outputs, NLL, sampling bounds and gradient flow.
+- `.github/workflows/neural-stochastic-duration-tests.yml`: isolated optional CPU PyTorch test workflow for Python 3.11/3.12.
+- `docs/ARCHITECTURE/CHI-098-STOCHASTIC-DURATION.md` and `docs/LOGS/CHI-098-STOCHASTIC-DURATION.md`, plus reconciled board/roadmap/changelog/audit/testing history.
+
+### Boundaries
+- Only the CHI-098 exclusive paths were edited. C2's original CHI-097 claim paths remain excluded.
+- No base runtime dependency, upstream TTS code, pretrained weights, dataset, private audio/transcript, token, checkpoint, generated WAV, cloud compute, production inference or Android integration was added.
+- The model is a first conditional distribution baseline. It is not an affine flow or full VITS-style stochastic duration predictor.
+- CI is pending; this audit does not claim test success or model training.
