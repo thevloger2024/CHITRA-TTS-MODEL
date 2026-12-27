@@ -78,8 +78,8 @@ def main(argv: list[str] | None = None) -> int:
             print("Report folder must already exist.", file=sys.stderr)
             return 2
         try:
-            with destination.open("x", encoding="utf-8", newline="\\n") as stream:
-                stream.write(rendered + "\\n")
+            with destination.open("x", encoding="utf-8", newline="") as stream:
+                stream.write(rendered + chr(10))
         except OSError as exc:
             print("JSON report write failed: " + type(exc).__name__, file=sys.stderr)
             return 2
