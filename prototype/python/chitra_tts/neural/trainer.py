@@ -273,7 +273,8 @@ class ChitraTrainer:
         if not train_samples:
             raise ValueError("train_samples cannot be empty.")
         history: list[ChitraStepRecord] = []
-        rng = torch.Generator(device=self.device.type).manual_seed(self.config.seed)
+        model_device = next(self.model.parameters()).device
+        rng = torch.Generator(device=model_device).manual_seed(self.config.seed)
         start_epoch = self.epoch
 
         for epoch in range(start_epoch, self.config.epochs):
