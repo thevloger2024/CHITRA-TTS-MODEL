@@ -22,4 +22,13 @@ No real/private corpus access, transcript/audio access, model training, checkpoi
 
 ## Final evidence
 
-Pending the new branch's neural CI run. Record the exact tested source commit and both matrix results in a later append-only handoff after CI completes.
+Source commit fc876e45394b9ba437d0177237c81095febed79a passed both CI workflows:
+
+- Dedicated neural run #2: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052124782
+  - Python 3.11: CPU PyTorch install PASS, editable base package install PASS, compile PASS, 19/19 neural tests PASS.
+  - Python 3.12: CPU PyTorch install PASS, editable base package install PASS, compile PASS, 19/19 neural tests PASS.
+- Existing dependency-free base run #242: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52052124802
+  - Python 3.10: editable install PASS, compile PASS, 272 tests PASS; optional neural module skipped because PyTorch is not installed in the base environment.
+  - Python 3.12: editable install PASS, compile PASS, 272 tests PASS; optional neural module skipped because PyTorch is not installed in the base environment.
+
+No private dataset, audio, transcript, permission record, token, checkpoint, training run, inference or generated WAV was used. CI validates tensor shapes/masking/initialization/gradient contracts only.

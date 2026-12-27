@@ -163,7 +163,7 @@ The negative high-precision INR correction uses the existing Python standard lib
 
 | Component | Constraint / purpose | Approval state |
 |---|---|---|
-| PyTorch | `torch==2.16.0`, CPU wheel, used by the isolated neural component CI on Python 3.11 and 3.12 | Approved only as the reproducible CHI-095 test/development baseline; not added to base package dependencies or approved as the final production/Android runtime |
+| PyTorch | `torch==2.16.0`, CPU wheel, used by the isolated neural component CI on Python 3.11 and 3.12 | TESTED in CHI-095 neural CI run #2 on Python 3.11/3.12; optional only, not added to base package dependencies or approved as the final production/Android runtime |
 | TorchAudio | Not used by CHI-095 | Not added |
 | Coqui TTS / upstream VITS code | CHI-095 implements its own text encoder; no upstream TTS implementation is used | Not added to the custom architecture |
 
