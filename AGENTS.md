@@ -81,3 +81,9 @@ CHI-095 implements only the configurable text encoder and conditional Gaussian p
 - Code identifiers, file paths, branch names, Git commands, CLI flags, JSON keys, package names, IDs (`CHI-*`, `DEC-*`, `ASSET-007`), commit SHAs, and exact error logs remain in their exact technical form.
 - This rule does not alter any model, data, privacy, offline, or `no git pull` rule. Details: `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`.
 
+## Execution logging & cross-account handoff rule (DEC-024 — owner instruction, 2026-12-27)
+
+- **Mandatory execution logging:** Every contributor and agent must log all meaningful changes, sanitized commands executed (including Colab/Kaggle GPU commands), observed outputs/metrics, checkpoint state, active branch/PR, and next actions in `docs/LOGS/HANDOFF_LEDGER.md`, `docs/LOGS/CHANGELOG.md`, and `docs/LOGS/CHANGE_AUDIT.md`, and push to Git so any of the owner's contributor accounts can resume seamlessly without overlap.
+- **No secrets or weights in Git:** Never commit or log `HF_TOKEN`, Kaggle keys, OAuth tokens, private audio/transcripts, or `.pt` model weights.
+- **Cross-account GPU training continuity:** Share `run_01/` (`checkpoints/`, `acoustic_stats.json`, `vocabulary.json`, `metrics.jsonl`) via a Shared Google Drive folder or Private Kaggle Dataset and resume with the exact same `--batch-size`. Details: `docs/DECISIONS/DEC-024-MANDATORY-EXECUTION-LOGGING-AND-HANDOFF.md`.
+
