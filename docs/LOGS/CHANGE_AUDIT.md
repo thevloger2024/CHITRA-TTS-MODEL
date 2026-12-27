@@ -1051,3 +1051,10 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - **Evidence:** Kaggle official notebook/efficient-GPU documentation and Google's official Colab FAQ were compared. Published quota/hardware specifications are described as variable/not guaranteed, not as account-level availability.
 - **Safety/privacy:** no HF_TOKEN, gated/private dataset, speaker recording, ASSET-007 media, checkpoint, weight, embedding or generated sample was accessed or committed. No hosted session or paid compute was used.
 - **Preservation:** all prior work is retained, including CHI-095–CHI-099 custom neural components and merged CHI-101 trainer. This note changes the proposed compute route only.
+
+
+### CHI-102 — Coqui VITS runtime installation (verified)
+- PR #117 was merged by the repository owner at 2026-12-27T04:59:02Z, merge commit `aba0fc2776f743c18fc426bde6275c77c4a3af49`.
+- Dedicated run #1 [52059724622](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724622) completed successfully on Python 3.10 and 3.11. Both installed `TTS==0.22.0`, used matching CPU-only PyTorch/TorchAudio, passed `pip check`, imported `Synthesizer`, verified the required adapter constructor parameters and passed 8/8 focused tests.
+- Base run #264 [52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619) passed 320 tests on Python 3.10 and 3.12 with six optional skips each.
+- This was an isolated CPU runtime install/API check. It did not test CUDA, hosted notebook compatibility, model loading, training or inference.
