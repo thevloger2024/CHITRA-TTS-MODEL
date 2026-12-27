@@ -66,3 +66,10 @@ The owner has approved a Hindi-only female neutral VITS training path from rando
 
 ### Local VITS runtime adapter boundary (DEC-020)
 The local Coqui TTS 0.22.0 adapter is approved as runtime infrastructure only for a fully trained/adapted, permission-cleared, local ASSET-007 Hindi hi-IN VITS checkpoint. It must validate a local owner permission declaration and SHA-256 manifest before model load. The Rasa female-neutral baseline is a different speaker; never load, rename or represent it as ASSET-007. No remote model fetch, network inference, alternate-speaker fallback or automatic runtime selection is allowed. Adapter code does not mean a model checkpoint exists or that generation is ready.
+
+
+## DEC-022 — owner-approved custom neural architecture
+
+The owner has approved CHI-093 Candidate B as CHITRA's first custom architecture direction: an original VITS-inspired joint latent/acoustic model with a separately testable CHITRA waveform generator/vocoder. Implement incrementally, one bounded component at a time, entirely in this repository. Initialise trainable tensors from random values. Research papers may inform mathematical concepts; do not copy/vendor upstream TTS source, wrap an upstream TTS implementation, or use third-party pretrained weights/checkpoints. PyTorch is allowed as a tensor/autograd framework, not as a TTS model. The base package remains dependency-free; CHI-095 has an isolated optional CPU test profile.
+
+CHI-095 implements only the configurable text encoder and conditional Gaussian prior. Keep Hindi token IDs unfrozen until the inventory is reviewed. Do not claim the full model, training, checkpoint, speech, voice identity, or inference. Do not access/import gated Rasa data or private ASSET-007 assets, start real-data training, incur cloud-GPU charges, or publish weights without the separate owner/data/rights/compute/release gates. Keep Rasa and ASSET-007 speaker identities separate. Local/offline inference and no-fallback rules remain unchanged.

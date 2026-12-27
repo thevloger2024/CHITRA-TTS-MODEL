@@ -125,3 +125,12 @@ This is an implementation correction within CHI-081 and the existing Hindi numer
 ## Implementation clarification — CHI-081 negative INR precision (2026-12-26)
 
 This is an implementation correction within the existing Hindi numeric/currency normalization contract, not a new model or architecture decision. The INR formatter now applies the negative marker exactly once for values with more than two fractional digits while preserving precision. Source/test changes merged via PR #72; CI run #161 passed 216 tests on Python 3.10 and 3.12. No DEC identifier is created or superseded; model, speaker, rights, offline and privacy decisions remain unchanged.
+
+
+## DEC-022 — Approve CHITRA-owned VITS-inspired architecture (2026-12-27)
+
+The repository owner explicitly approved CHI-093 Candidate B in this conversation on 2026-12-27: the first custom CHITRA model will be a VITS-inspired joint latent/acoustic architecture with a separately testable CHITRA-authored waveform generator/vocoder. This authorizes incremental original source implementation in CHITRA with random initialization only; it does not approve importing/copying/vendoring third-party TTS source or pretrained weights. Research papers may inform mathematical concepts only.
+
+The first source milestone is CHI-095: configurable text encoder and conditional Gaussian prior with synthetic shape, mask, finite-output and gradient tests. Hindi token IDs remain unfrozen until the grapheme/phone inventory is separately reviewed. PyTorch 2.16.0 is used only in an isolated CPU neural-test profile on Python 3.11/3.12; the base package remains dependency-free, and this is not a production runtime/Android/CUDA decision.
+
+This decision does not authorize gated Rasa access/import, private-data transfer, a real-data training run, cloud GPU charges, ASSET-007 training/adaptation, checkpoint publication or release. Rasa remains a separate baseline speaker. ASSET-007 still requires sufficient multi-session data, exact human-verified labels and purpose-specific rights. Inference remains local/offline; no hosted TTS, remote inference, hidden download, telemetry or voice fallback. See DEC-022 detail file and CHI-095 architecture note.

@@ -157,3 +157,16 @@ The negative high-precision INR correction uses the existing Python standard lib
 - The baseline CLI uses the existing TTS 0.22.0 Synthesizer API, but tests inject a fake Synthesizer; no real Coqui inference is verified.
 - The CLI captures Synthesizer stdout/stderr so private evaluation text and third-party diagnostics are not written to terminal logs.
 - The original `TTS==0.22.0` package remains a legacy pin. `coqui-tts` is a separate distribution; migration requires a separate environment and explicit tokenizer/VITS/Trainer/Synthesizer/runtime checks. No package swap was made.
+
+
+## DEC-022 / CHI-095 — optional neural component test profile
+
+| Component | Constraint / purpose | Approval state |
+|---|---|---|
+| PyTorch | `torch==2.16.0`, CPU wheel, used by the isolated neural component CI on Python 3.11 and 3.12 | TESTED in CHI-095 neural CI run #2 on Python 3.11/3.12; optional only, not added to base package dependencies or approved as the final production/Android runtime |
+| TorchAudio | Not used by CHI-095 | Not added |
+| Coqui TTS / upstream VITS code | CHI-095 implements its own text encoder; no upstream TTS implementation is used | Not added to the custom architecture |
+
+PyTorch 2.16 was released on 2026-12-17 (official release: https://pytorch.org/blog/pytorch-2-16-release-blog/). PyTorch announced removal of Python 3.10 wheels beginning with 2.15; therefore the separate neural CI uses Python 3.11/3.12 while the existing dependency-free contract suite retains its existing Python matrix (notice: https://dev-discuss.pytorch.org/t/notice-python-3-10-support-is-being-removed-from-pytorch-2-15-2-14-is-the-last-release-to-ship-3-10-wheels/3440).
+
+The neural dependency file is opt-in and CI-only for now. Do not install it into the base contract environment or infer local GPU/training readiness from CI.

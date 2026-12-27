@@ -160,3 +160,13 @@ This is a text-frontend correctness fix only. It does not select, train, load or
 ## CHI-081 negative INR precision completion — 2026-12-26
 
 The INR formatter correction is merged via PR #72 (`66f3126`). GitHub Actions run #161 passed 216 dependency-free tests on Python 3.10 and 216 on Python 3.12. Text frontend fix only; model selection, weights and acoustic runtime are unchanged.
+
+
+## Owner-approved custom architecture direction — DEC-022 (2026-12-27)
+
+- First architecture direction: **CHITRA-owned VITS-inspired joint latent/acoustic model with a separately testable CHITRA waveform generator/vocoder**.
+- Approval authorizes incremental CHITRA-authored neural source with random initialization; it does not authorize upstream TTS source, pretrained weights, dataset access/import, training, publication or release.
+- CHI-095 first component: configurable text encoder and conditional Gaussian prior; prototype defaults remain configurable, and Hindi token IDs remain unfrozen pending separate tokenizer/G2P review.
+- Component state: **IMPLEMENTED / TESTED on isolated branch; neural CI run #2 passed 19/19 on Python 3.11/3.12, and base run #242 passed 272/272 on Python 3.10/3.12** (CHI-095). No posterior encoder, monotonic alignment, duration model, latent flow, custom vocoder, complete training loop or assembled inference graph is claimed yet.
+- Active trained model/checkpoint: **NONE**. Loaded synthesis runtime: **NONE**. Genuine CHITRA-generated WAV: **NONE**.
+- Rasa baseline speaker is separate from ASSET-007. The existing target-speaker pilot remains blocked and must not be used for training/adaptation.
