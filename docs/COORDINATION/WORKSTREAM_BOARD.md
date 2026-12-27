@@ -169,3 +169,12 @@ C2's original CHI-097 claim paths remain excluded: `duration_predictor.py`, `lat
 - CHI-099 parent neural merge run #15 [52058962009](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058962009): 19/19 on Python 3.11/3.12. Latest-main run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): 19/19 on both.
 - Latest-main base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): 303 tests passed on Python 3.10 and 3.12; five optional modules skipped.
 - All CHI-098/099 path reservations are released at merge. Current C3 claim is CHI-100 and is docs-only.
+
+
+## 2026-12-27 — CHI-103 GPU provider selection (C3)
+
+| Task | Contributor | Branch / PR | Exclusive scope | State | Next action |
+|---|---|---|---|---|---|
+| CHI-103 — free GPU provider decision for CHI-101 Rasa smoke | C3 — ChatGPT repository coordinator | `docs/chi103-gpu-provider-decision-main-20261227` / draft PR #118 (pending creation) | New research note `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md`, plus docs index, coordination board, task ownership registry, roadmap, master plan, project tree and append-only project logs. No CHI-101/102 source paths. | **DOCUMENTED / REVIEW REQUIRED** — official Kaggle and Colab documentation compared. Kaggle is the first free-tier candidate; free Colab is fallback. No provider session or dataset transfer was started. | Owner reviews provider privacy/terms and live availability; run only a synthetic CUDA/runtime/storage preflight first. Do not import gated Rasa data or start training until separate owner gates pass. |
+
+**Scope separation:** PR #116 / CHI-101 follow-up and PR #117 / CHI-102 runtime compatibility are merged. CHI-103 does not edit their source/task paths, does not start a hosted session, and does not authorise paid compute or private dataset transfer.

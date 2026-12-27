@@ -242,3 +242,6 @@
 - prototype/python/chitra_tts/training_budget.py — standard-library estimate functions.
 - prototype/python/scripts/report_training_budget.py — numeric-input CLI; no dataset/hardware access or training.
 - prototype/python/tests/test_training_budget.py — synthetic memory, capacity, PCM and no-overwrite CLI regressions.
+
+## CHI-103 GPU provider decision
+- RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md — Kaggle-first / free-Colab-fallback recommendation for the bounded Rasa baseline smoke; official provider specifications, full-data size caveat, privacy gates and preflight checklist.
