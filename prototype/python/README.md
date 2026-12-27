@@ -13,9 +13,6 @@ The Python package contains model-independent Hindi text/runtime contracts, reus
 - `scripts/prepare_reference_audio.ps1`: optional FFmpeg local conversion helper.
 - `scripts/import_rasa_hindi_female.py`: gated, pinned local import of the approved Hindi-female neutral Rasa baseline corpus.
 - `scripts/train_hindi_female_vits.py`: VITS from-random-initialization training entrypoint; it requires the dedicated training environment and a complete approved dataset.
-- chitra_tts/training_budget.py: architecture-neutral, standard-library-only arithmetic for explicitly supplied memory components and raw PCM payload storage.
-- scripts/report_training_budget.py: text/JSON CLI for the resource estimator; it does not install, download or start training.
-- tests/test_training_budget.py: synthetic-only validation of arithmetic, input boundaries and CLI output.
 - `evaluation/hindi_baseline_corpus.json`: text-only 12-case Hindi evaluation inputs.
 This package contains the Hindi-only frontend, prosody planning, model-neutral local inference orchestration and a local Coqui VITS adapter. **The adapter is backend software, not a trained TTS model.** It loads only a checksum-verified, permission-cleared Hindi ASSET-007 model pack supplied in a private local folder. The public repository contains no checkpoint or voice recording.
 
@@ -189,25 +186,20 @@ IndicF5 is retired and must not be restored. Maya 2 Native was screened as docum
 The training-only entrypoints are deliberately kept outside the base inference API. `scripts/train_hindi_female_vits.py` now supports guarded continuation of its own Coqui Trainer output folder using a dataset/metadata SHA-256 fingerprint. `scripts/synthesize_rasa_baseline.py` can create a local listening WAV from a completed Rasa run and always identifies that voice as "Rasa baseline (not ASSET-007)". Neither function starts automatically, downloads data/models or changes the ASSET-007 production provider.
 
 
-## Architecture-neutral resource budget (CHI-094)
+## Architecture-neutral training budget estimate
 
-The read-only estimator is independent of any selected model architecture. Supply a parameter count and the byte widths you actually intend to use; optionally supply gradient bytes per parameter and either a direct activation-memory byte total or activation bytes per sample with an explicit batch size.
+Use `scripts/report_training_budget.py` for caller-supplied parameter, gradient, optimizer-state, optional activation/workspace/safety-factor memory arithmetic and raw PCM dataset storage. The standard-library-only utility does not probe host hardware, inspect private datasets, install a runtime, choose a model or start training.
 
-Example (illustrative arithmetic only; these values are not CHITRA model dimensions or an approved optimizer configuration):
+The defaults are a planning assumption: 4 bytes per parameter for FP32 weights, same-width FP32 gradients, and 8 bytes per parameter for two FP32 Adam moments (16 bytes/parameter total). This is not a framework guarantee. You can set `--parameter-bytes`, `--gradient-bytes`, and `--optimizer-state-bytes` explicitly. Add `--workspace-bytes` and `--safety-factor` as further assumptions.
+
+Activation-inclusive peak arithmetic is only produced when activation memory is supplied, either directly with `--activation-memory-bytes` or per sample with `--activation-bytes-per-sample` and `--batch-size`. A capacity verdict is produced only when activations and caller-supplied `--available-memory-gib` are both present. `WITHIN_REPORTED_MEMORY` is not a guarantee that a training run will succeed. Without activation data the peak and capacity remain `UNKNOWN`.
+
+PCM uses exact decimal duration input and rounds a fractional sample-frame count up to a whole frame. The default format is mono, 24 kHz, 16-bit; supply `--sample-rate-hz`, `--channels`, and `--bits-per-sample` to override it. The default storage margin is 1.10 and can be changed with `--storage-margin-factor`. PCM values exclude WAV/container headers, compression and filesystem overhead.
+
+Example:
 
 ~~~powershell
-python scripts/report_training_budget.py --parameter-count 1000000 --parameter-bytes-per-parameter 4 --optimizer-state-bytes-per-parameter 8 --gradient-bytes-per-parameter 4 --activation-bytes-per-sample 1048576 --batch-size 4 --format json
+python scripts/report_training_budget.py --parameters 10000000 --batch-size 2 --activation-bytes-per-sample 150000000 --available-memory-gib 8 --audio-duration-seconds 3600 --sample-rate-hz 24000 --channels 1 --bits-per-sample 16 --json-report "D:\\private\\chitra\\budget.json"
 ~~~
 
-For raw, uncompressed PCM payload storage, supply all four audio fields together. Duration is a decimal string so sample-frame arithmetic remains exact:
-
-~~~powershell
-python scripts/report_training_budget.py --parameter-count 1000000 --parameter-bytes-per-parameter 4 --optimizer-state-bytes-per-parameter 8 --duration-seconds 3600 --sample-rate-hz 16000 --channels 1 --bits-per-sample 16
-~~~
-
-The output separates parameters, optimizer state, gradients and activations. Missing gradient or activation information remains explicitly unknown. The subtotal is not peak RAM/VRAM and excludes framework/CUDA context, workspaces, temporary buffers and allocator fragmentation. No throughput or training-time estimate is produced. PCM bytes exclude container headers, compression and filesystem overhead. This tool neither imports the gated Rasa corpus nor accesses private ASSET-007 material; it does not run training or inference.
-
-
-## CHI-094 verification
-
-PR #107 latest source head ab52bd72e3ebede768e56fa40a0ae4840624f22b passed Actions run #232 with editable installation, compile and 292/292 dependency-free tests on Python 3.10 and 3.12. The estimator accounts only for explicitly supplied memory components; absent values remain unknown. It is not a trained model, peak-VRAM predictor, throughput estimator or synthesis backend.
+The CLI prints JSON by default; use `--format text` for a human-readable report. An optional `--json-report` path uses exclusive-create semantics and refuses to overwrite an existing file. No dataset, private audio, transcript, manifest, credential or hardware is read; no training, checkpoint creation, inference or synthesis occurs. See `../../docs/RESEARCH/COMPUTE_DATA_FEASIBILITY.md`.
