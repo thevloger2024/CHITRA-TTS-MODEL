@@ -1,0 +1,50 @@
+name: CHITRA neural prototype pipeline tests
+
+on:
+  pull_request:
+    paths:
+      - "prototype/python/chitra_tts/neural/checkpoint.py"
+      - "prototype/python/chitra_tts/neural/prototype_pipeline.py"
+      - "prototype/python/tests/test_neural_prototype_pipeline.py"
+      - "prototype/python/requirements-neural-tests.txt"
+      - ".github/workflows/neural-prototype-pipeline-tests.yml"
+      - "docs/ARCHITECTURE/CHI-118-NEURAL-PROTOTYPE-PIPELINE.md"
+      - "docs/LOGS/CHI-118-NEURAL-PROTOTYPE-PIPELINE.md"
+  push:
+    branches: [main]
+    paths:
+      - "prototype/python/chitra_tts/neural/checkpoint.py"
+      - "prototype/python/chitra_tts/neural/prototype_pipeline.py"
+      - "prototype/python/tests/test_neural_prototype_pipeline.py"
+      - "prototype/python/requirements-neural-tests.txt"
+      - ".github/workflows/neural-prototype-pipeline-tests.yml"
+      - "docs/ARCHITECTURE/CHI-118-NEURAL-PROTOTYPE-PIPELINE.md"
+      - "docs/LOGS/CHI-118-NEURAL-PROTOTYPE-PIPELINE.md"
+
+permissions:
+  contents: read
+
+jobs:
+  neural-prototype-pipeline-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Checkout CHITRA
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install optional CPU-only PyTorch test dependency
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r prototype/python/requirements-neural-tests.txt
+      - name: Install CHITRA base package without dependencies
+        run: python -m pip install --no-deps -e prototype/python
+      - name: Compile neural prototype modules and tests
+        run: python -m compileall -q prototype/python/chitra_tts/neural prototype/python/tests/test_neural_prototype_pipeline.py
+      - name: Run synthetic neural prototype pipeline tests
+        env:
+          PYTHONPATH: prototype/python
+        run: python -m unittest discover -s prototype/python/tests -p "test_neural_prototype_pipeline.py" -v
