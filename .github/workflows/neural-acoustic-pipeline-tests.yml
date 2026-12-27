@@ -9,6 +9,8 @@ on:
       - "prototype/python/chitra_tts/neural/feature_normalization.py"
       - "prototype/python/requirements-neural-tests.txt"
       - ".github/workflows/neural-acoustic-pipeline-tests.yml"
+      - "docs/ARCHITECTURE/CHI-111-LOGMEL-ACOUSTIC-PIPELINE.md"
+      - "docs/LOGS/CHI-111-LOGMEL-ACOUSTIC-PIPELINE.md"
   push:
     branches: [main]
     paths:
@@ -18,6 +20,8 @@ on:
       - "prototype/python/chitra_tts/neural/feature_normalization.py"
       - "prototype/python/requirements-neural-tests.txt"
       - ".github/workflows/neural-acoustic-pipeline-tests.yml"
+      - "docs/ARCHITECTURE/CHI-111-LOGMEL-ACOUSTIC-PIPELINE.md"
+      - "docs/LOGS/CHI-111-LOGMEL-ACOUSTIC-PIPELINE.md"
 
 permissions:
   contents: read
