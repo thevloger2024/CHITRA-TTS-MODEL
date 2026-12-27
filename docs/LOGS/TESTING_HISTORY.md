@@ -681,3 +681,11 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): Python 3.10 — 303 tests passed (5 optional skips); Python 3.12 — 303 tests passed (5 optional skips).
 - Neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): Python 3.11 — 19/19 PASS; Python 3.12 — 19/19 PASS.
 - All reported tests use synthetic fixtures/tensors. No data training, checkpoint or genuine CHITRA audio was produced.
+
+
+## 2026-12-27 — CHI-103 documentation verification
+
+- Documentation-only research task; no Python source or tests changed, so no model/unit test is claimed or required for the note itself.
+- Cross-checked Kaggle's official notebook documentation for 12-hour CPU/GPU editing sessions, 20 GB auto-saved output and P100/T4 x2 hardware profiles; cross-checked its official efficient-GPU documentation for the variable weekly free GPU quota guidance.
+- Cross-checked Google's official Colab FAQ for dynamic/non-guaranteed free GPU access, unpublished usage limits and the up-to-12-hour free notebook runtime statement.
+- No environment preflight, CUDA probe, data import, Coqui runtime installation, training, checkpoint creation, WAV synthesis or human listening test was run by this documentation task. Those remain explicit next-stage gates.
