@@ -1020,3 +1020,24 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No base runtime dependency, upstream TTS code, pretrained weights, dataset, private audio/transcript, token, checkpoint, generated WAV, cloud compute, production inference or Android integration was added.
 - The model is a first conditional distribution baseline. It is not an affine flow or full VITS-style stochastic duration predictor.
 - Dedicated Actions run #1 (`52058444950`) passed 15/15 tests on Python 3.11/3.12; parent neural run #12 (`52058444808`) passed 19/19 on Python 3.11/3.12; base run #255 (`52058444799`) passed 302 tests on Python 3.10/3.12 with four optional tests skipped. These are synthetic/source-contract checks only and do not establish model training or speech generation.
+
+
+## 2026-12-27 — CHI-098 / CHI-099 merge and post-merge audit
+
+### CHI-098 — waveform discriminator / adversarial objectives
+- PR #111 changed exactly five task paths: discriminator module, adversarial objectives, synthetic tests, dedicated CPU-PyTorch workflow and architecture note.
+- PR CI run #1 [52058362620](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058362620) passed 10/10 tests on Python 3.11 and 3.12.
+- Owner-side merge: `amanpandit67`, 2026-12-27T04:49:52Z, merge commit `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+
+### CHI-099 — stochastic duration distribution
+- PR #113 changed exactly ten paths recorded in the PR; no CHI-098 discriminator paths or C2 CHI-097 reserved paths were touched.
+- Corrected PR head `5981880727428dfdd20f8201600f8fcb4703bc8a` passed base run #257 (302 tests each Python 3.10/3.12, 4 optional skips), stochastic run #3 (15/15 Python 3.11/3.12) and parent neural run #14 (19/19 Python 3.11/3.12).
+- Merge-commit runs #258 (base: 302 tests each, 4 optional skips), #4 (stochastic: 15/15 each), and #15 (neural: 19/19 each) passed.
+- Owner-side merge: `amanpandit67`, 2026-12-27T04:49:40Z, merge commit `75b34eaea45c290ccd2da405bb2186b0a35caaf9`.
+- Superseded PR #112 was closed unmerged after the task-ID correction; its branch was not deleted or rewritten.
+
+### Latest main after both merges
+- Main SHA `713e294a20db5d5aa58ffc09272fc7d96be0d2ec` includes both PRs; PR #111 was merged after PR #113.
+- Main base run #259 passed 303 tests on Python 3.10 and 3.12 (five optional modules skipped).
+- Main neural run #16 passed 19/19 on Python 3.11 and 3.12.
+- No real dataset, private audio, training, optimizer run, checkpoint, generated WAV, speaker identity evaluation, cloud compute, production inference or Android integration was performed.
