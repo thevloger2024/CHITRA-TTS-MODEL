@@ -21,6 +21,7 @@ from chitra_tts.training_compat import (
     limit_gpu_smoke_samples,
     require_cpu_smoke_settings,
     require_gpu_smoke_settings,
+    require_resume_experiment_mode,
     require_tts_022_python,
 )
 from chitra_tts.local_io import write_file_exclusively
@@ -272,13 +273,13 @@ def main() -> int:
         resume_state = validate_resume_run(
             args.continue_path, current_fingerprint, requested_settings
         )
-        recorded_mode = resume_state.get("experiment_mode", "standard")
-        requested_mode = "gpu_smoke" if args.gpu_smoke else "standard"
-        if recorded_mode != requested_mode:
-            raise SystemExit(
-                "Resume experiment mode mismatch. A GPU-smoke run must be resumed "
-                "with --gpu-smoke; a standard run must be resumed without it."
+        try:
+            require_resume_experiment_mode(
+                resume_state.get("experiment_mode", "standard"),
+                gpu_smoke=args.gpu_smoke,
             )
+        except RuntimeError as exc:
+            raise SystemExit(str(exc)) from exc
         training_settings = resume_state["training_settings"]
         output_base = args.continue_path.expanduser().resolve()
         if args.output_dir is not None and args.output_dir.expanduser().resolve() != output_base:
@@ -304,8 +305,12 @@ def main() -> int:
                 for key, value in requested_settings.items()
             }
         output_base = (args.output_dir or Path("training/output/chitra_hi_female_vits")).expanduser()
-        if output_base.exists() and any(output_base.iterdir()):
-            raise SystemExit("Training output base already contains files; choose a fresh --output-dir.")
+        if output_base.exists() and (
+            not output_base.is_dir() or any(output_base.iterdir())
+        ):
+            raise SystemExit(
+                "Training output base must be a new or empty directory; choose a fresh --output-dir."
+            )
 
     if args.gpu_smoke:
         if not output_base.is_absolute():
