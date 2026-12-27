@@ -14,8 +14,10 @@ This ledger is the single source of truth for **what was executed, what output w
 - **Latest Observed Colab T4 Training State (`run_01`):**
   - `step-0000500` saved to Google Drive (`/content/drive/MyDrive/chitra_training/run_01/checkpoints/step-0000500.pt`, `51M`, `sha256: 5320eb56d14a`, `gen_total: 8.269138`, `mel_l1_loss: 0.355183`, `kl_loss: 0.261821`).
   - Training continued in `metrics.jsonl` up to `step 600` (`gen_total: 8.462396`, `mel_l1_loss: 0.353449`, `kl_loss: 0.247857`) / `step 675` (per `CHI-123` notes) before Colab GPU quota ended.
-- **Latest Observed Kaggle GPU Run:**
-  - Owner initiated Kaggle GPU resume run from `$LATEST_CKPT` with `--batch-size 4 --epochs 100 --checkpoint-every-steps 250 --log-every-steps 10` (awaiting final step/output report).
+- **Latest Observed Kaggle GPU Run (`run_01`):**
+  - Resumed from `step-0001250` (`--batch-size 4 --epochs 100 --checkpoint-every-steps 250 --log-every-steps 10`).
+  - Saved `step-0001750` (`sha256: c49a79b6d482`) and reached at least `step 1970` (`gen_total: 5.313472`, `disc_loss: 1.664062`, `kl_loss: 0.148486`, `mel_l1_loss: 0.352256`, `stoch_dur_nll: 0.284891`, `peak_cuda_mib: 1210.33`).
+  - Key milestone: `stoch_dur_nll` dropped sharply from `2.92485` (`step 1260`) to `0.156–0.43` (`steps 1640–1970`).
 - **Important Resume Fix Merged in `main` (`CHI-124`):**
   - `ChitraTrainer` now saves and restores `batch_cursor`, `batch_size`, and CPU/CUDA/sample RNG states so resuming continues from the exact batch without restarting epoch 0 from batch 0. Always pull/clone `main` (never `git pull` on an existing dirty/diverged branch; use fresh `git clone` in Colab/Kaggle) and keep `--batch-size 4`.
 
@@ -51,7 +53,14 @@ This ledger is the single source of truth for **what was executed, what output w
     --checkpoint-every-steps 250 \
     --log-every-steps 10
   ```
-- **Observed Output:** Pending completion / log paste from owner.
+- **Observed Output:**
+  - Resumed cleanly from `step-0001250` (`{"event": "resumed", "step": 1250}`, `10694` train / `559` val entries).
+  - `step 1260`: `gen_total: 8.06525`, `disc_loss: 1.671875`, `kl_loss: 0.178979`, `mel_l1_loss: 0.354875`, `stoch_dur_nll: 2.92485`.
+  - `step 1280`: `stoch_dur_nll` broke down from `2.92` to `1.43194` (`gen_total: 6.536757`).
+  - `step 1750`: `checkpoint_saved` (`sha256: c49a79b6d482`), `gen_total: 5.258199`, `kl_loss: 0.152841`, `mel_l1_loss: 0.341012`, `stoch_dur_nll: 0.419997`.
+  - `step 1910`: `mel_l1_loss: 0.28576`, `gen_total: 4.763231`.
+  - `step 1970`: `gen_total: 5.313472`, `disc_loss: 1.664062`, `kl_loss: 0.148486`, `mel_l1_loss: 0.352256`, `stoch_dur_nll: 0.284891`, `peak_cuda_mib: 1210.33` (max observed `4161.7 MiB` at `step 1940`).
+- **Next Action:** Continue training (or inspect/listen to `step-0001750` / `step-0002000` synthesis sample once saved); keep `--batch-size 4`.
 
 ### 2026-12-27 — Colab T4 Full Rasa Hindi Female Baseline Training (`run_01`)
 - **Environment:** Google Colab Tesla T4 (`Python 3.13.18`, `PyTorch 2.14.1+cu130`, `112.54 GB` free disk)
