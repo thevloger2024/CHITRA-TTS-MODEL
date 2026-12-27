@@ -1058,3 +1058,20 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Dedicated run #1 [52059724622](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724622) completed successfully on Python 3.10 and 3.11. Both installed `TTS==0.22.0`, used matching CPU-only PyTorch/TorchAudio, passed `pip check`, imported `Synthesizer`, verified the required adapter constructor parameters and passed 8/8 focused tests.
 - Base run #264 [52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619) passed 320 tests on Python 3.10 and 3.12 with six optional skips each.
 - This was an isolated CPU runtime install/API check. It did not test CUDA, hosted notebook compatibility, model loading, training or inference.
+
+
+## 2026-12-27 — CHI-108 post-merge token-ID CI correction
+
+### Before
+- CHI-107 PR #122 merged by owner as `410cc27cf700ee58a9670e1062263f5a4f6821b4`.
+- Dedicated token-ID workflow run #1 / `52061842397` failed in the Python setup step on both matrix jobs; no package installation, compilation or token-ID tests ran.
+- The root cause was a literal backslash before the GitHub Actions `${{ matrix.python-version }}` expression.
+
+### Change
+- Corrected only `.github/workflows/hindi-token-id-tests.yml` to use the native matrix expression.
+- Updated CHI-107 task log, changelog, change audit and testing history additively.
+- All CHI-107 source/tests and CHI-104/105/106 workstreams remain unchanged. No changes were made directly to main; the correction is isolated on `fix/chi108-token-id-workflow-matrix-20261227` for PR review.
+
+### Safety
+- No dataset, private transcript, audio, credential, model weight, checkpoint or hosted GPU session was accessed.
+- No real-data training, inference, speech generation or release operation occurred.

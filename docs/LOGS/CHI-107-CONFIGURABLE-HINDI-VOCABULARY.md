@@ -18,7 +18,9 @@ Branch: feat/chi107-configurable-hindi-vocabulary-20261227
 
 - python -m unittest discover -s tests -p test_hindi_token_ids.py -v: 14 tests passed on the local Python 3.13.5 runtime.
 - Tests cover ordered IDs, immutability, NFC, reserved-token membership, boundaries, diagnostics, invalid input and decode IDs.
-- CI on Python 3.10 and 3.12 is pending.
+- Initial dedicated Actions run #1 / 52061842397 stopped before tests because the workflow matrix expression had a literal leading backslash; both interpreter jobs skipped install, compile and unittest steps.
+- Base workflow run #271 / 52061842409 succeeded on Python 3.10 and 3.12, including install, compile and full dependency-free test steps.
+- CHI-108 corrects the workflow expression; the dedicated rerun remains pending and must pass on both Python 3.10 and 3.12 before CI is marked green.
 
 ## Safety / scope
 

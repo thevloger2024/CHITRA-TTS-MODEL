@@ -709,3 +709,11 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 
 ### Base contract workflow
 - Run #264 [52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619): Python 3.10 — 320 tests passed, six optional skips; Python 3.12 — 320 tests passed, six optional skips.
+
+
+## 2026-12-27 — CHI-107 dedicated CI setup correction (CHI-108)
+
+- PR #122 dedicated workflow run #1 [52061842397](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52061842397) did **not** execute tests: Python 3.10 and 3.12 jobs both stopped at `actions/setup-python` because the YAML contained a literal backslash before the matrix expression. Package install, compile and unittest steps were skipped.
+- Base contract workflow run #271 [52061842409](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52061842409) succeeded for Python 3.10 and 3.12; editable metadata install, compile and full dependency-free test steps completed successfully.
+- CHI-108 corrects the dedicated workflow expression only. A new run on the correction branch/PR is required to verify that both jobs execute the focused token-ID suite successfully.
+- Do not describe the initial setup failure as a failing token-ID test, and do not describe the corrected workflow as green until the rerun is complete.

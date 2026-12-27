@@ -29,7 +29,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: \${{ matrix.python-version }}
+          python-version: ${{ matrix.python-version }}
       - name: Install CHITRA base package without dependencies
         run: python -m pip install --no-deps -e prototype/python
       - name: Compile token bridge and tests
