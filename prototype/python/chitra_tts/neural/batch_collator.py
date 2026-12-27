@@ -99,6 +99,16 @@ class ChitraUtteranceSample:
 
 
 @dataclass(frozen=True, slots=True)
+class ChitraManifestEntry:
+    """Lightweight manifest pointer; WAV audio is loaded lazily per batch."""
+
+    sample_id: str
+    token_ids: tuple[int, ...]
+    wav_path: Path
+    sample_rate_hz: int
+
+
+@dataclass(frozen=True, slots=True)
 class CollatedChitraBatch:
     """Right-padded batch ready for ``ChitraFullModel.training_step``."""
 
@@ -137,22 +147,16 @@ def read_mono_pcm16_wav(path: str | Path, *, expected_sample_rate_hz: int) -> Te
     return tensor
 
 
-def load_manifest_samples(
+def load_manifest_entries(
     dataset_dir: str | Path,
     metadata_filename: str,
     *,
     tokenizer: HindiTextTokenizer,
     sample_rate_hz: int,
-    hop_length: int,
     wavs_subdir: str = "wavs",
     max_samples: int | None = None,
-    skip_unalignable: bool = False,
-) -> list[ChitraUtteranceSample]:
-    """Load validated metadata CSV entries into memory-safe utterance samples.
-
-    Lines use Coqui-compatible ``id|raw_text|normalized_text`` format. Never
-    logs or includes transcript text in raised exceptions.
-    """
+) -> list[ChitraManifestEntry]:
+    """Tokenize metadata CSV upfront without loading all WAVs into RAM."""
     root = Path(dataset_dir).expanduser().resolve()
     meta_path = root / metadata_filename
     wav_root = root / wavs_subdir
@@ -161,7 +165,7 @@ def load_manifest_samples(
     if not wav_root.is_dir():
         raise FileNotFoundError(f"Missing wav directory: {wavs_subdir}")
 
-    results: list[ChitraUtteranceSample] = []
+    results: list[ChitraManifestEntry] = []
     for line_no, line in enumerate(meta_path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
@@ -174,21 +178,15 @@ def load_manifest_samples(
         spoken_text = columns[2].strip()
         wav_name = sample_id if sample_id.endswith(".wav") else f"{sample_id}.wav"
         wav_path = wav_root / wav_name
+        if not wav_path.is_file():
+            raise FileNotFoundError(f"WAV file not found: {wav_path.name}")
         tokenized = tokenizer.tokenize(spoken_text, "hi-IN")
-        waveform = read_mono_pcm16_wav(wav_path, expected_sample_rate_hz=sample_rate_hz)
-        estimated_frames = (waveform.numel() // hop_length) + 1
-        if estimated_frames < tokenized.token_count:
-            if skip_unalignable:
-                continue
-            raise ValueError(
-                f"Utterance at {metadata_filename}:{line_no} is too short for monotonic alignment "
-                f"(frames={estimated_frames} < tokens={tokenized.token_count})."
-            )
         results.append(
-            ChitraUtteranceSample(
+            ChitraManifestEntry(
                 sample_id=sample_id,
                 token_ids=tokenized.token_ids,
-                waveform=waveform,
+                wav_path=wav_path,
+                sample_rate_hz=sample_rate_hz,
             )
         )
         if max_samples is not None and len(results) >= max_samples:
@@ -198,14 +196,58 @@ def load_manifest_samples(
     return results
 
 
+def load_manifest_samples(
+    dataset_dir: str | Path,
+    metadata_filename: str,
+    *,
+    tokenizer: HindiTextTokenizer,
+    sample_rate_hz: int,
+    hop_length: int,
+    wavs_subdir: str = "wavs",
+    max_samples: int | None = None,
+    skip_unalignable: bool = False,
+) -> list[ChitraUtteranceSample]:
+    """Load validated metadata CSV entries into memory-safe utterance samples."""
+    entries = load_manifest_entries(
+        dataset_dir,
+        metadata_filename,
+        tokenizer=tokenizer,
+        sample_rate_hz=sample_rate_hz,
+        wavs_subdir=wavs_subdir,
+        max_samples=max_samples,
+    )
+    results: list[ChitraUtteranceSample] = []
+    for entry in entries:
+        waveform = read_mono_pcm16_wav(entry.wav_path, expected_sample_rate_hz=sample_rate_hz)
+        estimated_frames = (waveform.numel() // hop_length) + 1
+        if estimated_frames < len(entry.token_ids):
+            if skip_unalignable:
+                continue
+            raise ValueError(
+                f"Utterance {entry.sample_id} is too short for monotonic alignment "
+                f"(frames={estimated_frames} < tokens={len(entry.token_ids)})."
+            )
+        results.append(
+            ChitraUtteranceSample(
+                sample_id=entry.sample_id,
+                token_ids=entry.token_ids,
+                waveform=waveform,
+            )
+        )
+    if not results:
+        raise ValueError(f"No valid samples loaded from {metadata_filename}.")
+    return results
+
+
 def collate_hindi_batch(
-    samples: Sequence[ChitraUtteranceSample],
+    samples: Sequence[ChitraUtteranceSample | ChitraManifestEntry],
     *,
     pad_token_id: int,
     hop_length: int,
     device: str | torch.device = "cpu",
+    skip_unalignable: bool = False,
 ) -> CollatedChitraBatch:
-    """Right-pad variable-length Hindi samples deterministically."""
+    """Right-pad variable-length Hindi samples deterministically (lazy-loading disk entries)."""
     if not samples:
         raise ValueError("Cannot collate an empty batch.")
     if isinstance(pad_token_id, bool) or not isinstance(pad_token_id, int) or pad_token_id < 0:
@@ -213,31 +255,48 @@ def collate_hindi_batch(
     if isinstance(hop_length, bool) or not isinstance(hop_length, int) or hop_length < 1:
         raise ValueError("hop_length must be a positive integer.")
 
-    batch_size = len(samples)
-    text_lens: list[int] = []
-    wav_lens: list[int] = []
-    for sample in samples:
+    resolved: list[ChitraUtteranceSample] = []
+    for item in samples:
+        if isinstance(item, ChitraManifestEntry):
+            waveform = read_mono_pcm16_wav(item.wav_path, expected_sample_rate_hz=item.sample_rate_hz)
+            sample = ChitraUtteranceSample(
+                sample_id=item.sample_id,
+                token_ids=item.token_ids,
+                waveform=waveform,
+            )
+        else:
+            sample = item
         if not sample.token_ids:
             raise ValueError(f"Sample {sample.sample_id} has empty token_ids.")
         if any(t == pad_token_id for t in sample.token_ids):
             raise ValueError(f"Sample {sample.sample_id} contains pad_token_id in valid tokens.")
         if sample.waveform.ndim != 1 or sample.waveform.numel() < hop_length:
+            if skip_unalignable:
+                continue
             raise ValueError(f"Sample {sample.sample_id} waveform is shorter than hop_length.")
-        text_lens.append(len(sample.token_ids))
-        wav_lens.append(int(sample.waveform.numel()))
+        estimated_frames = (sample.waveform.numel() // hop_length) + 1
+        if skip_unalignable and estimated_frames < len(sample.token_ids):
+            continue
+        resolved.append(sample)
 
+    if not resolved:
+        raise ValueError("No alignable samples remained in batch.")
+
+    batch_size = len(resolved)
+    text_lens = [len(s.token_ids) for s in resolved]
+    wav_lens = [int(s.waveform.numel()) for s in resolved]
     max_text = max(text_lens)
     max_wav = max(wav_lens)
     token_tensor = torch.full((batch_size, max_text), pad_token_id, dtype=torch.long)
     wav_tensor = torch.zeros((batch_size, max_wav), dtype=torch.float32)
-    for i, sample in enumerate(samples):
+    for i, sample in enumerate(resolved):
         t_len = text_lens[i]
         w_len = wav_lens[i]
         token_tensor[i, :t_len] = torch.tensor(sample.token_ids, dtype=torch.long)
         wav_tensor[i, :w_len] = sample.waveform
 
     return CollatedChitraBatch(
-        sample_ids=tuple(s.sample_id for s in samples),
+        sample_ids=tuple(s.sample_id for s in resolved),
         token_ids=token_tensor.to(device=device),
         text_lengths=torch.tensor(text_lens, dtype=torch.long, device=device),
         waveforms=wav_tensor.to(device=device),
@@ -249,10 +308,12 @@ __all__ = [
     "DEFAULT_BOS_TOKEN",
     "DEFAULT_EOS_TOKEN",
     "DEFAULT_PAD_TOKEN",
+    "ChitraManifestEntry",
     "ChitraUtteranceSample",
     "CollatedChitraBatch",
     "build_default_hindi_vocabulary",
     "collate_hindi_batch",
+    "load_manifest_entries",
     "load_manifest_samples",
     "load_vocabulary_json",
     "read_mono_pcm16_wav",

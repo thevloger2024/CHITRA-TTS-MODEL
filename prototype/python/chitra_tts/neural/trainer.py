@@ -234,7 +234,7 @@ class ChitraTrainer:
         return record
 
     @torch.no_grad()
-    def evaluate(self, val_samples: Sequence[ChitraUtteranceSample]) -> dict[str, float]:
+    def evaluate(self, val_samples: Sequence[Any]) -> dict[str, float]:
         if not val_samples:
             return {}
         self.model.eval()
@@ -243,13 +243,18 @@ class ChitraTrainer:
             val_samples[i : i + self.config.batch_size]
             for i in range(0, len(val_samples), self.config.batch_size)
         ]
+        used = 0
         for group in batches:
-            batch = collate_hindi_batch(
-                group,
-                pad_token_id=self.model.config.pad_token_id,
-                hop_length=self.model.config.hop_length,
-                device=self.device,
-            )
+            try:
+                batch = collate_hindi_batch(
+                    group,
+                    pad_token_id=self.model.config.pad_token_id,
+                    hop_length=self.model.config.hop_length,
+                    device=self.device,
+                    skip_unalignable=True,
+                )
+            except ValueError:
+                continue
             _, losses = self.model.compute_discriminator_and_generator_losses(
                 batch.token_ids,
                 batch.text_lengths,
@@ -260,31 +265,39 @@ class ChitraTrainer:
             totals["val_disc_loss"] += float(losses.discriminator_loss.detach().cpu().item())
             totals["val_mel_l1"] += float(losses.mel_l1_loss.detach().cpu().item())
             totals["val_kl"] += float(losses.kl_loss.detach().cpu().item())
-        count = float(len(batches))
+            used += 1
+        if used == 0:
+            return {}
+        count = float(used)
         return {key: round(val / count, 6) for key, val in totals.items()}
 
     def fit(
         self,
-        train_samples: Sequence[ChitraUtteranceSample],
-        val_samples: Sequence[ChitraUtteranceSample] = (),
+        train_samples: Sequence[Any],
+        val_samples: Sequence[Any] = (),
         *,
         save_final_checkpoint: bool = True,
     ) -> list[ChitraStepRecord]:
         if not train_samples:
             raise ValueError("train_samples cannot be empty.")
         history: list[ChitraStepRecord] = []
-        rng = torch.Generator(device=self.device.type).manual_seed(self.config.seed)
+        model_device = next(self.model.parameters()).device
+        rng = torch.Generator(device=model_device).manual_seed(self.config.seed)
         start_epoch = self.epoch
 
         for epoch in range(start_epoch, self.config.epochs):
             self.epoch = epoch
             for group in _batch_slices(train_samples, self.config.batch_size, epoch=epoch, seed=self.config.seed):
-                batch = collate_hindi_batch(
-                    group,
-                    pad_token_id=self.model.config.pad_token_id,
-                    hop_length=self.model.config.hop_length,
-                    device=self.device,
-                )
+                try:
+                    batch = collate_hindi_batch(
+                        group,
+                        pad_token_id=self.model.config.pad_token_id,
+                        hop_length=self.model.config.hop_length,
+                        device=self.device,
+                        skip_unalignable=True,
+                    )
+                except ValueError:
+                    continue
                 rec = self.train_one_batch(
                     batch.token_ids,
                     batch.text_lengths,
@@ -294,38 +307,42 @@ class ChitraTrainer:
                 )
                 history.append(rec)
                 if self.config.log_every_steps > 0 and rec.step % self.config.log_every_steps == 0:
-                    _append_jsonl(
-                        self.metrics_path,
-                        {
-                            "event": "train_step",
-                            "step": rec.step,
-                            "epoch": rec.epoch,
-                            "gen_total": round(rec.gen_total, 6),
-                            "disc_loss": round(rec.disc_loss, 6),
-                            "kl_loss": round(rec.kl_loss, 6),
-                            "mel_l1_loss": round(rec.mel_l1_loss, 6),
-                            "det_dur_loss": round(rec.det_dur_loss, 6),
-                            "stoch_dur_nll": round(rec.stoch_dur_nll, 6),
-                            "adv_g_loss": round(rec.adv_g_loss, 6),
-                            "fm_loss": round(rec.fm_loss, 6),
-                            "wav_l1_loss": round(rec.wav_l1_loss, 6),
-                            "step_ms": rec.step_ms,
-                            "peak_cuda_mib": rec.peak_cuda_mib,
-                        },
-                    )
+                    payload = {
+                        "event": "train_step",
+                        "step": rec.step,
+                        "epoch": rec.epoch,
+                        "gen_total": round(rec.gen_total, 6),
+                        "disc_loss": round(rec.disc_loss, 6),
+                        "kl_loss": round(rec.kl_loss, 6),
+                        "mel_l1_loss": round(rec.mel_l1_loss, 6),
+                        "det_dur_loss": round(rec.det_dur_loss, 6),
+                        "stoch_dur_nll": round(rec.stoch_dur_nll, 6),
+                        "adv_g_loss": round(rec.adv_g_loss, 6),
+                        "fm_loss": round(rec.fm_loss, 6),
+                        "wav_l1_loss": round(rec.wav_l1_loss, 6),
+                        "step_ms": rec.step_ms,
+                        "peak_cuda_mib": rec.peak_cuda_mib,
+                    }
+                    _append_jsonl(self.metrics_path, payload)
+                    print(json.dumps(payload), flush=True)
                 if (
                     self.config.checkpoint_every_steps > 0
                     and rec.step % self.config.checkpoint_every_steps == 0
                 ):
-                    self.save_checkpoint(notes=f"periodic step {rec.step}")
+                    sha = self.save_checkpoint(notes=f"periodic step {rec.step}")
+                    print(json.dumps({"event": "checkpoint_saved", "step": rec.step, "sha256": sha[:12]}), flush=True)
                 if self.config.max_steps is not None and self.step >= self.config.max_steps:
                     if val_samples:
-                        _append_jsonl(self.metrics_path, {"event": "eval", "step": self.step, **self.evaluate(val_samples)})
+                        ev = self.evaluate(val_samples)
+                        if ev:
+                            _append_jsonl(self.metrics_path, {"event": "eval", "step": self.step, **ev})
                     if save_final_checkpoint:
                         self.save_checkpoint(name=f"step-{self.step:07d}-final", notes="max_steps reached")
                     return history
             if val_samples:
-                _append_jsonl(self.metrics_path, {"event": "eval", "step": self.step, **self.evaluate(val_samples)})
+                ev = self.evaluate(val_samples)
+                if ev:
+                    _append_jsonl(self.metrics_path, {"event": "eval", "step": self.step, **ev})
         if save_final_checkpoint:
             self.save_checkpoint(name=f"step-{self.step:07d}-final", notes="training complete")
         return history
