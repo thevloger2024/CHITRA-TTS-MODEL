@@ -762,6 +762,13 @@ All neural component checks use synthetic tensors and CPU-only CI. No real-data 
 - Note: PyTorch is not installed in the base devbox environment, so the 18 torch-dependent tests (including `test_chitra_full_model_and_trainer.py`) are skipped locally and verified by GitHub Actions (`chitra-full-model-tests.yml`) on PR push.
 
 
+## 2026-12-27 — CHI-126 full PyTorch + dependency-free local verification
+- Branch: `fix/chi126-full-model-tests-and-pending-gates-20261227`
+- Commands:
+  - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m compileall -q prototype/python deployment` -> PASS (exit 0)
+  - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m unittest discover -s prototype/python/tests -p "test_*.py" -v` (PyTorch `2.16.0+cpu`) -> PASS (`Ran 496 tests in 23.592s`, `OK (skipped=1)`)
+- Verified `test_chitra_full_model_and_trainer.py` (all 8 tests, including `test_exact_resume_matches_uninterrupted_run`, `test_resume_rejects_mismatched_batch_size`, `test_synthetic_smoke_cli_runs_end_to_end`, and `test_synthesize_chitra_custom_cli_runs_end_to_end`).
+- Scope note: CPU-only synthetic verification; real Rasa GPU training, held-out listening review, ASSET-007 adaptation, and Android/device inference remain gated in `docs/PENDING_GATES.md`.
 ## 2026-12-27 — CHI-127 ChitraCustomVitsBackend verification
 - Branch: `feat/chi127-custom-vits-backend-adapter-20261227`
 - Commands:

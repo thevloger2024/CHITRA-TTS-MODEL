@@ -660,6 +660,12 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Updated `prototype/python/tests/test_chitra_full_model_and_trainer.py` to add `test_exact_resume_matches_uninterrupted_run` and `test_resume_rejects_mismatched_batch_size`, and fixed `test_synthetic_smoke_cli_runs_end_to_end` to decode streamed `train_step` JSON lines followed by the final summary JSON object.
 - Updated `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, and `docs/LOGS/*`.
 
+
+## 2026-12-27 — CHI-126: Full-model test helper fix, synthesize CLI test, and pending gates
+- Repaired `prototype/python/tests/test_chitra_full_model_and_trainer.py` by adding `_tiny_config()`, `_make_samples()`, and missing local imports in `test_exact_resume_matches_uninterrupted_run` and `test_resume_rejects_mismatched_batch_size` (fixing the `main` CI failure on `CHITRA full custom model and trainer tests`).
+- Added `test_synthesize_chitra_custom_cli_runs_end_to_end` to verify offline Devanagari Hindi WAV synthesis from a synthetic checkpoint, exclusive-create WAV protection, and transcript privacy in stdout/stderr.
+- Added `docs/PENDING_GATES.md` and `docs/superpowers/plans/2026-12-27-complete-chitra-custom-tts-and-pending-gates.md` documenting all owner/hardware/data-gated milestones.
+- Updated `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, and `docs/LOGS/*`.
 ## 2026-12-27 — CHI-125: Mandatory execution logging and cross-account handoff (`DEC-024`)
 - Added `docs/DECISIONS/DEC-024-MANDATORY-EXECUTION-LOGGING-AND-HANDOFF.md` and updated `AGENTS.md`, `PROJECT_RULES.md`, `docs/DECISIONS/DECISION_LOG.md`, and `docs/DECISIONS/DECISION_INDEX.md` to require logging all meaningful changes, sanitized commands, observed outputs/metrics, checkpoint states, and next actions to Git.
 - Created `docs/LOGS/HANDOFF_LEDGER.md` recording current `main` (`86753d0`), Colab T4 (`step-0000500` / `600`) and Kaggle GPU run commands/outputs, plus the Cross-Account GPU Training Continuity Playbook (Shared Google Drive / Private Kaggle Dataset with matching `--batch-size`).
