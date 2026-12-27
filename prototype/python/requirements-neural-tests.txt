@@ -1,0 +1,3 @@
+# Optional CPU-only CI/development test dependency for CHI-095.
+# This is not a base-package or production-runtime dependency.
+torch==2.16.0
