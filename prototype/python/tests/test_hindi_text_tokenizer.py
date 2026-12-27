@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import unicodedata
 import unittest
 
 from chitra_tts.language.hindi_inventory import HINDI_TRAINING_CHARACTERS
@@ -13,10 +14,16 @@ from chitra_tts.language.token_ids import HindiCharacterVocabulary
 
 
 PAD, BOS, EOS = "<PAD>", "<BOS>", "<EOS>"
+# The inventory also lists precomposed nukta glyphs that NFC decomposes.
+# Character-level model IDs follow the post-NFC codepoints, so use only stable entries.
+NFC_STABLE_SYMBOLS = tuple(
+    symbol for symbol in HINDI_TRAINING_CHARACTERS
+    if unicodedata.normalize("NFC", symbol) == symbol
+)
 
 
 def make_tokenizer(*, add_bos=False, add_eos=False, ordinary_symbols=None):
-    symbols = HINDI_TRAINING_CHARACTERS if ordinary_symbols is None else ordinary_symbols
+    symbols = NFC_STABLE_SYMBOLS if ordinary_symbols is None else ordinary_symbols
     vocabulary = HindiCharacterVocabulary(
         ordered_symbols=(PAD, BOS, EOS, *tuple(symbols)),
         pad_token=PAD,
@@ -95,7 +102,7 @@ class HindiTextTokenizerTests(unittest.TestCase):
                 tokenizer.tokenize(text)
 
     def test_missing_character_in_caller_vocabulary_fails_without_dropping_it(self):
-        restricted = tuple(" नमस्ते")
+        restricted = tuple(symbol for symbol in " नमस्ते" if unicodedata.normalize("NFC", symbol) == symbol)
         tokenizer = make_tokenizer(ordinary_symbols=restricted)
         with self.assertRaises(HindiTokenizationError) as caught:
             tokenizer.tokenize("नमस्ते भारत")
