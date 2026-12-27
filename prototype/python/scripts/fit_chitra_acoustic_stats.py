@@ -21,7 +21,7 @@ from chitra_tts.neural.acoustic_frontend import (
 from chitra_tts.neural.batch_collator import (
     build_default_hindi_vocabulary,
     collate_hindi_batch,
-    load_manifest_samples,
+    load_manifest_entries,
 )
 from chitra_tts.neural.feature_normalization import StreamingAcousticFeatureStats
 
@@ -35,7 +35,7 @@ def main() -> int:
     parser.add_argument("--hop-length", type=int, default=256)
     parser.add_argument("--win-length", type=int, default=1024)
     parser.add_argument("--n-mels", type=int, default=80)
-    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=32)
     args = parser.parse_args()
 
     out_path = Path(args.output_json).expanduser().resolve()
@@ -44,14 +44,13 @@ def main() -> int:
 
     vocab = build_default_hindi_vocabulary()
     tokenizer = HindiTextTokenizer(vocab)
-    samples = load_manifest_samples(
+    entries = load_manifest_entries(
         args.dataset_dir,
         "metadata_train.csv",
         tokenizer=tokenizer,
         sample_rate_hz=args.sample_rate_hz,
-        hop_length=args.hop_length,
-        skip_unalignable=True,
     )
+    print(f"Loaded {len(entries)} training manifest entries; streaming WAVs...", flush=True)
     frontend = ConfigurableLogMelFrontend(
         AcousticFrontendConfig(
             sample_rate_hz=args.sample_rate_hz,
@@ -65,15 +64,23 @@ def main() -> int:
         )
     )
     acc = StreamingAcousticFeatureStats(num_channels=args.n_mels)
+    processed = 0
     with torch.no_grad():
-        for i in range(0, len(samples), args.batch_size):
-            batch = collate_hindi_batch(
-                samples[i : i + args.batch_size],
-                pad_token_id=vocab.pad_id,
-                hop_length=args.hop_length,
-            )
+        for i in range(0, len(entries), args.batch_size):
+            try:
+                batch = collate_hindi_batch(
+                    entries[i : i + args.batch_size],
+                    pad_token_id=vocab.pad_id,
+                    hop_length=args.hop_length,
+                    skip_unalignable=True,
+                )
+            except ValueError:
+                continue
             out = frontend(batch.waveforms, batch.sample_lengths)
             acc.update(out.features, out.lengths)
+            processed += len(batch.sample_ids)
+            if processed % 1000 < args.batch_size:
+                print(f"Processed {processed}/{len(entries)} utterances...", flush=True)
     stats = acc.finalize()
 
     payload = {
@@ -93,7 +100,7 @@ def main() -> int:
     with os.fdopen(fd, "w", encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2)
         handle.write("\n")
-    print(json.dumps({"status": "ok", "utterances": len(samples), "frames": stats.frame_count}))
+    print(json.dumps({"status": "ok", "utterances": processed, "frames": stats.frame_count}))
     return 0
 
 

@@ -25,7 +25,7 @@ from chitra_tts.language.text_tokenizer import HindiTextTokenizer
 from chitra_tts.neural.batch_collator import (
     ChitraUtteranceSample,
     build_default_hindi_vocabulary,
-    load_manifest_samples,
+    load_manifest_entries,
     save_vocabulary_json,
 )
 from chitra_tts.neural.feature_normalization import AcousticFeatureStats
@@ -140,26 +140,26 @@ def main() -> int:
         val_samples = []
     else:
         tokenizer = HindiTextTokenizer(vocab)
-        train_samples = load_manifest_samples(
+        train_samples = load_manifest_entries(
             args.dataset_dir,
             "metadata_train.csv",
             tokenizer=tokenizer,
             sample_rate_hz=args.sample_rate_hz,
-            hop_length=args.hop_length,
-            skip_unalignable=True,
         )
         val_path = Path(args.dataset_dir) / "metadata_validation.csv"
         val_samples = (
-            load_manifest_samples(
+            load_manifest_entries(
                 args.dataset_dir,
                 "metadata_validation.csv",
                 tokenizer=tokenizer,
                 sample_rate_hz=args.sample_rate_hz,
-                hop_length=args.hop_length,
-                skip_unalignable=True,
             )
             if val_path.is_file()
             else []
+        )
+        print(
+            f"Ready: {len(train_samples)} train entries, {len(val_samples)} validation entries.",
+            flush=True,
         )
 
     history = trainer.fit(train_samples, val_samples, save_final_checkpoint=not args.synthetic_smoke)
