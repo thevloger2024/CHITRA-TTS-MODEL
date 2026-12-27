@@ -742,3 +742,10 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - PR #138: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/138; head at this follow-up: c05bdc69a0d4c626852c161dbe8409c3547a33aa.
 - PR is draft and mergeable, but no PR-specific GitHub Actions check runs were visible at the time of this sync check. Do not report PR checks as passed.
 - No source, tests, workflows, private data or model artifacts changed.
+
+
+## 2026-12-27 — CHI-124 branch push
+- Base `main` SHA: `133c5896e4df9b4df6287100c9f9e9e3c6b9b4b4`
+- Branch: `fix/chi124-exact-resume-and-cli-json-20261227`
+- Scope: exact checkpoint resume in `ChitraTrainer` (`trainer.py`), exact-resume and CLI JSON parsing tests (`test_chitra_full_model_and_trainer.py`), and synchronized documentation/logs.
+- Sync method: normal `git push -u origin fix/chi124-exact-resume-and-cli-json-20261227` (no `git pull`, no force-push).

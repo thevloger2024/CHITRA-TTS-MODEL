@@ -24,10 +24,9 @@
 
 ## Next work, in order
 
-1. Implement and test exact checkpoint resume (batch cursor/order, effective batch configuration, and required deterministic RNG state) before resuming the current run as a continuation.
-2. Fix the synthetic trainer CLI stdout/JSON contract in a separate, explicitly claimed source/test task.
-3. Continue training only with the preserved owner-controlled Drive dataset and checkpoint; do not commit private data or weights.
-4. After a completed run, synthesize a real local WAV, evaluate held-out Hindi text, and conduct a documented human listening review.
+1. **CHI-124 (implemented on branch, pending PR/CI):** Exact checkpoint resume (`batch_cursor`, `batch_size`, and deterministic `torch`/CUDA/sample-generator RNG states, backward-compatible with older checkpoints like `step-0000500.pt`) and the synthetic trainer CLI stdout/JSON test fix (`test_synthetic_smoke_cli_runs_end_to_end`).
+2. Continue training only with the preserved owner-controlled Drive dataset and checkpoint; do not commit private data or weights.
+3. After a completed run, synthesize a real local WAV, evaluate held-out Hindi text, and conduct a documented human listening review.
 5. Keep the Rasa female-neutral baseline separate from ASSET-007. No ASSET-007 adaptation, model-pack release or Android inference is authorized by this training audit.
 
 **Quality/release status:** NOT VERIFIED. The existence of an experimental step-500 checkpoint and falling KL/mel-related metrics does not establish natural speech, pronunciation quality, speaker identity, a complete model or release readiness.

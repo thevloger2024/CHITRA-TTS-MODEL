@@ -16,7 +16,7 @@
 
 **Model truth:** an experimental Rasa female-neutral baseline checkpoint is not an approved ASSET-007 model pack. No generated CHITRA WAV, synthesis-quality evaluation, speaker-identity result, production inference or Android inference is verified. Rasa baseline identity remains separate from ASSET-007.
 
-**Next gates:** (1) implement and test exact resumability before claiming exact continuation; (2) fix the synthetic CLI stdout/JSON contract failure in a separate task; (3) continue only with preserved private Drive artifacts; (4) after training, validate a real offline WAV and held-out Hindi quality; (5) preserve owner-only dataset and speaker-rights gates.
+**Next gates (updated by CHI-124):** (1) exact checkpoint resume (`batch_cursor`, `batch_size`, and deterministic RNG states) and the synthetic CLI stdout/JSON test fix are implemented on `fix/chi124-exact-resume-and-cli-json-20261227` (PR pending CI/review); (2) continue only with preserved private Drive artifacts; (3) after training, validate a real offline WAV and held-out Hindi quality; (4) preserve owner-only dataset and speaker-rights gates.
 
 ---
 

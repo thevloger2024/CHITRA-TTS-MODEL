@@ -752,3 +752,11 @@ All neural component checks use synthetic tensors and CPU-only CI. No real-data 
 ### Resume acceptance gap
 - Source inspection confirms the checkpoint omits batch position, batch size and RNG state; resume restores model/optimizer plus step/epoch and restarts the saved epoch iteration. Exact step-675 resume is NOT TESTED / NOT SUPPORTED by the current contract.
 - No local unit tests were run for this documentation-only task. The task's GitHub Actions PR checks are the code/test gate; the private Colab runtime was not accessed or modified by C3.
+
+
+## 2026-12-27 — CHI-124 local compile and dependency-free test run
+- Branch: `fix/chi124-exact-resume-and-cli-json-20261227`
+- Commands:
+  - `python3 -m compileall -q prototype/python/chitra_tts prototype/python/scripts prototype/python/tests` -> PASS (exit 0)
+  - `PYTHONPATH=prototype/python python3 -m unittest discover -s prototype/python/tests -p "test_*.py" -q` -> PASS (`Ran 374 tests in 1.095s`, `OK (skipped=18)`)
+- Note: PyTorch is not installed in the base devbox environment, so the 18 torch-dependent tests (including `test_chitra_full_model_and_trainer.py`) are skipped locally and verified by GitHub Actions (`chitra-full-model-tests.yml`) on PR push.

@@ -216,6 +216,91 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
                 self.assertEqual(reader.getframerate(), 16_000)
                 self.assertEqual(reader.getnframes(), wav_len)
 
+    def test_exact_resume_matches_uninterrupted_run(self):
+        cfg = self._tiny_config()
+        vocab = build_default_hindi_vocabulary()
+        samples = self._make_samples(vocab, count=4)
+        with tempfile.TemporaryDirectory() as unbroken_dir, tempfile.TemporaryDirectory() as resumed_dir:
+            torch.manual_seed(20261227)
+            unbroken_model = ChitraFullModel(cfg)
+            unbroken_trainer = ChitraTrainer(
+                unbroken_model,
+                ChitraTrainConfig(
+                    output_dir=unbroken_dir,
+                    epochs=2,
+                    batch_size=1,
+                    max_steps=4,
+                    log_every_steps=1,
+                    checkpoint_every_steps=10,
+                    seed=20261227,
+                ),
+            )
+            unbroken_hist = unbroken_trainer.fit(samples, save_final_checkpoint=False)
+            self.assertEqual(len(unbroken_hist), 4)
+
+            torch.manual_seed(20261227)
+            part1_model = ChitraFullModel(cfg)
+            part1_trainer = ChitraTrainer(
+                part1_model,
+                ChitraTrainConfig(
+                    output_dir=resumed_dir,
+                    epochs=2,
+                    batch_size=1,
+                    max_steps=2,
+                    log_every_steps=1,
+                    checkpoint_every_steps=10,
+                    seed=20261227,
+                ),
+            )
+            part1_hist = part1_trainer.fit(samples, save_final_checkpoint=True)
+            self.assertEqual(len(part1_hist), 2)
+            self.assertEqual(part1_trainer.batch_cursor, 2)
+
+            part2_model = ChitraFullModel(cfg)
+            part2_trainer = ChitraTrainer(
+                part2_model,
+                ChitraTrainConfig(
+                    output_dir=resumed_dir,
+                    epochs=2,
+                    batch_size=1,
+                    max_steps=4,
+                    log_every_steps=1,
+                    checkpoint_every_steps=10,
+                    seed=20261227,
+                ),
+            )
+            resumed_step = part2_trainer.resume_from("step-0000002-final")
+            self.assertEqual(resumed_step, 2)
+            self.assertEqual(part2_trainer.batch_cursor, 2)
+            part2_hist = part2_trainer.fit(samples, save_final_checkpoint=False)
+            self.assertEqual(len(part2_hist), 2)
+            self.assertEqual(part2_hist[-1].step, 4)
+            self.assertAlmostEqual(part2_hist[-1].gen_total, unbroken_hist[-1].gen_total, places=5)
+            for (name_a, param_a), (name_b, param_b) in zip(
+                unbroken_model.named_parameters(),
+                part2_model.named_parameters(),
+            ):
+                self.assertEqual(name_a, name_b)
+                self.assertTrue(torch.allclose(param_a, param_b, atol=1e-5))
+
+    def test_resume_rejects_mismatched_batch_size(self):
+        cfg = self._tiny_config()
+        vocab = build_default_hindi_vocabulary()
+        samples = self._make_samples(vocab, count=2)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            torch.manual_seed(20261227)
+            trainer1 = ChitraTrainer(
+                ChitraFullModel(cfg),
+                ChitraTrainConfig(output_dir=tmpdir, epochs=1, batch_size=2, max_steps=1, seed=20261227),
+            )
+            trainer1.fit(samples, save_final_checkpoint=True)
+            trainer2 = ChitraTrainer(
+                ChitraFullModel(cfg),
+                ChitraTrainConfig(output_dir=tmpdir, epochs=1, batch_size=4, max_steps=2, seed=20261227),
+            )
+            with self.assertRaises(ValueError):
+                trainer2.resume_from("step-0000001-final")
+
     def test_synthetic_smoke_cli_runs_end_to_end(self):
         script = (
             Path(__file__).resolve().parents[1]
@@ -257,7 +342,21 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(proc.returncode, 0, msg=f"CLI failed:\n{proc.stderr}")
-            payload = json.loads(proc.stdout)
+            decoder = json.JSONDecoder()
+            objects = []
+            idx = 0
+            text = proc.stdout
+            while idx < len(text):
+                while idx < len(text) and text[idx].isspace():
+                    idx += 1
+                if idx >= len(text):
+                    break
+                obj, idx = decoder.raw_decode(text, idx)
+                objects.append(obj)
+            self.assertGreaterEqual(len(objects), 2)
+            step_events = [o for o in objects if o.get("event") == "train_step"]
+            self.assertEqual(len(step_events), 2)
+            payload = objects[-1]
             self.assertEqual(payload["mode"], "synthetic_smoke")
             self.assertEqual(payload["final_step"], 2)
             self.assertTrue((Path(tmpdir) / "vocabulary.json").is_file())
