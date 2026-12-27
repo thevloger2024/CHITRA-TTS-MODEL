@@ -1,3 +1,11 @@
+## वर्तमान निष्पादन स्थिति — 2026-12-27 (`CHI-116`, बेस `main`: `5da4087`)
+
+- `main` में मर्ज: `CHI-095`–`CHI-099`, `CHI-101`–`CHI-103`, `CHI-106`–`CHI-112` (सभी न्यूरल घटक सिंथेटिक टेंसर पर टेस्ट हैं)।
+- खुले/समीक्षाधीन PR: **PR #128** (`CHI-113` feasibility दस्तावेज़), **PR #129** (`CHI-114` / `DEC-023` अनिवार्य हिंदी संवाद नियम), और **PR #130** (`CHI-115`: `CHI-105` की merge-corruption मरम्मत — स्थानीय सत्यापन `363/363 OK, skipped=9`)।
+- **मॉडल स्थिति:** कोई ट्रेंड मॉडल, चेकपॉइंट, लोड रनटाइम या असली CHITRA WAV मौजूद नहीं है। Rasa कॉर्पस आयात और `ASSET-007` प्रशिक्षण अभी भी ब्लॉक हैं।
+
+---
+
 ## Current execution update — 2026-12-27 after CHI-094 PR #107
 
 - **Audited main:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`; main CI [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) passed on Python 3.10 and 3.12.

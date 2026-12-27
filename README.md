@@ -1,3 +1,19 @@
+# वर्तमान निष्पादन स्थिति — 2026-12-27 (`CHI-116`, बेस `main`: `5da4087`)
+
+> **नोट:** नीचे दिए गए पुराने अनुभाग ऐतिहासिक रिकॉर्ड के रूप में सुरक्षित रखे गए हैं। **वर्तमान सटीक स्थिति यही अनुभाग है।** संवाद की आधिकारिक भाषा अब **हिंदी (देवनागरी)** है ([`DEC-023`](docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md), PR #129 समीक्षा हेतु लंबित)।
+
+- **मर्ज किए गए मुख्य माइलस्टोन (`main`):**
+  - `DEC-022` कस्टम फ़्रॉम-स्क्रैच न्यूरल घटक: `CHI-095` (text encoder / Gaussian prior), `CHI-096` (posterior encoder, monotonic alignment, `ChitraWaveformGenerator`), `CHI-097` (deterministic duration predictor), `CHI-098` (multi-scale waveform discriminator + hinge/feature-matching losses), `CHI-099` (diagonal Gaussian stochastic duration baseline), `CHI-106` (log-mel frontend), `CHI-107`/`CHI-108` (caller-configurable Hindi character vocabulary), `CHI-109` (streaming Welford normalization), `CHI-110` (raw Hindi text tokenizer bridge), `CHI-111` (integrated log-mel acoustic pipeline), और `CHI-112` (पोस्ट-मर्ज दस्तावेज़ समेकन, PR #127)।
+  - बेस इन्फ़्रास्ट्रक्चर: `CHI-094` (संसाधन एस्टिमेटर), `CHI-101`/`CHI-102` (GPU smoke cap एवं Coqui `TTS==0.22.0` Python 3.10/3.11 संगतता), `CHI-103` (Kaggle free GPU प्रथम उम्मीदवार)।
+- **खुले/लंबित PR:**
+  - **PR #128 (`CHI-113`):** हिंदी acoustic model/vocoder feasibility दस्तावेज़ (draft)।
+  - **PR #129 (`CHI-114` / `DEC-023`):** पूरे रिपॉजिटरी में अनिवार्य हिंदी संवाद नियम (`AGENTS.md`, `PROJECT_RULES.md` नियम 31)।
+  - **PR #130 (`CHI-115`):** `CHI-105` Kaggle प्रीफ़्लाइट की तीनों खराब फ़ाइलों की मरम्मत (स्थानीय सत्यापन: नोटबुक JSON मान्य, `compileall` सफल, `363/363` dependency-free टेस्ट पास, `skipped=9`; GitHub Actions प्रगति पर)।
+- **मॉडल व ऑडियो की वास्तविक स्थिति:** **कोई ट्रेंड मॉडल, चेकपॉइंट, लोड किया हुआ सिंथेसिस रनटाइम या असली CHITRA-जनित WAV अभी मौजूद नहीं है।** सभी न्यूरल टेस्ट केवल सिंथेटिक टेंसर पर आधारित हैं।
+- **बाकी गेट:** (1) latent flow / संयुक्त training objectives / training loop / checkpointing और inference assembly (C2 आरक्षित `CHI-097` पथों से समन्वय), (2) Kaggle GPU लाइव प्रीफ़्लाइट (`CHI-105`), (3) स्वामी द्वारा gated Rasa डेटासेट स्वीकृति और निजी स्थानीय आयात, (4) `ASSET-007` के लिए पर्याप्त multi-session डेटा, सटीक शब्द-स्तरीय संरेखण और अधिकार समीक्षा, (5) असली ऑफ़लाइन ऑडियो के बाद ही Android (`Kotlin + Jetpack Compose`, `Liquid Glass`)।
+
+---
+
 # Current execution state — 2026-12-27 (after PRs #103–#106)
 
 **Audited main base:** ad5ff6b122191e6868c2a9621b94030c126de2aa. **Latest main CI:** [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) — successful; Python 3.10 and 3.12 both completed editable install, compile and dependency-free tests.
