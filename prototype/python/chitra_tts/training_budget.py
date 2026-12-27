@@ -1,180 +1,212 @@
-"""Architecture-neutral resource estimates for CHITRA training experiments.
+"""Architecture-neutral, exact-input resource arithmetic for CHITRA planning.
 
-All estimates are driven by explicit numeric inputs. This module does not inspect
-private datasets, choose a model architecture, install a runtime, or start training.
+This module estimates only the components explicitly supplied by the caller.
+It does not estimate peak VRAM, framework workspaces, throughput or training time.
 """
 from __future__ import annotations
 
-import math
-from decimal import Decimal, ROUND_CEILING
-from typing import Any
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from typing import TypeAlias
+
+DurationInput: TypeAlias = Decimal | int | str
 
 
-GIB = 1024 ** 3
+@dataclass(frozen=True)
+class TrainingMemoryEstimate:
+    """Exact byte arithmetic for user-supplied training-memory components."""
+
+    parameter_count: int
+    parameter_bytes_per_parameter: int
+    optimizer_state_bytes_per_parameter: int
+    gradient_bytes_per_parameter: int | None
+    activation_memory_bytes: int | None
+    activation_bytes_per_sample: int | None
+    batch_size: int | None
+    parameter_memory_bytes: int
+    optimizer_state_memory_bytes: int
+    gradient_memory_bytes: int | None
+    known_component_subtotal_bytes: int
+    unknown_components: tuple[str, ...]
 
 
-def _positive_int(name: str, value: int) -> int:
-    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
-        raise ValueError(f"{name} must be a positive integer")
+@dataclass(frozen=True)
+class PcmDatasetEstimate:
+    """Exact uncompressed interleaved PCM storage for one supplied duration."""
+
+    duration_seconds: str
+    sample_rate_hz: int
+    channels: int
+    bits_per_sample: int
+    sample_frames_per_channel: int
+    bytes_per_sample_frame: int
+    uncompressed_pcm_bytes: int
+
+
+def _strict_int(name: str, value: object, *, minimum: int) -> int:
+    """Require an actual int (not bool, float or a coercible string)."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be an integer.")
+    if value < minimum:
+        raise ValueError(f"{name} must be at least {minimum}.")
     return value
-
-
-def _non_negative_int(name: str, value: int) -> int:
-    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-        raise ValueError(f"{name} must be a non-negative integer")
-    return value
-
-
-def _safety_factor(value: float) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError("safety_factor must be a finite number >= 1.0")
-    factor = float(value)
-    if not math.isfinite(factor) or factor < 1.0:
-        raise ValueError("safety_factor must be a finite number >= 1.0")
-    return factor
-
-
-def _ceil_product(*values: int | float) -> int:
-    """Multiply decimal representations of numeric inputs without float drift."""
-    product = Decimal(1)
-    for value in values:
-        product *= Decimal(str(value))
-    return int(product.to_integral_value(rounding=ROUND_CEILING))
 
 
 def estimate_training_memory(
     *,
     parameter_count: int,
-    batch_size: int,
-    parameter_bytes_per_parameter: int = 4,
+    parameter_bytes_per_parameter: int,
+    optimizer_state_bytes_per_parameter: int,
     gradient_bytes_per_parameter: int | None = None,
-    optimizer_state_bytes_per_parameter: int = 8,
+    activation_memory_bytes: int | None = None,
     activation_bytes_per_sample: int | None = None,
-    workspace_bytes: int = 0,
-    safety_factor: float = 1.25,
-    available_memory_bytes: int | None = None,
-) -> dict[str, Any]:
-    """Estimate known training-state memory and, when supplied, peak memory.
+    batch_size: int | None = None,
+) -> TrainingMemoryEstimate:
+    """Calculate known memory components without guessing omitted components.
 
-    The default 16 bytes/parameter is a planning assumption for FP32 parameters
-    (4 B), FP32 gradients (4 B), and two FP32 Adam moments (8 B). It is not a
-    framework guarantee. Activation memory must be measured or supplied by the
-    caller; without it, a complete peak estimate and capacity verdict are omitted.
+    Parameter and optimizer-state byte widths are mandatory caller inputs.
+    Gradient and activation storage remain unknown unless explicitly supplied.
+    Activations may be supplied as a direct byte total, or as bytes per sample
+    multiplied by an explicit batch size.
     """
-    count = _positive_int("parameter_count", parameter_count)
-    batch = _positive_int("batch_size", batch_size)
-    parameter_bytes = _positive_int(
-        "parameter_bytes_per_parameter", parameter_bytes_per_parameter
+    parameter_count = _strict_int("parameter_count", parameter_count, minimum=1)
+    parameter_bytes_per_parameter = _strict_int(
+        "parameter_bytes_per_parameter", parameter_bytes_per_parameter, minimum=1
     )
-    gradient_bytes = (
-        parameter_bytes
-        if gradient_bytes_per_parameter is None
-        else _positive_int("gradient_bytes_per_parameter", gradient_bytes_per_parameter)
+    optimizer_state_bytes_per_parameter = _strict_int(
+        "optimizer_state_bytes_per_parameter",
+        optimizer_state_bytes_per_parameter,
+        minimum=0,
     )
-    optimizer_bytes = _non_negative_int(
-        "optimizer_state_bytes_per_parameter", optimizer_state_bytes_per_parameter
-    )
-    activation_per_sample = (
-        None
-        if activation_bytes_per_sample is None
-        else _non_negative_int("activation_bytes_per_sample", activation_bytes_per_sample)
-    )
-    workspace = _non_negative_int("workspace_bytes", workspace_bytes)
-    factor = _safety_factor(safety_factor)
-    available = (
-        None
-        if available_memory_bytes is None
-        else _non_negative_int("available_memory_bytes", available_memory_bytes)
-    )
+    if gradient_bytes_per_parameter is not None:
+        gradient_bytes_per_parameter = _strict_int(
+            "gradient_bytes_per_parameter", gradient_bytes_per_parameter, minimum=0
+        )
 
-    parameter_memory = count * parameter_bytes
-    gradient_memory = count * gradient_bytes
-    optimizer_memory = count * optimizer_bytes
-    activation_memory = (
-        None if activation_per_sample is None else activation_per_sample * batch
-    )
-    known_floor = parameter_memory + gradient_memory + optimizer_memory + workspace
-
-    estimated_peak = None
-    capacity = "UNKNOWN"
-    if activation_memory is not None:
-        estimated_peak = _ceil_product(known_floor + activation_memory, factor)
-        if available is not None:
-            capacity = (
-                "WITHIN_REPORTED_MEMORY"
-                if estimated_peak <= available
-                else "EXCEEDS_REPORTED_MEMORY"
+    if activation_memory_bytes is not None and activation_bytes_per_sample is not None:
+        raise ValueError(
+            "Provide activation_memory_bytes or activation_bytes_per_sample, not both."
+        )
+    if activation_bytes_per_sample is not None:
+        activation_bytes_per_sample = _strict_int(
+            "activation_bytes_per_sample", activation_bytes_per_sample, minimum=0
+        )
+        if batch_size is None:
+            raise ValueError("batch_size is required with activation_bytes_per_sample.")
+        batch_size = _strict_int("batch_size", batch_size, minimum=1)
+        resolved_activation_bytes = activation_bytes_per_sample * batch_size
+    else:
+        if batch_size is not None:
+            raise ValueError("batch_size is only valid with activation_bytes_per_sample.")
+        resolved_activation_bytes = None
+        if activation_memory_bytes is not None:
+            resolved_activation_bytes = _strict_int(
+                "activation_memory_bytes", activation_memory_bytes, minimum=0
             )
 
-    return {
-        "assumptions": {
-            "parameter_count": count,
-            "batch_size": batch,
-            "parameter_bytes_per_parameter": parameter_bytes,
-            "gradient_bytes_per_parameter": gradient_bytes,
-            "optimizer_state_bytes_per_parameter": optimizer_bytes,
-            "activation_bytes_per_sample": activation_per_sample,
-            "workspace_bytes": workspace,
-            "safety_factor": factor,
-            "available_memory_bytes": available,
-        },
-        "memory_bytes": {
-            "parameters": parameter_memory,
-            "gradients": gradient_memory,
-            "optimizer_state": optimizer_memory,
-            "activations": activation_memory,
-            "workspace": workspace,
-            "known_floor_without_activations": known_floor,
-            "estimated_peak_with_safety_factor": estimated_peak,
-        },
-        "capacity_assessment": capacity,
-        "limitations": [
-            "Parameter and optimizer memory are arithmetic estimates from caller-supplied assumptions.",
-            "The default 16 bytes/parameter assumes FP32 parameters, FP32 gradients and two FP32 Adam moments.",
-            "Peak memory is unavailable unless activation bytes per sample are supplied.",
-            "Framework workspaces, fragmentation, mixed-precision master weights and other buffers may differ.",
-            "A memory estimate is not evidence that a model will train successfully or quickly.",
-        ],
-    }
+    parameter_memory_bytes = parameter_count * parameter_bytes_per_parameter
+    optimizer_state_memory_bytes = parameter_count * optimizer_state_bytes_per_parameter
+    gradient_memory_bytes = (
+        None
+        if gradient_bytes_per_parameter is None
+        else parameter_count * gradient_bytes_per_parameter
+    )
+
+    subtotal = parameter_memory_bytes + optimizer_state_memory_bytes
+    unknown_components: list[str] = []
+    if gradient_memory_bytes is None:
+        unknown_components.append("gradient_memory")
+    else:
+        subtotal += gradient_memory_bytes
+    if resolved_activation_bytes is None:
+        unknown_components.append("activation_memory")
+    else:
+        subtotal += resolved_activation_bytes
+
+    return TrainingMemoryEstimate(
+        parameter_count=parameter_count,
+        parameter_bytes_per_parameter=parameter_bytes_per_parameter,
+        optimizer_state_bytes_per_parameter=optimizer_state_bytes_per_parameter,
+        gradient_bytes_per_parameter=gradient_bytes_per_parameter,
+        activation_memory_bytes=resolved_activation_bytes,
+        activation_bytes_per_sample=activation_bytes_per_sample,
+        batch_size=batch_size,
+        parameter_memory_bytes=parameter_memory_bytes,
+        optimizer_state_memory_bytes=optimizer_state_memory_bytes,
+        gradient_memory_bytes=gradient_memory_bytes,
+        known_component_subtotal_bytes=subtotal,
+        unknown_components=tuple(unknown_components),
+    )
+
+
+def _decimal_duration(value: DurationInput) -> Decimal:
+    if isinstance(value, bool) or isinstance(value, float):
+        raise TypeError(
+            "duration_seconds must be Decimal, int or decimal string; floats are not accepted."
+        )
+    if not isinstance(value, (Decimal, int, str)):
+        raise TypeError("duration_seconds must be Decimal, int or decimal string.")
+    try:
+        duration = value if isinstance(value, Decimal) else Decimal(value)
+    except (InvalidOperation, ValueError) as exc:
+        raise ValueError("duration_seconds must be a valid decimal value.") from exc
+    if not duration.is_finite():
+        raise ValueError("duration_seconds must be finite.")
+    if duration < 0:
+        raise ValueError("duration_seconds must not be negative.")
+    return duration
 
 
 def estimate_pcm_dataset_storage(
     *,
-    duration_seconds: float,
+    duration_seconds: DurationInput,
     sample_rate_hz: int,
-    channels: int = 1,
-    bits_per_sample: int = 16,
-    storage_margin_factor: float = 1.10,
-) -> dict[str, Any]:
-    """Estimate uncompressed PCM payload storage from aggregate audio duration."""
-    if isinstance(duration_seconds, bool) or not isinstance(duration_seconds, (int, float)):
-        raise ValueError("duration_seconds must be a finite positive number")
-    duration = float(duration_seconds)
-    if not math.isfinite(duration) or duration <= 0:
-        raise ValueError("duration_seconds must be a finite positive number")
+    channels: int,
+    bits_per_sample: int,
+) -> PcmDatasetEstimate:
+    """Calculate raw uncompressed PCM bytes for an exact duration and format.
 
-    rate = _positive_int("sample_rate_hz", sample_rate_hz)
-    channel_count = _positive_int("channels", channels)
-    bit_depth = _positive_int("bits_per_sample", bits_per_sample)
-    if bit_depth % 8:
-        raise ValueError("bits_per_sample must be divisible by 8")
-    margin = _safety_factor(storage_margin_factor)
+    Duration × sample rate must yield a whole sample-frame count. This is raw
+    PCM payload size only; container headers, compression and filesystem
+    overhead are excluded.
+    """
+    duration = _decimal_duration(duration_seconds)
+    sample_rate_hz = _strict_int("sample_rate_hz", sample_rate_hz, minimum=1)
+    channels = _strict_int("channels", channels, minimum=1)
+    bits_per_sample = _strict_int("bits_per_sample", bits_per_sample, minimum=8)
+    if bits_per_sample % 8 != 0:
+        raise ValueError("bits_per_sample must be a whole number of bytes (a multiple of 8).")
 
-    payload = _ceil_product(duration, rate, channel_count, bit_depth // 8)
-    return {
-        "assumptions": {
-            "duration_seconds": duration,
-            "sample_rate_hz": rate,
-            "channels": channel_count,
-            "bits_per_sample": bit_depth,
-            "storage_margin_factor": margin,
-        },
-        "uncompressed_pcm_payload_bytes": payload,
-        "estimated_bytes_with_margin": _ceil_product(payload, margin),
-        "format_assumption": "Uncompressed PCM payload; container, filesystem and compression effects are not measured.",
-        "limitations": [
-            "This estimates storage only, not dataset quality, transcript accuracy, licensing, speaker permission or training suitability.",
-            "Compressed formats and file-system overhead are not modelled.",
-            "Aggregate duration does not imply sufficient phonetic or speaker coverage.",
-        ],
-    }
+    # Decimal.as_integer_ratio avoids context-precision rounding even for long
+    # decimal durations: sample-frame calculation remains exact integer math.
+    duration_numerator, duration_denominator = duration.as_integer_ratio()
+    frame_numerator = duration_numerator * sample_rate_hz
+    if frame_numerator % duration_denominator != 0:
+        raise ValueError(
+            "duration_seconds × sample_rate_hz must produce a whole number of sample frames."
+        )
+    sample_frames = frame_numerator // duration_denominator
+    bytes_per_sample_frame = channels * (bits_per_sample // 8)
+    return PcmDatasetEstimate(
+        duration_seconds=str(duration),
+        sample_rate_hz=sample_rate_hz,
+        channels=channels,
+        bits_per_sample=bits_per_sample,
+        sample_frames_per_channel=sample_frames,
+        bytes_per_sample_frame=bytes_per_sample_frame,
+        uncompressed_pcm_bytes=sample_frames * bytes_per_sample_frame,
+    )
+
+
+def format_bytes(byte_count: int) -> str:
+    """Format an exact non-negative byte count using binary units."""
+    remaining = _strict_int("byte_count", byte_count, minimum=0)
+    units = ("B", "KiB", "MiB", "GiB", "TiB", "PiB")
+    if remaining < 1024:
+        return f"{remaining} B"
+    value = Decimal(remaining)
+    unit_index = 0
+    while value >= 1024 and unit_index < len(units) - 1:
+        value /= Decimal(1024)
+        unit_index += 1
+    return f"{value.quantize(Decimal('0.01'))} {units[unit_index]}"
