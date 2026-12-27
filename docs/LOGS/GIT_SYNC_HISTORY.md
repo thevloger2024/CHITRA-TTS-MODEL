@@ -716,3 +716,29 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Provider note and testing history were amended after the CHI-102 CPU runtime workflow completed successfully. The preceding branch head was `143747164f05f59f9e9066b581f3eff4b48b3e81`; this entry is the final sync-log follow-up on the same branch.
 - The PR changed paths remain documentation-only. Its initial audit recorded 11 changed files and zero deletions; the subsequent commits only append verification evidence to two already-changed documentation paths.
 - No PR-head Actions checks were returned for the docs-only branch at the time of verification. Do not treat the successful CHI-102 runtime workflow as CHI-103 CI or as CUDA/training evidence.
+
+## 2026-12-27 — CHI-123 documentation reconciliation branch
+
+- Coordination claim: issue #92 comment 8124379001; scope amendment 8124390658.
+- Branch: docs/chi123-colab-training-audit-20261227.
+- Base main SHA: 147544fd86b4da52f9210577a1c13657f4b85a16 (PR #137 / CHI-122 merge).
+- Pre-edit audit: repository metadata and branch list inspected; no open PRs found at claim time; relevant coordination docs, ownership registry, current trainer source, latest actions and issue #92 handoffs inspected.
+- This task uses an isolated branch and a normal non-force ref update; no git pull, direct-main write, reset, force-push or history rewrite is used.
+- Documentation files only; all private Colab data and model artifacts remain external to Git. Commit SHA and PR number are recorded in a subsequent sync entry after the GitHub commit/PR are created.
+
+## 2026-12-27 — CHI-123 initial documentation commit and PR
+
+- Branch: docs/chi123-colab-training-audit-20261227.
+- Initial documentation commit: 80ac0ad037c6b1e6a2f04e78e7e5054de73f4b17 (parent: 147544fd86b4da52f9210577a1c13657f4b85a16).
+- Draft PR: #138 — https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/138.
+- Exact changed-file count: 13. The scope includes AGENTS.md, README/status and plan/index/tree/coordination/registry docs, the new CHI-123 audit log, and append-only change/testing/Git sync logs.
+- The commit is documentation-only. No source, tests, workflows, private dataset, audio or model artifacts were pushed.
+- No git pull, force-push, reset, main-branch write or history rewrite occurred. PR checks and owner review are pending.
+
+## 2026-12-27 — CHI-123 coordination and sync-history follow-up
+
+- Follow-up documentation commit: c05bdc69a0d4c626852c161dbe8409c3547a33aa (parent: 80ac0ad037c6b1e6a2f04e78e7e5054de73f4b17).
+- Updated the C3 workstream/ownership record to identify draft PR #138 without pinning it to a superseded branch head.
+- PR #138: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/138; head at this follow-up: c05bdc69a0d4c626852c161dbe8409c3547a33aa.
+- PR is draft and mergeable, but no PR-specific GitHub Actions check runs were visible at the time of this sync check. Do not report PR checks as passed.
+- No source, tests, workflows, private data or model artifacts changed.

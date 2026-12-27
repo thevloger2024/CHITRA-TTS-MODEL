@@ -1,23 +1,40 @@
-# Current repository status — 2026-12-27
+# Current repository and training status — 2026-12-27 (CHI-123)
 
-**Main:** `bab565aaa4da9bae667166eb33f0fc021fa41f19`.
+**Audited main:** 147544fd86b4da52f9210577a1c13657f4b85a16.
 
-**Merged neural/frontend milestones:**
-- PRs #120 / CHI-106, #122 / CHI-107, #123 / CHI-108, #124 / CHI-109, #125 / CHI-110 and #126 / CHI-111 are merged into main.
-- CHI-106 provides configurable caller-supplied log-mel features; CHI-109 provides streaming feature statistics and masked normalization; CHI-111 composes them into a callable waveform-to-feature preprocessing boundary.
-- CHI-107 provides caller-selected immutable Hindi character IDs; CHI-110 composes the existing Hindi spoken-form normalizer with that vocabulary. No canonical token IDs were frozen.
+## Merged software milestones
 
-**Latest current-main CI:**
-- Acoustic pipeline run #3 [52065660152](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660152): Python 3.11 and 3.12 — 11/11 each.
-- Neural component run #24 [52065660127](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660127): Python 3.11 and 3.12 — 19/19 each.
-- Base contract run #286 [52065660131](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660131): Python 3.10 and 3.12 stop before tests at compileall due to the separate CHI-105 Kaggle preflight test syntax error.
+- PR #134 / CHI-119: custom model composition, trainer and training/synthesis CLIs.
+- PR #135 / CHI-120: real Rasa schema/style-filter correction and data-loading improvements.
+- PR #136 / CHI-121: AMP float32 frontend correction and Devanagari candra vowel support.
+- PR #137 / CHI-122: lazy disk-streaming manifest loader and live training progress.
 
-**Current release/model status:** CHITRA remains an untrained from-scratch prototype. No model checkpoint, genuine CHITRA WAV, human speaker evaluation, production inference or Android build is established.
+## Actual training evidence
 
-**Next gates:**
-1. C1/owner must repair CHI-105's malformed notebook/test/workflow in a separately scoped change; full base contract CI remains red until then.
-2. Respect C2's reserved CHI-097 latent-flow/training-objective paths and variable-length batching claim; do not duplicate or overwrite those branches.
-3. Continue new model-integration milestones only after these reserved interfaces are available and tested. No real-data training, checkpoint or speech generation is authorized by these software milestones.
+- Owner-provided Colab output reports 10,694 training manifest entries, 559 validation entries, and successful train-only acoustic statistics over 5,466,850 frames at 22,050 Hz with 80 mel channels.
+- One private step-500 checkpoint exists (50.16 MiB). Its SHA-256 and size match the sidecar, safe load passes, and generator/discriminator optimizer states are present.
+- The metrics log reaches step 675, but no checkpoint after step 500 exists. There is no active training process at the time of the latest audit.
+- Current trainer resume does not preserve the batch cursor, batch size or RNG state and restarts batch iteration at the saved epoch. A step-675 exact continuation is not supported yet.
+
+## Current CI
+
+- Main Python contract run #305: PASS on Python 3.10 and 3.12.
+- Main neural component run #34: PASS on Python 3.11 and 3.12.
+- Main full custom model/trainer run #8: FAIL on Python 3.11 and 3.12 at test_synthetic_smoke_cli_runs_end_to_end. The test expects one JSON document from stdout but receives progress JSON lines before the final JSON payload.
+
+## Next work, in order
+
+1. Implement and test exact checkpoint resume (batch cursor/order, effective batch configuration, and required deterministic RNG state) before resuming the current run as a continuation.
+2. Fix the synthetic trainer CLI stdout/JSON contract in a separate, explicitly claimed source/test task.
+3. Continue training only with the preserved owner-controlled Drive dataset and checkpoint; do not commit private data or weights.
+4. After a completed run, synthesize a real local WAV, evaluate held-out Hindi text, and conduct a documented human listening review.
+5. Keep the Rasa female-neutral baseline separate from ASSET-007. No ASSET-007 adaptation, model-pack release or Android inference is authorized by this training audit.
+
+**Quality/release status:** NOT VERIFIED. The existence of an experimental step-500 checkpoint and falling KL/mel-related metrics does not establish natural speech, pronunciation quality, speaker identity, a complete model or release readiness.
+
+**Detailed evidence:** docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md. Earlier roadmap snapshots below are retained for history.
+
+---
 
 ---
 

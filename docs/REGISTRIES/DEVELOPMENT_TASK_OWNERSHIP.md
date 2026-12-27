@@ -89,3 +89,17 @@ The workstream board in [COORDINATION/WORKSTREAM_BOARD.md](../COORDINATION/WORKS
 | Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
 |---|---|---|---|---|---|
 | CHI-103 | Compare no-cost Kaggle/Colab suitability for the CHI-101 Rasa baseline smoke and record safe preflight/data-storage gates | C3 — ChatGPT repository coordinator | `docs/chi103-gpu-provider-decision-main-20261227` / draft PR #118 (pending creation) | Research/documentation only; owner review required; no provider account, corpus or GPU session used. | `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md`, `docs/INDEX.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, this registry, `docs/ROADMAP.md`, `docs/MASTER_PLAN.md`, `docs/TREES/PROJECT_TREE.md`, and `docs/LOGS/{CHANGELOG,CHANGE_AUDIT,TESTING_HISTORY,GIT_SYNC_HISTORY}.md`. CHI-101/102 code and task paths are explicitly excluded. |
+
+## 2026-12-27 — CHI-123 current documentation claim
+
+| Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
+|---|---|---|---|---|---|
+| CHI-123 | Record owner-provided Colab training audit, checkpoint integrity and exact-resume limitations; reconcile current CI and project status | C3 — ChatGPT coordinator | docs/chi123-colab-training-audit-20261227 / draft PR #138 | DRAFT — documentation-only; awaiting owner review | AGENTS.md; README.md; docs/INDEX.md; docs/MASTER_PLAN.md; docs/ROADMAP.md; docs/COORDINATION/WORKSTREAM_BOARD.md; docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md; docs/TREES/PROJECT_TREE.md; docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md; docs/LOGS/CHANGELOG.md; docs/LOGS/CHANGE_AUDIT.md; docs/LOGS/TESTING_HISTORY.md; docs/LOGS/GIT_SYNC_HISTORY.md |
+
+CHI-123 source boundary: no Python source, test, workflow, model, private dataset or artifact path is included. It does not release any C1/C2 claim. The step-500 checkpoint and all private training data remain in the owner's Drive, outside Git.
+
+### CHI-123 next-owner handoff
+
+- Exact resume support needs a separate source/test task with persisted batch position and the required sampler/RNG/config state. Do not promise an exact continuation from the current step-500 checkpoint.
+- The full custom model/trainer CI failure is a separate synthetic CLI stdout/JSON contract issue; it was not changed by CHI-123.
+- Owner review is required before merging the documentation PR. The C3 role remains coordination, documentation routing and unowned contract/test work only.

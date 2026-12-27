@@ -735,3 +735,20 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Do not treat the focused CHI-111/parent neural passes as evidence that the full dependency-free suite is green.
 
 All neural component checks use synthetic tensors and CPU-only CI. No real-data training, checkpoint, genuine WAV, speaker assessment, GPU/cloud session or production inference was performed.
+## 2026-12-27 — CHI-123 training audit and current-main verification
+
+### Owner-provided Colab evidence (read-only audit)
+- Acoustic-statistics artifact exists and reports 5,466,850 frames, 22,050 Hz, 80 mel channels and train_only split.
+- Single checkpoint step 500: sidecar SHA-256 and size matched; safe weights-only load passed; all model modules and both optimizer states were present.
+- Metrics reached step 675; no later checkpoint file existed. This records logged progress, not saved model/optimizer state after step 500.
+- No training process was listed; Tesla T4 utilization was 0% at the time of audit.
+- This audit did not generate or listen to speech and is not a quality test.
+
+### GitHub Actions on main 147544fd86b4da52f9210577a1c13657f4b85a16
+- Python contract run #305: Python 3.10 PASS; Python 3.12 PASS.
+- Neural component run #34: Python 3.11 PASS; Python 3.12 PASS.
+- Full custom model/trainer run #8: Python 3.11 FAIL; Python 3.12 FAIL. One synthetic smoke CLI test fails because progress JSONL output is mixed with the final JSON stdout and json.loads raises JSONDecodeError: Extra data.
+
+### Resume acceptance gap
+- Source inspection confirms the checkpoint omits batch position, batch size and RNG state; resume restores model/optimizer plus step/epoch and restarts the saved epoch iteration. Exact step-675 resume is NOT TESTED / NOT SUPPORTED by the current contract.
+- No local unit tests were run for this documentation-only task. The task's GitHub Actions PR checks are the code/test gate; the private Colab runtime was not accessed or modified by C3.

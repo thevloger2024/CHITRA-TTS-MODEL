@@ -1,8 +1,8 @@
 # CHITRA Repository Tree — Current Main
 
-Snapshot: 2026-12-26  
+Snapshot: 2026-12-27 — CHI-123 documentation reconciliation  
 Main commit at tree capture: `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`  
-Tracked file blobs: 136. Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
+Tracked file blobs at the audited main baseline: 241; this PR adds one new audit log (242 expected after merge). Private audio, transcripts, tokens, permission evidence, embeddings, model weights and generated speech are excluded by design.
 
 ## Tracked paths
 
@@ -35,6 +35,7 @@ docs/INDEX.md
 docs/LANGUAGE_FRONTEND.md
 docs/LOGS/CHANGELOG.md
 docs/LOGS/CHANGE_AUDIT.md
+docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md
 docs/LOGS/GIT_SYNC_HISTORY.md
 docs/LOGS/TESTING_HISTORY.md
 docs/MASTER_PLAN.md
@@ -182,3 +183,7 @@ The 136-file count and tracked-path block above remain the earlier `main` snapsh
 - `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md` — official Kaggle/Colab comparison, no-cost recommendation, storage/runtime/data privacy gates and preflight commands.
 
 This is an additive Markdown research record. Existing tree snapshots and historical file counts above are retained unchanged as historical snapshots.
+
+## CHI-123 audit addition
+
+- Added docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md for the owner-provided Colab execution audit. The training directory, source WAVs, manifests, metrics, acoustic statistics and checkpoint remain outside Git.

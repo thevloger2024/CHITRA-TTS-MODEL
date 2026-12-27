@@ -1,3 +1,44 @@
+# Latest main reconciliation — CHI-123 — 2026-12-27
+
+**Main baseline:** 147544fd86b4da52f9210577a1c13657f4b85a16. The following PRs are merged: #134 / CHI-119, #135 / CHI-120, #136 / CHI-121 and #137 / CHI-122. No open PRs were found at the CHI-123 claim checkpoint.
+
+## Latest training execution evidence
+
+- Owner-provided Colab output: 10,694 training manifest entries; 559 validation entries; acoustic stats contain 5,466,850 train-only frames, 22,050 Hz and 80 mel channels.
+- One integrity-verified private checkpoint at step 500 (50.16 MiB; SHA-256 5320eb56d14a9b58d8478fe2e97424886bd3215e2d8c56c9ffa02c3948980d28); safe load passed, all seven model modules and both optimizer states present.
+- Metrics continue through step 675, but there is no later checkpoint. The audit found no active training process and a Tesla T4 at 0% utilization.
+- Current resume support restores step/epoch and model/optimizer state but not batch position, batch size or RNG state; fit starts that epoch's batch iteration again. Exact step-675 continuation is not yet supported.
+- Model quality, real WAV synthesis, ASSET-007 identity and production inference are not verified. All private artifacts remain outside Git.
+
+## Main CI at the CHI-122 merge commit
+
+- Python contract run #305: PASS, Python 3.10/3.12.
+- Neural component run #34: PASS, Python 3.11/3.12.
+- Full custom model/trainer run #8: FAIL, Python 3.11/3.12; synthetic smoke CLI test parses mixed progress/final stdout as one JSON document and raises JSONDecodeError: Extra data.
+
+## Recent merged work and path-lock status
+
+| Task | Contributor | PR | Status |
+|---|---|---:|---|
+| CHI-119 — custom model/trainer pipeline | Antigravity (PR author) | #134 | MERGED; historical paths released |
+| CHI-120 — Rasa style filter/data loading | Antigravity (PR author) | #135 | MERGED; historical paths released |
+| CHI-121 — AMP frontend and Hindi candra vowels | Antigravity (PR author) | #136 | MERGED; historical paths released |
+| CHI-122 — lazy disk streaming and progress | Antigravity (PR author) | #137 | MERGED; historical paths released |
+| CHI-123 — Colab training audit and documentation reconciliation | C3 — ChatGPT coordinator | Draft PR #138 | DRAFT / owner review; documentation-only allowlist below |
+
+**CHI-123 exclusive paths:** AGENTS.md; README.md; docs/INDEX.md; docs/MASTER_PLAN.md; docs/ROADMAP.md; docs/COORDINATION/WORKSTREAM_BOARD.md; docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md; docs/TREES/PROJECT_TREE.md; docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md; docs/LOGS/CHANGELOG.md; docs/LOGS/CHANGE_AUDIT.md; docs/LOGS/TESTING_HISTORY.md; docs/LOGS/GIT_SYNC_HISTORY.md.
+
+**CHI-123 excluded:** all source/tests/workflows; CHI-105 owner paths; C2-reserved latent-flow/training-objective and variable-length batching paths; private data, WAVs, manifests, checkpoints, optimizer states, credentials and model weights; every other MARK repository.
+
+**Existing C2 path reservations are not released by this documentation task.** The absence of open PRs does not by itself transfer a task claim. Refer to the relevant contributor handoff in issue #92 before touching any reserved path.
+
+## Required next tasks
+
+1. A new source/test task must implement and verify exact resume semantics before another long run is described as a continuation.
+2. A separate task must fix the synthetic smoke CLI stdout/JSON test mismatch.
+3. Keep all private training artifacts in owner-controlled storage; do not commit them.
+
+---
 # CHITRA post-merge state — 2026-12-27
 
 **Current main:** `bab565aaa4da9bae667166eb33f0fc021fa41f19`.
