@@ -240,3 +240,22 @@ The original `TTS==0.22.0` package is a legacy, pinned recipe; the upstream PyPI
 - **Actual model state:** no training, checkpoint, loaded runtime or genuine CHITRA WAV. Rasa access remains gated and owner-initiated. ASSET-007 R5 remains blocked by manifest inventory, transcript/alignment, rights and session-split issues.
 
 Historical snapshots and previous owner-PC checks below are retained for traceability; use this block for the current implementation truth.
+
+
+## 2026-12-27 — CHI-101 bounded Rasa CUDA smoke path
+
+The Rasa-first baseline route now has an optional --gpu-smoke path in the existing trainer. It does not replace the custom neural-model work or alter ordinary full-dataset CUDA training when the flag is absent.
+
+**Bounded contract:** one epoch; default batch size 2 (maximum 4); at most 16 train and 4 validation examples; mixed precision disabled; a visible PyTorch CUDA device is mandatory; a fresh absolute output path outside the Git checkout is mandatory. The run metadata records experiment_mode=gpu_smoke and the sample limits. A stopped run must be resumed with --gpu-smoke so it cannot silently reload the entire dataset under the standard mode.
+
+The existing CPU path is unchanged: it still requires --allow-cpu, exactly one epoch and batch size one, and caps the loaded lists at 8 training / 2 validation samples. An ordinary CUDA run without --gpu-smoke retains its prior all-samples behavior and existing defaults.
+
+**Owner-only gates remain in force:** accept the AI4Bharat Rasa Hugging Face terms in the owner's own account; use a private local token; complete a full pinned import; validate audio, metadata, hashes and split integrity; human-review the transcripts and intended-use rights; pass the real Coqui tokenizer preflight; install the pinned TTS 0.22.0 recipe in a separate Python 3.10/3.11 environment with matching PyTorch/TorchAudio; and explicitly authorize the run. No terms were accepted, no token was used, no corpus was imported and no training/GPU job was run by CHI-101.
+
+A successful bounded run is a pipeline/checkpoint smoke test only. It does not demonstrate convergence, speech intelligibility, naturalness, speaker identity or production readiness. The next listening step is the existing local synthesize_rasa_baseline.py tool, which must continue to label its output as **Rasa baseline (not ASSET-007)**.
+
+The last recorded owner-PC host probe in this document is historical (2026-12-26) and reported no NVIDIA/CUDA device. CHI-101 did not perform a fresh probe of the owner's PC. Re-run the read-only preflight in the isolated VITS environment before deciding how to provision compute:
+
+~~~powershell
+python -m chitra_tts.training_preflight --workspace . --require-cuda
+~~~
