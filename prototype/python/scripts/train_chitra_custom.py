@@ -81,10 +81,19 @@ def main() -> int:
     parser.add_argument("--hop-length", type=int, default=256)
     parser.add_argument("--win-length", type=int, default=1024)
     parser.add_argument("--n-mels", type=int, default=80)
+    parser.add_argument(
+        "--upsample-rates",
+        default="8,8,4",
+        help="Comma-separated vocoder upsample rates whose product equals --hop-length.",
+    )
     args = parser.parse_args()
 
     if bool(args.synthetic_smoke) == bool(args.dataset_dir):
         raise SystemExit("Pass exactly one of --synthetic-smoke or --dataset-dir.")
+
+    upsample_rates = tuple(int(part.strip()) for part in args.upsample_rates.split(",") if part.strip())
+    if not upsample_rates:
+        raise SystemExit("--upsample-rates must contain at least one integer.")
 
     torch.manual_seed(args.seed)
     vocab = build_default_hindi_vocabulary()
@@ -95,6 +104,7 @@ def main() -> int:
         hidden_channels=args.hidden_channels,
         latent_channels=args.latent_channels,
         flow_hidden_channels=args.latent_channels,
+        upsample_rates=upsample_rates,
         sample_rate_hz=args.sample_rate_hz,
         n_fft=args.n_fft,
         hop_length=args.hop_length,

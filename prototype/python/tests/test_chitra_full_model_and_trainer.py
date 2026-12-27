@@ -240,6 +240,8 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
                     "64",
                     "--hop-length",
                     "16",
+                    "--upsample-rates",
+                    "4,4",
                     "--win-length",
                     "64",
                     "--n-mels",
@@ -253,8 +255,8 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
                 ],
                 capture_output=True,
                 text=True,
-                check=True,
             )
+            self.assertEqual(proc.returncode, 0, msg=f"CLI failed:\n{proc.stderr}")
             payload = json.loads(proc.stdout)
             self.assertEqual(payload["mode"], "synthetic_smoke")
             self.assertEqual(payload["final_step"], 2)
