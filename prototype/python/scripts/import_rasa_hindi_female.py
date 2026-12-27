@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 import hashlib
+import io
 import json
 import os
 import sys
@@ -26,18 +27,35 @@ DATASET = "ai4bharat/Rasa"
 CONFIG = "Hindi"
 REVISION = "632f55c7ac590219d41cd7adffce5b440e4604f5"
 SAMPLE_RATE = 22050
+_EMOTIONAL_STYLES = frozenset({
+    "happy",
+    "anger",
+    "angry",
+    "surprise",
+    "fear",
+    "sad",
+    "disgust",
+})
+
 
 def normal(value: object) -> str:
     return str(value or "").strip().casefold()
 
+
 def filtered(row: dict) -> bool:
-    return (normal(row.get("gender")) in {"female", "f", "woman"}
-            and normal(row.get("language", "Hindi")) in {"hindi", "hi", "hin"}
-            and normal(row.get("style")) in {"neutral", "normal", "plain"})
+    style = normal(row.get("style"))
+    return (
+        normal(row.get("gender")) in {"female", "f", "woman"}
+        and normal(row.get("language", "Hindi")) in {"hindi", "hi", "hin"}
+        and bool(style)
+        and style not in _EMOTIONAL_STYLES
+    )
+
 
 def clean_text(value: object) -> str:
     """Normalize numbers and punctuation to spoken Hindi before writing metadata."""
     return normalize_hindi_training_text(value)
+
 
 def mono_float(array) -> np.ndarray:
     x = np.asarray(array, dtype=np.float32)
@@ -49,11 +67,28 @@ def mono_float(array) -> np.ndarray:
         raise ValueError("audio not normalized")
     return np.clip(x, -1, 1)
 
+
+def _decode_audio(audio: object) -> tuple[np.ndarray, int]:
+    if not isinstance(audio, dict):
+        raise ValueError("audio missing")
+    if audio.get("array") is not None:
+        return mono_float(audio["array"]), int(audio.get("sampling_rate") or SAMPLE_RATE)
+    raw_bytes = audio.get("bytes")
+    if raw_bytes:
+        samples, source_rate = sf.read(io.BytesIO(raw_bytes), dtype="float32", always_2d=False)
+        return mono_float(samples), int(source_rate)
+    path = audio.get("path")
+    if isinstance(path, str) and path and Path(path).is_file():
+        samples, source_rate = sf.read(path, dtype="float32", always_2d=False)
+        return mono_float(samples), int(source_rate)
+    raise ValueError("audio missing")
+
+
 def stream(split: str, token: str):
     try:
         ds = load_dataset(DATASET, CONFIG, split=split, revision=REVISION,
                           streaming=True, token=token)
-        return ds.cast_column("audio", Audio(sampling_rate=SAMPLE_RATE))
+        return ds.cast_column("audio", Audio(decode=False))
     except Exception as exc:
         if any(word in str(exc).casefold() for word in ("401", "403", "gated", "access")):
             raise RuntimeError(
@@ -61,6 +96,7 @@ def stream(split: str, token: str):
                 "accept the terms in your own account, set HF_TOKEN locally, then rerun."
             ) from exc
         raise
+
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
@@ -93,11 +129,7 @@ def main() -> int:
             wav_created = False
             try:
                 text = clean_text(row.get("text"))
-                audio = row.get("audio")
-                if not isinstance(audio, dict) or audio.get("array") is None:
-                    raise ValueError("audio missing")
-                samples = mono_float(audio["array"])
-                source_rate = int(audio.get("sampling_rate") or SAMPLE_RATE)
+                samples, source_rate = _decode_audio(row.get("audio"))
                 if source_rate != SAMPLE_RATE:
                     import math
                     gcd = math.gcd(source_rate, SAMPLE_RATE)

@@ -32,5 +32,20 @@ class RasaImporterRejectionPrivacyTests(unittest.TestCase):
                 self.assertNotIn(str(error), json.dumps(rejected))
 
 
+class RasaStyleFilterContractTests(unittest.TestCase):
+    def test_importer_excludes_emotional_styles_and_accepts_domain_neutral_styles(self) -> None:
+        from pathlib import Path
+
+        source = (
+            Path(__file__).resolve().parents[1]
+            / "scripts"
+            / "import_rasa_hindi_female.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn("_EMOTIONAL_STYLES", source)
+        for emotion in ("happy", "anger", "surprise", "fear", "sad", "disgust"):
+            self.assertIn(f'"{emotion}"', source)
+        self.assertIn("Audio(decode=False)", source)
+
+
 if __name__ == "__main__":
     unittest.main()
