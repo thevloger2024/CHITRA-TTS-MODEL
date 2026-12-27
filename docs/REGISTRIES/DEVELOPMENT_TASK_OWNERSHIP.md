@@ -94,7 +94,7 @@ The workstream board in [COORDINATION/WORKSTREAM_BOARD.md](../COORDINATION/WORKS
 
 | Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
 |---|---|---|---|---|---|
-| CHI-123 | Record owner-provided Colab training audit, checkpoint integrity and exact-resume limitations; reconcile current CI and project status | C3 — ChatGPT coordinator | docs/chi123-colab-training-audit-20261227 / PR pending | CLAIMED — documentation-only; no implementation paths | AGENTS.md; README.md; docs/INDEX.md; docs/MASTER_PLAN.md; docs/ROADMAP.md; docs/COORDINATION/WORKSTREAM_BOARD.md; docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md; docs/TREES/PROJECT_TREE.md; docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md; docs/LOGS/CHANGELOG.md; docs/LOGS/CHANGE_AUDIT.md; docs/LOGS/TESTING_HISTORY.md; docs/LOGS/GIT_SYNC_HISTORY.md |
+| CHI-123 | Record owner-provided Colab training audit, checkpoint integrity and exact-resume limitations; reconcile current CI and project status | C3 — ChatGPT coordinator | docs/chi123-colab-training-audit-20261227 / draft PR #138 (head 80ac0ad) | DRAFT — documentation-only; awaiting owner review | AGENTS.md; README.md; docs/INDEX.md; docs/MASTER_PLAN.md; docs/ROADMAP.md; docs/COORDINATION/WORKSTREAM_BOARD.md; docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md; docs/TREES/PROJECT_TREE.md; docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md; docs/LOGS/CHANGELOG.md; docs/LOGS/CHANGE_AUDIT.md; docs/LOGS/TESTING_HISTORY.md; docs/LOGS/GIT_SYNC_HISTORY.md |
 
 CHI-123 source boundary: no Python source, test, workflow, model, private dataset or artifact path is included. It does not release any C1/C2 claim. The step-500 checkpoint and all private training data remain in the owner's Drive, outside Git.
 
