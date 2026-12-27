@@ -1161,6 +1161,10 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.
 - No other MARK repository was accessed or modified.
 
+## 2026-12-27 — CHI-125: Mandatory execution logging and cross-account handoff (`DEC-024`)
+- **Scope:** Added `DEC-024` (`docs/DECISIONS/DEC-024-MANDATORY-EXECUTION-LOGGING-AND-HANDOFF.md`), `docs/LOGS/HANDOFF_LEDGER.md`, and rule/registry updates across `AGENTS.md`, `PROJECT_RULES.md`, `docs/DECISIONS/DECISION_LOG.md`, `docs/DECISIONS/DECISION_INDEX.md`, and `docs/LOGS/CHANGELOG.md`.
+- **Rationale:** Ensure seamless continuity across the owner's 3 contributor accounts and external Colab/Kaggle GPU accounts without lost context, duplicate work, or secret/weight leaks.
+- **Explicitly not changed:** No Python source, tests, workflows, `docs/COORDINATION/**`, private audio/transcripts, `.pt` checkpoints, or credentials were modified or committed.
 ## 2026-12-27 — CHI-126: Skip overlong token sequences in collator and trainer
 - **Scope:** Updated `prototype/python/chitra_tts/neural/batch_collator.py`, `prototype/python/chitra_tts/neural/trainer.py`, `prototype/python/tests/test_chitra_full_model_and_trainer.py`, and `docs/LOGS/*`.
 - **Rationale:** Colab resume at `step-0003000` hit a Rasa utterance exceeding `TextEncoderConfig.max_sequence_length` (`512`). Skipping overlong utterances in `collate_hindi_batch` preserves `batch_cursor` compatibility with existing checkpoints without changing model architecture.
