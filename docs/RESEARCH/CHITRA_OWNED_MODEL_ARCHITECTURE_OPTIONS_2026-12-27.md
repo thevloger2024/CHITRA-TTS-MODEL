@@ -80,6 +80,7 @@ FastSpeech 2 is a useful research reference because it predicts speech in parall
 ### Proposed graph
 
 ```text
+TEXT PATH — TRAINING AND INFERENCE
 Devanagari Hindi text
         |
         v
@@ -91,26 +92,50 @@ Frozen, reviewed CHITRA grapheme/phone token inventory
         v
 Custom text encoder / conditional prior
         |
-        +-----------------------------------+
-        |                                   |
-        v                                   v
-Custom monotonic alignment estimator   Custom stochastic duration model
-        |                                   |
-        +----------------+------------------+
-                         |
-Training only: waveform/audio features -> custom posterior encoder
-                         |
-                         v
-              Custom latent-variable model
-                         |
-                         v
-          Custom flow / latent transformation blocks
-                         |
-                         v
-        CHITRA waveform generator / vocoder
-                         |
-                         v
-              Validated local PCM WAV
+        +---------------------- token-level prior statistics --------------------+
+        |                                                                       |
+        |                                                                TRAINING ONLY
+        |                                                                       |
+        |                                      +--------------------------------+
+        |                                      v
+        |                     Monotonic alignment search (MAS)
+        |                                      ^
+        |                                      |
+        |                         posterior latent z + valid masks
+        |                                      ^
+        |                                      |
+        |                         Custom posterior encoder
+        |                                      ^
+        |                                      |
+        |                        paired training audio features
+        | 
+        +--> Inference duration predictor
+                  ^
+                  |
+         Training duration targets derived from alignment path
+                  |
+                  v
+         Expanded text-conditioned prior
+                  |
+                  v
+         Latent sampling / flow transformation
+                  |
+                  v
+         CHITRA waveform generator / vocoder
+                  |
+                  v
+         Validated local PCM WAV
+
+TRAINING OBJECTIVES
+- MAS consumes BOTH the text-conditioned prior statistics and posterior latent z.
+- Its monotonic path expands the text prior and supplies duration targets.
+- The posterior latent and aligned prior are compared through the flow/latent objective;
+  the posterior latent also conditions waveform-decoder training.
+
+INFERENCE PATH
+- No audio or posterior encoder is present at inference.
+- The duration predictor expands the text prior; a latent is sampled and passed
+  through the inverse flow before the CHITRA waveform generator emits the WAV.
 ```
 
 VITS is a research reference for a single-stage parallel approach using variational inference, normalizing flows, adversarial learning and a stochastic duration predictor. Its paper describes a learned monotonic alignment between text units and speech latents. This is relevant because it does not require CHITRA to treat the existing estimated ASSET-007 word timestamps as training truth.
