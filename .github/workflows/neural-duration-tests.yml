@@ -1,0 +1,43 @@
+name: CHITRA duration predictor tests
+
+on:
+  pull_request:
+    paths:
+      - "prototype/python/chitra_tts/neural/duration_predictor.py"
+      - "prototype/python/tests/test_neural_duration_predictor.py"
+      - ".github/workflows/neural-duration-tests.yml"
+  push:
+    branches:
+      - "feat/chi097-duration-predictor-20261227"
+    paths:
+      - "prototype/python/chitra_tts/neural/duration_predictor.py"
+      - "prototype/python/tests/test_neural_duration_predictor.py"
+      - ".github/workflows/neural-duration-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  duration-predictor-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Check out CHITRA
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${ matrix.python-version }}
+      - name: Install optional CPU-only PyTorch
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+      - name: Install base CHITRA package without runtime dependencies
+        run: python -m pip install --no-deps -e prototype/python
+      - name: Compile duration component and tests
+        run: python -m compileall -q prototype/python/chitra_tts/neural/duration_predictor.py prototype/python/tests/test_neural_duration_predictor.py
+      - name: Run synthetic duration component tests
+        env:
+          PYTHONPATH: prototype/python
+        run: python -m unittest discover -s prototype/python/tests -p "test_neural_duration_predictor.py" -v
