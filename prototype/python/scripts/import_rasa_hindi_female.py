@@ -20,6 +20,7 @@ except ImportError as exc:
 
 from chitra_tts.training_text import normalize_hindi_training_text
 from chitra_tts.local_io import write_file_exclusively
+from chitra_tts.rasa_import_safety import record_rejection
 
 DATASET = "ai4bharat/Rasa"
 CONFIG = "Hindi"
@@ -146,7 +147,7 @@ def main() -> int:
                         wav_path.unlink(missing_ok=True)
                     except OSError:
                         pass
-                rejected[str(exc)] += 1
+                record_rejection(rejected, exc)
                 continue
             if limit and sum(counts.values()) >= limit:
                 return
