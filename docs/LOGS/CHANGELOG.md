@@ -528,3 +528,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - CHI-087 / PR #100 and CHI-088 / PR #99 are merged. The acoustic model/vocoder remains NOT IMPLEMENTED; no corpus import, training/checkpoint, loaded runtime or genuine WAV exists.
 - PR #105 now carries ten docs-only files; prior snapshots and append-only history were preserved.
 
+
+
+## 2026-12-27 — CHI-093 CHITRA-owned Hindi architecture research (proposal only)
+
+- Added a research comparison of a custom FastSpeech-2-style acoustic model + CHITRA vocoder and a custom VITS-inspired latent/acoustic model + CHITRA waveform generator.
+- Corrected Candidate B's monotonic-alignment graph to route both text-conditioned prior statistics and training-only posterior latent z into MAS; inference uses the duration predictor and does not require a posterior encoder.
+- The proposal is not an approved architecture or implementation plan. No code, dependency, upstream source/weights, private data, training, checkpoint, inference or generated audio was added.
+- Review/traceability updates are carried in CHI-092 / PR #105 and research content in CHI-093 / PR #106.

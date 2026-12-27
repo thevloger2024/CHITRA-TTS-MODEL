@@ -405,3 +405,12 @@ The repository implementation is ready for the next owner-gated execution stage,
 ## 2026-12-27 — CHI-087 bounded CPU-only VITS smoke gate
 
 The merged CHI-085 policy required explicit `--allow-cpu --epochs 1 --batch-size 1`, but review correctly noted that one epoch with batch size one can still process the complete training split and create thousands of CPU optimizer steps. CHI-087 adds deterministic sample selection directly to the lists passed to Coqui Trainer: at most 8 training and 2 validation samples when CUDA is unavailable; CUDA runs keep all loaded samples. The code has regression tests for the cap, deterministic selection, empty inputs and unchanged CUDA data. PR #100 run #207 passed package installation, compileall and 265/265 dependency-free tests on both Python 3.10 and 3.12; Codex and owner review remain pending. This is a bounded pipeline-smoke safeguard only; it does not train an acoustic model, remove dataset/rights gates or prove a useful CPU training run.
+
+
+## 2026-12-27 — CHI-093 CHITRA-owned Hindi model architecture proposal
+
+- Draft proposal: [CHITRA-owned model architecture options](RESEARCH/CHITRA_OWNED_MODEL_ARCHITECTURE_OPTIONS_2026-12-27.md), tracked separately in [PR #106](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/106).
+- Candidate A compares a custom FastSpeech-2-style acoustic model and independent CHITRA vocoder; Candidate B compares a custom VITS-inspired latent/acoustic model and CHITRA waveform generator. The research conditionally prefers Candidate B for a first prototype because paired utterance audio/text may support learned monotonic alignment, while noting its higher optimisation/debugging risk.
+- Codex review found that the first Candidate B diagram omitted posterior latent z from monotonic alignment search. The corrected diagram shows training-time MAS consuming text-conditioned prior statistics and posterior latent z from paired audio; inference omits the posterior encoder and uses predicted durations.
+- **This is not architecture approval.** No source implementation, dependency, pretrained weights, dataset import, training, checkpoint, runtime or audio is authorised or claimed. Owner approval and separate data/rights/compute gates remain mandatory.
+- Canonical task ownership, project tree, testing and append-only history are reconciled in CHI-092 / PR #105.
