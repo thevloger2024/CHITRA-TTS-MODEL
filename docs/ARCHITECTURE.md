@@ -1,3 +1,15 @@
+# वर्तमान आर्किटेक्चर स्थिति — 2026-12-27 (`CHI-116`, बेस `main`: `5da4087`)
+
+- **कस्टम फ़्रॉम-स्क्रैच पथ (`DEC-022` — [`prototype/python/chitra_tts/neural/`](../prototype/python/chitra_tts/neural/__init__.py)):**
+  - लागू घटक (सभी सिंथेटिक टेंसर पर टेस्ट, बिना किसी pretrained weights के): `CHI-095` (`text_encoder.py`), `CHI-096` (`posterior_encoder.py`, `alignment.py`, `vocoder.py`), `CHI-097` (`duration_predictor.py`), `CHI-098` (`discriminator.py`, `adversarial_losses.py`), `CHI-099` (`stochastic_duration.py`), और `CHI-106`/`CHI-109`/`CHI-111` (`acoustic_frontend.py`, `feature_normalization.py`, `acoustic_pipeline.py`)।
+  - भाषा/टोकनाइज़ेशन ब्रिज: `CHI-107`/`CHI-108`/`CHI-110` (`token_ids.py`, `text_tokenizer.py`) — caller-configurable IDs; अंतिम Hindi token IDs अनफ़्रीज़।
+  - **अभी बाकी हिस्से:** latent flow / invertible transforms, संयुक्त training objectives, training loop, checkpoint/optimizer state saving, और पूर्ण स्थानीय inference graph (C2 आरक्षित `CHI-097` पथों से समन्वय आवश्यक)।
+- **अलग लेगेसी बेसलाइन पथ (`DEC-019` / `DEC-020`):** Coqui `TTS==0.22.0` प्रशिक्षण स्क्रिप्ट और लोकल `ASSET-007` एडॉप्टर अलग सॉफ्टवेयर इन्फ़्रास्ट्रक्चर हैं।
+- **सत्यापन अद्यतन:** `main` का बेस CI `CHI-105` की तीन खराब फ़ाइलों से फेल था; **PR #130 (`CHI-115`)** में उनकी मरम्मत करके स्थानीय `compileall` और `363/363` dependency-free टेस्ट पास कर लिए गए हैं (`skipped=9`)।
+- **मॉडल स्थिति:** कोई ट्रेंड मॉडल, चेकपॉइंट, लोड रनटाइम या असली WAV नहीं है। Android (`Kotlin + Jetpack Compose`, `Liquid Glass`) अभी केवल योजना चरण में है।
+
+---
+
 # Authoritative status — 2026-12-26
 
 - Main CI run #153 passed editable package install, compile and 191 tests on Python 3.10 and 191 on Python 3.12. These are source/contract tests; no neural model weights are loaded in CI.

@@ -170,3 +170,19 @@ The INR formatter correction is merged via PR #72 (`66f3126`). GitHub Actions ru
 - Component state: **IMPLEMENTED / TESTED on isolated branch; neural CI run #2 passed 19/19 on Python 3.11/3.12, and base run #242 passed 272/272 on Python 3.10/3.12** (CHI-095). No posterior encoder, monotonic alignment, duration model, latent flow, custom vocoder, complete training loop or assembled inference graph is claimed yet.
 - Active trained model/checkpoint: **NONE**. Loaded synthesis runtime: **NONE**. Genuine CHITRA-generated WAV: **NONE**.
 - Rasa baseline speaker is separate from ASSET-007. The existing target-speaker pilot remains blocked and must not be used for training/adaptation.
+
+## अद्यतन रजिस्ट्री स्थिति — 2026-12-27 (`CHI-116`, बेस `main`: `5da4087`)
+
+| घटक | स्थिति | सीमा |
+|---|---|---|
+| `CHI-095` Text encoder + Gaussian prior | `main` में मर्ज (`TESTED`, सिंथेटिक) | केवल घटक; अंतिम Hindi token IDs अनफ़्रीज़ |
+| `CHI-096` Posterior encoder + monotonic alignment + `ChitraWaveformGenerator` | `main` में मर्ज (`TESTED`, सिंथेटिक) | CPU DP प्रोटोटाइप; प्रोडक्शन कर्नेल नहीं |
+| `CHI-097` Deterministic duration predictor | `main` में मर्ज (`TESTED`, सिंथेटिक) | अलग C2 `latent_flow` / `training_objectives` पथ आरक्षित |
+| `CHI-098` Multi-scale waveform discriminator + losses | `main` में मर्ज (`TESTED`, सिंथेटिक) | कोई वास्तविक ऑडियो प्रशिक्षण नहीं |
+| `CHI-099` Stochastic duration baseline | `main` में मर्ज (`TESTED`, सिंथेटिक) | Diagonal Gaussian; flow-आधारित नहीं |
+| `CHI-106` / `CHI-109` / `CHI-111` Log-mel acoustic pipeline | `main` में मर्ज (`TESTED`, सिंथेटिक) | कोई डेटा-आधारित stats फिटिंग नहीं |
+| `CHI-107` / `CHI-108` / `CHI-110` Configurable Hindi vocabulary व tokenizer | `main` में मर्ज (`TESTED`, सिंथेटिक) | caller-supplied IDs; कैनोनिकल IDs तय नहीं |
+| `CHI-105` Kaggle synthetic CUDA प्रीफ़्लाइट | मरम्मत PR #130 (`CHI-115`) खुला | स्थानीय `363/363` टेस्ट पास; लाइव Kaggle रन बाकी |
+| Latent flow, संयुक्त training loop, checkpoint saving, inference graph | लंबित / ब्लॉक | अभी जुड़े नहीं हैं |
+| ट्रेंड मॉडल / चेकपॉइंट / लोड रनटाइम / असली WAV | **NONE** | डेटासेट, GPU व स्वामी स्वीकृति लंबित |
+
