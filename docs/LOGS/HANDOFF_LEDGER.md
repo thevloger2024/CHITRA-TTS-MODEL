@@ -15,9 +15,10 @@ This ledger is the single source of truth for **what was executed, what output w
   - `step-0000500` saved to Google Drive (`/content/drive/MyDrive/chitra_training/run_01/checkpoints/step-0000500.pt`, `51M`, `sha256: 5320eb56d14a`, `gen_total: 8.269138`, `mel_l1_loss: 0.355183`, `kl_loss: 0.261821`).
   - Training continued in `metrics.jsonl` up to `step 600` (`gen_total: 8.462396`, `mel_l1_loss: 0.353449`, `kl_loss: 0.247857`) / `step 675` (per `CHI-123` notes) before Colab GPU quota ended.
 - **Latest Observed Kaggle GPU Run (`run_01`):**
-  - Resumed from `step-0001250` (`--batch-size 4 --epochs 100 --checkpoint-every-steps 250 --log-every-steps 10`).
-  - Saved `step-0001750` (`sha256: c49a79b6d482`) and reached at least `step 1970` (`gen_total: 5.313472`, `disc_loss: 1.664062`, `kl_loss: 0.148486`, `mel_l1_loss: 0.352256`, `stoch_dur_nll: 0.284891`, `peak_cuda_mib: 1210.33`).
-  - Key milestone: `stoch_dur_nll` dropped sharply from `2.92485` (`step 1260`) to `0.156–0.43` (`steps 1640–1970`).
+  - Resumed from `step-0001250` (`--batch-size 4 --epochs 100 --checkpoint-every-steps 250 --log-every-steps 10`), saved `step-0001750` (`sha256: c49a79b6d482`), and progressed up to **`step-0002750`** before handoff back to Colab.
+- **Latest Observed Colab Handoff (`run_01`):**
+  - Extracted Kaggle `step-0002750.pt` + `.meta.json` into Google Drive (`/content/drive/MyDrive/chitra_training/run_01/checkpoints/`; checkpoints present: `step-0000500`, `step-0000750`, `step-0002750`).
+  - Completed fresh Rasa Hindi Female Neutral import on Colab (`complete_import: true`, `train: 10694`, `validation: 559`, `test: 1250`), with `acoustic_stats.json` already present on Drive. Ready to resume from `step-0002750` on Colab.
 - **Important Resume Fix Merged in `main` (`CHI-124`):**
   - `ChitraTrainer` now saves and restores `batch_cursor`, `batch_size`, and CPU/CUDA/sample RNG states so resuming continues from the exact batch without restarting epoch 0 from batch 0. Always pull/clone `main` (never `git pull` on an existing dirty/diverged branch; use fresh `git clone` in Colab/Kaggle) and keep `--batch-size 4`.
 
