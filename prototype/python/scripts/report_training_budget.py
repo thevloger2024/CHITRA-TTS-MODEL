@@ -120,7 +120,7 @@ def main(argv: list[str] | None = None) -> int:
             "raw_pcm_dataset": None if pcm is None else asdict(pcm),
             "limitations": [
                 "Known component subtotal is arithmetic from supplied assumptions only.",
-                "Peak estimate is withheld without activation memory; framework/runtime allocations may differ.",
+                "Peak estimate is withheld without activation memory (not peak RAM/VRAM); framework/runtime allocations may differ.",
                 "Capacity assessment is a comparison with caller-supplied memory, not a training-success guarantee.",
                 "Raw PCM excludes container headers, compression and filesystem overhead.",
                 "No hardware probe, private data inspection, model download, training or synthesis is performed.",
@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.json_report is not None:
             destination = args.json_report.expanduser()
             if destination.exists():
-                print("Report path already exists; no overwrite was performed.", file=sys.stderr)
+                print("Report path already exists; the existing report was not overwritten.", file=sys.stderr)
                 return 2
             if not destination.parent.is_dir():
                 print("Report folder must already exist.", file=sys.stderr)

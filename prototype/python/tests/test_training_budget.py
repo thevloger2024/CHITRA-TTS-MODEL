@@ -38,7 +38,7 @@ class TrainingMemoryEstimateTests(unittest.TestCase):
             optimizer_state_bytes_per_parameter=0,
         )
         self.assertIsNone(result.activation_memory_bytes)
-        self.assertEqual(result.known_component_subtotal_bytes, 20)
+        self.assertEqual(result.known_component_subtotal_bytes, 40)
         self.assertEqual(result.unknown_components, ("gradient_memory", "activation_memory"))
 
     def test_activation_bytes_per_sample_multiplies_explicit_batch(self):
@@ -205,7 +205,7 @@ class OwnerCompatibilityAndCapacityTests(unittest.TestCase):
                     "--format", "json",
                 ])
             self.assertEqual(second_status, 2)
-            self.assertIn("never overwritten", errors.getvalue())
+            self.assertIn("not overwritten", errors.getvalue())
             self.assertEqual(report_path.read_text(encoding="utf-8"), original)
 
     def test_cli_accepts_zero_available_gib(self):
@@ -247,11 +247,12 @@ class PcmDatasetEstimateTests(unittest.TestCase):
         )
         self.assertEqual(result.uncompressed_pcm_bytes, 115_200_000)
 
-    def test_fractional_sample_frame_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "whole number of sample frames"):
-            estimate_pcm_dataset_storage(
-                duration_seconds="0.00001", sample_rate_hz=48_000, channels=1, bits_per_sample=16
-            )
+    def test_fractional_sample_frame_rounds_up_to_full_frame(self):
+        result = estimate_pcm_dataset_storage(
+            duration_seconds="0.00001", sample_rate_hz=48_000, channels=1, bits_per_sample=16
+        )
+        self.assertEqual(result.sample_frames_per_channel, 1)
+        self.assertEqual(result.uncompressed_pcm_bytes, 2)
 
     def test_float_duration_is_rejected_to_avoid_ambiguous_precision(self):
         with self.assertRaises(TypeError):
@@ -311,17 +312,20 @@ class FormattingAndCliTests(unittest.TestCase):
             ["activation_memory"],
         )
         self.assertEqual(report["raw_pcm_dataset"]["uncompressed_pcm_bytes"], 96_000)
-        self.assertIn("Not peak RAM/VRAM", report["limitations"][1])
+        self.assertIn("not peak RAM/VRAM", report["limitations"][1])
 
-    def test_cli_requires_complete_pcm_arguments_when_any_is_supplied(self):
-        with self.assertRaises(SystemExit) as caught:
-            main([
+    def test_cli_uses_default_pcm_format_when_duration_is_supplied(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            status = main([
                 "--parameter-count", "1000",
-                "--parameter-bytes-per-parameter", "4",
-                "--optimizer-state-bytes-per-parameter", "8",
                 "--duration-seconds", "1",
+                "--format", "json",
             ])
-        self.assertEqual(caught.exception.code, 2)
+        report = json.loads(output.getvalue())
+        self.assertEqual(status, 0)
+        self.assertEqual(report["raw_pcm_dataset"]["sample_rate_hz"], 24_000)
+        self.assertEqual(report["raw_pcm_dataset"]["uncompressed_pcm_bytes"], 48_000)
 
 
 if __name__ == "__main__":

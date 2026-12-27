@@ -131,7 +131,7 @@ def estimate_training_memory(
                 "activation_memory_bytes", activation_memory_bytes, minimum=0
             )
         if batch_size is not None:
-            batch_size = _strict_int("batch_size", batch_size, minimum=1)
+            raise ValueError("batch_size is only valid with activation_bytes_per_sample.")
 
     parameter_memory_bytes = parameter_count * parameter_bytes_per_parameter
     optimizer_state_memory_bytes = parameter_count * optimizer_state_bytes_per_parameter
