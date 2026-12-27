@@ -1125,3 +1125,22 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 
 ### Safety / preservation
 - Documentation/governance only. No Python source, tests, workflows, private audio, transcripts, credentials, model weights, or C2 reserved paths were touched.
+## 2026-12-27 — CHI-123 Colab training audit and status reconciliation
+
+### Evidence recorded
+- Owner-provided read-only Colab audit confirms acoustic_stats.json exists with 5,466,850 frames, 22,050 Hz, 80 mel channels, train_only split, and 80 mean/scale channels.
+- Only step-0000500.pt is present in the private run directory (50.16 MiB). SHA-256 and sidecar size match; safe load passes; all seven neural modules plus generator and discriminator optimizer states are present.
+- metrics.jsonl contains training records through step 675. The step-500 checkpoint does not contain the subsequent 175 optimizer/model updates.
+- At audit time, no trainer process was listed and the Tesla T4 showed 3 MiB used / 15,360 MiB total at 0% utilization.
+- Current trainer source saves model/optimizer state and step/epoch/config values but omits batch cursor, batch size and RNG states. Resume starts batch iteration from the saved epoch boundary, so exact step-675 continuation is unavailable.
+
+### Repository and CI reconciliation
+- Main baseline: 147544fd86b4da52f9210577a1c13657f4b85a16 after PR #137 / CHI-122.
+- PRs #134–#137 / CHI-119–CHI-122 are merged.
+- Main Python contract run #305 and neural component run #34 passed; full custom model/trainer run #8 failed on Python 3.11 and 3.12 at the synthetic CLI smoke test with JSONDecodeError: Extra data because progress JSON lines precede the final JSON document.
+
+### Scope and preservation
+- CHI-123 changes documentation only. No Python source, tests, workflows or C1/C2 implementation paths were changed.
+- No private audio, transcripts, manifests, acoustic stats, metrics, checkpoint, weights, optimizer state, credentials or tokens were committed.
+- The experimental Rasa female-neutral baseline checkpoint is not ASSET-007, not a release pack and not proof of synthesis quality.
+- No generated WAV, inference, speaker evaluation or Android inference was performed.

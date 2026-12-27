@@ -644,3 +644,12 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Clarified `AGENTS.md`, `PROJECT_RULES.md` (rule 31), `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`, `docs/DECISIONS/DECISION_LOG.md`, and `docs/DECISIONS/DECISION_INDEX.md` in English: direct conversation with the repository owner is always in Hindi (Devanagari), while all repository instructions, rules, docs, code, comments, logs, commits, PRs, reviews, and technical updates stay in English.
 - Converted the `CHI-115` note in `docs/LOGS/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md` and the `CHI-116` status headers in `README.md`, `docs/REGISTRIES/MODEL_REGISTRY.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, and `docs/PROJECT_STATUS_2026-12-26.md` to English and updated them for merged PRs #128–#131.
 - No source code, tests, workflows, `docs/COORDINATION/**`, or C2 reserved paths changed.
+
+## 2026-12-27 — CHI-123 owner-provided Colab training audit
+
+- Recorded successful lazy loading and train-only acoustic statistics for 10,694 training entries; 559 validation entries remain a separate validation manifest.
+- Recorded the single private step-500 checkpoint, SHA-256/size verification, safe load and complete module plus optimizer payload. The metrics file reaches step 675, but no later checkpoint exists.
+- Recorded the point-in-time absence of a training process and idle Tesla T4 GPU.
+- Clarified that current resume code does not save batch cursor, batch size or RNG state; it restarts the saved epoch batch iteration and cannot exactly continue from step 675.
+- Recorded current main CI: Python contract run #305 and neural run #34 pass; full custom trainer run #8 fails on both Python 3.11/3.12 due to progress JSON lines preceding the final CLI JSON payload.
+- The audit is documentation-only. Private dataset content, WAVs, manifests, metrics, acoustic statistics, checkpoint files, optimizer state and model weights remain outside Git. No production WAV or speech-quality claim is made.

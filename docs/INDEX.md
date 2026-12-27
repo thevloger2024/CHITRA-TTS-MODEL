@@ -1,7 +1,7 @@
 # CHITRA Documentation Index
 
 ## Current project status and rules
-- PROJECT_STATUS_2026-12-26.md — current evidence, dataset gates, training and runtime blockers
+- PROJECT_STATUS_2026-12-26.md — historical snapshot before CHI-119–CHI-123 real-data training audit; see the current README and CHI-123 audit log for later evidence
 - ../PROJECT_RULES.md — non-negotiable project and privacy rules
 - ../AGENTS.md — repository-specific agent instructions
 
@@ -22,6 +22,7 @@
 - TREES/PROJECT_TREE.md
 
 ## Logs
+- LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md — owner-provided Colab run evidence, checkpoint integrity and resume limitations
 - LOGS/CHANGELOG.md
 - LOGS/CHANGE_AUDIT.md
 - LOGS/TESTING_HISTORY.md

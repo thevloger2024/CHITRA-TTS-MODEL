@@ -1,3 +1,14 @@
+## Latest execution update — 2026-12-27 (CHI-123)
+
+- PRs #134–#137 (CHI-119 through CHI-122) are merged; main baseline is 147544fd86b4da52f9210577a1c13657f4b85a16.
+- Owner-provided Colab evidence confirms 10,694 training entries, 559 validation entries, and 5,466,850 train-only acoustic frames at 22,050 Hz / 80 mel channels.
+- A private step-500 experimental checkpoint is integrity-verified and safely loadable with both optimizer states. Metrics reached step 675, but no checkpoint after step 500 exists.
+- Current checkpoint resume is not exact: batch cursor, batch size and RNG state are not saved/restored; fit restarts batch iteration at the saved epoch boundary. Exact resumability is a prerequisite for continuing the same run without replay.
+- Main Python contract and neural component workflows pass; full custom trainer workflow fails its synthetic CLI JSON parsing test on Python 3.11/3.12 because progress JSON lines precede final JSON stdout.
+- No reviewed WAV, naturalness/quality result, ASSET-007 checkpoint, production inference or Android inference is established. All private artifacts remain in Drive, not Git.
+- Canonical evidence: docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md. The older CHI-094 and earlier execution notes below are retained as historical snapshots.
+
+---
 ## Current execution update — 2026-12-27 (CHI-094 continuation)
 
 - **Audited main base:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`; main CI [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) passed editable installation, compile and 271/271 tests on Python 3.10 and Python 3.12.

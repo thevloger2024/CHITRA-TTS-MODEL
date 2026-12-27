@@ -716,3 +716,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Provider note and testing history were amended after the CHI-102 CPU runtime workflow completed successfully. The preceding branch head was `143747164f05f59f9e9066b581f3eff4b48b3e81`; this entry is the final sync-log follow-up on the same branch.
 - The PR changed paths remain documentation-only. Its initial audit recorded 11 changed files and zero deletions; the subsequent commits only append verification evidence to two already-changed documentation paths.
 - No PR-head Actions checks were returned for the docs-only branch at the time of verification. Do not treat the successful CHI-102 runtime workflow as CHI-103 CI or as CUDA/training evidence.
+
+## 2026-12-27 — CHI-123 documentation reconciliation branch
+
+- Coordination claim: issue #92 comment 8124379001; scope amendment 8124390658.
+- Branch: docs/chi123-colab-training-audit-20261227.
+- Base main SHA: 147544fd86b4da52f9210577a1c13657f4b85a16 (PR #137 / CHI-122 merge).
+- Pre-edit audit: repository metadata and branch list inspected; no open PRs found at claim time; relevant coordination docs, ownership registry, current trainer source, latest actions and issue #92 handoffs inspected.
+- This task uses an isolated branch and a normal non-force ref update; no git pull, direct-main write, reset, force-push or history rewrite is used.
+- Documentation files only; all private Colab data and model artifacts remain external to Git. Commit SHA and PR number are recorded in a subsequent sync entry after the GitHub commit/PR are created.

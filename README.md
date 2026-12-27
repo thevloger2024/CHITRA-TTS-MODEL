@@ -1,12 +1,22 @@
-# Current execution state — 2026-12-27 (`CHI-117`, base `main`: `cee48bf`)
+# Current execution state — 2026-12-27 (CHI-123)
 
-> **Note:** Older sections below are retained as historical records. **This section reflects the current authoritative state.** Under [`DEC-023`](docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md) (clarified by `CHI-117`), **all repository documentation, instructions, code, logs, commits, PRs, and technical updates stay in English**; **direct conversation/chat with the owner is always in Hindi (Devanagari)**.
+**Audited main baseline:** 147544fd86b4da52f9210577a1c13657f4b85a16 (merge of PR #137 / CHI-122).
 
-- **Merged milestones on `main`:**
-  - `DEC-022` custom from-scratch neural components: `CHI-095` (text encoder / Gaussian prior), `CHI-096` (posterior encoder, monotonic alignment, `ChitraWaveformGenerator`), `CHI-097` (deterministic duration predictor), `CHI-098` (multi-scale waveform discriminator + hinge/feature-matching losses), `CHI-099` (diagonal Gaussian stochastic duration baseline), `CHI-106` (log-mel frontend), `CHI-107`/`CHI-108` (caller-configurable Hindi character vocabulary), `CHI-109` (streaming Welford normalization), `CHI-110` (raw Hindi text tokenizer bridge), `CHI-111` (integrated log-mel acoustic pipeline), and `CHI-112` (post-merge reconciliation, PR #127).
-  - Infrastructure, governance, and CI repairs: `CHI-094` (resource estimator), `CHI-101`/`CHI-102` (GPU smoke cap & Coqui `TTS==0.22.0` Python 3.10/3.11 compatibility), `CHI-103` (Kaggle free GPU first candidate), **PR #128** (`CHI-113` feasibility prototype docs), **PR #129** (`CHI-114` / `DEC-023`), **PR #130** (`CHI-115`: repaired `CHI-105` Kaggle preflight merge corruption — `notebook-contract` and `python-tests` passed on Python 3.10 and 3.12), and **PR #131** (`CHI-116` top-level status reconciliation).
-- **Actual model and audio truth:** **No trained model, checkpoint, loaded synthesis runtime, or genuine CHITRA-generated WAV exists yet.** All neural tests use synthetic tensors only.
-- **Remaining gates:** (1) `latent_flow` / joint `training_objectives` (reserved to C2), training loop, checkpointing, and end-to-end inference assembly, (2) live Kaggle GPU preflight (`CHI-105`), (3) owner acceptance and private local import of gated Rasa data, (4) sufficient multi-session data, exact word-level alignment, and rights review for `ASSET-007`, (5) native Android (`Kotlin + Jetpack Compose`, `Liquid Glass`) only after verified offline audio exists.
+**Recent merged training-pipeline milestones:** PR #134 / CHI-119 (full custom model/trainer pipeline), PR #135 / CHI-120 (Rasa import/style-filter and data-loading corrections), PR #136 / CHI-121 (AMP float32 frontend and Hindi candra-vowel fixes), and PR #137 / CHI-122 (lazy disk-streaming data loader and live progress) are merged.
+
+**Owner-provided real-data training evidence:** the CHI-122 loader reported 10,694 training entries and 559 validation entries. Acoustic statistics were created successfully for 10,694 training utterances: 5,466,850 frames, 22,050 Hz, 80 mel channels, train_only split.
+
+**Checkpoint state:** one private Drive checkpoint exists at step 500 (50.16 MiB). SHA-256 and sidecar size match; safe load passed; all seven neural modules plus generator and discriminator optimizer states are present. The only saved checkpoint is step 500 even though metrics continue through step 675. The 175 later steps are not recoverable from metrics alone. The checkpoint and all data remain outside Git.
+
+**Runtime state at the owner's audit:** no training process was listed; Tesla T4 usage was 3 MiB of 15,360 MiB at 0% utilization. Training was not active at the time of the audit.
+
+**Resume blocker:** current trainer checkpoint metadata omits batch size, batch cursor and RNG state. resume_from restores model/optimizer, step and epoch, while fit starts the saved epoch's batch sequence again. This is not an exact continuation from step 675. See docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md.
+
+**GitHub Actions on the audited main:** Python contract run #305 passed on Python 3.10/3.12; neural run #34 passed on Python 3.11/3.12; full custom model/trainer run #8 failed on both Python 3.11/3.12 because its synthetic smoke test parses stdout as one JSON value while CHI-122 live progress emits JSON lines before the final payload.
+
+**Model truth:** an experimental Rasa female-neutral baseline checkpoint is not an approved ASSET-007 model pack. No generated CHITRA WAV, synthesis-quality evaluation, speaker-identity result, production inference or Android inference is verified. Rasa baseline identity remains separate from ASSET-007.
+
+**Next gates:** (1) implement and test exact resumability before claiming exact continuation; (2) fix the synthetic CLI stdout/JSON contract failure in a separate task; (3) continue only with preserved private Drive artifacts; (4) after training, validate a real offline WAV and held-out Hindi quality; (5) preserve owner-only dataset and speaker-rights gates.
 
 ---
 
