@@ -140,3 +140,7 @@ This decision does not authorize gated Rasa access/import, private-data transfer
 
 रिपॉजिटरी स्वामी (`thevloger2024`) ने 2026-12-27 को सीधे निर्देश दिया कि इस पूरे रिपॉजिटरी में सभी योगदानकर्ताओं और एजेंट्स के लिए **हिंदी (देवनागरी)** आधिकारिक संवाद भाषा होगी। स्वामी के साथ सभी बातचीत, issue #92 में समन्वय/हैंडऑफ़ अपडेट, PR विवरण, समीक्षा टिप्पणियाँ और नए सारांश दस्तावेज़ हमेशा हिंदी में लिखे जाएँगे। तकनीकी कोड पहचानकर्ता, फ़ाइल पथ, ब्रांच नाम, Git कमांड, CLI फ़्लैग्स, JSON कुंजियाँ, पैकेज नाम, आईडी (`CHI-*`, `DEC-*`, `ASSET-007`), commit SHA और मूल त्रुटि संदेश अपने सटीक तकनीकी रूप में रहेंगे। यह नियम मॉडल स्थिति, डेटासेट गेट, गोपनीयता, ऑफ़लाइन सीमा या `no git pull` नीति को नहीं बदलता। विवरण: `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`।
 
+### DEC-023 Clarification (CHI-117, 2026-12-27)
+
+The repository owner clarified that the initial `CHI-114` / PR #129 wording over-applied Hindi to repository files. **Clarified rule:** direct conversation/chat with the owner must always be in **Hindi (Devanagari)**, while all repository instructions, rulebooks, docs, logs, code, comments, commit messages, PR descriptions, review notes, and technical coordination updates in issue #92 remain in **English**. No model, data, privacy, offline, or Git workflow rule changes.
+

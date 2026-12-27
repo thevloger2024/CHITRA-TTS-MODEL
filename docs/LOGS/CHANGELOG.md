@@ -638,3 +638,9 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - स्वामी के सीधे निर्देशानुसार `AGENTS.md`, `PROJECT_RULES.md` (नियम 31), `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`, `docs/DECISIONS/DECISION_LOG.md`, और `docs/DECISIONS/DECISION_INDEX.md` में हिंदी (देवनागरी) को सभी योगदानकर्ताओं और एजेंट्स की आधिकारिक संवाद भाषा के रूप में दर्ज किया गया।
 - कोड पहचानकर्ता, फ़ाइल पथ, ब्रांच नाम, Git कमांड, CLI फ़्लैग्स, JSON कुंजियाँ, आईडी (`CHI-*`, `DEC-*`, `ASSET-007`), commit SHA और मूल त्रुटि संदेश तकनीकी सटीकता के लिए अपरिवर्तित रखे गए हैं।
 - कोई Python स्रोत/टेस्ट/वर्कफ़्लो फ़ाइल, PR #128 / CHI-113 पथ, CHI-105 पथ या `docs/COORDINATION/**` नहीं बदला गया।
+
+## 2026-12-27 — CHI-117 clarify DEC-023 (English repo artifacts, Hindi conversation only)
+
+- Clarified `AGENTS.md`, `PROJECT_RULES.md` (rule 31), `docs/DECISIONS/DEC-023-MANDATORY-HINDI-COMMUNICATION.md`, `docs/DECISIONS/DECISION_LOG.md`, and `docs/DECISIONS/DECISION_INDEX.md` in English: direct conversation with the repository owner is always in Hindi (Devanagari), while all repository instructions, rules, docs, code, comments, logs, commits, PRs, reviews, and technical updates stay in English.
+- Converted the `CHI-115` note in `docs/LOGS/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md` and the `CHI-116` status headers in `README.md`, `docs/REGISTRIES/MODEL_REGISTRY.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, and `docs/PROJECT_STATUS_2026-12-26.md` to English and updated them for merged PRs #128–#131.
+- No source code, tests, workflows, `docs/COORDINATION/**`, or C2 reserved paths changed.

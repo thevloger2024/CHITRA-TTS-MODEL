@@ -16,7 +16,7 @@
 | Maya 2 Native research-only evaluation | Documentation screen only; no download, integration or fallback. |
 | Local-only private voice dataset intake | Private prep only; word-level QA, multi-session data and purpose-specific rights remain gates. |
 | EthioDeploy status-only control surface | DEC-021 permits health/status hosting only; no speech input, uploads, hosted synthesis or inference. |
-| अनिवार्य हिंदी आधिकारिक संवाद भाषा | DEC-023 के अनुसार सभी योगदानकर्ताओं और एजेंट्स की बातचीत, समन्वय अपडेट, PR विवरण और समीक्षाएँ हमेशा हिंदी में होंगी; कोड पहचानकर्ता, पथ, कमांड, फ़्लैग्स और SHA अपरिवर्तित रहेंगे। |
+| Hindi for direct conversation only | DEC-023 (clarified by CHI-117): direct conversation/chat with the owner is always in Hindi (Devanagari); all repository docs, instructions, rules, logs, code, commits, PRs, and technical updates stay in English. |
 
 ## Historical ID collision
 

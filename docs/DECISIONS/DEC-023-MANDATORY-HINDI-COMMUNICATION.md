@@ -1,30 +1,21 @@
-# DEC-023 — पूरे रिपॉजिटरी के लिए अनिवार्य हिंदी आधिकारिक संवाद भाषा (2026-12-27)
+# DEC-023 — Hindi for Direct Conversation Only; English for Repository Artifacts (2026-12-27)
 
-**स्वामी की स्वीकृति (Owner approval):** रिपॉजिटरी स्वामी (`thevloger2024`) द्वारा 2026-12-27 को सीधे निर्देशित किया गया।
+**Owner approval and clarification:** Directed and clarified by the repository owner (`thevloger2024`) on 2026-12-27.
 
-## निर्णय
+## Decision
 
-**हिंदी (देवनागरी)** अब `MARK 39 — CHITRA TTS MODEL` रिपॉजिटरी की **आधिकारिक संवाद भाषा** है। सभी योगदानकर्ताओं (C1, C2, C3 तथा भविष्य के सभी contributors) और सभी AI/कोडिंग एजेंट्स के लिए हर बातचीत **हमेशा हिंदी में** करना अनिवार्य है।
+- **Direct conversation/chat language:** All direct conversations and chat replies with the repository owner (and human-facing interactive dialogue) must **always be in Hindi (Devanagari)**.
+- **Repository documentation and technical artifact language:** All repository files — including instructions (`AGENTS.md`), rulebooks (`PROJECT_RULES.md`), plans, architecture docs, decisions, registries, README, logs, source code, comments, commit messages, PR descriptions, review notes, and coordination updates in issue #92 — must be written in **English**.
 
-## अनिवार्य दायरा (क्या हमेशा हिंदी में होगा)
+## Scope clarification (CHI-117)
 
-- रिपॉजिटरी स्वामी के साथ सभी वार्तालाप और उत्तर।
-- GitHub समन्वय थ्रेड (issue #92) में सभी `[START]`, `[PROGRESS]`, `[BLOCKED]`, और `[HANDOFF]` अपडेट।
-- Pull Request (PR) विवरण, कोड समीक्षा (review) टिप्पणियाँ, ब्लॉकर रिपोर्ट और कार्य सारांश।
-- नए शासन/योजना/निर्णय/सारांश दस्तावेज़ और लॉग प्रविष्टियाँ।
+The initial `CHI-114` / PR #129 draft mistakenly applied Hindi to repository rules, docs, PRs, and logs. The owner clarified on 2026-12-27 that **everything written in the repository stays in English; only direct conversation is in Hindi**.
 
-## तकनीकी सटीकता सीमा (क्या अपरिवर्तित रहेगा)
+## Non-change confirmation
 
-कोड, CI, और टूलिंग को टूटने से बचाने के लिए ये तकनीकी तत्व अपने सटीक मूल रूप में रहेंगे:
-- Python/Kotlin/YAML/JSON कोड, पहचानकर्ता (identifiers), क्लास/फ़ंक्शन नाम, JSON कुंजियाँ और वेरिएबल नाम।
-- फ़ाइल पथ, ब्रांच नाम, Git कमांड, CLI फ़्लैग्स, पैकेज नाम, मॉडल/डेटासेट/आवश्यकता आईडी (जैसे `CHI-114`, `DEC-023`, `ASSET-007`), और commit SHA।
-- बाहरी सिस्टम/कंपाइलर के मूल त्रुटि संदेश (exact logs/error text)।
+- This is a communication-language governance rule only.
+- It does not modify any model architecture, training status, dataset gate, privacy rule, offline boundary, or `no git pull` / `no force-push` workflow rule.
+- It does not modify the Hindi-only product contract (`hi-IN` Devanagari input for the TTS model itself).
+- No private audio, transcript, credential, model weight, checkpoint, or source code is changed by this decision.
 
-## गैर-परिवर्तन पुष्टि
-
-- यह केवल संवाद-भाषा और शासन (governance) नियम है।
-- इससे कोई मॉडल आर्किटेक्चर, प्रशिक्षण स्थिति, डेटासेट गेट, गोपनीयता नियम, ऑफ़लाइन सीमा, या `no git pull` / `no force-push` नियम नहीं बदलता।
-- कोई निजी ऑडियो, ट्रांसक्रिप्ट, क्रेडेंशियल, वज़न (weights), चेकपॉइंट, या स्रोत कोड इसमें शामिल या संशोधित नहीं किया गया है।
-- `CHITRA` का वास्तविक मॉडल स्टेटस अपरिवर्तित है: कोई trained checkpoint, loaded runtime, या असली generated WAV अभी मौजूद नहीं है।
-
-**स्थिति:** स्वीकृत और प्रभावी (2026-12-27 से लागू)।
+**Status:** APPROVED AND EFFECTIVE (clarified 2026-12-27).
