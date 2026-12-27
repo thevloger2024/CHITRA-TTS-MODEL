@@ -184,3 +184,8 @@ IndicF5 is retired and must not be restored. Maya 2 Native was screened as docum
 ## Local VITS training utilities
 
 The training-only entrypoints are deliberately kept outside the base inference API. `scripts/train_hindi_female_vits.py` now supports guarded continuation of its own Coqui Trainer output folder using a dataset/metadata SHA-256 fingerprint. `scripts/synthesize_rasa_baseline.py` can create a local listening WAV from a completed Rasa run and always identifies that voice as "Rasa baseline (not ASSET-007)". Neither function starts automatically, downloads data/models or changes the ASSET-007 production provider.
+
+
+## Architecture-neutral training budget estimate
+
+Use scripts/report_training_budget.py to estimate parameter/gradient/optimizer-state memory, optional activation-inclusive peak memory, and uncompressed PCM storage from caller-supplied numeric inputs. The standard-library-only utility does not inspect a dataset or host, install a runtime, choose a model, or start training. Without activation memory it reports only a known memory floor and no fit verdict. See docs/RESEARCH/COMPUTE_DATA_FEASIBILITY.md.

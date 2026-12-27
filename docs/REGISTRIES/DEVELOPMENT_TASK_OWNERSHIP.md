@@ -75,3 +75,10 @@ This register assigns bounded implementation work and records final PR/CI eviden
 | C2 contributor registration | `kgsvideo2025-star` — confirmed C2 | Active claims: CHI-090 / PR #103 and CHI-091 / PR #104 | Separate, exact source/test allowlists recorded above | REGISTERED / ACTIVE |
 
 The workstream board in [COORDINATION/WORKSTREAM_BOARD.md](../COORDINATION/WORKSTREAM_BOARD.md) is authoritative for current claims. These active entries do not change or supersede completed CHI-079–CHI-084 records.
+
+
+## 2026-12-27 — CHI-094 active claim
+
+| Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
+|---|---|---|---|---|---|
+| CHI-094 | Architecture-neutral training memory and PCM storage estimator | C3 — ChatGPT coordinator | feat/chi094-architecture-neutral-resource-budget-20261227 | IMPLEMENTED / PR CI PENDING | training_budget.py, report_training_budget.py, test_training_budget.py, Python README, root README, compute feasibility note, index, roadmap, requirements, project status, master plan, workstream board, project tree and append-only logs. |

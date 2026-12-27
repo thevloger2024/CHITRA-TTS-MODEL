@@ -1,3 +1,19 @@
+# Current execution state — 2026-12-27 (after PRs #103–#106)
+
+**Audited main base:** ad5ff6b122191e6868c2a9621b94030c126de2aa. **Latest main CI:** [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) — successful; Python 3.10 and 3.12 both completed editable install, compile and dependency-free tests.
+
+- PRs #103 (CHI-090 strict summary counts), #104 (CHI-091 importer privacy), #105 (CHI-092 documentation reconciliation) and #106 (CHI-093 architecture research) are merged.
+- CHI-093 is a research proposal recommending evaluation of a small custom VITS-inspired joint acoustic model with a CHITRA-owned waveform generator; it has **not** approved a final architecture or model graph. The FastSpeech-2-style alternative remains documented.
+- No CHITRA-owned neural acoustic model or vocoder implementation, trained checkpoint, loaded synthesis runtime or genuine CHITRA-generated WAV exists. Existing Coqui-based scripts/adapters are separate baseline/runtime infrastructure, not the finished in-house model.
+- Rasa data import and training remain unperformed. ASSET-007 remains blocked by insufficient one-session pilot duration, inventory/transcript/alignment and rights gates. No private dataset, token, recording or model artifact was accessed by this task.
+- CHI-094 adds an architecture-neutral resource estimator driven only by caller-supplied numeric assumptions. It does not select an architecture, inspect data or hardware, install dependencies or run training.
+- The passing run #228 verifies the main base only. CHI-094 source changes require their own PR CI before being marked tested.
+
+
+## CHI-094 — architecture-neutral resource planning utility
+
+This task adds a dependency-free estimate layer to make the next compute/data feasibility review reproducible without selecting a neural graph. It reports arithmetic from user-entered parameter, optimizer, activation and audio-format assumptions. Activation-inclusive peak and capacity verdicts are omitted unless the caller supplies activation and available-memory values. No architecture, runtime or dataset is chosen; no training is started. The next architecture-specific source milestone remains gated on explicit owner approval of CHI-093.
+
 # Authoritative status — 2026-12-26
 
 # Current authoritative snapshot — 2026-12-27 (supersedes older current-main snippets below)

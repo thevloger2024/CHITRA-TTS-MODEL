@@ -963,3 +963,16 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Reiterates that the acoustic model/vocoder are not implemented and no gated corpus, training, checkpoint, runtime or genuine WAV exists.
 - PR #105 changed scope is now ten documentation files only; it does not intersect C2 source/test workstreams.
 
+
+
+## 2026-12-27 — CHI-094 change audit
+
+### Added
+- training_budget.py, a standard-library-only estimator for parameter, gradient, optimizer, optional activations, workspace and uncompressed PCM storage.
+- report_training_budget.py and synthetic unit tests.
+- Compute feasibility documentation and project navigation/status records.
+
+### Boundaries
+- Caller supplies numeric assumptions; the tool does not inspect private recordings, transcripts, manifests, local hardware or secrets.
+- It does not select or implement the CHI-093 architecture, add third-party source/weights/dependencies, run training or generate audio.
+- Existing CHITRA functionality and all other MARK repositories are untouched.

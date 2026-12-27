@@ -662,3 +662,12 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Ten-file diff remains documentation-only and disjoint from C2's PR #103 and PR #104 source/test paths.
 - Draft PR #105 must remain unmerged until CHI-090 integration and full main CI pass. No pull, force-push, reset, direct-main write or branch rewrite was used.
 
+
+
+## 2026-12-27 — CHI-094 isolated branch
+
+- Repository: thevloger2024/CHITRA-TTS-MODEL.
+- Audited base: main at ad5ff6b122191e6868c2a9621b94030c126de2aa; latest main CI run #228 was green on Python 3.10 and 3.12.
+- Claimed scope in coordination issue #92 before editing; isolated branch feat/chi094-architecture-neutral-resource-budget-20261227 created from the audited base.
+- Changes are prepared as a single Git tree/commit and will be proposed through one PR. No git pull, force-push, reset, direct-main write or branch rewrite.
+- Tests are pending PR CI; source and documentation diffs are confined to the CHI-094 allowlist.

@@ -163,3 +163,11 @@ prototype/python/training/requirements-training.txt
 - MARK 38 VAANI and MARK 39 CHITRA remain separate.
 
 docs/TEAM_COORDINATION.md
+
+
+## CHI-094 additions — 2026-12-27
+
+- prototype/python/chitra_tts/training_budget.py — architecture-neutral memory and uncompressed PCM storage estimate functions.
+- prototype/python/scripts/report_training_budget.py — numeric-input planning CLI.
+- prototype/python/tests/test_training_budget.py — synthetic arithmetic and validation tests.
+- docs/RESEARCH/COMPUTE_DATA_FEASIBILITY.md — assumptions, limitations and owner-gated next steps.

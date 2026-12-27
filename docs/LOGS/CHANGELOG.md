@@ -528,3 +528,10 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - CHI-087 / PR #100 and CHI-088 / PR #99 are merged. The acoustic model/vocoder remains NOT IMPLEMENTED; no corpus import, training/checkpoint, loaded runtime or genuine WAV exists.
 - PR #105 now carries ten docs-only files; prior snapshots and append-only history were preserved.
 
+
+
+## 2026-12-27 — CHI-094 architecture-neutral resource estimator
+
+- Added standard-library functions for caller-input-driven training-state memory and uncompressed PCM payload storage estimates.
+- Added a CLI with optional JSON output using exclusive-create semantics; no dataset or host inspection, runtime installation, model selection or training.
+- Added synthetic unit tests and a compute/data feasibility note. No private data, model artifacts or checkpoints were accessed.
