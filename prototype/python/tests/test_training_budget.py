@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+from pathlib import Path
 
 from chitra_tts.training_budget import (
     estimate_pcm_dataset_storage,
@@ -29,13 +31,12 @@ class TrainingMemoryEstimateTests(unittest.TestCase):
         self.assertEqual(result.known_component_subtotal_bytes, 19_000_000)
         self.assertEqual(result.unknown_components, ())
 
-    def test_missing_gradient_and_activation_remain_unknown(self):
+    def test_missing_activation_remains_unknown(self):
         result = estimate_training_memory(
             parameter_count=10,
             parameter_bytes_per_parameter=2,
             optimizer_state_bytes_per_parameter=0,
         )
-        self.assertIsNone(result.gradient_memory_bytes)
         self.assertIsNone(result.activation_memory_bytes)
         self.assertEqual(result.known_component_subtotal_bytes, 20)
         self.assertEqual(result.unknown_components, ("gradient_memory", "activation_memory"))
@@ -132,6 +133,98 @@ class TrainingMemoryEstimateTests(unittest.TestCase):
             )
 
 
+class OwnerCompatibilityAndCapacityTests(unittest.TestCase):
+    def test_default_fp32_adam_floor_is_16_bytes_per_parameter(self):
+        result = estimate_training_memory(parameter_count=1_000_000)
+        self.assertEqual(result.known_floor_without_activations_bytes, 16_000_000)
+        self.assertIsNone(result.estimated_peak_memory_bytes)
+        self.assertEqual(result.capacity_assessment, "UNKNOWN")
+
+    def test_workspace_and_safety_factor_match_decimal_arithmetic(self):
+        result = estimate_training_memory(
+            parameter_count=1_000,
+            parameter_bytes_per_parameter=4,
+            gradient_bytes_per_parameter=2,
+            optimizer_state_bytes_per_parameter=8,
+            activation_bytes_per_sample=100,
+            batch_size=2,
+            workspace_bytes=50,
+            safety_factor="1.1",
+        )
+        self.assertEqual(result.known_floor_without_activations_bytes, 14_050)
+        self.assertEqual(result.estimated_peak_memory_bytes, 15_675)
+
+    def test_capacity_states_are_reported_only_from_supplied_values(self):
+        within = estimate_training_memory(
+            parameter_count=10,
+            activation_memory_bytes=100,
+            available_memory_bytes=1_000,
+        )
+        exceeded = estimate_training_memory(
+            parameter_count=100,
+            activation_memory_bytes=10_000,
+            available_memory_bytes=1_000,
+        )
+        unknown = estimate_training_memory(
+            parameter_count=10,
+            available_memory_bytes=1_000,
+        )
+        self.assertEqual(within.capacity_assessment, "WITHIN_REPORTED_MEMORY")
+        self.assertEqual(exceeded.capacity_assessment, "EXCEEDS_REPORTED_MEMORY")
+        self.assertEqual(unknown.capacity_assessment, "UNKNOWN")
+
+    def test_zero_available_memory_is_valid(self):
+        result = estimate_training_memory(
+            parameter_count=1,
+            activation_memory_bytes=0,
+            available_memory_bytes=0,
+        )
+        self.assertEqual(result.capacity_assessment, "EXCEEDS_REPORTED_MEMORY")
+
+    def test_json_report_never_overwrites_existing_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            report_path = Path(folder) / "budget.json"
+            first_output = StringIO()
+            with redirect_stdout(first_output):
+                first_status = main([
+                    "--parameters", "1000",
+                    "--json-report", str(report_path),
+                    "--format", "json",
+                ])
+            self.assertEqual(first_status, 0)
+            original = report_path.read_text(encoding="utf-8")
+            self.assertEqual(
+                json.loads(original)["training_memory"]["parameter_count"], 1000
+            )
+
+            errors = StringIO()
+            with redirect_stdout(StringIO()), redirect_stderr(errors):
+                second_status = main([
+                    "--parameters", "10",
+                    "--json-report", str(report_path),
+                    "--format", "json",
+                ])
+            self.assertEqual(second_status, 2)
+            self.assertIn("never overwritten", errors.getvalue())
+            self.assertEqual(report_path.read_text(encoding="utf-8"), original)
+
+    def test_cli_accepts_zero_available_gib(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            status = main([
+                "--parameters", "1",
+                "--activation-memory-bytes", "0",
+                "--available-memory-gib", "0",
+                "--format", "json",
+            ])
+        report = json.loads(output.getvalue())
+        self.assertEqual(status, 0)
+        self.assertEqual(
+            report["training_memory"]["capacity_assessment"],
+            "EXCEEDS_REPORTED_MEMORY",
+        )
+
+
 class PcmDatasetEstimateTests(unittest.TestCase):
     def test_one_second_mono_48khz_pcm16(self):
         result = estimate_pcm_dataset_storage(
@@ -215,7 +308,7 @@ class FormattingAndCliTests(unittest.TestCase):
         self.assertEqual(report["training_memory"]["parameter_memory_bytes"], 4000)
         self.assertEqual(
             report["training_memory"]["unknown_components"],
-            ["gradient_memory", "activation_memory"],
+            ["activation_memory"],
         )
         self.assertEqual(report["raw_pcm_dataset"]["uncompressed_pcm_bytes"], 96_000)
         self.assertIn("Not peak RAM/VRAM", report["limitations"][1])
