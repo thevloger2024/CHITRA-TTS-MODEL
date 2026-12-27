@@ -134,3 +134,39 @@ Use `--text-file` instead of `--text` for a UTF-8 Hindi text file. The CLI write
 ## 8. Coqui fork migration decision
 
 `TTS==0.22.0` remains the pinned legacy training/runtime profile. The `coqui-tts` fork is a different package; migration is not a package-name substitution. Test it in a separate virtual environment and verify its model, tokenizer, VITS config, Trainer resume and Synthesizer interfaces against CHITRA before changing dependencies. Never upgrade the production/owner venv in place. See [PyPI TTS 0.22.0](https://pypi.org/project/TTS/0.22.0/) and [PyPI coqui-tts](https://pypi.org/project/coqui-tts/).
+
+
+## 9. Bounded CUDA GPU smoke run
+
+Use this only after the owner has personally accepted the Rasa dataset terms, imported the complete pinned dataset into a private local folder, passed the integrity validator and real Coqui tokenizer preflight, reviewed the transcripts and confirmed the intended training use is allowed. This is a separate Rasa studio-speaker baseline, never ASSET-007.
+
+The opt-in --gpu-smoke mode is deliberately bounded:
+- Exactly one epoch.
+- Default batch size 2; accepted range 1–4.
+- At most 16 training and 4 validation samples.
+- Requires torch.cuda.is_available() to be true; CPU is not a fallback.
+- Keeps mixed precision disabled for this diagnostic run.
+- Requires an absolute output directory outside the Git checkout.
+- Stores only private run/checkpoint artefacts in that local output folder.
+- Can be resumed only with --gpu-smoke; the run manifest records the mode and sample limits.
+
+From prototype/python, after the environment and dataset gates pass:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe -m chitra_tts.training_preflight --workspace . --require-cuda
+.\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice\rasa_hindi_female --output-dir "D:/private/chitra/rasa-gpu-smoke-01" --gpu-smoke
+~~~
+
+Choose a new, empty private output folder for each new run. Do not place checkpoints inside the repository. The command does not import data, accept terms, create a cloud session or select a GPU provider. A GPU visible to nvidia-smi is not enough: PyTorch must also see CUDA.
+
+If the bounded smoke run is interrupted, resume the same run folder and keep the mode flag:
+
+~~~powershell
+.\.venv-vits\Scripts\python.exe scripts/train_hindi_female_vits.py --dataset-dir private_voice\rasa_hindi_female --continue-path "D:/private/chitra/rasa-gpu-smoke-01/<exact-run-folder>" --gpu-smoke
+~~~
+
+A successful run proves only that the selected environment can execute the bounded training loop and write a checkpoint. It does not establish useful convergence, pronunciation, naturalness, speaker similarity or training adequacy. Only after separately reviewing the checkpoint and training evidence should the owner decide whether to authorize a longer experiment.
+
+After a real completed run writes training_result.json, use the existing scripts/synthesize_rasa_baseline.py command in section 7 to create and listen to a local sample. The output must remain labelled **Rasa baseline (not ASSET-007)**. Do not add WAV files, checkpoints, imported audio, transcripts or tokens to Git.
+
+For Colab, Kaggle or any other hosted GPU, first review the provider's current terms, storage/retention and data-handling conditions. Do not upload the gated corpus, a Hugging Face token, private ASSET-007 recordings or checkpoints to a hosted notebook until the owner explicitly approves that provider and data path. Prefer testing the notebook environment with synthetic data first. The repository does not choose or start a hosted service.
