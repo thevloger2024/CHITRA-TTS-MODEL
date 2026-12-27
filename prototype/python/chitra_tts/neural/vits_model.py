@@ -372,10 +372,10 @@ class ChitraFullModel(nn.Module):
         *,
         generator: torch.Generator | None = None,
     ) -> dict[str, Any]:
-        acoustic_out = self.acoustic_pipeline(waveforms, sample_lengths)
+        acoustic_out = self.acoustic_pipeline(waveforms.float(), sample_lengths)
         text_out = self.text_encoder(token_ids, text_lengths)
         post_out = self.posterior_encoder(
-            acoustic_out.features,
+            acoustic_out.features.to(dtype=text_out.hidden_states.dtype),
             acoustic_out.lengths,
             sample=True,
             generator=generator,
@@ -392,7 +392,7 @@ class ChitraFullModel(nn.Module):
 
         fake_out = self.vocoder(post_out.latent, acoustic_out.lengths)
         real_aligned, fake_aligned, shared_lengths = _align_waveform_pair(
-            waveforms.unsqueeze(1),
+            waveforms.unsqueeze(1).to(dtype=fake_out.samples.dtype),
             sample_lengths,
             fake_out.samples,
             fake_out.lengths,
@@ -458,9 +458,9 @@ class ChitraFullModel(nn.Module):
         stoch_out = self.stochastic_duration(text_out.hidden_states, text_lengths)
         stoch_loss = stochastic_duration_nll(stoch_out, target_durations, text_lengths)
 
-        # Mel-spectrogram reconstruction loss (shared frontend)
-        real_mel_out = self.acoustic_pipeline(real_aligned.squeeze(1), shared_lengths)
-        fake_mel_out = self.acoustic_pipeline(fake_aligned.squeeze(1), shared_lengths)
+        # Mel-spectrogram reconstruction loss (STFT requires float32 under AMP).
+        real_mel_out = self.acoustic_pipeline(real_aligned.squeeze(1).float(), shared_lengths)
+        fake_mel_out = self.acoustic_pipeline(fake_aligned.squeeze(1).float(), shared_lengths)
         shared_mel_frames = torch.minimum(real_mel_out.lengths, fake_mel_out.lengths)
         max_mel = int(shared_mel_frames.max().item())
         mel_pos = torch.arange(max_mel, device=real_mel_out.features.device).unsqueeze(0)

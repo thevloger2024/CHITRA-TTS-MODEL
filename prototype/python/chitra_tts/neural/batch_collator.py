@@ -146,6 +146,7 @@ def load_manifest_samples(
     hop_length: int,
     wavs_subdir: str = "wavs",
     max_samples: int | None = None,
+    skip_unalignable: bool = False,
 ) -> list[ChitraUtteranceSample]:
     """Load validated metadata CSV entries into memory-safe utterance samples.
 
@@ -177,6 +178,8 @@ def load_manifest_samples(
         waveform = read_mono_pcm16_wav(wav_path, expected_sample_rate_hz=sample_rate_hz)
         estimated_frames = (waveform.numel() // hop_length) + 1
         if estimated_frames < tokenized.token_count:
+            if skip_unalignable:
+                continue
             raise ValueError(
                 f"Utterance at {metadata_filename}:{line_no} is too short for monotonic alignment "
                 f"(frames={estimated_frames} < tokens={tokenized.token_count})."
