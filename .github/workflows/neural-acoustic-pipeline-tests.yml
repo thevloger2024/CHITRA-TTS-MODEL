@@ -35,7 +35,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: \${{ matrix.python-version }}
+          python-version: ${{ matrix.python-version }}
       - name: Install optional CPU-only PyTorch test dependency
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r prototype/python/requirements-neural-tests.txt
       - name: Install CHITRA base package without dependencies
