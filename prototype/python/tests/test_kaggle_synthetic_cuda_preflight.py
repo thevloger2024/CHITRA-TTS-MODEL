@@ -60,6 +60,9 @@ class KaggleSyntheticCudaNotebookTests(unittest.TestCase):
         self.assertIn("TTS==0.22.0", self.code)
         self.assertIn("SUPPORTED_CHITRA", self.code) if "SUPPORTED_CHITRA" in self.code else self.assertIn("(3, 10)", self.code)
         self.assertIn("synthesizer_api", self.code)
+        self.assertIn("import torchaudio", self.code)
+        self.assertIn("torchaudio_import_ok", self.code)
+        self.assertIn('report["synthetic_cuda_step"]["status"] == "PASS"', self.code)
 
     def test_notebook_does_not_access_data_credentials_network_or_write_models(self):
         forbidden = (
