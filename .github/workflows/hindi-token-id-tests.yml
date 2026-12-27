@@ -1,0 +1,40 @@
+name: CHITRA Hindi token-ID bridge tests
+
+on:
+  pull_request:
+    paths:
+      - "prototype/python/chitra_tts/language/token_ids.py"
+      - "prototype/python/tests/test_hindi_token_ids.py"
+      - ".github/workflows/hindi-token-id-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "prototype/python/chitra_tts/language/token_ids.py"
+      - "prototype/python/tests/test_hindi_token_ids.py"
+      - ".github/workflows/hindi-token-id-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  hindi-token-ids:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - name: Check out CHITRA
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: \${{ matrix.python-version }}
+      - name: Install CHITRA base package without dependencies
+        run: python -m pip install --no-deps -e prototype/python
+      - name: Compile token bridge and tests
+        run: python -m compileall -q prototype/python/chitra_tts/language/token_ids.py prototype/python/tests/test_hindi_token_ids.py
+      - name: Run dependency-free token bridge tests
+        env:
+          PYTHONPATH: prototype/python
+        run: python -m unittest discover -s prototype/python/tests -p "test_hindi_token_ids.py" -v
