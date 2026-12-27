@@ -621,3 +621,14 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Corrected the workflow expression to the native `${{ matrix.python-version }}` form. This is a CI wiring fix only; it does not change CHI-107 library or test source.
 - The earlier base Python workflow run #271 [52061842409](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52061842409) completed successfully on Python 3.10 and 3.12, including install, compile and full dependency-free tests.
 - The corrected dedicated workflow rerun is pending; do not claim it passed until both matrix jobs run and succeed.
+
+## 2026-12-27 — CHI-106 through CHI-111 neural/frontend milestones
+
+- Merged PR #120 / CHI-106 configurable CHITRA log-mel frontend; dedicated CPU PyTorch tests passed 18/18 on Python 3.11 and 3.12.
+- Merged PR #122 / CHI-107 caller-configurable Hindi character vocabulary; corrected dedicated workflow passed 14/14 on Python 3.10 and 3.12.
+- Merged PR #123 / CHI-108 correction of the CHI-107 setup-python matrix expression; both dedicated matrix jobs passed 14/14.
+- Merged PR #124 / CHI-109 streaming Welford acoustic feature statistics and masked normalization; dedicated tests passed 20/20 on Python 3.11 and 3.12.
+- Merged PR #125 / CHI-110 raw Hindi normalization-to-token-ID bridge; corrected dedicated tests passed 15/15 on Python 3.10 and 3.12.
+- Merged PR #126 / CHI-111 combined the CHI-106 frontend with optional CHI-109 caller-supplied stats; dedicated and post-merge tests passed 11/11 on Python 3.11 and 3.12.
+- Current main neural run #24 passed 19/19 on Python 3.11 and 3.12. Current base run #286 remains failed before tests at compileall because of the independent CHI-105 Kaggle-preflight test syntax error.
+- These are synthetic software contracts only. No private dataset, transcript, audio, normalization-statistics fitting from data, training, checkpoint, generated speech, GPU/cloud session or production inference was used.

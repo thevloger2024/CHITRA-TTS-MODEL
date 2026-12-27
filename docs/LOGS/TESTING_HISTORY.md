@@ -717,3 +717,21 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Base contract workflow run #271 [52061842409](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52061842409) succeeded for Python 3.10 and 3.12; editable metadata install, compile and full dependency-free test steps completed successfully.
 - CHI-108 corrects the dedicated workflow expression only. A new run on the correction branch/PR is required to verify that both jobs execute the focused token-ID suite successfully.
 - Do not describe the initial setup failure as a failing token-ID test, and do not describe the corrected workflow as green until the rerun is complete.
+
+## 2026-12-27 — CHI-106 to CHI-111 integration verification on main
+
+### Focused component workflows
+- CHI-106 acoustic frontend PR run #1 [52061063373](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52061063373): Python 3.11 — 18/18 PASS; Python 3.12 — 18/18 PASS.
+- CHI-107 Hindi token-ID corrected PR run #3 [52062285129](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52062285129): Python 3.10 — 14/14 PASS; Python 3.12 — 14/14 PASS.
+- CHI-109 feature normalization run #1 [52062994459](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52062994459): Python 3.11 — 20/20 PASS; Python 3.12 — 20/20 PASS.
+- CHI-110 text-tokenizer corrected run #2 [52063836034](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52063836034): Python 3.10 — 15/15 PASS; Python 3.12 — 15/15 PASS.
+- CHI-111 acoustic pipeline corrected PR run #2 [52065572826](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065572826): Python 3.11 — 11/11 PASS; Python 3.12 — 11/11 PASS.
+- CHI-111 post-merge main run #3 [52065660152](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660152): Python 3.11 — 11/11 PASS; Python 3.12 — 11/11 PASS.
+- Current main neural run #24 [52065660127](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660127): Python 3.11 — 19/19 PASS; Python 3.12 — 19/19 PASS.
+
+### Current base-suite blocker
+- Main Python contract run #286 [52065660131](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52065660131): Python 3.10 and 3.12 both failed during compileall, before unit tests, with `SyntaxError: '(' was never closed` in prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py.
+- This syntax issue is in the separately owned CHI-105 Kaggle-preflight test. It is not a CHI-111 regression. The same repository state also has invalid JSON in the Kaggle notebook and malformed duplicate top-level keys/empty step in its workflow; owner repair and a new full base CI run are required.
+- Do not treat the focused CHI-111/parent neural passes as evidence that the full dependency-free suite is green.
+
+All neural component checks use synthetic tensors and CPU-only CI. No real-data training, checkpoint, genuine WAV, speaker assessment, GPU/cloud session or production inference was performed.
