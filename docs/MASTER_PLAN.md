@@ -432,3 +432,12 @@ The repository implementation is ready for the next owner-gated execution stage,
 ## 2026-12-27 — CHI-087 bounded CPU-only VITS smoke gate
 
 The merged CHI-085 policy required explicit `--allow-cpu --epochs 1 --batch-size 1`, but review correctly noted that one epoch with batch size one can still process the complete training split and create thousands of CPU optimizer steps. CHI-087 adds deterministic sample selection directly to the lists passed to Coqui Trainer: at most 8 training and 2 validation samples when CUDA is unavailable; CUDA runs keep all loaded samples. The code has regression tests for the cap, deterministic selection, empty inputs and unchanged CUDA data. PR #100 run #207 passed package installation, compileall and 265/265 dependency-free tests on both Python 3.10 and 3.12; Codex and owner review remain pending. This is a bounded pipeline-smoke safeguard only; it does not train an acoustic model, remove dataset/rights gates or prove a useful CPU training run.
+
+
+## CHI-103 — Rasa baseline compute-provider selection (2026-12-27)
+
+The first hardware experiment should be a no-cost, tightly bounded smoke run on a compatible CUDA notebook runtime. CHI-103 recommends Kaggle first and free Colab as fallback based on their official published documentation, while requiring a fresh account-level availability check. Do not purchase compute for this milestone.
+
+Before any Rasa transfer, the owner must accept the gated dataset terms, independently approve the hosted-provider data-handling arrangement, keep HF_TOKEN in the provider's secret facility, verify Python 3.10/3.11 and the exact Coqui/PyTorch/TorchAudio pairing, confirm `nvidia-smi` and `torch.cuda.is_available()`, and measure storage. Kaggle's published 20 GB auto-saved output allocation is not proof that the full filtered Rasa subset fits. The CHI-101 16-train/4-validation cap applies only after the full pinned dataset is loaded and validated.
+
+The sequence remains: synthetic hardware/runtime preflight → owner data/provider approval → complete pinned private Rasa import and integrity review → explicitly approved one-epoch `--gpu-smoke` → local listening of a separate **Rasa baseline (not ASSET-007)**. No training, dataset import, checkpoint, cloud session or audio generation is claimed by this provider decision. CHI-095–CHI-099 custom neural components remain preserved and independently in scope.

@@ -96,3 +96,12 @@ The CPU-only VITS pipeline smoke path is now capped at 8 training and 2 validati
 ## CHI-094 — architecture-neutral resource planning
 
 A standard-library-only training-budget utility estimates parameter/gradient/optimizer-state memory and optional activation-inclusive peak memory from explicit inputs, plus uncompressed PCM storage. It does not choose a model graph or imply model training. CHI-093 remains a proposal pending owner approval.
+
+
+## CHI-103 — choose a no-cost GPU environment before the first Rasa smoke
+
+- **Recommendation:** test Kaggle's free GPU environment first; keep free Colab as fallback. Do not purchase compute for the bounded smoke milestone.
+- **Before data transfer:** verify dataset terms and provider data-handling suitability, a private notebook and secret facility, a supported Python 3.10/3.11 + Coqui/Torch/TorchAudio environment, actual PyTorch CUDA visibility, and sufficient persistent/temporary storage.
+- **Storage caveat:** Kaggle documents 20 GB of auto-saved notebook output, but the exact size of CHITRA's complete filtered Rasa corpus has not been measured. CHI-101's 16/4 training sample cap does not cap the complete dataset import. Stop when capacity or retention is uncertain.
+- **Next stage:** only after an owner-approved environment and data gate, run the existing one-epoch `--gpu-smoke` and inspect the private checkpoint. Evaluate any resulting WAV with the separate Rasa baseline listener; never label it ASSET-007.
+- CHI-103 is a provider-selection note only. It does not start a provider session, transfer data, authorize spend, or change the custom CHITRA neural-model track.

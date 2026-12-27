@@ -82,3 +82,10 @@ The workstream board in [COORDINATION/WORKSTREAM_BOARD.md](../COORDINATION/WORKS
 | Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
 |---|---|---|---|---|---|
 | CHI-094 | Architecture-neutral training memory and PCM storage estimator | C3 — ChatGPT coordinator | `feat/chi094-architecture-neutral-resource-budget-20261227` / [PR #107](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/107) | Source/test head `40a2bc1` passed run #240 with 298/298 on Python 3.10 and 3.12; latest PR head `52fc1e7` is documentation-only. Intermediate runs #235–#237 remain recorded failures. Compatibility updates restore safety factor, workspace, capacity checks, PCM margin and no-overwrite JSON output. | Exact 16-path C3 allowlist: the three training_budget source/script/test files; root and Python READMEs; compute feasibility, docs index, roadmap, workstream board, ownership registry, master plan, project tree, changelog, change audit, testing history and Git sync history. `docs/PROJECT_STATUS_2026-12-26.md` and `docs/REQUIREMENTS.md` are owner-authored additions, outside C3's edits. | 2026-12-27 |
+
+
+## 2026-12-27 — CHI-103 claim
+
+| Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
+|---|---|---|---|---|---|
+| CHI-103 | Compare no-cost Kaggle/Colab suitability for the CHI-101 Rasa baseline smoke and record safe preflight/data-storage gates | C3 — ChatGPT repository coordinator | `docs/chi103-gpu-provider-decision-main-20261227` / draft PR #118 (pending creation) | Research/documentation only; owner review required; no provider account, corpus or GPU session used. | `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md`, `docs/INDEX.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, this registry, `docs/ROADMAP.md`, `docs/MASTER_PLAN.md`, `docs/TREES/PROJECT_TREE.md`, and `docs/LOGS/{CHANGELOG,CHANGE_AUDIT,TESTING_HISTORY,GIT_SYNC_HISTORY}.md`. CHI-101/102 code and task paths are explicitly excluded. |

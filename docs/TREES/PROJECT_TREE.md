@@ -175,3 +175,10 @@ The following paths are present on branch `feat/chi094-architecture-neutral-reso
 - `docs/RESEARCH/COMPUTE_DATA_FEASIBILITY.md` — assumptions, limitations and owner-gated next steps.
 
 The 136-file count and tracked-path block above remain the earlier `main` snapshot at commit `d49f3f497c3f6efa5a9c7cd08c61205b4e39159d`; do not read this branch-only section as a statement that PR #107 has already merged.
+
+
+## CHI-103 additive documentation path (2026-12-27)
+
+- `docs/RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md` — official Kaggle/Colab comparison, no-cost recommendation, storage/runtime/data privacy gates and preflight commands.
+
+This is an additive Markdown research record. Existing tree snapshots and historical file counts above are retained unchanged as historical snapshots.

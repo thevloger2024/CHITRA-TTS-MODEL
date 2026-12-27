@@ -681,3 +681,31 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): Python 3.10 — 303 tests passed (5 optional skips); Python 3.12 — 303 tests passed (5 optional skips).
 - Neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): Python 3.11 — 19/19 PASS; Python 3.12 — 19/19 PASS.
 - All reported tests use synthetic fixtures/tensors. No data training, checkpoint or genuine CHITRA audio was produced.
+
+
+## 2026-12-27 — CHI-103 documentation verification
+
+- Documentation-only research task; no Python source or tests changed, so no model/unit test is claimed or required for the note itself.
+- Cross-checked Kaggle's official notebook documentation for 12-hour CPU/GPU editing sessions, 20 GB auto-saved output and P100/T4 x2 hardware profiles; cross-checked its official efficient-GPU documentation for the variable weekly free GPU quota guidance.
+- Cross-checked Google's official Colab FAQ for dynamic/non-guaranteed free GPU access, unpublished usage limits and the up-to-12-hour free notebook runtime statement.
+- No environment preflight, CUDA probe, data import, Coqui runtime installation, training, checkpoint creation, WAV synthesis or human listening test was run by this documentation task. Those remain explicit next-stage gates.
+
+
+### CHI-103 verification addendum — CHI-102 runtime evidence observed
+
+- Dedicated Coqui runtime-install workflow run #1 `52059724622`: Python 3.10 — PASS; Python 3.11 — PASS. Both jobs installed matching CPU-only PyTorch/TorchAudio and pinned `TTS==0.22.0`, passed dependency consistency, Synthesizer import/API inspection and isolated compatibility tests.
+- Main Coqui runtime-install workflow run #2 `52059849573`: Python 3.10 — PASS; Python 3.11 — PASS.
+- Main Python contract workflow run #266 `52059849592`: Python 3.10 and Python 3.12 jobs completed successfully (workflow-level success; this entry does not infer a test count not reported here).
+- This evidence concerns CPU runtime installation/API compatibility only. It does not establish CUDA compatibility, GPU availability, dataset import, real training, checkpoint generation, WAV synthesis or speech quality.
+- CHI-103 itself remains documentation-only; its PR head had no GitHub check runs at the time of this addendum, so no CHI-103 test pass is claimed.
+
+
+## 2026-12-27 — CHI-102 Coqui runtime install verification
+
+### Dedicated optional runtime workflow
+- Run #1 [52059724622](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724622): Python 3.10 — install/API checks and 8/8 focused tests PASS; Python 3.11 — install/API checks and 8/8 focused tests PASS.
+- Each environment installed the existing pinned `TTS==0.22.0`, matching CPU-only PyTorch/TorchAudio, `pip check` reported no broken requirements, the Synthesizer import succeeded and the required adapter constructor parameters were present.
+- This workflow intentionally used CPU-only Torch builds. It does not test Kaggle, CUDA, model loading or speech generation.
+
+### Base contract workflow
+- Run #264 [52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619): Python 3.10 — 320 tests passed, six optional skips; Python 3.12 — 320 tests passed, six optional skips.
