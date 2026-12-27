@@ -47,6 +47,15 @@ class TrainingMemoryEstimateTests(unittest.TestCase):
         )
         self.assertEqual(report["capacity_assessment"], "EXCEEDS_REPORTED_MEMORY")
 
+    def test_zero_available_memory_reports_exceeded_capacity(self):
+        report = estimate_training_memory(
+            parameter_count=1,
+            batch_size=1,
+            activation_bytes_per_sample=0,
+            available_memory_bytes=0,
+        )
+        self.assertEqual(report["capacity_assessment"], "EXCEEDS_REPORTED_MEMORY")
+
     def test_available_memory_does_not_produce_verdict_without_activation_estimate(self):
         report = estimate_training_memory(
             parameter_count=10,
