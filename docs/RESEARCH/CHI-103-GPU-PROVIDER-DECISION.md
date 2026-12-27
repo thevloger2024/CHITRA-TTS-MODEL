@@ -95,3 +95,15 @@ Use a fresh absolute output path outside the Git checkout. Do not start a standa
 - The separate CHI-102 Coqui runtime compatibility task was merged in PR #117. Its dedicated runtime-install workflow was still in progress at the time of this note; do not claim runtime compatibility until that workflow finishes successfully.
 - No live Kaggle/Colab GPU session, full Rasa import, real training run, checkpoint or genuine CHITRA speech was performed by CHI-103.
 - The Kaggle/Colab limits above are published platform specifications, not measurements of this owner's account or a guarantee of current availability.
+
+
+## Verification addendum — 2026-12-27
+
+The CHI-102 runtime-check evidence became available after the initial provider note was committed:
+
+- PR #117 was merged by the repository owner as `aba0fc2776f743c18fc426bde6275c77c4a3af49`.
+- Dedicated Coqui runtime-install run #1 (`52059724622`) completed successfully for Python 3.10 and Python 3.11. Both jobs installed the matching CPU-only PyTorch/TorchAudio pair and pinned `TTS==0.22.0`, passed dependency consistency checks, imported the Coqui Synthesizer API used by the adapter, and passed the focused compatibility tests.
+- The main-branch Coqui runtime-install run #2 (`52059849573`) also completed successfully for Python 3.10 and 3.11.
+- Main Python contract run #266 (`52059849592`) completed successfully on Python 3.10 and Python 3.12.
+
+This verifies the pinned CPU runtime installation/API contract in GitHub Actions. It does **not** verify a CUDA-enabled wheel, cloud-provider GPU visibility, dataset transfer, the actual trainer, training convergence, checkpoint generation, or speech quality. The Kaggle-first / Colab-fallback decision remains conditional on live preflight and owner approval.

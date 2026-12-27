@@ -689,3 +689,12 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Cross-checked Kaggle's official notebook documentation for 12-hour CPU/GPU editing sessions, 20 GB auto-saved output and P100/T4 x2 hardware profiles; cross-checked its official efficient-GPU documentation for the variable weekly free GPU quota guidance.
 - Cross-checked Google's official Colab FAQ for dynamic/non-guaranteed free GPU access, unpublished usage limits and the up-to-12-hour free notebook runtime statement.
 - No environment preflight, CUDA probe, data import, Coqui runtime installation, training, checkpoint creation, WAV synthesis or human listening test was run by this documentation task. Those remain explicit next-stage gates.
+
+
+### CHI-103 verification addendum — CHI-102 runtime evidence observed
+
+- Dedicated Coqui runtime-install workflow run #1 `52059724622`: Python 3.10 — PASS; Python 3.11 — PASS. Both jobs installed matching CPU-only PyTorch/TorchAudio and pinned `TTS==0.22.0`, passed dependency consistency, Synthesizer import/API inspection and isolated compatibility tests.
+- Main Coqui runtime-install workflow run #2 `52059849573`: Python 3.10 — PASS; Python 3.11 — PASS.
+- Main Python contract workflow run #266 `52059849592`: Python 3.10 and Python 3.12 jobs completed successfully (workflow-level success; this entry does not infer a test count not reported here).
+- This evidence concerns CPU runtime installation/API compatibility only. It does not establish CUDA compatibility, GPU availability, dataset import, real training, checkpoint generation, WAV synthesis or speech quality.
+- CHI-103 itself remains documentation-only; its PR head had no GitHub check runs at the time of this addendum, so no CHI-103 test pass is claimed.
