@@ -2,7 +2,7 @@
 
 **Decision direction:** DEC-022 / CHI-093 Candidate B, implemented incrementally.  
 **Base:** stacked on PR #108 / CHI-095 text encoder head.  
-**Status:** source prototype and synthetic CPU tensor tests; review/CI pending.
+**Status:** source prototype with a variable-length padding-invariance correction; updated CI pending.
 
 ## Scope
 
@@ -30,7 +30,7 @@ All trainable layers are authored in CHITRA and initialized from random values. 
 
 Synthetic tests cover length/type/padding validation, output shapes, finite posterior statistics, reparameterized sampling, monotonic path coverage and padding, deterministic tie-breaking, gradient flow through posterior/vocoder components, and a combined tensor path with the CHI-095 text encoder.
 
-The dedicated component CI uses the optional CPU-only PyTorch test profile introduced by CHI-095. The base CHITRA package remains dependency-free. No real audio feature extraction, Rasa/ASSET-007 data access, training, checkpoint, generated WAV or speech-quality evaluation is performed.
+The dedicated component CI uses the optional CPU-only PyTorch test profile introduced by CHI-095. The base CHITRA package remains dependency-free. A regression test also compares one short item's valid waveform prefix when run alone versus in a padded batch, with non-zero convolution biases simulating trained parameters. Input projections, transposed-convolution outputs and intermediate residual activations are masked at each valid-length boundary so padding cannot leak into valid samples. No real audio feature extraction, Rasa/ASSET-007 data access, training, checkpoint, generated WAV or speech-quality evaluation is performed.
 
 ## Remaining work
 
