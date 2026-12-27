@@ -14,10 +14,10 @@ Official references:
 - Kaggle Notebooks and technical specifications: https://www.kaggle.com/docs/notebooks
 - Kaggle efficient GPU usage and quota guidance: https://www.kaggle.com/docs/efficient-gpu-usage
 
-Colab is the fallback because Google explicitly says free GPU availability, GPU type, usage limits and VM lifetime vary dynamically and are not guaranteed or published as fixed quotas. Its FAQ says free notebooks can run for at most 12 hours, depending on availability and usage patterns.
+Colab is not an unconditional fallback. Google explicitly says free GPU availability, GPU type, usage limits and VM lifetime vary dynamically and are not guaranteed or published as fixed quotas. Its FAQ also lists "creating deepfakes" among activities prohibited on all managed runtimes. The FAQ does not define whether every form of TTS training falls into that category. Because this project trains a voice-synthesis baseline, do not choose managed Colab unless Google clarifies that the proposed Rasa baseline work is permitted. Its FAQ says free notebooks can run for at most 12 hours, depending on availability and usage patterns.
 
 Official reference:
-- Google Colab FAQ — resource limits and runtime duration: https://research.google.com/colaboratory/faq.html
+- Google Colab FAQ — restricted activities and resource limits: https://research.google.com/colaboratory/faq.html
 
 This selection is an operational preference, not a claim that Kaggle is currently available, that its GPU supports the pinned runtime, or that the corpus fits its storage. Check the actual account/session UI immediately before use. If neither free provider offers a compatible GPU, stop rather than enabling paid compute.
 
@@ -79,6 +79,16 @@ Use a fresh absolute output path outside the Git checkout. Do not start a standa
 | Quota transparency | GPU guidance describes 30 hours/week or sometimes higher depending on demand/resources | Usage limits are dynamic and Google does not publish a fixed quota |
 | CHITRA decision | Try first only if a compatible free GPU is actually assigned and storage/retention gates pass | Use only if Kaggle is unavailable or incompatible and Colab's live free runtime passes the same gates |
 
+## Next operational step: synthetic-only Kaggle preflight
+
+Before moving any Rasa data, open a private Kaggle notebook, explicitly select its GPU accelerator and run the CHI-104 synthetic-only preflight notebook. That notebook must:
+- report Python, PyTorch, CUDA runtime, GPU name and available VRAM without reading account secrets;
+- run one small randomly generated tensor forward/backward optimizer step only;
+- avoid all corpus paths, HF_TOKEN, network downloads, checkpoint writes and audio generation;
+- separately label the GPU test result and the CHITRA trainer-stack result (Python 3.10/3.11 plus TTS==0.22.0); a generic notebook's working CUDA does not prove the pinned trainer is installed.
+
+If the provider's default Python is outside 3.10/3.11, record the CUDA probe separately and keep the trainer-runtime gate BLOCKED until an isolated supported runtime is proven. Do not install packages or upload the corpus in this preflight. No hosted notebook has been started by CHI-103.
+
 ## What this decision does not authorize
 
 - It does not accept dataset terms, use the owner's Hugging Face credentials, or import Rasa data.
@@ -92,7 +102,8 @@ Use a fresh absolute output path outside the Git checkout. Do not start a standa
 
 - CHI-101 bounded CUDA smoke mode is merged; see PR #115.
 - The CHI-101 follow-up is merged; see PR #116.
-- The separate CHI-102 Coqui runtime compatibility task was merged in PR #117. Its dedicated runtime-install workflow was still in progress at the time of this note; do not claim runtime compatibility until that workflow finishes successfully.
+- The separate CHI-102 Coqui runtime compatibility task was merged in PR #117 at 2026-12-27T04:59:02Z (merge commit `aba0fc2776f743c18fc426bde6275c77c4a3af49`). Dedicated workflow run #1 ([52059724622](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724622)) completed successfully: Python 3.10 and 3.11 both installed `TTS==0.22.0`, installed a matching CPU-only PyTorch/TorchAudio pair, passed `pip check`, imported `TTS.utils.synthesizer.Synthesizer`, confirmed the CHITRA adapter constructor parameters and passed all 8 focused tests. This is CPU-only packaging/API evidence; it does not establish CUDA availability or Kaggle runtime compatibility.
+- CHI-102 base workflow run #264 ([52059724619](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52059724619)) passed 320 contract tests on Python 3.10 and 320 on Python 3.12, with six optional skips in each matrix job.
 - No live Kaggle/Colab GPU session, full Rasa import, real training run, checkpoint or genuine CHITRA speech was performed by CHI-103.
 - The Kaggle/Colab limits above are published platform specifications, not measurements of this owner's account or a guarantee of current availability.
 
