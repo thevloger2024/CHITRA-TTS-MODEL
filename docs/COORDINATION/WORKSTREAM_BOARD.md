@@ -111,8 +111,19 @@ Latest audited base: ad5ff6b122191e6868c2a9621b94030c126de2aa; main CI #228 pass
 
 | Task | Contributor | Branch | Exclusive scope | State | Next action |
 |---|---|---|---|---|---|
-| CHI-098 — conditional stochastic duration distribution | C3 — ChatGPT coordinator | `feat/chi098-stochastic-duration-20261227` | `prototype/python/chitra_tts/neural/stochastic_duration.py`; `prototype/python/tests/test_neural_stochastic_duration.py`; `.github/workflows/neural-stochastic-duration-tests.yml`; `docs/ARCHITECTURE/CHI-098-STOCHASTIC-DURATION.md`; `docs/LOGS/CHI-098-STOCHASTIC-DURATION.md`; plus the board, roadmap, changelog, audit and testing-history paths | **IMPLEMENTATION / SYNTHETIC TESTS ADDED; CI PENDING** | Validate CI on Python 3.11/3.12 and update this board only after actual results. |
+| CHI-098 — conditional stochastic duration distribution | C3 — ChatGPT coordinator | `feat/chi098-stochastic-duration-20261227` | `prototype/python/chitra_tts/neural/stochastic_duration.py`; `prototype/python/tests/test_neural_stochastic_duration.py`; `.github/workflows/neural-stochastic-duration-tests.yml`; `docs/ARCHITECTURE/CHI-098-STOCHASTIC-DURATION.md`; `docs/LOGS/CHI-098-STOCHASTIC-DURATION.md`; plus the board, roadmap, changelog, audit and testing-history paths | **CI GREEN — run #1 passed 15/15 synthetic tests on Python 3.11 and 3.12; base run #255 passed 302 tests on Python 3.10/3.12, with 4 optional tests skipped.** | Validate CI on Python 3.11/3.12 and update this board only after actual results. |
 
 CHI-098's scope is a bounded per-token diagonal-Gaussian distribution over log1p frame durations, masked Gaussian NLL and seeded positive integer sampling. It is a distribution baseline, not a complete VITS flow-based stochastic duration predictor. It uses no dataset or trained weights.
 
 C2's original CHI-097 claim paths remain excluded: `duration_predictor.py`, `latent_flow.py`, `training_objectives.py`, `test_neural_duration_flow.py`, `neural-training-primitives-tests.yml`, and C2's task-specific architecture/log paths. No registry, README or other MARK project is changed.
+
+
+### CHI-098 verification addendum — 2026-12-27
+
+- Draft PR #112: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/112
+- Head: `0b1b6a01ca9638f1a368b6d412308b176382b8dd`; base: `98ee826a0efae45228b819a0bafa24dc3d9ddd3e`.
+- Dedicated stochastic-duration run #1: [52058444950](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444950) — Python 3.11: 15/15 PASS; Python 3.12: 15/15 PASS.
+- Parent neural workflow run #12: [52058444808](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444808) — Python 3.11 and 3.12: 19/19 PASS each.
+- Base workflow run #255: [52058444799](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444799) — Python 3.10 and 3.12: 302 tests run and passed on each; four optional neural modules skipped because PyTorch is not installed in the base environment.
+- Source compile, optional CPU PyTorch installation and base package install succeeded. CI tests use synthetic tensors only.
+- PR #112 remains a draft and awaits owner review; no merge is performed or implied.

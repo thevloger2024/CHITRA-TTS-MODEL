@@ -29,7 +29,11 @@ The task also updates the reserved coordinator integration files: workstream boa
 
 ## Verification status
 
-Synthetic tests and dedicated CI workflow were added. CI is pending at the time of this entry. No test-pass claim is made.
+Synthetic tests and dedicated CPU-only CI passed on both matrix interpreters:
+- Run #1: Python 3.11 — 15/15; Python 3.12 — 15/15.
+- Parent neural workflow #12: Python 3.11 and 3.12 — 19/19 each.
+- Base workflow #255: Python 3.10 and 3.12 — 302 tests passed each, with four optional modules skipped.
+The tests are CPU tensor contracts only. No data training or audio generation was performed.
 
 ## Non-goals and safety boundary
 

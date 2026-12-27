@@ -572,5 +572,5 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Added an original CHITRA conditional diagonal-Gaussian model over log1p token frame durations, bounded log-scale, masked Gaussian NLL and seeded integer sampling.
 - Added a dedicated optional CPU-only PyTorch workflow and synthetic unit tests. Base package dependencies remain unchanged.
 - Added task-specific architecture and coordination/log records. No C2-claimed model paths, shared registries, README, private data or other MARK projects were modified.
-- CI is pending; do not mark CHI-098 verified until both Python 3.11 and 3.12 jobs pass.
+- Dedicated Actions run #1 (`52058444950`) passed 15/15 synthetic tests on Python 3.11 and 3.12. Parent neural run #12 (`52058444808`) passed 19/19 on both versions; base run #255 (`52058444799`) passed 302 tests on Python 3.10 and 3.12, with four optional tests skipped.
 - This component is not a complete flow-based VITS stochastic duration predictor and does not establish training or speech generation.

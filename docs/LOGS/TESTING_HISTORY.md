@@ -628,10 +628,13 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - These are source/contract tests only. No host hardware benchmark, runtime installation, private dataset import, neural training, checkpoint creation, inference or genuine WAV generation was performed.
 
 
-## 2026-12-27 — CHI-098 stochastic duration synthetic tests (CI pending)
+## 2026-12-27 — CHI-098 stochastic duration synthetic tests (GREEN)
 
 - Added synthetic tests for conditional distribution shapes, finite mean/log-scale, valid-token masks, zeroed padded parameters, and variable-length batch invariance when convolution biases are non-zero.
 - Added checks for gradient flow, Gaussian NLL arithmetic, padding exclusion, invalid/zero/fractional/non-finite targets, mask/shape validation, fixed-seed reproducibility, stochastic seed variation, temperature-zero deterministic sampling and positive bounded integer conversion.
 - Dedicated optional CPU-only PyTorch workflow targets Python 3.11 and 3.12. The base dependency-free environment remains separate.
-- GitHub Actions results were pending when this record was written. Update this entry only with the exact run IDs and matrix results after completion.
+- - Dedicated Actions run #1: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444950 — Python 3.11: 15/15 PASS; Python 3.12: 15/15 PASS. Editable base package install, optional CPU-only PyTorch install and compileall passed on both jobs.
+- Parent neural run #12: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444808 — Python 3.11 and 3.12: 19/19 PASS each.
+- Base workflow run #255: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444799 — Python 3.10 and 3.12: 302 tests run and passed on each; four optional neural tests skipped because PyTorch is absent from the base dependency-free environment.
+- The CHI-098 dedicated suite ran 15 tests on each optional neural CI interpreter.
 - No real audio, private Rasa/ASSET-007 data, optimizer run, training, checkpoint, generated WAV, speaker assessment or production inference was exercised.

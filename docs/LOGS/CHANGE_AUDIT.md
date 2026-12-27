@@ -1019,4 +1019,4 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - Only the CHI-098 exclusive paths were edited. C2's original CHI-097 claim paths remain excluded.
 - No base runtime dependency, upstream TTS code, pretrained weights, dataset, private audio/transcript, token, checkpoint, generated WAV, cloud compute, production inference or Android integration was added.
 - The model is a first conditional distribution baseline. It is not an affine flow or full VITS-style stochastic duration predictor.
-- CI is pending; this audit does not claim test success or model training.
+- Dedicated Actions run #1 (`52058444950`) passed 15/15 tests on Python 3.11/3.12; parent neural run #12 (`52058444808`) passed 19/19 on Python 3.11/3.12; base run #255 (`52058444799`) passed 302 tests on Python 3.10/3.12 with four optional tests skipped. These are synthetic/source-contract checks only and do not establish model training or speech generation.

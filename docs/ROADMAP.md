@@ -9,6 +9,8 @@
 - PR #110's merged head branch was the earlier duplicate C3 branch that issue #92 recorded as withdrawn; GitHub records the repository owner account as the PR merger. This governance discrepancy is documented in issue #92 and the workstream board. The merged source remains on main; no history rewrite or revert is proposed.
 - The CHITRA neural components remain untrained prototypes. No dataset access/import, real-data training, checkpoint, generated WAV, speaker evaluation, production inference, Android integration or release has occurred.
 
+**CHI-098 current verification:** Draft [PR #112](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/112), head `0b1b6a01ca9638f1a368b6d412308b176382b8dd`. Dedicated stochastic-duration run [#1](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444950) passed 15/15 synthetic tests on Python 3.11 and 3.12. Parent neural run [#12](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444808) passed 19/19 on both versions. Base run [#255](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444799) passed 302 tests on Python 3.10 and 3.12, with four optional tests skipped. PR #112 remains draft for owner review; no merge or training is claimed.
+
 The earlier 2026-12-27 execution snapshots below are retained as historical records and are not the latest main status.
 
 ## Current execution update — 2026-12-27 after CHI-094 compatibility correction
