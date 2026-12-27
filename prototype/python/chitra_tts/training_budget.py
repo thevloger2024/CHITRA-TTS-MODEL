@@ -6,6 +6,7 @@ private datasets, choose a model architecture, install a runtime, or start train
 from __future__ import annotations
 
 import math
+from decimal import Decimal, ROUND_CEILING
 from typing import Any
 
 
@@ -31,6 +32,14 @@ def _safety_factor(value: float) -> float:
     if not math.isfinite(factor) or factor < 1.0:
         raise ValueError("safety_factor must be a finite number >= 1.0")
     return factor
+
+
+def _ceil_product(*values: int | float) -> int:
+    """Multiply decimal representations of numeric inputs without float drift."""
+    product = Decimal(1)
+    for value in values:
+        product *= Decimal(str(value))
+    return int(product.to_integral_value(rounding=ROUND_CEILING))
 
 
 def estimate_training_memory(
@@ -89,7 +98,7 @@ def estimate_training_memory(
     estimated_peak = None
     capacity = "UNKNOWN"
     if activation_memory is not None:
-        estimated_peak = math.ceil((known_floor + activation_memory) * factor)
+        estimated_peak = _ceil_product(known_floor + activation_memory, factor)
         if available is not None:
             capacity = (
                 "WITHIN_REPORTED_MEMORY"
@@ -151,7 +160,7 @@ def estimate_pcm_dataset_storage(
         raise ValueError("bits_per_sample must be divisible by 8")
     margin = _safety_factor(storage_margin_factor)
 
-    payload = math.ceil(duration * rate * channel_count * (bit_depth // 8))
+    payload = _ceil_product(duration, rate, channel_count, bit_depth // 8)
     return {
         "assumptions": {
             "duration_seconds": duration,
@@ -161,7 +170,7 @@ def estimate_pcm_dataset_storage(
             "storage_margin_factor": margin,
         },
         "uncompressed_pcm_payload_bytes": payload,
-        "estimated_bytes_with_margin": math.ceil(payload * margin),
+        "estimated_bytes_with_margin": _ceil_product(payload, margin),
         "format_assumption": "Uncompressed PCM payload; container, filesystem and compression effects are not measured.",
         "limitations": [
             "This estimates storage only, not dataset quality, transcript accuracy, licensing, speaker permission or training suitability.",
