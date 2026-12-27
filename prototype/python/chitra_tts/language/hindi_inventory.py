@@ -3,7 +3,7 @@ from __future__ import annotations
 import unicodedata
 
 VOWELS = tuple("अआइईउऊऋएऐओऔ")
-EXTENDED_VOWELS = tuple("ॠऌॡ")
+EXTENDED_VOWELS = tuple("ॠऌॡऍऑ")
 CONSONANT_ROWS = {
     "velar": tuple("कखगघङ"), "palatal": tuple("चछजझञ"),
     "retroflex": tuple("टठडढण"), "dental": tuple("तथदधन"),
@@ -14,7 +14,7 @@ CONSONANTS = tuple(c for row in CONSONANT_ROWS.values() for c in row)
 NUKTA = ("क़", "ख़", "ग़", "ज़", "ड़", "ढ़", "फ़", "य़", "ऱ")
 NUKTA_PRECOMPOSED = tuple("क़ख़ग़ज़ड़ढ़फ़य़ऱ")
 VOWEL_SIGNS = ("", "ा", "ि", "ी", "ु", "ू", "ृ", "े", "ै", "ो", "ौ")
-MATRA_SIGNS = tuple("ािीुूृेैोौ") + tuple("ॄॢॣ")
+MATRA_SIGNS = tuple("ािीुूृेैोौ") + tuple("ॄॢॣॅॉ")
 NASAL_MARKS = tuple("ंँः")
 VIRAMA = "्"
 COMMON_CONJUNCTS = ("क्ष", "त्र", "ज्ञ", "श्र", "द्व", "त्त", "द्द", "द्ध", "क्त", "ष्ट", "स्त्र", "ह्न", "द्म", "ष्ट्र")

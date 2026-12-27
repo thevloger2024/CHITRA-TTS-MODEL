@@ -146,6 +146,7 @@ def main() -> int:
             tokenizer=tokenizer,
             sample_rate_hz=args.sample_rate_hz,
             hop_length=args.hop_length,
+            skip_unalignable=True,
         )
         val_path = Path(args.dataset_dir) / "metadata_validation.csv"
         val_samples = (
@@ -155,6 +156,7 @@ def main() -> int:
                 tokenizer=tokenizer,
                 sample_rate_hz=args.sample_rate_hz,
                 hop_length=args.hop_length,
+                skip_unalignable=True,
             )
             if val_path.is_file()
             else []

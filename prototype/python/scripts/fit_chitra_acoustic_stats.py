@@ -50,6 +50,7 @@ def main() -> int:
         tokenizer=tokenizer,
         sample_rate_hz=args.sample_rate_hz,
         hop_length=args.hop_length,
+        skip_unalignable=True,
     )
     frontend = ConfigurableLogMelFrontend(
         AcousticFrontendConfig(
