@@ -666,3 +666,15 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Added `test_synthesize_chitra_custom_cli_runs_end_to_end` to verify offline Devanagari Hindi WAV synthesis from a synthetic checkpoint, exclusive-create WAV protection, and transcript privacy in stdout/stderr.
 - Added `docs/PENDING_GATES.md` and `docs/superpowers/plans/2026-12-27-complete-chitra-custom-tts-and-pending-gates.md` documenting all owner/hardware/data-gated milestones.
 - Updated `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, and `docs/LOGS/*`.
+## 2026-12-27 — CHI-125: Mandatory execution logging and cross-account handoff (`DEC-024`)
+- Added `docs/DECISIONS/DEC-024-MANDATORY-EXECUTION-LOGGING-AND-HANDOFF.md` and updated `AGENTS.md`, `PROJECT_RULES.md`, `docs/DECISIONS/DECISION_LOG.md`, and `docs/DECISIONS/DECISION_INDEX.md` to require logging all meaningful changes, sanitized commands, observed outputs/metrics, checkpoint states, and next actions to Git.
+- Created `docs/LOGS/HANDOFF_LEDGER.md` recording current `main` (`86753d0`), Colab T4 (`step-0000500` / `600`) and Kaggle GPU run commands/outputs, plus the Cross-Account GPU Training Continuity Playbook (Shared Google Drive / Private Kaggle Dataset with matching `--batch-size`).
+## 2026-12-27 — CHI-126: Skip overlong token sequences in collator and trainer
+- Updated `collate_hindi_batch` (`prototype/python/chitra_tts/neural/batch_collator.py`) with optional `max_token_length` filtering so utterances exceeding `TextEncoderConfig.max_sequence_length` (`512`) are safely skipped when `skip_unalignable=True` instead of crashing mid-epoch (`ValueError: token sequence exceeds max_sequence_length.`).
+- Updated `ChitraTrainer.evaluate` and `ChitraTrainer.fit` (`prototype/python/chitra_tts/neural/trainer.py`) to pass `max_token_length=self.model.text_encoder.config.max_sequence_length` while preserving `batch_cursor` alignment for existing checkpoints (`step-0003000`).
+- Added `test_collate_skips_overlong_token_sequences` in `prototype/python/tests/test_chitra_full_model_and_trainer.py`.
+
+## 2026-12-27 — CHI-127: ChitraCustomVitsBackend VoiceKit adapter & 12-case evaluation
+- Added `prototype/python/chitra_tts/backends/chitra_custom.py` (`ChitraCustomVitsBackend`), a fail-closed, local-only `VoiceBackend` adapter for `DEC-022` custom VITS packs (`ASSET-007`, SHA-256 manifest, permission declaration, and lazy PyTorch/neural import).
+- Exported `ChitraCustomVitsBackend` from `prototype/python/chitra_tts/backends/__init__.py`.
+- Added `prototype/python/tests/test_chitra_custom_backend.py` covering dependency-free pack/permission/manifest gates and end-to-end PyTorch `VoiceKit` synthesis + 12-case `run_hindi_evaluation` over `hindi_baseline_corpus.json`.

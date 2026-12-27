@@ -17,6 +17,7 @@
 | Local-only private voice dataset intake | Private prep only; word-level QA, multi-session data and purpose-specific rights remain gates. |
 | EthioDeploy status-only control surface | DEC-021 permits health/status hosting only; no speech input, uploads, hosted synthesis or inference. |
 | Hindi for direct conversation only | DEC-023 (clarified by CHI-117): direct conversation/chat with the owner is always in Hindi (Devanagari); all repository docs, instructions, rules, logs, code, commits, PRs, and technical updates stay in English. |
+| Mandatory execution logging & handoff | DEC-024 (CHI-125): every contributor/agent must log sanitized commands, outputs, checkpoints, and next actions in `docs/LOGS/HANDOFF_LEDGER.md` and push to Git; cross-account GPU training resumes via Shared Drive or Private Kaggle Dataset. |
 
 ## Historical ID collision
 
