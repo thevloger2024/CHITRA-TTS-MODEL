@@ -31,6 +31,7 @@
 - WINDOWS_TESTER_QUICKSTART.md — local reference-audio preparation only; former synthesis GUI and model setup are retired
 - TESTING_RUNBOOK.md — contract, helper and CI test steps; no real synthesis is currently available
 - TESTING_LISTENING_REVIEW_TEMPLATE.md — blank scorecard for a future separately approved backend
+- RESEARCH/COMPUTE_DATA_FEASIBILITY.md — architecture-neutral memory and raw PCM storage arithmetic; no runtime or training forecast
 
 ## Evaluation assets
 - ../prototype/python/evaluation/README.md
@@ -75,6 +76,9 @@
 - ../prototype/python/chitra_tts/language/languages.py — locale capability/status registry.
 - ../prototype/python/evaluation/language_pronunciation_corpus.json — text-only development seeds, not native-speaker gold labels.
 - ../prototype/python/chitra_tts/training_preflight.py — read-only host inventory.
+- ../prototype/python/chitra_tts/training_budget.py — exact arithmetic for caller-supplied parameter/optimizer/gradient/activation memory and raw PCM bytes
+- ../prototype/python/scripts/report_training_budget.py — text/JSON resource-budget CLI
+- ../prototype/python/tests/test_training_budget.py — synthetic estimator and CLI regression tests
 - ../prototype/python/requirements-training-tools.txt — optional candidate-neutral training utilities, not installed in base package.
 
 
@@ -235,9 +239,3 @@
 - COORDINATION/CONTRIBUTOR_ROSTER.md — observed GitHub identities, declared coordinator role and self-registration template.
 - COORDINATION/WORKSTREAM_BOARD.md — exclusive path claims, reserved branches, owner-only blockers and gated next work.
 - GitHub issue [#92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92) — shared communication and progress/handoff thread for all contributors.
-
-
-## CHI-094 compute/data feasibility
-- RESEARCH/COMPUTE_DATA_FEASIBILITY.md — architecture-neutral parameter/activation memory and PCM storage estimates; planning only.
-- prototype/python/chitra_tts/training_budget.py — standard-library estimate functions.
-- prototype/python/scripts/report_training_budget.py — numeric-input CLI; no dataset/hardware access or training.

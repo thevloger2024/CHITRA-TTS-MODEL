@@ -13,6 +13,9 @@ The Python package contains model-independent Hindi text/runtime contracts, reus
 - `scripts/prepare_reference_audio.ps1`: optional FFmpeg local conversion helper.
 - `scripts/import_rasa_hindi_female.py`: gated, pinned local import of the approved Hindi-female neutral Rasa baseline corpus.
 - `scripts/train_hindi_female_vits.py`: VITS from-random-initialization training entrypoint; it requires the dedicated training environment and a complete approved dataset.
+- chitra_tts/training_budget.py: architecture-neutral, standard-library-only arithmetic for explicitly supplied memory components and raw PCM payload storage.
+- scripts/report_training_budget.py: text/JSON CLI for the resource estimator; it does not install, download or start training.
+- tests/test_training_budget.py: synthetic-only validation of arithmetic, input boundaries and CLI output.
 - `evaluation/hindi_baseline_corpus.json`: text-only 12-case Hindi evaluation inputs.
 This package contains the Hindi-only frontend, prosody planning, model-neutral local inference orchestration and a local Coqui VITS adapter. **The adapter is backend software, not a trained TTS model.** It loads only a checksum-verified, permission-cleared Hindi ASSET-007 model pack supplied in a private local folder. The public repository contains no checkpoint or voice recording.
 
@@ -186,6 +189,20 @@ IndicF5 is retired and must not be restored. Maya 2 Native was screened as docum
 The training-only entrypoints are deliberately kept outside the base inference API. `scripts/train_hindi_female_vits.py` now supports guarded continuation of its own Coqui Trainer output folder using a dataset/metadata SHA-256 fingerprint. `scripts/synthesize_rasa_baseline.py` can create a local listening WAV from a completed Rasa run and always identifies that voice as "Rasa baseline (not ASSET-007)". Neither function starts automatically, downloads data/models or changes the ASSET-007 production provider.
 
 
-## Architecture-neutral training budget estimate
+## Architecture-neutral resource budget (CHI-094)
 
-Use scripts/report_training_budget.py to estimate parameter/gradient/optimizer-state memory, optional activation-inclusive peak memory, and uncompressed PCM storage from caller-supplied numeric inputs. The standard-library-only utility does not inspect a dataset or host, install a runtime, choose a model, or start training. Without activation memory it reports only a known memory floor and no fit verdict. See docs/RESEARCH/COMPUTE_DATA_FEASIBILITY.md.
+The read-only estimator is independent of any selected model architecture. Supply a parameter count and the byte widths you actually intend to use; optionally supply gradient bytes per parameter and either a direct activation-memory byte total or activation bytes per sample with an explicit batch size.
+
+Example (illustrative arithmetic only; these values are not CHITRA model dimensions or an approved optimizer configuration):
+
+~~~powershell
+python scripts/report_training_budget.py --parameter-count 1000000 --parameter-bytes-per-parameter 4 --optimizer-state-bytes-per-parameter 8 --gradient-bytes-per-parameter 4 --activation-bytes-per-sample 1048576 --batch-size 4 --format json
+~~~
+
+For raw, uncompressed PCM payload storage, supply all four audio fields together. Duration is a decimal string so sample-frame arithmetic remains exact:
+
+~~~powershell
+python scripts/report_training_budget.py --parameter-count 1000000 --parameter-bytes-per-parameter 4 --optimizer-state-bytes-per-parameter 8 --duration-seconds 3600 --sample-rate-hz 16000 --channels 1 --bits-per-sample 16
+~~~
+
+The output separates parameters, optimizer state, gradients and activations. Missing gradient or activation information remains explicitly unknown. The subtotal is not peak RAM/VRAM and excludes framework/CUDA context, workspaces, temporary buffers and allocator fragmentation. No throughput or training-time estimate is produced. PCM bytes exclude container headers, compression and filesystem overhead. This tool neither imports the gated Rasa corpus nor accesses private ASSET-007 material; it does not run training or inference.

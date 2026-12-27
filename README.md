@@ -1,30 +1,17 @@
-# Current execution state — 2026-12-27 (after PRs #103–#106)
-
-**Audited main base:** ad5ff6b122191e6868c2a9621b94030c126de2aa. **Latest main CI:** [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) — successful; Python 3.10 and 3.12 both completed editable install, compile and dependency-free tests.
-
-- PRs #103 (CHI-090 strict summary counts), #104 (CHI-091 importer privacy), #105 (CHI-092 documentation reconciliation) and #106 (CHI-093 architecture research) are merged.
-- CHI-093 is a research proposal recommending evaluation of a small custom VITS-inspired joint acoustic model with a CHITRA-owned waveform generator; it has **not** approved a final architecture or model graph. The FastSpeech-2-style alternative remains documented.
-- No CHITRA-owned neural acoustic model or vocoder implementation, trained checkpoint, loaded synthesis runtime or genuine CHITRA-generated WAV exists. Existing Coqui-based scripts/adapters are separate baseline/runtime infrastructure, not the finished in-house model.
-- Rasa data import and training remain unperformed. ASSET-007 remains blocked by insufficient one-session pilot duration, inventory/transcript/alignment and rights gates. No private dataset, token, recording or model artifact was accessed by this task.
-- CHI-094 adds an architecture-neutral resource estimator driven only by caller-supplied numeric assumptions. It does not select an architecture, inspect data or hardware, install dependencies or run training.
-- The passing run #228 verifies the main base only. CHI-094 source changes require their own PR CI before being marked tested.
-
 # MARK 39 — CHITRA TTS MODEL
 
 ## Authoritative current execution state — 2026-12-27
 
-**Current main:** `760e4882d0cdf3deb2b7c3851af14b2a5b41deda`.
+**Current main:** `ad5ff6b122191e6868c2a9621b94030c126de2aa`.
 
-- **Main CI is currently BLOCKED/FAILING:** [run #220](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52005334810) fails eight strict JSON count-coercion regression cases merged test-first in CHI-090 / PR #102.
-- **CHI-090 follow-up:** C2's [PR #103](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/103) has the production validator and its own [run #221](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52005498353) passed 269/269 tests on Python 3.10 and 3.12. PR #103 remains open and unmerged; therefore this fix is not yet in main.
-- **CHI-091 privacy fix:** C2's [PR #104](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/104) replaces exception-message rejection keys with fixed content-free categories. Its [run #224](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52005853710) passed install, compile and both focused privacy tests on Python 3.10/3.12. The full suite still fails only the same eight CHI-090 cases on main; C2 plans to replay it from fresh main and rerun after #103 is merged.
-- **Completed and merged:** CHI-087 / [PR #100](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/100) adds a deterministic CPU smoke cap of 8 training + 2 validation samples, preserving all samples on CUDA. Codex found no major/unresolved issues; PR head and merge CI passed on both Python versions. CHI-088 / [PR #99](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/99) is also merged; its CI passed on both versions.
-- **Actual model state remains NOT TRAINED:** no gated Rasa corpus import, no VITS training run, no checkpoint, no loaded inference runtime and no genuine CHITRA-generated WAV exists.
-- **CHITRA-owned neural acoustic model and vocoder remain NOT IMPLEMENTED.** The existing Coqui VITS recipe is a separate Rasa female-neutral baseline training recipe, not a completed in-house CHITRA acoustic model, not ASSET-007, and not evidence of a trained model.
+- **Main CI is GREEN:** [run #228](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52050332608) passed package installation, compile and 271/271 dependency-free tests on both Python 3.10 and Python 3.12.
+- **Recently merged:** CHI-090 / PR #103 (strict Rasa summary counts), CHI-091 / PR #104 (content-free import rejection categories), CHI-092 / PR #105 (coordination/status reconciliation) and CHI-093 / PR #106 (CHITRA-owned architecture research). Their merges restore the main test matrix to green; CI success does not demonstrate model training or speech generation.
+- **CHI-094 is in progress on an isolated branch:** feat/chi094-architecture-neutral-resource-budget-20261227. It adds caller-input-only arithmetic for parameter, optimizer, optional gradient/activation memory and raw uncompressed PCM storage. Local synthetic suite: 21/21 passed on Python 3.13.5; the PR's Python 3.10/3.12 CI is the verification gate.
+- **Actual model state remains NOT TRAINED:** no gated Rasa corpus import, no VITS training run, no checkpoint, no loaded inference runtime and no genuine CHITRA-generated WAV is verified.
+- **CHITRA-owned neural acoustic model and vocoder remain NOT IMPLEMENTED.** CHI-093 is a research proposal, not an owner-approved architecture or implementation.
 - **ASSET-007 remains blocked:** the one-session ~34.29-second pilot has unresolved inventory, transcript/word alignment, multi-session and purpose-specific rights issues. Do not train or adapt from it.
-- **Compute remains unverified:** the last owner-PC preflight found no NVIDIA/CUDA or PyTorch in the contract environment. The pinned Coqui 0.22.0 environment must be separately validated under Python 3.10/3.11; native Windows training is not verified.
-- **Next gates:** owner reviews/merges PR #103; C2 refreshes/replays PR #104 and obtains a full-suite green run; only then resume CHI-092 PR #105 review/merge. The subsequent model work must first produce a reproducible CHITRA-owned acoustic-model/vocoder prototype and compute/data feasibility evidence, while preserving Hindi-only, local/offline and licensing/voice-rights gates.
-
+- **Compute remains unverified:** the last owner-PC preflight found no NVIDIA/CUDA or PyTorch in the contract environment. The pinned Coqui 0.22.0 environment and any suitable training hardware still need separate validation.
+- Private recordings, transcripts, access tokens, permission evidence, embeddings, model weights and checkpoints remain outside public Git. MARK 38 VAANI and MARK 39 CHITRA remain strictly separate.
 Independent, local-first **Hindi-only Text-to-Speech** project. The active product contract accepts Devanagari Hindi (`hi-IN`) only; English, Hinglish and Romanized Hindi are outside scope.
 
 **Repository:** https://github.com/thevloger2024/CHITRA-TTS-MODEL  
@@ -98,3 +85,8 @@ When CUDA is unavailable, the VITS trainer rejects full/default CPU training and
 ## CHI-087 — bounded CPU smoke samples
 
 The accepted CPU smoke path now limits the sample lists passed to Coqui Trainer to at most 8 training and 2 validation samples; selection is deterministic. CUDA-enabled training receives the full loaded train/validation lists. This is source-level safety logic only: it does not import the gated Rasa corpus, run Coqui training, produce a checkpoint or generate genuine speech. GitHub Actions PR #100 run #207 passed package installation, compile and 265/265 dependency-free tests on both Python 3.10 and 3.12.
+
+
+## CHI-094 — architecture-neutral training budget (branch work)
+
+The read-only estimator accepts only values supplied by the caller. It reports a known-component byte subtotal, marks missing gradient/activation inputs unknown, and can calculate raw PCM payload storage from exact duration/sample-rate/channel/bit-depth inputs. It does not predict peak RAM/VRAM, training speed, training duration or model feasibility. See the Python package guide and the compute/data feasibility note. CHI-094 is not a training run and does not select or approve a model architecture.
