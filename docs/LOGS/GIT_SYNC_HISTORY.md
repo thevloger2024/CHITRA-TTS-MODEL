@@ -749,3 +749,10 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Branch: `fix/chi124-exact-resume-and-cli-json-20261227`
 - Scope: exact checkpoint resume in `ChitraTrainer` (`trainer.py`), exact-resume and CLI JSON parsing tests (`test_chitra_full_model_and_trainer.py`), and synchronized documentation/logs.
 - Sync method: normal `git push -u origin fix/chi124-exact-resume-and-cli-json-20261227` (no `git pull`, no force-push).
+
+
+## 2026-12-27 — CHI-126 branch push
+- Base `main` SHA: `86753d04879a8340e8b38d2274bc4a7c99f2c8d3`
+- Branch: `fix/chi126-full-model-tests-and-pending-gates-20261227`
+- Scope: `test_chitra_full_model_and_trainer.py`, `docs/PENDING_GATES.md`, `docs/superpowers/plans/2026-12-27-complete-chitra-custom-tts-and-pending-gates.md`, and synchronized docs/logs.
+- Sync method: normal `git push -u origin fix/chi126-full-model-tests-and-pending-gates-20261227` (no `git pull`, no force-push).

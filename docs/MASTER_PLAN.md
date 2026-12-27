@@ -1,3 +1,9 @@
+## Latest execution update — 2026-12-27 (CHI-126)
+
+- Branch `fix/chi126-full-model-tests-and-pending-gates-20261227` repairs the `main` CI failure in `test_chitra_full_model_and_trainer.py` by adding `_tiny_config` and `_make_samples` plus missing local imports in `test_exact_resume_matches_uninterrupted_run` and `test_resume_rejects_mismatched_batch_size`, and adds `test_synthesize_chitra_custom_cli_runs_end_to_end`.
+- Created `docs/PENDING_GATES.md` and `docs/superpowers/plans/2026-12-27-complete-chitra-custom-tts-and-pending-gates.md` to explicitly separate verified local software/synthetic execution from owner-gated GPU training, held-out listening review, ASSET-007 data/rights remediation, and Android/device testing.
+
+---
 ## Latest execution update — 2026-12-27 (CHI-124)
 
 - Branch `fix/chi124-exact-resume-and-cli-json-20261227` implements exact checkpoint resume in `ChitraTrainer` (`batch_cursor`, `batch_size` validation, and `torch`/CUDA/sample-generator RNG state persistence, remaining backward-compatible with pre-CHI-124 checkpoints such as `step-0000500.pt`).

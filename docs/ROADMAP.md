@@ -24,9 +24,10 @@
 
 ## Next work, in order
 
-1. **CHI-124 (implemented on branch, pending PR/CI):** Exact checkpoint resume (`batch_cursor`, `batch_size`, and deterministic `torch`/CUDA/sample-generator RNG states, backward-compatible with older checkpoints like `step-0000500.pt`) and the synthetic trainer CLI stdout/JSON test fix (`test_synthetic_smoke_cli_runs_end_to_end`).
-2. Continue training only with the preserved owner-controlled Drive dataset and checkpoint; do not commit private data or weights.
-3. After a completed run, synthesize a real local WAV, evaluate held-out Hindi text, and conduct a documented human listening review.
+1. **CHI-124 (merged in PR #139):** Exact checkpoint resume (`batch_cursor`, `batch_size`, and deterministic `torch`/CUDA/sample-generator RNG states, backward-compatible with older checkpoints like `step-0000500.pt`) and the synthetic trainer CLI stdout/JSON test fix.
+2. **CHI-126 (this branch, pending PR/CI):** Repair missing `_tiny_config`/`_make_samples` helpers in `test_chitra_full_model_and_trainer.py`, add end-to-end `synthesize_chitra_custom.py` CLI test, verify full PyTorch suite locally, and track all remaining owner-gated milestones in `docs/PENDING_GATES.md`.
+3. Continue GPU training only with the preserved owner-controlled Drive dataset and checkpoint; do not commit private data or weights.
+4. After a completed run, synthesize a real local WAV, evaluate held-out Hindi text, and conduct a documented human listening review.
 5. Keep the Rasa female-neutral baseline separate from ASSET-007. No ASSET-007 adaptation, model-pack release or Android inference is authorized by this training audit.
 
 **Quality/release status:** NOT VERIFIED. The existence of an experimental step-500 checkpoint and falling KL/mel-related metrics does not establish natural speech, pronunciation quality, speaker identity, a complete model or release readiness.
