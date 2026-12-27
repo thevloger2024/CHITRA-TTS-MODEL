@@ -1,0 +1,40 @@
+name: CHITRA Kaggle synthetic CUDA preflight notebook contract
+
+on:
+  pull_request:
+    paths:
+      - "prototype/python/notebooks/kaggle_synthetic_cuda_preflight.ipynb"
+      - "prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py"
+      - ".github/workflows/kaggle-synthetic-preflight-tests.yml"
+      - "docs/RESEARCH/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md"
+      - "docs/LOGS/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md"
+  push:
+    branches: [main]
+    paths:
+      - "prototype/python/notebooks/kaggle_synthetic_cuda_preflight.ipynb"
+      - "prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py"
+      - ".github/workflows/kaggle-synthetic-preflight-tests.yml"
+      - "docs/RESEARCH/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md"
+      - "docs/LOGS/CHI-105-KAGGLE-SYNTHETIC-CUDA-PREFLIGHT.md"
+
+permissions:
+  contents: read
+
+jobs:
+  notebook-contract:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - name: Check out CHITRA
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile notebook safety tests
+        run: python -m compileall -q prototype/python/tests/test_kaggle_synthetic_cuda_preflight.py
+      - name: Run notebook contract tests
+        run: python -m unittest discover -s prototype/python/tests -p "test_kaggle_synthetic_cuda_preflight.py" -v
