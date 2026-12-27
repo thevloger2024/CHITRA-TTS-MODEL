@@ -1,6 +1,40 @@
-## Authoritative execution state — 2026-12-27 after CHI-095/096/097 merges
+# Current repository status — 2026-12-27
 
-**Current main inspected:** `98ee826a0efae45228b819a0bafa24dc3d9ddd3e`. **Main Python contract CI:** [run #253](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52057786482) — Python 3.10 and 3.12 both passed.
+**Main:** `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+
+**Merged owner-side milestones:** PR #113 / CHI-099 stochastic-duration distribution merged at 04:49:40Z as `75b34eaea45c290ccd2da405bb2186b0a35caaf9`; PR #111 / CHI-098 waveform discriminator merged at 04:49:52Z as `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`. Both merges were performed by `amanpandit67`, not the C3 coordinator. PR #112 is closed without merge after the task-ID correction.
+
+**Post-merge verification:**
+- CHI-099 branch run #3 [52058897552](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058897552): 15/15 stochastic-duration tests on Python 3.11 and 3.12.
+- CHI-099 merge run #4 [52058961897](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058961897): 15/15 on Python 3.11/3.12; parent neural run #15 [52058962009](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058962009): 19/19 on both.
+- CHI-098 waveform discriminator PR run #1 [52058362620](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058362620): 10/10 on Python 3.11 and 3.12.
+- Latest main base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): 303 tests passed on Python 3.10 and 3.12, with five optional neural modules skipped.
+- Latest main neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): 19/19 on Python 3.11 and 3.12.
+
+These checks are synthetic/software contracts only. They do not establish model training, a checkpoint, genuine CHITRA WAV, speaker identity, acoustic quality or production inference. CHI-099 remains a bounded per-token Gaussian duration distribution, not a complete flow-based stochastic duration predictor. The base package remains dependency-free; optional PyTorch tests run separately.
+
+---
+
+# Current repository status — 2026-12-27
+
+**Main:** `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+
+**Merged owner-side milestones:** PR #113 / CHI-099 stochastic-duration distribution merged at 04:49:40Z as `75b34eaea45c290ccd2da405bb2186b0a35caaf9`; PR #111 / CHI-098 waveform discriminator merged at 04:49:52Z as `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`. Both merges were performed by `amanpandit67`, not the C3 coordinator. PR #112 is closed without merge after the task-ID correction.
+
+**Post-merge verification:**
+- CHI-099 branch run #3 [52058897552](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058897552): 15/15 stochastic-duration tests on Python 3.11 and 3.12.
+- CHI-099 merge run #4 [52058961897](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058961897): 15/15 on Python 3.11/3.12; parent neural run #15 [52058962009](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058962009): 19/19 on both.
+- CHI-098 waveform discriminator PR run #1 [52058362620](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058362620): 10/10 on Python 3.11 and 3.12.
+- Latest main base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): 303 tests passed on Python 3.10 and 3.12, with five optional neural modules skipped.
+- Latest main neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): 19/19 on Python 3.11 and 3.12.
+
+These checks are synthetic/software contracts only. They do not establish model training, a checkpoint, genuine CHITRA WAV, speaker identity, acoustic quality or production inference. CHI-099 remains a bounded per-token Gaussian duration distribution, not a complete flow-based stochastic duration predictor. The base package remains dependency-free; optional PyTorch tests run separately.
+
+---
+
+## Historical execution snapshot — main at 98ee826a0efae45228b819a0bafa24dc3d9ddd3e
+
+**Historical main at this snapshot:** `98ee826a0efae45228b819a0bafa24dc3d9ddd3e`. Run #253 is historical, not current-main verification.
 
 - PR #107 / CHI-094, PR #108 / CHI-095, PR #109 / CHI-096 and PR #110 / CHI-097 are merged. PR #108 was merged after the owner's explicit approval in this coordinator session; the other merges were already reflected in GitHub and are not attributed to the coordinator.
 - CHI-095 provides the configurable CHITRA text encoder and conditional Gaussian prior. CHI-096 provides the posterior encoder, deterministic monotonic alignment and separately tested CHITRA waveform generator. CHI-097 provides deterministic duration prediction and alignment-derived duration counts.

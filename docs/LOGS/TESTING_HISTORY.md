@@ -633,7 +633,7 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - Added synthetic tests for conditional distribution shapes, finite mean/log-scale, valid-token masks, zeroed padded parameters, and variable-length batch invariance when convolution biases are non-zero.
 - Added checks for gradient flow, Gaussian NLL arithmetic, padding exclusion, invalid/zero/fractional/non-finite targets, mask/shape validation, fixed-seed reproducibility, stochastic seed variation, temperature-zero deterministic sampling and positive bounded integer conversion.
 - Dedicated optional CPU-only PyTorch workflow targets Python 3.11 and 3.12. The base dependency-free environment remains separate.
-- - Dedicated Actions run #1: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444950 — Python 3.11: 15/15 PASS; Python 3.12: 15/15 PASS. Editable base package install, optional CPU-only PyTorch install and compileall passed on both jobs.
+- Dedicated Actions run #1: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444950 — Python 3.11: 15/15 PASS; Python 3.12: 15/15 PASS. Editable base package install, optional CPU-only PyTorch install and compileall passed on both jobs.
 - Parent neural run #12: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444808 — Python 3.11 and 3.12: 19/19 PASS each.
 - Base workflow run #255: https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444799 — Python 3.10 and 3.12: 302 tests run and passed on each; four optional neural tests skipped because PyTorch is absent from the base dependency-free environment.
 - The CHI-099 dedicated suite ran 15 tests on each optional neural CI interpreter.
@@ -645,3 +645,39 @@ Merged source commit: `65e51e2855266a2917224309737ca64b44a378de`. Post-merge Pyt
 - The original CHI-098 waveform-discriminator claim (issue #92 comment 8112064822) was earlier than the stochastic-duration claim. The waveform discriminator retains CHI-098.
 - Stochastic duration was re-registered as CHI-099 (issue #92 comment 8112189109) with distinct code/test/workflow and task documentation paths.
 - Superseded PR #112 was closed without merge; its branch remains unchanged. The clean CHI-099 branch/PR receives a fresh CI run. No source behavior changed in this task-ID correction.
+
+
+## 2026-12-27 — CHI-098 / CHI-099 merged-component and latest-main verification
+
+### CHI-098 waveform discriminator
+- PR #111 dedicated run #1: Python 3.11 — 10/10 PASS; Python 3.12 — 10/10 PASS.
+- PR #111 merged by repository owner `amanpandit67` at 04:49:52Z as `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+
+### CHI-099 stochastic duration
+- Corrected PR head run #3 [52058897552](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058897552): Python 3.11 — 15/15 PASS; Python 3.12 — 15/15 PASS.
+- Merge-commit stochastic run #4 [52058961897](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058961897): Python 3.11 — 15/15 PASS; Python 3.12 — 15/15 PASS.
+- Merge-commit parent neural run #15 [52058962009](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058962009): Python 3.11 — 19/19 PASS; Python 3.12 — 19/19 PASS.
+- PR #113 merged by repository owner `amanpandit67` at 04:49:40Z as `75b34eaea45c290ccd2da405bb2186b0a35caaf9`.
+
+### Latest main
+- Base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): Python 3.10 — 303 tests passed (5 optional skips); Python 3.12 — 303 tests passed (5 optional skips).
+- Neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): Python 3.11 — 19/19 PASS; Python 3.12 — 19/19 PASS.
+- All reported tests use synthetic fixtures/tensors. No data training, checkpoint or genuine CHITRA audio was produced.
+
+
+## 2026-12-27 — CHI-098 / CHI-099 merged-component and latest-main verification
+
+### CHI-098 waveform discriminator
+- PR #111 dedicated run #1: Python 3.11 — 10/10 PASS; Python 3.12 — 10/10 PASS.
+- PR #111 merged by repository owner `amanpandit67` at 04:49:52Z as `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+
+### CHI-099 stochastic duration
+- Corrected PR head run #3 [52058897552](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058897552): Python 3.11 — 15/15 PASS; Python 3.12 — 15/15 PASS.
+- Merge-commit stochastic run #4 [52058961897](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058961897): Python 3.11 — 15/15 PASS; Python 3.12 — 15/15 PASS.
+- Merge-commit parent neural run #15 [52058962009](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058962009): Python 3.11 — 19/19 PASS; Python 3.12 — 19/19 PASS.
+- PR #113 merged by repository owner `amanpandit67` at 04:49:40Z as `75b34eaea45c290ccd2da405bb2186b0a35caaf9`.
+
+### Latest main
+- Base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): Python 3.10 — 303 tests passed (5 optional skips); Python 3.12 — 303 tests passed (5 optional skips).
+- Neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): Python 3.11 — 19/19 PASS; Python 3.12 — 19/19 PASS.
+- All reported tests use synthetic fixtures/tensors. No data training, checkpoint or genuine CHITRA audio was produced.

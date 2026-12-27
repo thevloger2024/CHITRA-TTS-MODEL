@@ -27,13 +27,15 @@ The task also updates the reserved coordinator integration files: workstream boa
 - The NLL is a continuous Gaussian objective in transformed log-duration space, not an exact discrete probability mass.
 - Tokens are sampled independently. This component does not impose global utterance-length, speaking-rate or cross-token covariance constraints.
 
-## Verification status
+## Verification status — corrected branch and merged main
 
-The same source/test content passed CI on the superseded draft branch. The correctly numbered CHI-099 branch is being re-run: 
-- Run #1: Python 3.11 — 15/15; Python 3.12 — 15/15.
-- Parent neural workflow #12: Python 3.11 and 3.12 — 19/19 each.
-- Base workflow #255: Python 3.10 and 3.12 — 302 tests passed each, with four optional modules skipped.
-The tests are CPU tensor contracts only. No data training or audio generation was performed.
+- Corrected PR #113 head `5981880727428dfdd20f8201600f8fcb4703bc8a` passed stochastic-duration run #3: Python 3.11 — 15/15; Python 3.12 — 15/15.
+- Corrected-branch parent neural run #14: Python 3.11 and 3.12 — 19/19 each.
+- Corrected-branch base run #257: Python 3.10 and 3.12 — 302 tests passed each, four optional modules skipped.
+- Merge commit `75b34eaea45c290ccd2da405bb2186b0a35caaf9` passed stochastic run #4 (15/15 on Python 3.11/3.12), parent neural run #15 (19/19 on both), and base run #258 (302 tests each on Python 3.10/3.12, four optional skips).
+- PR #113 merged by repository owner `amanpandit67` at `2026-12-27T04:49:40Z`.
+- Latest main `713e294a20db5d5aa58ffc09272fc7d96be0d2ec` passed base run #259: 303 tests on Python 3.10 and 3.12, five optional neural modules skipped; neural run #16 passed 19/19 on Python 3.11 and 3.12.
+- All checks are synthetic CPU software contracts only. No data training or audio generation was performed.
 
 ## Non-goals and safety boundary
 

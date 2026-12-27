@@ -1,8 +1,23 @@
+# CHITRA post-merge state — 2026-12-27
+
+**Current main:** `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+
+**Owner-side merges (not performed by the C3 coordinator):**
+- [PR #113 / CHI-099 stochastic duration](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/113) merged by `amanpandit67` at `2026-12-27T04:49:40Z`, merge commit `75b34eaea45c290ccd2da405bb2186b0a35caaf9`.
+- [PR #111 / CHI-098 waveform discriminator](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/111) merged by `amanpandit67` at `2026-12-27T04:49:52Z`, merge commit `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+- PR #112, the superseded duplicate-ID CHI-098 stochastic-duration draft, was closed unmerged; its branch remains as audit history.
+
+**Latest main CI:** [Python contract run #259](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265) — Python 3.10 and 3.12 each passed 303 tests; five optional neural modules skipped. [Neural component run #16](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317) — Python 3.11 and 3.12 each passed 19/19 tests.
+
+**Model status boundary:** CHI-095 text encoder, CHI-096 posterior/alignment/waveform generator, CHI-097 deterministic duration baseline, CHI-098 waveform discriminator/adversarial objectives and CHI-099 stochastic-duration distribution are software prototypes with synthetic CI only. No model training, checkpoint, genuine CHITRA WAV, speaker evaluation or production speech inference is established.
+
+---
+
 # CHITRA Workstream Board — 3 Contributors
 
 **Coordination issue:** [#92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92)  
-**Last reconciled:** 2026-12-27 — CHI-099 claim and merged neural milestones reconciled  
-**Current main head inspected:** `98ee826a0efae45228b819a0bafa24dc3d9ddd3e` (after PRs #107–#110).
+**Last reconciled:** 2026-12-27 — CHI-100 post-merge CHI-098/CHI-099 reconciliation  
+**Current main head inspected:** `713e294a20db5d5aa58ffc09272fc7d96be0d2ec` (after PRs #111 and #113).
 **Latest main CI at CHI-099 branch creation:** [run #253](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52057786482) — Python 3.10 and 3.12 both passed.
 **Purpose:** one owner per task and one active owner per file path.
 
@@ -54,7 +69,7 @@ These are gated milestones, not permission for a contributor to edit the paths. 
 
 ## 4. Path ownership rules for all contributors
 
-- CHI-092 is merged and its historical documentation reservation is released. CHI-094 / PR #107 is merged; its historical path reservation is released. C3's current claim is CHI-099, with exact paths in the dated addendum below.
+- CHI-092 is merged and its historical documentation reservation is released. CHI-094 / PR #107 is merged; its historical path reservation is released. CHI-098 / PR #111 and CHI-099 / PR #113 are merged and their path reservations are released. C3's current claim is CHI-100 documentation-only reconciliation.
 - C2's CHI-090 / PR #103 and CHI-091 / PR #104 paths are merged and released; they are not part of C3's current CHI-094 allowlist.
 - C3 maintains `docs/COORDINATION/**` and this board. Other contributors submit updates in issue #92; C3 reconciles the board.
 - CHI-087 / PR #100 and CHI-088 / PR #99 are merged; their former path reservations are released. Do not rewrite their historical branches or commits.
@@ -111,7 +126,7 @@ Latest audited base: ad5ff6b122191e6868c2a9621b94030c126de2aa; main CI #228 pass
 
 | Task | Contributor | Branch | Exclusive scope | State | Next action |
 |---|---|---|---|---|---|
-| CHI-099 — conditional stochastic duration distribution | C3 — ChatGPT coordinator | `feat/chi099-stochastic-duration-20261227` | `prototype/python/chitra_tts/neural/stochastic_duration.py`; `prototype/python/tests/test_neural_stochastic_duration.py`; `.github/workflows/neural-stochastic-duration-tests.yml`; `docs/ARCHITECTURE/CHI-099-STOCHASTIC-DURATION.md`; `docs/LOGS/CHI-099-STOCHASTIC-DURATION.md`; plus the board, roadmap, changelog, audit and testing-history paths | **CI GREEN on prior identical source/test content; corrected CHI-099 branch awaits fresh CI.** | Validate CI on Python 3.11/3.12 and update this board only after actual results. |
+| CHI-099 — conditional stochastic duration distribution | C3 — ChatGPT coordinator | `feat/chi099-stochastic-duration-20261227` / [merged PR #113](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/113) | Historical 10-path scope in PR #113; reservation released at merge | **MERGED by repository owner 2026-12-27 04:49:40Z** — merge commit `75b34eaea45c290ccd2da405bb2186b0a35caaf9`; source run #3 passed 15/15 on Python 3.11/3.12; merge run #4 passed 15/15; latest main run #259 / #16 passed. | Component prototype complete; further flow/global-length coupling requires a separate task claim. |
 
 CHI-099's scope is a bounded per-token diagonal-Gaussian distribution over log1p frame durations, masked Gaussian NLL and seeded positive integer sampling. It is a distribution baseline, not a complete VITS flow-based stochastic duration predictor. It uses no dataset or trained weights.
 
@@ -120,26 +135,37 @@ C2's original CHI-097 claim paths remain excluded: `duration_predictor.py`, `lat
 
 ### CHI-099 verification addendum — 2026-12-27
 
-- Draft PR #113: https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/112
-- Head: `0b1b6a01ca9638f1a368b6d412308b176382b8dd`; base: `98ee826a0efae45228b819a0bafa24dc3d9ddd3e`.
+- Superseded initial draft: [PR #112](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/112), closed without merge after task-ID correction. Its branch was retained for audit; do not treat this as the final CHI-099 handoff.
 - Dedicated stochastic-duration run #1: [52058444950](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444950) — Python 3.11: 15/15 PASS; Python 3.12: 15/15 PASS.
 - Parent neural workflow run #12: [52058444808](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444808) — Python 3.11 and 3.12: 19/19 PASS each.
 - Base workflow run #255: [52058444799](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058444799) — Python 3.10 and 3.12: 302 tests run and passed on each; four optional neural modules skipped because PyTorch is not installed in the base environment.
 - Source compile, optional CPU PyTorch installation and base package install succeeded. CI tests use synthetic tensors only.
-- PR #113 remains a draft and awaits owner review; no merge is performed or implied.
+- Final corrected branch and owner-side merge evidence are recorded in the post-merge addendum below.
 
 
 ## 2026-12-27 — CHI-098 waveform discriminator workstream (C3)
 
-- Open draft [PR #111](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/111), branch `feat/chi098-waveform-discriminator-20261227`, base `98ee826a0efae45228b819a0bafa24dc3d9ddd3e`.
+- [PR #111](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/111), branch `feat/chi098-waveform-discriminator-20261227`, was merged by `amanpandit67` at `2026-12-27T04:49:52Z`; merge commit `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
 - Exclusive paths: `discriminator.py`, `adversarial_losses.py`, `test_neural_discriminator.py`, `neural-discriminator-tests.yml`, and `CHI-098-WAVEFORM-DISCRIMINATOR.md`.
 - Dedicated CI run #1 passed 10/10 synthetic tests on Python 3.11 and 3.12.
 - The earlier CHI-098 claim in issue #92 (comment 8112064822) predates the stochastic-duration claim and retains CHI-098. No path overlap with CHI-099.
 
 ## 2026-12-27 — CHI-099 stochastic duration distribution workstream (C3)
 
-- Draft [PR #113](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/113), branch `feat/chi099-stochastic-duration-20261227`, base `98ee826a0efae45228b819a0bafa24dc3d9ddd3e`.
+- [PR #113](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/113), branch `feat/chi099-stochastic-duration-20261227`, was merged by `amanpandit67` at `2026-12-27T04:49:40Z`; merge commit `75b34eaea45c290ccd2da405bb2186b0a35caaf9`.
 - Exclusive paths: stochastic-duration model, tests and workflow; CHI-099 architecture/task log; coordinator board, roadmap, changelog, audit and testing history.
 - This was renumbered from the later duplicate CHI-098 claim. Superseded draft PR #112 is closed without merge; its branch is retained unchanged for audit.
-- The identical source/test content passed 15/15 tests on Python 3.11/3.12; new CI will execute on the corrected CHI-099 branch/head.
+- Corrected branch CI run #3 passed 15/15 on Python 3.11 and 3.12; merge run #4 passed 15/15 again on both. Parent neural run #15 passed 19/19 on both; base run #258 passed 302 tests on Python 3.10/3.12 with four optional modules skipped.
 - C2's original CHI-097 duration/latent-flow paths remain excluded.
+
+
+## 2026-12-27 — CHI-100 post-merge reconciliation (current state)
+
+- Current main is `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+- PR #113 / CHI-099 merged by `amanpandit67` at 04:49:40Z (merge commit `75b34eaea45c290ccd2da405bb2186b0a35caaf9`); PR #111 / CHI-098 merged by the same owner at 04:49:52Z (merge commit `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`).
+- PR #112 closed unmerged. Its branch is retained unchanged for audit evidence.
+- CHI-098 dedicated PR run #1 [52058362620](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058362620): 10/10 synthetic tests on Python 3.11 and 3.12.
+- CHI-099 corrected branch run #3 [52058897552](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058897552): 15/15 on Python 3.11 and 3.12; merge run #4 [52058961897](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058961897): 15/15 on both.
+- CHI-099 parent neural merge run #15 [52058962009](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058962009): 19/19 on Python 3.11/3.12. Latest-main run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): 19/19 on both.
+- Latest-main base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): 303 tests passed on Python 3.10 and 3.12; five optional modules skipped.
+- All CHI-098/099 path reservations are released at merge. Current C3 claim is CHI-100 and is docs-only.

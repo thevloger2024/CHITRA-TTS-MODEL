@@ -574,3 +574,27 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Added task-specific architecture and coordination/log records. No C2-claimed model paths, shared registries, README, private data or other MARK projects were modified.
 - Dedicated Actions run #1 (`52058444950`) passed 15/15 synthetic tests on Python 3.11 and 3.12. Parent neural run #12 (`52058444808`) passed 19/19 on both versions; base run #255 (`52058444799`) passed 302 tests on Python 3.10 and 3.12, with four optional tests skipped.
 - This component is not a complete flow-based VITS stochastic duration predictor and does not establish training or speech generation.
+
+
+## 2026-12-27 — CHI-098 waveform discriminator merged
+
+- PR #111 added CHITRA-authored multi-scale waveform discriminators and masked adversarial / feature-matching objectives on five task-owned paths.
+- Dedicated PR Actions run #1 [52058362620](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058362620): Python 3.11 and 3.12 each passed 10/10 synthetic tests.
+- PR #111 was merged by repository owner `amanpandit67` at 04:49:52Z as `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`. The merge also advanced main after CHI-099.
+- No real waveform training, checkpoint or speech generation was part of this milestone.
+
+## 2026-12-27 — CHI-099 stochastic duration distribution merged
+
+- Correctly numbered PR #113 added a conditional diagonal-Gaussian model over log1p token frame durations, bounded log-scale, masked Gaussian NLL and seeded positive bounded integer-duration sampling.
+- Corrected branch run #3 [52058897552](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058897552): 15/15 on Python 3.11 and 3.12. Merge run #4 [52058961897](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058961897): 15/15 on both.
+- Parent neural merge run #15 [52058962009](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058962009): 19/19 on both Python 3.11 and 3.12.
+- PR #113 was merged by repository owner `amanpandit67` at 04:49:40Z as `75b34eaea45c290ccd2da405bb2186b0a35caaf9`.
+- Superseded PR #112 was closed unmerged because CHI-098 already belonged to the earlier waveform-discriminator task; its branch is retained as audit history.
+- The component is a bounded stochastic distribution baseline, not a full flow-based VITS stochastic-duration predictor. No training, checkpoint or generated audio occurred.
+
+## 2026-12-27 — Current main verification after CHI-098/099
+
+- Main head: `713e294a20db5d5aa58ffc09272fc7d96be0d2ec`.
+- Base run #259 [52058980265](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980265): Python 3.10 and 3.12 each passed 303 tests; five optional modules skipped in the dependency-free profile.
+- Neural run #16 [52058980317](https://github.com/thevloger2024/CHITRA-TTS-MODEL/actions/runs/52058980317): Python 3.11 and 3.12 each passed 19/19 tests.
+- These are synthetic software tests, not model training or speech-quality evidence.
