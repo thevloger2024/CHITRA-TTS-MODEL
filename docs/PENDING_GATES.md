@@ -8,11 +8,11 @@ This document tracks every milestone that **cannot** be completed inside a headl
 
 ## 1. Real-Data GPU Training Continuation (Rasa Hindi Female-Neutral Baseline)
 
-- **Current state:** Experimental `DEC-022` custom model run has saved checkpoints in owner's private Google Drive / Kaggle workflow (`step-0001750.pt`, `sha256: c49a79b6d482`, metrics logged through `step 1970`; see `docs/LOGS/HANDOFF_LEDGER.md` in PR #140 and `docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md`).
+- **Current state:** Experimental `DEC-022` custom model run has saved checkpoints in owner's private Google Drive / Kaggle workflow (reached `step-0003000.pt`; see `docs/LOGS/HANDOFF_LEDGER.md` and `docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md`). Overlong-sequence resume crash at `step-0003000` was fixed in `CHI-126` (`PR #143`).
 - **Why pending here:**
   1. This VM has **no NVIDIA GPU / CUDA** (`4` CPU cores, `15 GiB` RAM). Full training of 10,694 Rasa utterances (5,466,850 frames) requires GPU compute (Kaggle/Colab T4 or similar).
   2. The gated AI4Bharat Rasa dataset, `HF_TOKEN`, and private Drive checkpoints remain outside Git per `PROJECT_RULES.md`.
-- **Owner action:** Continue training on Kaggle/Colab GPU from the preserved private checkpoint using exact resume (`CHI-124`, merged in PR #139) until convergence.
+- **Owner action:** Continue training on Colab/Kaggle GPU from `step-0003000` using exact resume (`CHI-124` + `CHI-126` on `main`) until convergence.
 
 ---
 
@@ -57,5 +57,4 @@ This document tracks every milestone that **cannot** be completed inside a headl
 
 ## 6. Open Pull Request Review / Merge
 
-- **PR #140** (`docs/chi125-mandatory-execution-logging-handoff-20261227`) — `DEC-024` mandatory execution logging & `HANDOFF_LEDGER.md`. Awaits owner review/merge.
-- **PR (CHI-126)** — this branch (`fix/chi126-full-model-tests-and-pending-gates-20261227`), awaiting CI and owner review/merge.
+- **Status:** `PR #140` (`CHI-125`), `PR #141` (`CHI-126` tests & pending gates), `PR #142` (`CHI-127` `ChitraCustomVitsBackend`), and `PR #143` (`CHI-126` overlong token skip) are all merged into `main` (`0ee843b`). No software PRs block GPU training continuation.
