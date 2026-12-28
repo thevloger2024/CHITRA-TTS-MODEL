@@ -661,6 +661,10 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Updated `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, and `docs/LOGS/*`.
 
 
+## 2026-12-27 — CHI-128: DEC-022 ASSET-007 model-pack CLI & Rasa baseline 12-case evaluator
+- Added `prototype/python/scripts/create_custom_vits_model_pack.py` to package a verified `DEC-022` `ASSET-007` checkpoint, `vocabulary.json`, and explicit `voice-permission.json` into a SHA-256 `model-manifest.json` pack without overwriting existing directories.
+- Added `prototype/python/scripts/evaluate_chitra_custom_baseline.py` to run the 12-case `hindi_baseline_corpus.json` offline against a local `DEC-022` Rasa baseline checkpoint with `"Rasa baseline (not ASSET-007)"` labelling and `analyze_wav` diagnostics.
+- Added `prototype/python/tests/test_custom_pack_and_baseline_eval.py`.
 ## 2026-12-27 — CHI-126: Full-model test helper fix, synthesize CLI test, and pending gates
 - Repaired `prototype/python/tests/test_chitra_full_model_and_trainer.py` by adding `_tiny_config()`, `_make_samples()`, and missing local imports in `test_exact_resume_matches_uninterrupted_run` and `test_resume_rejects_mismatched_batch_size` (fixing the `main` CI failure on `CHITRA full custom model and trainer tests`).
 - Added `test_synthesize_chitra_custom_cli_runs_end_to_end` to verify offline Devanagari Hindi WAV synthesis from a synthetic checkpoint, exclusive-create WAV protection, and transcript privacy in stdout/stderr.

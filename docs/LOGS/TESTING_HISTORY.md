@@ -762,6 +762,12 @@ All neural component checks use synthetic tensors and CPU-only CI. No real-data 
 - Note: PyTorch is not installed in the base devbox environment, so the 18 torch-dependent tests (including `test_chitra_full_model_and_trainer.py`) are skipped locally and verified by GitHub Actions (`chitra-full-model-tests.yml`) on PR push.
 
 
+## 2026-12-27 — CHI-128 custom model-pack CLI & Rasa baseline 12-case evaluator verification
+- Branch: `feat/chi128-custom-pack-and-baseline-eval-20261227`
+- Commands:
+  - `python3 -m compileall -q prototype/python deployment` -> PASS (exit 0)
+  - `PYTHONPATH=prototype/python python3 -m unittest discover -s prototype/python/tests -p "test_*.py" -q` -> PASS (`Ran 376 tests in 1.155s`, `OK (skipped=19)`)
+  - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m unittest prototype/python/tests/test_custom_pack_and_baseline_eval.py -v` (PyTorch `2.16.0+cpu`) -> PASS (`Ran 2 tests`, 0 skipped; verified 5-artifact SHA-256 pack + `synthesize_chitra_custom.py` + 12/12 `hindi_baseline_corpus.json` `evaluate_chitra_custom_baseline.py`)
 ## 2026-12-27 — CHI-126 full PyTorch + dependency-free local verification
 - Branch: `fix/chi126-full-model-tests-and-pending-gates-20261227`
 - Commands:
