@@ -768,3 +768,16 @@ All neural component checks use synthetic tensors and CPU-only CI. No real-data 
   - `python3 -m compileall -q prototype/python deployment` -> PASS (exit 0)
   - `PYTHONPATH=prototype/python python3 -m unittest discover -s prototype/python/tests -p "test_*.py" -q` -> PASS (`Ran 376 tests in 1.155s`, `OK (skipped=19)`)
   - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m unittest prototype/python/tests/test_custom_pack_and_baseline_eval.py -v` (PyTorch `2.16.0+cpu`) -> PASS (`Ran 2 tests`, 0 skipped; verified 5-artifact SHA-256 pack + `synthesize_chitra_custom.py` + 12/12 `hindi_baseline_corpus.json` `evaluate_chitra_custom_baseline.py`)
+## 2026-12-27 — CHI-126 full PyTorch + dependency-free local verification
+- Branch: `fix/chi126-full-model-tests-and-pending-gates-20261227`
+- Commands:
+  - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m compileall -q prototype/python deployment` -> PASS (exit 0)
+  - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m unittest discover -s prototype/python/tests -p "test_*.py" -v` (PyTorch `2.16.0+cpu`) -> PASS (`Ran 496 tests in 23.592s`, `OK (skipped=1)`)
+- Verified `test_chitra_full_model_and_trainer.py` (all 8 tests, including `test_exact_resume_matches_uninterrupted_run`, `test_resume_rejects_mismatched_batch_size`, `test_synthetic_smoke_cli_runs_end_to_end`, and `test_synthesize_chitra_custom_cli_runs_end_to_end`).
+- Scope note: CPU-only synthetic verification; real Rasa GPU training, held-out listening review, ASSET-007 adaptation, and Android/device inference remain gated in `docs/PENDING_GATES.md`.
+## 2026-12-27 — CHI-127 ChitraCustomVitsBackend verification
+- Branch: `feat/chi127-custom-vits-backend-adapter-20261227`
+- Commands:
+  - `python3 -m compileall -q prototype/python deployment` -> PASS (exit 0)
+  - `PYTHONPATH=prototype/python python3 -m unittest prototype/python/tests/test_chitra_custom_backend.py -v` -> PASS (`Ran 4 tests`, 3 passed, 1 torch-dependent skipped)
+  - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m unittest prototype/python/tests/test_chitra_custom_backend.py -v` (PyTorch `2.16.0+cpu`) -> PASS (`Ran 4 tests in 3.177s, OK`, 0 skipped; verified 12/12 `hindi_baseline_corpus.json` cases + `analyze_wav`)

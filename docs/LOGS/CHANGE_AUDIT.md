@@ -1175,4 +1175,41 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 
 ### Explicitly not changed
 - No `CHI-126`, `CHI-127`, or `PR #140` files were modified.
+## 2026-12-27 — CHI-126: Full-model test helper fix, synthesize CLI test, and pending gates
+
+### Before
+- On `main` (`86753d0`), `CHITRA full custom model and trainer tests` failed in `test_exact_resume_matches_uninterrupted_run` and `test_resume_rejects_mismatched_batch_size` with `AttributeError: 'ChitraFullModelAndTrainerTests' object has no attribute '_tiny_config'`.
+- `synthesize_chitra_custom.py` lacked an end-to-end subprocess CLI test.
+- Remaining owner/hardware/data-gated milestones were scattered across multiple docs.
+
+### Changed
+- `prototype/python/tests/test_chitra_full_model_and_trainer.py`: Added `_tiny_config`, `_make_samples`, missing local imports, and `test_synthesize_chitra_custom_cli_runs_end_to_end`.
+- `docs/PENDING_GATES.md` and `docs/superpowers/plans/2026-12-27-complete-chitra-custom-tts-and-pending-gates.md`: Created explicit plan and pending-gates tracker.
+- Synchronized `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, and `docs/LOGS/*`.
+
+### Explicitly not changed
+- No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.
+- No other MARK repository was accessed or modified.
+## 2026-12-27 — CHI-125: Mandatory execution logging and cross-account handoff (`DEC-024`)
+- **Scope:** Added `DEC-024` (`docs/DECISIONS/DEC-024-MANDATORY-EXECUTION-LOGGING-AND-HANDOFF.md`), `docs/LOGS/HANDOFF_LEDGER.md`, and rule/registry updates across `AGENTS.md`, `PROJECT_RULES.md`, `docs/DECISIONS/DECISION_LOG.md`, `docs/DECISIONS/DECISION_INDEX.md`, and `docs/LOGS/CHANGELOG.md`.
+- **Rationale:** Ensure seamless continuity across the owner's 3 contributor accounts and external Colab/Kaggle GPU accounts without lost context, duplicate work, or secret/weight leaks.
+- **Explicitly not changed:** No Python source, tests, workflows, `docs/COORDINATION/**`, private audio/transcripts, `.pt` checkpoints, or credentials were modified or committed.
+## 2026-12-27 — CHI-126: Skip overlong token sequences in collator and trainer
+- **Scope:** Updated `prototype/python/chitra_tts/neural/batch_collator.py`, `prototype/python/chitra_tts/neural/trainer.py`, `prototype/python/tests/test_chitra_full_model_and_trainer.py`, and `docs/LOGS/*`.
+- **Rationale:** Colab resume at `step-0003000` hit a Rasa utterance exceeding `TextEncoderConfig.max_sequence_length` (`512`). Skipping overlong utterances in `collate_hindi_batch` preserves `batch_cursor` compatibility with existing checkpoints without changing model architecture.
+- **Explicitly not changed:** Model architecture/positional embedding dimensions (`512`), private data, checkpoints, and credentials.
+
+## 2026-12-27 — CHI-127: ChitraCustomVitsBackend VoiceKit adapter & 12-case evaluation
+
+### Before
+- `chitra_tts/backends/` only contained `CoquiVitsBackend` (`TTS==0.22.0`); the `DEC-022` custom `ChitraFullModel` had no `VoiceBackend` adapter connecting it to `VoiceKit`, `InferenceEngine`, or `run_hindi_evaluation`.
+
+### Changed
+- `prototype/python/chitra_tts/backends/chitra_custom.py`: Added `ChitraCustomVitsBackend` with fail-closed `ASSET-007`, permission-declaration, SHA-256 manifest, and lazy PyTorch/neural loading.
+- `prototype/python/chitra_tts/backends/__init__.py`: Exported `ChitraCustomVitsBackend`.
+- `prototype/python/tests/test_chitra_custom_backend.py`: Added dependency-free fail-closed tests and PyTorch end-to-end `VoiceKit` + 12-case evaluation tests.
+- Updated `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/TESTING_HISTORY.md`, and `docs/LOGS/GIT_SYNC_HISTORY.md`.
+
+### Explicitly not changed
+- No `CHI-126` or `PR #140` files were modified.
 - No private dataset, audio, transcript, checkpoint, or credential was accessed or committed.

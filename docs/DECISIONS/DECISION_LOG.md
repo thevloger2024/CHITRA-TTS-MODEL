@@ -144,3 +144,9 @@ This decision does not authorize gated Rasa access/import, private-data transfer
 
 The repository owner clarified that the initial `CHI-114` / PR #129 wording over-applied Hindi to repository files. **Clarified rule:** direct conversation/chat with the owner must always be in **Hindi (Devanagari)**, while all repository instructions, rulebooks, docs, logs, code, comments, commit messages, PR descriptions, review notes, and technical coordination updates in issue #92 remain in **English**. No model, data, privacy, offline, or Git workflow rule changes.
 
+## DEC-024: Mandatory execution logging and cross-account handoff (`CHI-125`, 2026-12-27)
+
+- **Decision:** Every contributor and agent must log all meaningful changes, sanitized commands executed (including Colab/Kaggle runs), observed outputs/metrics, checkpoint state, active branch/PR, and next actions to `docs/LOGS/HANDOFF_LEDGER.md` (plus `CHANGELOG.md`, `CHANGE_AUDIT.md`, and issue `#92`) and push to Git so any of the owner's 3 contributor accounts can resume seamlessly without overlap.
+- **Cross-account GPU continuity:** Exact training resumption across different Colab/Kaggle accounts is supported by sharing `run_01/` (`checkpoints/`, `acoustic_stats.json`, `vocabulary.json`, `metrics.jsonl`) via a Shared Google Drive folder or Private Kaggle Dataset and keeping `--batch-size` unchanged (`CHI-124`).
+- **Details:** `docs/DECISIONS/DEC-024-MANDATORY-EXECUTION-LOGGING-AND-HANDOFF.md`.
+

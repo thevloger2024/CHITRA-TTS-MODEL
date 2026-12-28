@@ -72,6 +72,27 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
             dropout=0.0,
         )
 
+    def _tiny_config(self):
+        from chitra_tts.neural.batch_collator import build_default_hindi_vocabulary
+
+        vocab = build_default_hindi_vocabulary()
+        return self._small_config(vocab_size=len(vocab.ordered_symbols), pad_id=vocab.pad_id)
+
+    def _make_samples(self, vocab, count: int):
+        from chitra_tts.language.text_tokenizer import HindiTextTokenizer
+        from chitra_tts.neural.batch_collator import ChitraUtteranceSample
+
+        tokenizer = HindiTextTokenizer(vocab)
+        texts = ("नमस्ते", "आज मौसम अच्छा है", "भारत", "हिंदी बोली")
+        samples = []
+        for idx in range(count):
+            tokenized = tokenizer.tokenize(texts[idx % len(texts)], "hi-IN")
+            wav_len = 320 + (idx % 3) * 32
+            gen = torch.Generator().manual_seed(1000 + idx)
+            waveform = torch.randn((wav_len,), generator=gen) * 0.05
+            samples.append(ChitraUtteranceSample(f"s{idx + 1}", tokenized.token_ids, waveform))
+        return samples
+
     def test_coupling_flow_exact_invertibility_and_padding_invariance(self):
         from chitra_tts.neural.coupling_flow import LatentNormalizingFlow
 
@@ -217,6 +238,10 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
                 self.assertEqual(reader.getnframes(), wav_len)
 
     def test_exact_resume_matches_uninterrupted_run(self):
+        from chitra_tts.neural.batch_collator import build_default_hindi_vocabulary
+        from chitra_tts.neural.trainer import ChitraTrainConfig, ChitraTrainer
+        from chitra_tts.neural.vits_model import ChitraFullModel
+
         cfg = self._tiny_config()
         vocab = build_default_hindi_vocabulary()
         samples = self._make_samples(vocab, count=4)
@@ -284,6 +309,10 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
                 self.assertTrue(torch.allclose(param_a, param_b, atol=1e-5))
 
     def test_resume_rejects_mismatched_batch_size(self):
+        from chitra_tts.neural.batch_collator import build_default_hindi_vocabulary
+        from chitra_tts.neural.trainer import ChitraTrainConfig, ChitraTrainer
+        from chitra_tts.neural.vits_model import ChitraFullModel
+
         cfg = self._tiny_config()
         vocab = build_default_hindi_vocabulary()
         samples = self._make_samples(vocab, count=2)
@@ -361,6 +390,137 @@ class ChitraFullModelAndTrainerTests(unittest.TestCase):
             self.assertEqual(payload["final_step"], 2)
             self.assertTrue((Path(tmpdir) / "vocabulary.json").is_file())
             self.assertTrue((Path(tmpdir) / "metrics.jsonl").is_file())
+
+    def test_synthesize_chitra_custom_cli_runs_end_to_end(self):
+        scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+        train_script = scripts_dir / "train_chitra_custom.py"
+        synth_script = scripts_dir / "synthesize_chitra_custom.py"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            train_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(train_script),
+                    "--output-dir",
+                    tmpdir,
+                    "--synthetic-smoke",
+                    "--device",
+                    "cpu",
+                    "--hidden-channels",
+                    "32",
+                    "--latent-channels",
+                    "16",
+                    "--n-fft",
+                    "64",
+                    "--hop-length",
+                    "16",
+                    "--upsample-rates",
+                    "4,4",
+                    "--win-length",
+                    "64",
+                    "--n-mels",
+                    "12",
+                    "--batch-size",
+                    "2",
+                    "--max-steps",
+                    "2",
+                    "--checkpoint-every-steps",
+                    "2",
+                    "--log-every-steps",
+                    "2",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(train_proc.returncode, 0, msg=f"Train CLI failed:\n{train_proc.stderr}")
+
+            out_wav = Path(tmpdir) / "out.wav"
+            hindi_text = "नमस्ते भारत"
+            synth_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(synth_script),
+                    "--checkpoint-dir",
+                    str(Path(tmpdir) / "checkpoints"),
+                    "--checkpoint-name",
+                    "step-0000002",
+                    "--vocabulary-json",
+                    str(Path(tmpdir) / "vocabulary.json"),
+                    "--text",
+                    hindi_text,
+                    "--output-wav",
+                    str(out_wav),
+                    "--device",
+                    "cpu",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(synth_proc.returncode, 0, msg=f"Synthesize CLI failed:\n{synth_proc.stderr}")
+            self.assertNotIn(hindi_text, synth_proc.stdout)
+            self.assertNotIn(hindi_text, synth_proc.stderr)
+            payload = json.loads(synth_proc.stdout)
+            self.assertEqual(payload["status"], "ok")
+            self.assertEqual(payload["sample_rate_hz"], 22_050)
+            self.assertEqual(payload["checkpoint_step"], 2)
+            self.assertTrue(out_wav.is_file())
+            with wave.open(str(out_wav), "rb") as reader:
+                self.assertEqual(reader.getnchannels(), 1)
+                self.assertEqual(reader.getsampwidth(), 2)
+                self.assertEqual(reader.getframerate(), 22_050)
+                self.assertGreater(reader.getnframes(), 0)
+
+            # Exclusive-create: must refuse to overwrite existing WAV.
+            overwrite_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(synth_script),
+                    "--checkpoint-dir",
+                    str(Path(tmpdir) / "checkpoints"),
+                    "--checkpoint-name",
+                    "step-0000002",
+                    "--vocabulary-json",
+                    str(Path(tmpdir) / "vocabulary.json"),
+                    "--text",
+                    hindi_text,
+                    "--output-wav",
+                    str(out_wav),
+                    "--device",
+                    "cpu",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(overwrite_proc.returncode, 0)
+    def test_collate_skips_overlong_token_sequences(self):
+        from chitra_tts.neural.batch_collator import ChitraUtteranceSample, collate_hindi_batch
+
+        short_sample = ChitraUtteranceSample(
+            sample_id="short_1",
+            token_ids=(1, 2, 3),
+            waveform=torch.zeros(256, dtype=torch.float32),
+        )
+        long_sample = ChitraUtteranceSample(
+            sample_id="long_1",
+            token_ids=tuple(range(1, 520)),
+            waveform=torch.zeros(256 * 600, dtype=torch.float32),
+        )
+        with self.assertRaises(ValueError):
+            collate_hindi_batch(
+                [short_sample, long_sample],
+                pad_token_id=0,
+                hop_length=16,
+                skip_unalignable=False,
+                max_token_length=512,
+            )
+        batch = collate_hindi_batch(
+            [short_sample, long_sample],
+            pad_token_id=0,
+            hop_length=16,
+            skip_unalignable=True,
+            max_token_length=512,
+        )
+        self.assertEqual(batch.sample_ids, ("short_1",))
+        self.assertEqual(tuple(batch.token_ids.shape), (1, 3))
 
 
 if __name__ == "__main__":

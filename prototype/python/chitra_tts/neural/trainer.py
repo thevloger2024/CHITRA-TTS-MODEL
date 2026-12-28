@@ -284,6 +284,7 @@ class ChitraTrainer:
                     hop_length=self.model.config.hop_length,
                     device=self.device,
                     skip_unalignable=True,
+                    max_token_length=self.model.text_encoder.config.max_sequence_length,
                 )
             except ValueError:
                 continue
@@ -337,6 +338,7 @@ class ChitraTrainer:
                         hop_length=self.model.config.hop_length,
                         device=self.device,
                         skip_unalignable=True,
+                        max_token_length=self.model.text_encoder.config.max_sequence_length,
                     )
                 except ValueError:
                     continue
