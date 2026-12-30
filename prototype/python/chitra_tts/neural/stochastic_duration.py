@@ -231,7 +231,11 @@ def sample_integer_durations(
     if generator is not None:
         if not isinstance(generator, torch.Generator):
             raise TypeError("generator must be a torch.Generator or None.")
-        if generator.device != output.mean_log_duration.device:
+        gen_dev = generator.device
+        dist_dev = output.mean_log_duration.device
+        if gen_dev.type != dist_dev.type or (
+            gen_dev.index is not None and dist_dev.index is not None and gen_dev.index != dist_dev.index
+        ):
             raise ValueError("generator and distribution must share a device.")
 
     mean = output.mean_log_duration

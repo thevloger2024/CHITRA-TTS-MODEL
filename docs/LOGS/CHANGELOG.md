@@ -695,3 +695,6 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 
 ## 2026-12-30 — CHI-131: Log Colab GPU training progress through step-0009750 (DEC-024)
 - Updated `docs/LOGS/HANDOFF_LEDGER.md` with the completed 2.5+ hour Colab GPU training session (`step-0005500` -> `step-0009750.pt`, `metrics.jsonl` through `step 9800` in Epoch 3).
+## 2026-12-30 — CHI-130: Fix CUDA generator device index mismatch in synthesis
+- Updated `sample_integer_durations` (`prototype/python/chitra_tts/neural/stochastic_duration.py`) to compare `device.type` and optional `device.index` instead of strict `torch.device` equality (`cuda` vs `cuda:0`).
+- Updated `prototype/python/scripts/synthesize_chitra_custom.py` to construct `torch.Generator(device=tokens.device)` so generator and tensor device indices match.
