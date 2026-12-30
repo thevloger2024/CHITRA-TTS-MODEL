@@ -1,3 +1,12 @@
+## CHI-129 — incoming local Hindi TTS research intake (2026-12-30)
+
+- Added [incoming local Hindi TTS and voice-cloning research](RESEARCH/LOCAL_HINDI_TTS_VOICE_CLONING_RESEARCH_2026-12-30.md) as a structured digest of owner-supplied material.
+- This is evidence intake only. It does not approve VoxCPM2, Qwen3-TTS, Indic-Speak or any other external model, and does not modify the model registry, requirements, training authorization, speaker identity, licence gates or implementation plan.
+- DEC-022 remains authoritative: CHITRA's approved direction is its own incrementally implemented VITS-inspired architecture with random initialization and no third-party TTS source/pretrained TTS weights. Reconsideration requires a separate written owner-approved decision.
+- All agents and contributors must complete the CHI-129 research-first gate in `AGENTS.md` before every task.
+
+---
+
 ## Latest execution update — 2026-12-27 (CHI-126)
 
 - Branch `fix/chi126-full-model-tests-and-pending-gates-20261227` repairs the `main` CI failure in `test_chitra_full_model_and_trainer.py` by adding `_tiny_config` and `_make_samples` plus missing local imports in `test_exact_resume_matches_uninterrupted_run` and `test_resume_rejects_mismatched_batch_size`, and adds `test_synthesize_chitra_custom_cli_runs_end_to_end`.

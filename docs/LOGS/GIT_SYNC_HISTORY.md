@@ -766,3 +766,11 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - Branch: `feat/chi127-custom-vits-backend-adapter-20261227`
 - Scope: `prototype/python/chitra_tts/backends/chitra_custom.py`, `prototype/python/chitra_tts/backends/__init__.py`, `prototype/python/tests/test_chitra_custom_backend.py`, and `docs/LOGS/*`.
 - Sync method: normal `git push -u origin feat/chi127-custom-vits-backend-adapter-20261227` (no `git pull`, no force-push).
+
+## 2026-12-30 — CHI-129 branch creation and pending review
+
+- Created `docs/chi129-research-first-governance-20261230` from main base `ba633e8c4d6a3552f2ca631c51bca604be46a152` using the repository GitHub connection.
+- Scope: documentation-only research intake and mandatory per-task contributor reading gate.
+- Issue #92 START/path claim: comment ID `8217015794`.
+- Commit SHA and PR URL are recorded in the CHI-129 HANDOFF comment in issue #92 after branch commit and PR creation.
+- No `git pull`, reset, force-push or branch-history rewrite was used.

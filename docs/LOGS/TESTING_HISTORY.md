@@ -781,3 +781,10 @@ All neural component checks use synthetic tensors and CPU-only CI. No real-data 
   - `python3 -m compileall -q prototype/python deployment` -> PASS (exit 0)
   - `PYTHONPATH=prototype/python python3 -m unittest prototype/python/tests/test_chitra_custom_backend.py -v` -> PASS (`Ran 4 tests`, 3 passed, 1 torch-dependent skipped)
   - `PYTHONPATH=prototype/python /home/antigravity/.chitra_venv/bin/python -m unittest prototype/python/tests/test_chitra_custom_backend.py -v` (PyTorch `2.16.0+cpu`) -> PASS (`Ran 4 tests in 3.177s, OK`, 0 skipped; verified 12/12 `hindi_baseline_corpus.json` cases + `analyze_wav`)
+
+## 2026-12-30 — CHI-129 documentation-only verification
+
+- Scope is documentation, repository instructions and coordination records only.
+- No Python/source tests, model tests, training, inference or audio-generation test was run because no executable source was changed.
+- Review requirements: verify all added/updated paths, confirm the research is labelled non-authoritative, confirm DEC-022 and privacy/rights boundaries remain unchanged, and inspect the branch/PR diff for unintended source or private-asset changes.
+- CI status must be read from the CHI-129 pull request after it is opened; no CI pass is claimed by this entry.

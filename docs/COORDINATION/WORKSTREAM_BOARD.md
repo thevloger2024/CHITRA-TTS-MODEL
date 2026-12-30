@@ -1,3 +1,19 @@
+# CHI-129 — Incoming research and mandatory research-first gate (2026-12-30)
+
+**Base main:** `ba633e8c4d6a3552f2ca631c51bca604be46a152`  
+**Contributor:** C3 — ChatGPT repository coordinator  
+**Branch:** `docs/chi129-research-first-governance-20261230`  
+**State:** Documentation-only change proposed in [PR #146](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/146).
+
+- Added an owner-supplied local Hindi TTS/voice-cloning research digest as non-authoritative research input.
+- Added a mandatory per-task pre-work reading/acknowledgement gate for all current and future contributors/agents.
+- Every agent must read the complete indexed research, plans, decisions, registries, project instructions and coordination/handoff records before each task, then post `[READ-GATE PASS | CHI-XXX]` in issue #92 with the exact task, branch/base SHA and owned paths before editing.
+- Preserved DEC-022, Hindi-only/local-offline scope, ASSET-007 rights/identity gates, private-data boundaries and MARK 38/39 separation.
+- No source, tests, workflow, model selection, data, training, voice, dependency, Android or deployment change is included.
+- Original workstream history below is retained without replacement.
+
+---
+
 # Latest main reconciliation — CHI-123 — 2026-12-27
 
 **Main baseline:** 147544fd86b4da52f9210577a1c13657f4b85a16. The following PRs are merged: #134 / CHI-119, #135 / CHI-120, #136 / CHI-121 and #137 / CHI-122. No open PRs were found at the CHI-123 claim checkpoint.

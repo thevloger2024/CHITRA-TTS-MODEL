@@ -123,3 +123,13 @@ This ledger is the single source of truth for **what was executed, what output w
 - **Checkpoint State & Location:** `<e.g. step-0001000 in Shared Drive run_01, batch_size=4>`
 - **Next Action:** `<exact next step for the next contributor/agent>`
 ```
+
+## 2026-12-30 — CHI-129 research intake and contributor gate
+
+- **Contributor:** C3 — ChatGPT repository coordinator.
+- **Branch:** `docs/chi129-research-first-governance-20261230` (based on `ba633e8c4d6a3552f2ca631c51bca604be46a152`).
+- **Purpose:** Preserve owner-supplied local Hindi TTS/voice-cloning research as a review-only digest and enforce the per-task research-first reading gate for every contributor/agent.
+- **Changed areas:** research intake, agent/project rules, documentation index/master-plan note, contributor roster/workstream board, and project logs.
+- **Execution:** No dataset access/import, audio processing, training, checkpoint operation, model download, inference, speaker adaptation, cloud compute or release action was performed.
+- **Privacy:** No private audio, transcripts, credentials, embeddings or model weights were accessed or committed.
+- **Next action:** Review the CHI-129 PR, verify reading-gate and path-ownership requirements, and require each contributor to post a task-specific READ-GATE PASS before their next edit.

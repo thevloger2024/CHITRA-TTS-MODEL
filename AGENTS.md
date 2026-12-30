@@ -1,6 +1,24 @@
 # Agent Instructions — MARK 39 CHITRA TTS MODEL
 
-Read README.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, docs/INDEX.md, docs/MASTER_PLAN.md, docs/ARCHITECTURE.md, docs/REQUIREMENTS.md, docs/ROADMAP.md and relevant registries before editing.
+Before editing, complete the full mandatory reading gate below. At minimum, read README.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, the complete docs/INDEX.md, all canonical plans/status files, all indexed research, all plans under docs/superpowers/plans/, every decision and registry record, and the coordination/handoff records. Relevant research and registries are not optional.
+
+## Mandatory research-first gate — CHI-129
+
+**No contributor or agent may begin any task, including documentation-only work, until this reading gate is complete.** It applies to C1, C2, C3, human contributors, ChatGPT, Codex, Antigravity and every future agent/tool operating in this repository.
+
+Before each new task, every contributor must read the current versions in full:
+1. Root instructions and identity: `README.md`, `AGENTS.md`, `PROJECT_RULES.md`, `MARK_PROJECT_REGISTRY.md`, and the complete `docs/INDEX.md`.
+2. All canonical plans/status records: `docs/MASTER_PLAN.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/ROADMAP.md`, `docs/PENDING_GATES.md`, and every plan under `docs/superpowers/plans/`.
+3. **All research:** every research file and research-pack document linked or enumerated by `docs/INDEX.md`, every file in the indexed archived research packs, and all incoming research under `docs/RESEARCH/INCOMING/`. Do not read only a summary when the indexed source documents are available.
+4. All decision/registry records: the complete decision log/index and every applicable file under `docs/DECISIONS/` and `docs/REGISTRIES/`.
+5. Coordination/continuity: `docs/COORDINATION/CONTRIBUTOR_ROSTER.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, the current issue #92 thread, `docs/LOGS/HANDOFF_LEDGER.md`, and the current changelog, change-audit, testing and Git-sync records.
+6. Only after the above, inspect current `main`, active PRs, owned paths and the code/tests relevant to the claimed task.
+
+Before editing, post `[READ-GATE PASS | CHI-XXX]` in issue #92 with the task ID, branch/base SHA, exact owned paths and confirmation that the required reading set was completed. Then claim the task/path set and wait for the workstream board to reflect it. Never claim to have read material that was not actually opened.
+
+Repeat the entire gate for every new task, not just once per session. If a required document cannot be accessed or reviewed, stop and report the precise blocker; do not silently skip it. C3 must check the gate and path ownership before task execution.
+
+Research is evidence/input, not automatic authority. A research note cannot silently supersede an owner-approved decision, requirement, model registry entry, language contract, privacy rule or project boundary. Where research conflicts with an approved decision, preserve the current decision and request a separate written owner decision before implementation.
 
 ## Repository boundary
 - Work only in thevloger2024/CHITRA-TTS-MODEL unless the owner explicitly authorizes another repository action.

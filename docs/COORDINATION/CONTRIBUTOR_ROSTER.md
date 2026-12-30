@@ -1,7 +1,7 @@
 # CHITRA Contributor Roster
 
 **Source of truth:** [coordination issue #92](https://github.com/thevloger2024/CHITRA-TTS-MODEL/issues/92)  
-**Last reconciled:** 2026-12-27
+**Last reconciled:** 2026-12-30
 
 This roster distinguishes observed GitHub identities from human/agent identity. A GitHub username does not prove which AI tool or person operated it.
 
@@ -10,6 +10,17 @@ This roster distinguishes observed GitHub identities from human/agent identity. 
 | C1 | Repository owner: `thevloger2024` | Project owner; sole authority for owner-only dataset access, private-data handling, voice/data rights decisions and training authorization | CHI-085 CPU-only training safety PR #91; also owns owner-only Rasa data/rights gates | GitHub identity confirmed by open PR #91; pending resolution of its review finding and PR checks |
 | C2 | Historical PR author login: `kgsvideo2025-star` | Technical contributor; previously authored PRs in this repository. Human/agent/tool identity and current plan must be self-confirmed | No new task/path is assigned yet. Must post START/registration in issue #92 before editing | GitHub login observed; present identity/plan unconfirmed |
 | C3 | ChatGPT repository-coordination agent (this session) | Coordination, path-lock administration, repo-state reconciliation, documentation routing and handoff tracking | CHI-086; coordination docs only. Does not edit CHI-085 owned paths | Role declared; GitHub connector actions use the connected GitHub authorization and may be attributed to its login |
+
+## Mandatory research-first reading gate and contributor roles — CHI-129
+
+Before every task, every contributor/agent must complete the full reading gate in `AGENTS.md` and post `[READ-GATE PASS | CHI-XXX]` in coordination issue #92 before editing. The acknowledgement must identify the task, branch/base SHA and exact exclusive paths. Repeat this process for every new task; a previous acknowledgement is not a blanket approval. The workstream board must record the task and path ownership before implementation.
+
+- **C1 — Project owner:** Read the same complete research/planning set. Retains sole authority for owner-only dataset access, speaker rights/consent, dataset acceptance, training authorization, external model/architecture changes and release approval. Any such decision must be explicit and written.
+- **C2 — Technical contributor:** Read the complete set, self-confirm the GitHub and agent/tool identity, claim a unique task and exact paths, implement only that scope, and report tests, limitations and handoff without crossing another contributor's path lock.
+- **C3 — Repository coordinator (ChatGPT role):** Read the complete set, verify each READ-GATE PASS and current path ownership, inspect current main/PR state, and maintain the board/index/handoff continuity. C3 does not make owner-only rights, dataset, training or architecture decisions.
+- **Any future contributor or agent:** Register its person/agent/tool identity, task ID, branch, base SHA and owned/excluded paths in issue #92 and the roster/board before editing. No unregistered agent may begin work.
+
+Research reports are review inputs, not approvals. Any conflict with an existing owner-approved decision must be escalated to C1 and preserved until a separate written decision is recorded.
 
 ## Evidence and limits
 
