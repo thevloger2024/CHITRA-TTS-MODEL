@@ -685,3 +685,10 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 
 ## 2026-12-27 — CHI-128: Sync handoff ledger and pending gates with main
 - Updated `docs/LOGS/HANDOFF_LEDGER.md` and `docs/PENDING_GATES.md` to reflect `main` (`0ee843b`), merged PRs `#140`–`#143`, `step-0003000` Colab resume state, and `0` open blocking PRs.
+
+## 2026-12-30 — CHI-129: Import local Hindi TTS research and enforce research-first contributor gate
+
+- Added `docs/RESEARCH/LOCAL_HINDI_TTS_VOICE_CLONING_RESEARCH_2026-12-30.md`, a structured intake digest of owner-supplied research on zero-shot cloning, LoRA/fine-tuning, model families, dataset preparation, architecture, evaluation and licensing cautions.
+- Added a mandatory per-task reading/acknowledgement gate for all contributors and agents in `AGENTS.md` and `PROJECT_RULES.md`; updated the documentation index, master-plan note, contributor roster and workstream board.
+- The research digest is explicitly non-authoritative. No model candidate, architecture, dependency, dataset, training action, voice identity or license decision was approved or changed.
+- Documentation-only scope; no source code, tests, workflows, private assets, model weights or other MARK repositories were changed.

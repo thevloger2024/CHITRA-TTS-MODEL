@@ -5,6 +5,9 @@
 - ../PROJECT_RULES.md — non-negotiable project and privacy rules
 - ../AGENTS.md — repository-specific agent instructions
 
+## Mandatory pre-work reading — CHI-129
+- `RESEARCH/LOCAL_HINDI_TTS_VOICE_CLONING_RESEARCH_2026-12-30.md` — incoming owner-supplied local Hindi TTS/voice-cloning research digest. **Every contributor/agent must read it before every task; it is research input, not an approved model/architecture decision.** Follow the full reading gate in `../AGENTS.md`.
+
 ## Historical upstream research and provenance
 - RESEARCH/CURRENT_MODEL_REASSESSMENT_2026-12-26.md — ARCHIVED candidate research; superseded by DEC-011/DEC-012 and not active implementation guidance
 - RESEARCH/MAYA2_NATIVE_EVALUATION_2026-12-26.md — DEC-018; owner-approved external candidate screen only; no download or integration
