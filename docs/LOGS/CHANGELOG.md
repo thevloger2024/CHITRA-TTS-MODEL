@@ -692,3 +692,7 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Added a mandatory per-task reading/acknowledgement gate for all contributors and agents in `AGENTS.md` and `PROJECT_RULES.md`; updated the documentation index, master-plan note, contributor roster and workstream board.
 - The research digest is explicitly non-authoritative. No model candidate, architecture, dependency, dataset, training action, voice identity or license decision was approved or changed.
 - Documentation-only scope; no source code, tests, workflows, private assets, model weights or other MARK repositories were changed.
+
+## 2026-12-30 — CHI-130: Fix CUDA generator device index mismatch in synthesis
+- Updated `sample_integer_durations` (`prototype/python/chitra_tts/neural/stochastic_duration.py`) to compare `device.type` and optional `device.index` instead of strict `torch.device` equality (`cuda` vs `cuda:0`).
+- Updated `prototype/python/scripts/synthesize_chitra_custom.py` to construct `torch.Generator(device=tokens.device)` so generator and tensor device indices match.
