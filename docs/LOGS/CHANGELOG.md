@@ -692,3 +692,6 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Added a mandatory per-task reading/acknowledgement gate for all contributors and agents in `AGENTS.md` and `PROJECT_RULES.md`; updated the documentation index, master-plan note, contributor roster and workstream board.
 - The research digest is explicitly non-authoritative. No model candidate, architecture, dependency, dataset, training action, voice identity or license decision was approved or changed.
 - Documentation-only scope; no source code, tests, workflows, private assets, model weights or other MARK repositories were changed.
+
+## 2026-12-30 — CHI-131: Log Colab GPU training progress through step-0009750 (DEC-024)
+- Updated `docs/LOGS/HANDOFF_LEDGER.md` with the completed 2.5+ hour Colab GPU training session (`step-0005500` -> `step-0009750.pt`, `metrics.jsonl` through `step 9800` in Epoch 3).

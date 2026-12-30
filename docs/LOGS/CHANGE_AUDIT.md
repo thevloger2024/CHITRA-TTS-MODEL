@@ -1225,3 +1225,8 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - **Rationale:** Preserve new research for future review and require every contributor/agent to read the current research, plans, decisions, registries and coordination records before each task.
 - **Decision boundary:** The report has not been independently revalidated and is not an approved model/architecture decision. DEC-022 and all current project, privacy and rights rules remain unchanged.
 - **Explicitly not changed:** No Python source, tests, workflows, dependencies, model registry, model weights, private data, voice assets, dataset import, training, Android files, deployment or MARK 37/38 repositories.
+
+## 2026-12-30 — CHI-131: Log Colab GPU training progress through step-0009750 (DEC-024)
+- **Scope:** Updated `docs/LOGS/HANDOFF_LEDGER.md`, `docs/LOGS/CHANGELOG.md`, and `docs/LOGS/CHANGE_AUDIT.md`.
+- **Rationale:** Record the completed Colab T4 GPU session (`step-0009750.pt` saved on Shared Google Drive; `metrics.jsonl` at `step 9800`, `epoch 3`) per `DEC-024` for seamless resumption from another account.
+- **Explicitly not changed:** No Python source, tests, workflows, private audio, `.pt` checkpoints, or credentials.
