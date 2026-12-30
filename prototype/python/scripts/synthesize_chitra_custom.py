@@ -76,7 +76,7 @@ def main() -> int:
 
     tokens = torch.tensor([tokenized.token_ids], dtype=torch.long, device=args.device)
     lengths = torch.tensor([tokenized.token_count], dtype=torch.long, device=args.device)
-    gen = torch.Generator(device=args.device).manual_seed(args.seed)
+    gen = torch.Generator(device=tokens.device).manual_seed(args.seed)
     output = model.synthesize(
         tokens,
         lengths,
