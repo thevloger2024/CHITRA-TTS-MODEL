@@ -8,12 +8,14 @@ This ledger is the single source of truth for **what was executed, what output w
 
 ## 1. Current Repository & Training Snapshot (as of 2026-12-27)
 
-- **Main Branch Head:** `053260b` (`PR #140`–`#146` merged)
+- **Main Branch Head:** `88d196d` (`PR #140`–`#149` merged)
 - **Active Training Target:** `CHI-093` Candidate B (`ChitraVitsModel`), `ai4bharat/Rasa` Hindi Female Neutral baseline (`10,694` train / `559` validation utterances, `22,050 Hz` mono PCM-16 WAV, `80` mel channels, `5,466,850` frames in `acoustic_stats.json`)
-- **Latest Observed Colab T4 Training State (`run_01`, as of 2026-12-30):**
-  - Checkpoints saved on Shared Google Drive (`chitra_training/run_01/checkpoints/`) from `step-0000500.pt` through **`step-0009750.pt`** (plus `.meta.json`).
-  - Latest `metrics.jsonl` entry: **`step 9800` (`epoch 3`)** — `gen_total: 4.872922`, `disc_loss: 1.742188`, `kl_loss: 0.132944` (`0.107684` at `step 9700`), `mel_l1_loss: 0.24365` (`0.189601` at `step 9700`), `wav_l1_loss: 0.047276` (`0.036498` at `step 9700`).
-  - Latest 2.5+ hour Colab GPU session (`step-0005500` → `step-0009750.pt` / `step 9800`) ended when its Colab GPU runtime disconnected; all checkpoints through `step-0009750.pt` are preserved on Google Drive.
+- **Latest Observed Colab T4 Training State (`run_01`, as of 2026-12-31):**
+  - Checkpoints saved on Shared Google Drive (`chitra_training/run_01/checkpoints/`, 57 checkpoints total) through **`step-0016250.pt`** (plus `.meta.json`).
+  - Latest `metrics.jsonl` entry: **`step 16350` (`epoch 5`)** — `gen_total: 5.390365`, `disc_loss: 1.695312`, `kl_loss: 0.145391`, `mel_l1_loss: 0.228707` (`0.215297` at `step 16250`), `wav_l1_loss: 0.061766` (`0.040654` at `step 16250`).
+  - `amanpandit` Colab GPU session ended after hitting GPU quota; all checkpoints through `step-0016250.pt` are preserved on Google Drive for immediate resume from the owner's main account.
+- **Private `ASSET-007` Dataset Prep (Outside Git, Google Drive only):**
+  - Prepared `chitra_training/asset007_dataset` (`152` valid clips: `145` train / `7` validation, `288.78` seconds / `4.81` minutes, `22,050 Hz` mono PCM-16 WAV, `0` skipped). Kept strictly outside Git.
 - **Important Resume Fix Merged in `main` (`CHI-124` + `CHI-126`):**
   - `ChitraTrainer` saves/restores `batch_cursor`, `batch_size`, and CPU/CUDA/sample RNG states and skips unalignable or >512-token utterances. Always clone `main` fresh in Colab/Kaggle and keep `--batch-size 4`.
 
