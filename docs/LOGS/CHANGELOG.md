@@ -706,3 +706,6 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 - Captured the owner's latest sentence-length instruction: keep future batches to 2–4 words per prompt and produce 10 prompts per batch unless the owner changes the rule.
 - Added female-speaker grammar guidance and flagged four first-person masculine forms for feminine correction before recording.
 - Clarified that the prompt texts are not recorded audio, verified audio/text pairs, a training-ready corpus or training progress.
+
+## 2026-12-31 — CHI-133: Log Colab GPU training progress through step-0016250 (DEC-024)
+- Updated `docs/LOGS/HANDOFF_LEDGER.md` with the completed `amanpandit` Colab GPU session (`step-0016250.pt`, `metrics.jsonl` at `step 16350` in Epoch 5) and private `asset007_dataset` prep count (`152` clips, `4.81` min, outside Git).
