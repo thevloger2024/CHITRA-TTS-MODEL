@@ -698,3 +698,11 @@ Merged PR #77 with the local ASSET-007 R5 archive integrity/readiness validator 
 ## 2026-12-30 — CHI-130: Fix CUDA generator device index mismatch in synthesis
 - Updated `sample_integer_durations` (`prototype/python/chitra_tts/neural/stochastic_duration.py`) to compare `device.type` and optional `device.index` instead of strict `torch.device` equality (`cuda` vs `cuda:0`).
 - Updated `prototype/python/scripts/synthesize_chitra_custom.py` to construct `torch.Generator(device=tokens.device)` so generator and tensor device indices match.
+
+
+## 2026-12-31 — CHI-132: Hindi female transcript prompt handoff
+
+- Added `docs/VOICE/HINDI_FEMALE_TRANSCRIPT_PROMPTS_HANDOFF.md` with the 110 generic prompt lines generated in the conversation, organized into 11 batches and IDs 001–110.
+- Captured the owner's latest sentence-length instruction: keep future batches to 2–4 words per prompt and produce 10 prompts per batch unless the owner changes the rule.
+- Added female-speaker grammar guidance and flagged four first-person masculine forms for feminine correction before recording.
+- Clarified that the prompt texts are not recorded audio, verified audio/text pairs, a training-ready corpus or training progress.
