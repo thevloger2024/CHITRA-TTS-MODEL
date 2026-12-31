@@ -187,3 +187,10 @@ This is an additive Markdown research record. Existing tree snapshots and histor
 ## CHI-123 audit addition
 
 - Added docs/LOGS/CHI-123-REAL-DATA-TRAINING-AUDIT.md for the owner-provided Colab execution audit. The training directory, source WAVs, manifests, metrics, acoustic statistics and checkpoint remain outside Git.
+
+
+## CHI-132 additive documentation path — 2026-12-31
+
+- `docs/VOICE/HINDI_FEMALE_TRANSCRIPT_PROMPTS_HANDOFF.md` — standalone cross-account handoff with 110 generic Hindi female-voice prompt texts, QA and Batch 12 continuation rules.
+
+The historical tree snapshots and tracked-file counts above are retained unchanged. This document contains no private recording, private speaker transcript, model weight or checkpoint.
