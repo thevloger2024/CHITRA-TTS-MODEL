@@ -784,4 +784,4 @@ Latest recorded feature docs commit before the testing-history update: ffc44ce85
 - **Scope:** one new standalone prompt handoff and synchronized documentation/index/coordination/handoff logs; no source, tests, workflows or private artifacts.
 - **Sync method:** GitHub Git Data / Contents API commits on the isolated task branch, preserving its base history; reviewed PR is used for integration into `main`.
 - **Policy:** no `git pull`, direct-main write, force-push, reset or history rewrite.
-- **PR:** to be recorded in the CHI-132 handoff after opening.
+- **PR:** [#149](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/149), opened against `main`; head at PR creation `af6d511937dcad2da9758177fe3e433d9a54522d`; 12 documentation-only files changed. PR was open and mergeable at last inspection; no CI status checks were reported. See the PR for the current head after any follow-up documentation commits.
