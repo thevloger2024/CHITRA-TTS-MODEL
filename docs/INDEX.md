@@ -249,3 +249,7 @@
 
 ## CHI-103 GPU provider decision
 - RESEARCH/CHI-103-GPU-PROVIDER-DECISION.md — Kaggle-first / free-Colab-fallback recommendation for the bounded Rasa baseline smoke; official provider specifications, full-data size caveat, privacy gates and preflight checklist.
+
+
+## Hindi female voice prompt handoff — CHI-132
+- [Hindi Female Transcript Prompt Handoff](VOICE/HINDI_FEMALE_TRANSCRIPT_PROMPTS_HANDOFF.md) — 110 generic prompts across 11 batches, female-speaker grammar audit, strict 2–4-word rule for Batch 07 onward, recording guidance, progress distinction and Batch 12 continuation instructions. These are prompt texts, not verified audio labels or a completed dataset.

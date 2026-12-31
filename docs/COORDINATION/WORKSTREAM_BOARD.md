@@ -271,3 +271,11 @@ C2's original CHI-097 claim paths remain excluded: `duration_predictor.py`, `lat
 - C2's variable-length batching workstream remains a separately owned path set; C3's old empty branch is audit-only and is not a claim transfer.
 - The stale original CHI-111 stacked branch remains untouched. PR #126 merged from the fresh latest-main branch; no branch rewrite was used.
 - All neural tests use synthetic tensors only. Dataset import, data-based normalization fitting, model training, checkpoint creation, generated WAV, GPU/cloud use and inference remain outside these milestones.
+
+## 2026-12-31 — CHI-132 active documentation workstream
+
+| Task | Contributor | Branch / base | Exclusive scope | State | Next action |
+|---|---|---|---|---|---|
+| CHI-132 — Hindi female transcript prompt handoff for cross-account continuation | C3 — ChatGPT repository coordinator | `docs/chi132-hindi-female-transcript-prompt-handoff-20261231` / `49c46b8a2bce650f0bb8f6a5723ca84ea46b848d` | New `docs/VOICE/HINDI_FEMALE_TRANSCRIPT_PROMPTS_HANDOFF.md`; `docs/INDEX.md`; `docs/MASTER_PLAN.md`; `docs/ROADMAP.md`; this board; `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`; `docs/TREES/PROJECT_TREE.md`; `docs/LOGS/{CHANGELOG,CHANGE_AUDIT,TESTING_HISTORY,GIT_SYNC_HISTORY,HANDOFF_LEDGER}.md` | **PUSHED — [PR #149](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/149) OPEN / MERGEABLE; owner review required; no CI status checks reported at last inspection** | Owner reviews PR #149; after approval, merge through the normal PR process. Codex review was running at the last inspection; no CI status checks were reported. |
+
+**CHI-132 exclusions:** all source/tests/workflows/model code, private audio and ASSET-007 transcripts, embeddings, permissions, credentials, datasets, checkpoints, weights, training runs, Android and every other MARK repository. Prompts are generic public text examples only.

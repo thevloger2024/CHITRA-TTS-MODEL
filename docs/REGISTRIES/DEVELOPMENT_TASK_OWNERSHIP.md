@@ -109,3 +109,12 @@ CHI-123 source boundary: no Python source, test, workflow, model, private datase
 | Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
 |---|---|---|---|---|---|
 | CHI-124 | Implement exact checkpoint resume (`batch_cursor`, `batch_size`, RNG states) and fix synthetic CLI stdout/JSON test | C2 — `kgsvideo2025-star` | `fix/chi124-exact-resume-and-cli-json-20261227` / PR pending | IMPLEMENTED / local dependency-free tests passed; PyTorch CI pending | `prototype/python/chitra_tts/neural/trainer.py`, `prototype/python/tests/test_chitra_full_model_and_trainer.py`, `README.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, `docs/REGISTRIES/DEVELOPMENT_TASK_OWNERSHIP.md`, `docs/LOGS/{CHANGELOG,CHANGE_AUDIT,TESTING_HISTORY,GIT_SYNC_HISTORY}.md` |
+
+
+## CHI-132 — Hindi female transcript prompt continuity (2026-12-31)
+
+| Task ID | Responsibility | Owner | Branch / PR | Status | Exact path scope |
+|---|---|---|---|---|---|
+| CHI-132 | Publish a self-contained, cross-account handoff for 110 generic Hindi female voice prompts; record grammar QA, sentence-length rule, recording standard and next-batch instructions | C3 — ChatGPT repository coordinator | `docs/chi132-hindi-female-transcript-prompt-handoff-20261231` (base `49c46b8a2bce650f0bb8f6a5723ca84ea46b848d`; [PR #149](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/149)) | PUSHED / PR #149 OPEN, MERGEABLE / OWNER REVIEW REQUIRED | `docs/VOICE/HINDI_FEMALE_TRANSCRIPT_PROMPTS_HANDOFF.md`, `docs/INDEX.md`, `docs/MASTER_PLAN.md`, `docs/ROADMAP.md`, `docs/COORDINATION/WORKSTREAM_BOARD.md`, this ownership register, `docs/TREES/PROJECT_TREE.md`, and `docs/LOGS/{CHANGELOG,CHANGE_AUDIT,TESTING_HISTORY,GIT_SYNC_HISTORY,HANDOFF_LEDGER}.md` |
+
+The prompt file is a generic recording-script seed, not private ASSET-007 transcript data, a verified corpus or training evidence. Historical masculine first-person lines are preserved and separately flagged for female-speaker correction before recording. The latest owner length rule remains 2–4 words for future batches.

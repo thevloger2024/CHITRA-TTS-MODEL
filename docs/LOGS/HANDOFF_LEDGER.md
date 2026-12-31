@@ -127,3 +127,18 @@ This ledger is the single source of truth for **what was executed, what output w
 - **Execution:** No dataset access/import, audio processing, training, checkpoint operation, model download, inference, speaker adaptation, cloud compute or release action was performed.
 - **Privacy:** No private audio, transcripts, credentials, embeddings or model weights were accessed or committed.
 - **Next action:** Review the CHI-129 PR, verify reading-gate and path-ownership requirements, and require each contributor to post a task-specific READ-GATE PASS before their next edit.
+
+
+## 2026-12-31 — CHI-132 Hindi female transcript prompt handoff
+
+- **Contributor:** C3 — ChatGPT repository coordinator.
+- **Branch / base:** `docs/chi132-hindi-female-transcript-prompt-handoff-20261231` from `49c46b8a2bce650f0bb8f6a5723ca84ea46b848d`.
+- **Initial prompt-file commit:** `bec6bea77c255d41d3620ea0a570fdef3be0290b`; documentation/index/coordination/log synchronization commits follow on this branch.
+- **Purpose:** allow another ChatGPT/contributor account to continue generic Hindi female-speaker prompt generation without depending on this conversation.
+- **Canonical prompt file:** `docs/VOICE/HINDI_FEMALE_TRANSCRIPT_PROMPTS_HANDOFF.md`.
+- **Prompt state:** 11 batches / 110 generic written prompts / IDs 001–110. Four first-person masculine lines (IDs 008, 021, 025, 030) are flagged with recommended feminine forms before recording. Future prompts remain 10 per batch and 2–4 words per line unless the owner changes the rule.
+- **Audio state for this prompt collection:** 0 recordings and 0 verified audio/text pairs observed in this conversation. No checkpoint or training step was created from these 110 prompt texts.
+- **Privacy:** all private recordings, ASSET-007 labels, embeddings, permission evidence, credentials, checkpoints and model weights remain outside Git.
+- **Next account action:** read the prompt handoff fully; continue with Batch 12 / IDs 111–120; record any approved audio locally under the private data workflow; update prompt count, recording count and verification count separately.
+- **Separate model-training continuity:** consult the training snapshot and resume procedure already recorded above in this ledger. The latest recorded Colab T4 Rasa-baseline state is separate from the 110 prompt collection; use the recorded checkpoint location and matching `--batch-size` when resuming, and never put checkpoint files in Git.
+- **PR:** [#149](https://github.com/thevloger2024/CHITRA-TTS-MODEL/pull/149), open and mergeable at last inspection; owner review is required before integration into `main`. The head at PR creation was `af6d511937dcad2da9758177fe3e433d9a54522d`; see the PR for any later head updates. Codex review was running and no CI status checks were reported at last inspection.
