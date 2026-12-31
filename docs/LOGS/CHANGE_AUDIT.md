@@ -1234,3 +1234,12 @@ The current main commit `43355f65ac7599f9344353ea2009ab2893e6c93c` includes extr
 - **Scope:** Updated `prototype/python/chitra_tts/neural/stochastic_duration.py`, `prototype/python/scripts/synthesize_chitra_custom.py`, `docs/LOGS/CHANGELOG.md`, and `docs/LOGS/CHANGE_AUDIT.md`.
 - **Rationale:** `torch.Generator(device="cuda")` has `index=None` while model tensors on CUDA have `index=0`, causing `ValueError: generator and distribution must share a device.` in `synthesize_chitra_custom.py`.
 - **Explicitly not changed:** Model architecture, checkpoints, private data, and credentials.
+
+
+## 2026-12-31 — CHI-132: Hindi female transcript prompt handoff
+
+- **Scope:** Added `docs/VOICE/HINDI_FEMALE_TRANSCRIPT_PROMPTS_HANDOFF.md`; updated the documentation index, master plan, roadmap, coordinator board, ownership register, project tree and required append-only logs/handoff records.
+- **Content:** 110 generic prompt strings across 11 batches; four first-person masculine forms explicitly flagged; future Batch 12 onward capped at 2–4 words per prompt.
+- **Privacy:** No ASSET-007/private source audio, private transcript, embedding, permission evidence, credentials, model weights or checkpoint was accessed or added. The text examples are generic public prompts and are not copied from the Rasa dataset.
+- **Decision boundary:** No model, dataset, training recipe, architecture, rights or inference decision changed. No audio was recorded or verified as part of this task.
+- **Explicitly not changed:** Python/source, tests, workflows, model code, dataset imports, training runs, Android files, deployment and other MARK repositories.
