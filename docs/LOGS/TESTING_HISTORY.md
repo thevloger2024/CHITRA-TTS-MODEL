@@ -788,3 +788,11 @@ All neural component checks use synthetic tensors and CPU-only CI. No real-data 
 - No Python/source tests, model tests, training, inference or audio-generation test was run because no executable source was changed.
 - Review requirements: verify all added/updated paths, confirm the research is labelled non-authoritative, confirm DEC-022 and privacy/rights boundaries remain unchanged, and inspect the branch/PR diff for unintended source or private-asset changes.
 - CI status must be read from the CHI-129 pull request after it is opened; no CI pass is claimed by this entry.
+
+
+## 2026-12-31 — CHI-132 documentation-only integrity checks
+
+- Confirmed exactly 110 prompt entries, unique IDs `001`–`110`, and 10 entries in each of 11 batches.
+- Confirmed the latest strict length limit (2–4 whitespace-separated words) for every prompt in Batches 07–11; maximum observed count: 4 words.
+- Recorded four first-person masculine forms requiring feminine correction before use with the female narrator: IDs 008, 021, 025 and 030.
+- No Python/source/model tests, audio capture, audio/text alignment review, dataset import, training or inference were run; this was a documentation-only task.
