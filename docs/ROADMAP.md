@@ -128,3 +128,11 @@ A standard-library-only training-budget utility estimates parameter/gradient/opt
 - **Storage caveat:** Kaggle documents 20 GB of auto-saved notebook output, but the exact size of CHITRA's complete filtered Rasa corpus has not been measured. CHI-101's 16/4 training sample cap does not cap the complete dataset import. Stop when capacity or retention is uncertain.
 - **Next stage:** only after an owner-approved environment and data gate, run the existing one-epoch `--gpu-smoke` and inspect the private checkpoint. Evaluate any resulting WAV with the separate Rasa baseline listener; never label it ASSET-007.
 - CHI-103 is a provider-selection note only. It does not start a provider session, transfer data, authorize spend, or change the custom CHITRA neural-model track.
+
+
+## 2026-12-31 — CHI-132: Hindi female transcript prompt handoff
+
+- Added `docs/VOICE/HINDI_FEMALE_TRANSCRIPT_PROMPTS_HANDOFF.md` with 110 generic written prompts across 11 sequential batches.
+- Recorded the owner's active limit: future prompt batches remain at 2–4 words per line (until explicitly changed), with 10 prompts per batch.
+- Added female-speaker first-person grammar checks and four correction recommendations; original generated lines remain traceable.
+- The 110 texts are not recordings, verified transcript/audio pairs, a training-ready corpus, or evidence of training. See the separate execution handoff ledger for the Rasa baseline run state.
